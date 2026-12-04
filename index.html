@@ -570,6 +570,22 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .motion-frame{margin-top:var(--space-4);border:1px solid var(--line-strong);border-radius:var(--radius-md,12px);overflow:hidden;background:#000;box-shadow:0 24px 60px -30px var(--glow)}
 .motion-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 #motion .chips{margin-top:var(--space-4)}
+.cr{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0b10}
+.cr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;outline:none}
+.cr-track::-webkit-scrollbar{display:none}
+.cr-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.cr-slide img{width:100%;height:100%;object-fit:contain;display:block}
+.cr-slide figcaption{position:absolute;inset-inline:0;bottom:0;padding:28px 14px 34px;font-size:13px;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.cr-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
+.cr-nav:hover{background:var(--brand);color:var(--on-brand)}
+.cr-nav.prev{inset-inline-start:8px}.cr-nav.next{inset-inline-end:8px}
+[dir=rtl] .cr-nav{transform:translateY(-50%) scaleX(-1)}
+.cr-badge{position:absolute;top:10px;inset-inline-start:10px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:600 11.5px/1.4 var(--font-mono,monospace);letter-spacing:.04em;z-index:2}
+.cr-dots{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:5px;z-index:2}
+.cr-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.cr-dots button[aria-current=true]{background:#fff;width:18px;border-radius:4px}
+.pod-body{grid-template-columns:minmax(0,360px) 1fr}
+@media (max-width:640px){.cr{max-width:420px;margin-inline:auto;width:100%}}
 .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4);margin:var(--space-5) 0}
 .deck-card{margin:0;display:flex;flex-direction:column;gap:10px}
 .deck-card .shot img{aspect-ratio:4/3;object-fit:cover;object-position:top}
@@ -1066,19 +1082,38 @@ body.tabbed #home .vision{padding-top:var(--space-5)}
           <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/khadamati-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/khadamati-1.webp" width="1280" height="720" loading="lazy" alt="Khadamati — Data Lifecycle & Governance — Data lifecycle: collect to delete"></a><figcaption><b data-en="Khadamati — Data Lifecycle & Governance">خدماتي — دورة حياة البيانات والحوكمة</b><span class="label">deck/khadamati</span></figcaption></figure>
           <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/sehtinow-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/sehtinow-1.webp" width="1280" height="720" loading="lazy" alt="SehtiNow — Health App Case Study — Data flow mapping"></a><figcaption><b data-en="SehtiNow — Health App Case Study">صحتي ناو — دراسة حالة لتطبيق صحي</b><span class="label">deck/sehtinow · gamma</span></figcaption></figure>
           <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/vendor-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/vendor-1.webp" width="1280" height="720" loading="lazy" alt="Data Management & Vendor Sharing — Four data-classification levels"></a><figcaption><b data-en="Data Management & Vendor Sharing">إدارة البيانات ومشاركتها مع الموردين</b><span class="label">deck/vendor · gamma</span></figcaption></figure>
-          <figure class="deck-card"><a class="shot" href="assets/badera/cover.webp" target="_blank" rel="noopener"><img src="assets/badera/cover.webp" width="1080" height="1080" loading="lazy" alt="Badera campaign — cover"></a><figcaption><b data-en="Badera — social campaign">بادرة — حملة تعريفية</b><span class="label">deck/badera</span></figcaption></figure>
         </div>
         <div class="chips"><span class="chip">Presentation Design</span><span class="chip">Data Governance</span><span class="chip">Social Media</span><span class="chip">Canva</span><span class="chip">Gamma</span></div>
       </div>
     </div>
-    <div class="design-feature reveal" id="podcast">
-      <div class="card-head"><span class="id"><b>audio</b> podcast-design</span><span data-en="Vogue Podcast" class="meta">بودكاست فوق</span></div>
+    <div class="design-feature reveal" id="creative">
+      <div class="card-head"><span class="id"><b>art</b> creative-designs</span><span class="meta">Afnan Designed</span></div>
       <div class="card-body pod-body">
-        <a class="shot pod-shot" href="assets/podcast/podcast-kawkab.webp" target="_blank" rel="noopener"><img src="assets/podcast/podcast-kawkab.webp" width="800" height="1380" loading="lazy" alt="Planet of Feelings podcast poster"></a>
+        <div class="cr" aria-roledescription="carousel" aria-label="Creative designs">
+          <div class="cr-track" tabindex="0">
+            <figure class="cr-slide"><img src="assets/creative/podcast.webp" width="1160" height="2000" loading="lazy" alt="Planet of Feelings — podcast poster"><figcaption data-en="Planet of Feelings — podcast poster">كوكب المشاعر — بوستر بودكاست</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/italy.webp" width="1320" height="1429" loading="lazy" alt="Art gallery — editorial cover"><figcaption data-en="Art gallery — editorial cover">معرض فني — غلاف تحريري</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/circus.webp" width="1161" height="1153" loading="lazy" alt="Circus Games — event poster"><figcaption data-en="Circus Games — event poster">ألعاب السيرك — بوستر فعالية</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/games.webp" width="1320" height="1352" loading="lazy" alt="Games night — teaser"><figcaption data-en="Games night — teaser">ليلة الألعاب — إعلان تشويقي</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/ready.webp" width="928" height="920" loading="lazy" alt="Get ready — the mystery begins"><figcaption data-en="Get ready — the mystery begins">كونوا مستعدين — اللغز يبدأ</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/watch.webp" width="1174" height="1166" loading="lazy" alt="Watch now — launch post"><figcaption data-en="Watch now — launch post">شاهد الآن — بوست إطلاق</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/shadow.webp" width="1080" height="1080" loading="lazy" alt="Your shadow or your stray — reflection"><figcaption data-en="Your shadow or your stray — reflection">ظلك وضلالك — تأمّل</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/space.webp" width="990" height="985" loading="lazy" alt="Space — a question about the future"><figcaption data-en="Space — a question about the future">الفضاء — سؤال عن المستقبل</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/typewriter.webp" width="1320" height="1361" loading="lazy" alt="Typewriter — a thought"><figcaption data-en="Typewriter — a thought">الآلة الكاتبة — خاطرة</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/err404.webp" width="1247" height="1560" loading="lazy" alt="Error 404 — life tip"><figcaption data-en="Error 404 — life tip">إيرور 404 — رسالة ملهمة</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/sign.webp" width="1222" height="1222" loading="lazy" alt="Sign — restaurant brand mockup"><figcaption data-en="Sign — restaurant brand mockup">Sign — هوية مطعم</figcaption></figure>
+            <figure class="cr-slide"><img src="assets/creative/reveal.webp" width="1463" height="1463" loading="lazy" alt="Coming soon — identity reveal"><figcaption data-en="Coming soon — identity reveal">قريبًا — اكشف هويتي</figcaption></figure>
+          </div>
+          <button class="cr-nav prev" type="button" aria-label="Previous" data-en-aria="Previous">‹</button>
+          <button class="cr-nav next" type="button" aria-label="Next" data-en-aria="Next">›</button>
+          <span class="cr-badge">Afnan Designed</span>
+          <div class="cr-dots"></div>
+        </div>
         <div>
-          <h3 data-en="Podcast Design">تصميم بودكاست</h3>
-          <p data-en="Covers and posters for podcast episodes — like «Planet of Feelings»: a cosmic look with a sound wave that tells you it's a show to listen to.">أغلفة وبوسترات لحلقات بودكاست — مثل «كوكب المشاعر»: هوية فضائية مع موجة صوت توصل إحساس الحلقة قبل ما تسمعها.</p>
-          <div class="chips"><span class="chip">Podcast Cover</span><span class="chip">Poster Design</span><span class="chip">Social Media</span><span class="chip">Canva</span></div>
+          <h3 data-en="Creative Designs">تصاميم إبداعية</h3>
+          <p data-en="Podcast posters and social media designs — from teasers and event posters to short reflections. Swipe to flip through them.">بوسترات بودكاست وتصاميم سوشال ميديا — من الإعلانات التشويقية وبوسترات الفعاليات إلى الخواطر القصيرة. اسحب عشان تقلّب بينها.</p>
+          <p class="cr-count label"><span class="cr-i">1</span> / 12</p>
+          <div class="chips"><span class="chip">Podcast Poster</span><span class="chip">Social Media</span><span class="chip">Poster Design</span><span class="chip">Canva</span></div>
         </div>
       </div>
     </div>
@@ -1529,8 +1564,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
      ar:'🧰 **المهارات**\n- **ذكاء اصطناعي:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **بيانات:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **تطوير:** HTML/CSS/JS, Git, Linux، والبرمجة المدعومة بالذكاء الاصطناعي\n- **تصميم:** Figma, Canva, UI/UX، العروض التقديمية، التعليق الصوتي\n- **اللغات:** العربية (لغة أم)، الإنجليزية (متقدمة)',
      en:'🧰 **Skills**\n- **AI:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **Data:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **Dev:** HTML/CSS/JS, Git, Linux, AI-assisted coding\n- **Design:** Figma, Canva, UI/UX, presentations, voice-over\n- **Languages:** Arabic (native), English (advanced)'},
     {k:['تصميم','تصاميم','عروض','برزنتيشن','بوربوينت','واجهات','جرافيك','موشن','فيديو','انيميشن','design','motion','video','animation','presentation','slides','deck','ui','graphic'],
-     ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR، وحالات استخدام حوكمة البيانات في أكاديمية طويق)، و**واجهات** تطبيقات ومواقع، و**موشن جرافيك** (فيديو نوفيترو البيئية)، و**تصاميم بودكاست** (كوكب المشاعر)، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
-     en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR, and data-governance use cases at Tuwaiq Academy), app and web **interfaces**, **motion graphics** (the Novetiro Environmental video), **podcast designs** (Planet of Feelings), visual identities and graphics. [See the designs](#designs)'},
+     ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR، وحالات استخدام حوكمة البيانات في أكاديمية طويق)، و**واجهات** تطبيقات ومواقع، و**موشن جرافيك** (فيديو نوفيترو البيئية)، و**تصاميم إبداعية** (بوسترات بودكاست وسوشال ميديا)، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
+     en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR, and data-governance use cases at Tuwaiq Academy), app and web **interfaces**, **motion graphics** (the Novetiro Environmental video), **creative designs** (podcast posters and social media), visual identities and graphics. [See the designs](#designs)'},
     {k:['تواصل','اتواصل','ايميل','بريد','لينكد','رقم','جوال','contact','email','mail','linkedin','reach','github'],
      ar:`📬 **التواصل مع أفنان**\n- البريد: [راسلها بالبريد](${mail})\n- لينكدإن: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nترد خلال ساعات العمل.`,
      en:`📬 **Contact Afnan**\n- Email: [send an email](${mail})\n- LinkedIn: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nShe replies within working hours.`},
@@ -1911,6 +1946,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   if(ids.includes(id)){e.preventDefault();show(id,'force');}},true);
 const h=location.hash.slice(1);show(ids.includes(h)?h:'home',false);if(ids.includes(h))setTimeout(()=>show(h,'force'),60);
 })();
+</script>
+<script>
+(function(){document.querySelectorAll('.cr').forEach(function(c){
+var t=c.querySelector('.cr-track'),sl=[].slice.call(t.children),dots=c.querySelector('.cr-dots'),cnt=c.closest('.card-body').querySelector('.cr-i'),i=0;
+sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',String(k+1));b.onclick=function(){go(k)};dots.appendChild(b)});
+function cur(){var w=t.clientWidth||1;return Math.min(sl.length-1,Math.max(0,Math.round(Math.abs(t.scrollLeft)/w)));}
+function mark(){i=cur();[].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===i)});if(cnt)cnt.textContent=i+1;}
+function go(k){k=(k+sl.length)%sl.length;var w=t.clientWidth,rtl=getComputedStyle(t).direction==='rtl';t.scrollTo({left:(rtl?-1:1)*k*w,behavior:'smooth'})}
+c.querySelector('.prev').onclick=function(){go(i-1)};c.querySelector('.next').onclick=function(){go(i+1)};
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(i+(getComputedStyle(t).direction==='rtl'?-1:1));e.preventDefault()}if(e.key==='ArrowLeft'){go(i+(getComputedStyle(t).direction==='rtl'?1:-1));e.preventDefault()}});
+var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(mark,60)},{passive:true});
+window.addEventListener('resize',function(){t.scrollLeft=(getComputedStyle(t).direction==='rtl'?-1:1)*i*t.clientWidth});mark();
+})})();
 </script>
 </body>
 </html>
