@@ -45,9 +45,9 @@ if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='lt
   --ink:#eeeaf8;--ink-muted:#b5aacb;--ink-subtle:#958aae;
   --line:rgba(167,139,250,.14);--line-strong:rgba(167,139,250,.26);--line-control:#6b5b93;--grid:rgba(167,139,250,.045);
   --brand:#a78bfa;--brand-hover:#c4b5fd;--brand-tint:rgba(167,139,250,.14);--on-brand:#12082a;
-  --data:#e9a8ff;--award:#f0abfc;--award-tint:rgba(240,171,252,.12);--signal:#c4b5fd;
+  --data:#a8d8ff;--award:#f0abfc;--award-tint:rgba(240,171,252,.12);--signal:#9fd3ff;--accent-2:#a8d8ff;--glow-2:rgba(120,190,255,.15);
   --nav-bg:rgba(8,4,15,.72);
-  --trace:139,92,246;--pulse:216,140,255;--bits:196,181,253;--glow:rgba(124,58,237,.30);--trace-k:1;
+  --trace:139,92,246;--pulse:150,210,255;--bits:196,181,253;--glow:rgba(124,58,237,.30);--trace-k:1;
   color-scheme:dark;
 }
 [data-theme="light"]{
@@ -55,9 +55,9 @@ if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='lt
   --ink:#170f28;--ink-muted:#4e4566;--ink-subtle:#5e5578;
   --line:rgba(109,40,217,.12);--line-strong:rgba(109,40,217,.22);--line-control:#857a9e;--grid:rgba(109,40,217,.05);
   --brand:#6d28d9;--brand-hover:#5b21b6;--brand-tint:rgba(109,40,217,.09);--on-brand:#ffffff;
-  --data:#86198f;--award:#a21caf;--award-tint:rgba(162,28,175,.09);--signal:#7e22ce;
+  --data:#1f6fae;--award:#a21caf;--award-tint:rgba(162,28,175,.09);--signal:#2a77b8;--accent-2:#2a77b8;--glow-2:rgba(42,119,184,.10);
   --nav-bg:rgba(245,242,252,.82);
-  --trace:109,40,217;--pulse:168,85,247;--bits:162,28,175;--glow:rgba(109,40,217,.13);--trace-k:.7;
+  --trace:109,40,217;--pulse:42,130,205;--bits:162,28,175;--glow:rgba(109,40,217,.13);--trace-k:.7;
   color-scheme:light;
 }
 :root{
@@ -75,7 +75,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--surface-page);color:var(--ink);font-family:var(--font-arabic);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
 /* blueprint grid */
 /* ============ Technical background: circuit board + data pulses ============ */
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 55% 45% at 70% 40%,var(--glow),transparent 70%),radial-gradient(ellipse 40% 30% at 15% 85%,var(--glow),transparent 70%),linear-gradient(180deg,var(--surface-page),var(--surface-deep))}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 55% 45% at 70% 40%,var(--glow),transparent 70%),radial-gradient(ellipse 40% 30% at 15% 85%,var(--glow-2),transparent 70%),linear-gradient(180deg,var(--surface-page),var(--surface-deep))}
 .bg canvas{position:absolute;inset:0;width:100%;height:100%}
 .bg .fade{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 45%,transparent 35%,var(--surface-deep) 100%);opacity:.7}
 /* ===== English / LTR adjustments ===== */
@@ -141,8 +141,8 @@ img{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:var(--radius-md);font:600 15.5px var(--font-arabic);border:1px solid var(--line-control);color:var(--ink);background:transparent;cursor:pointer;transition:background .15s,border-color .15s}
 .btn:hover{background:var(--surface-sunk)}
 .btn svg{width:17px;height:17px}
-.btn-primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
-.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--accent-2));border-color:transparent;color:var(--on-brand);box-shadow:0 8px 24px -12px var(--glow)}
+.btn-primary:hover{background:linear-gradient(120deg,var(--brand-hover),var(--accent-2));border-color:transparent;filter:saturate(1.08)}
 .label{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-subtle);direction:ltr;unicode-bidi:isolate}
 .status{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--font-mono);color:var(--signal);border:1px solid var(--line-strong);background:var(--surface-card);padding:5px 12px;border-radius:var(--radius-sm)}
 .status i{width:7px;height:7px;background:var(--signal);border-radius:50%;animation:pulse 1.8s infinite}
