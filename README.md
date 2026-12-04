@@ -1,6 +1,6 @@
 # أفنان فهد الجهني · Afnan Aljohani
 
-AI & Data Science Specialist | Founder, Bnan AI | Creative Technology
+AI & Data Science Specialist | Creative Technology
 
 🔗 **https://afnanaljohani.github.io/**
 

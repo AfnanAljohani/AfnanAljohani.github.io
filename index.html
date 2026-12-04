@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Afnan Aljohani Portfolio</title>
-<meta name="description" content="بورتفوليو أفنان فهد الجهني - أخصائية ذكاء اصطناعي وعلوم بيانات ومؤسِّسة بنان | Afnan Aljohani - AI &amp; Data Science Specialist, Founder of Bnan AI" />
+<meta name="description" content="بورتفوليو أفنان فهد الجهني - أخصائية ذكاء اصطناعي وعلوم بيانات | Afnan Aljohani - AI &amp; Data Science Specialist" />
 <meta property="og:title" content="Afnan Aljohani Portfolio" />
-<meta property="og:description" content="AI &amp; Data Science Specialist · Founder, Bnan AI — projects, designs and awards." />
+<meta property="og:description" content="AI &amp; Data Science Specialist — projects, designs and awards." />
 <meta property="og:image" content="https://afnanaljohani.github.io/assets/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="627" />
@@ -570,6 +570,21 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .motion-frame{margin-top:var(--space-4);border:1px solid var(--line-strong);border-radius:var(--radius-md,12px);overflow:hidden;background:#000;box-shadow:0 24px 60px -30px var(--glow)}
 .motion-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 #motion .chips{margin-top:var(--space-4)}
+/* ===== Tabs ===== */
+.tabdock{position:sticky;top:var(--nav-h,64px);z-index:40;padding:12px 0;background:linear-gradient(var(--surface-page) 70%,transparent)}
+.tabbar{display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--surface-card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%;margin-inline:auto}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-muted);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.tabbar button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button:hover{color:var(--ink);background:var(--surface-sunk)}
+.tabbar button[aria-current="page"]{background:var(--brand);color:var(--on-brand);box-shadow:0 0 24px var(--brand-tint)}
+body.tabbed main>section{display:none}
+body.tabbed main>section.on{display:block;animation:tabIn .45s ease both}
+body.tabbed main>section.on .reveal{opacity:1;transform:none}
+@keyframes tabIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.links a.on{color:var(--ink);background:var(--brand-tint)}
+@media (max-width:760px){.tabdock{padding:8px 0}.tabbar{border-radius:18px;width:auto}.tabbar button{padding:9px 13px;font-size:14px;gap:6px}.tabbar button svg{width:16px;height:16px}}
+@media (prefers-reduced-motion:reduce){body.tabbed main>section.on{animation:none}}
 </style>
 </head>
 <body>
@@ -625,11 +640,11 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
     <div class="hero-grid">
       <div>
         <span class="status"><i></i>open_to_collab <b data-en="· open to collaborations">· متاحة للتعاون</b></span>
-        <span class="label">// AI &amp; Data Science Specialist · Founder, Bnan AI</span>
+        <span class="label">// AI &amp; Data Science Specialist · Creative Technologist</span>
         <span class="circuit-name" id="circuitName" aria-hidden="true"></span>
         <h1 data-en="Afnan Fahad Aljohani">أفنان فهد الجهني</h1>
         <p class="role">Computer Vision <span class="sep">/</span> Deep Learning <span class="sep">/</span> Data Analytics</p>
-        <p data-en="I don&#x27;t just learn AI. I build with it. I&#x27;m in the first-ever AI cohort at the Energy &amp; Water Academy, studying in the KAUST Academy AI Specialization, and the founder of Bnan AI." class="lead">لا أتعلّم الذكاء الاصطناعي فقط، بل أبني به. ضمن أول دفعة للذكاء الاصطناعي في أكاديمية الطاقة والمياه، وأدرس في مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست، ومؤسِّسة بنان للذكاء الاصطناعي.</p>
+        <p data-en="I don&#x27;t just learn AI. I build with it. I&#x27;m in the first-ever AI cohort at the Energy &amp; Water Academy, and studying in the KAUST Academy AI Specialization." class="lead">لا أتعلّم الذكاء الاصطناعي فقط، بل أبني به. ضمن أول دفعة للذكاء الاصطناعي في أكاديمية الطاقة والمياه، وأدرس في مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست.</p>
         <div class="ctas">
           <a data-en="Explore projects
             &lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; viewbox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 5v14M19 12l-7 7-7-7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" href="#work" class="btn btn-primary">استكشف المشاريع
@@ -643,9 +658,9 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
         </div>
       </div>
 
-      <div data-en-aria="Profile written as code: Afnan, AI and data science specialist, University of Jeddah, EWA AI cohort, KAUST Academy, founder of Bnan AI" class="code frame" role="img" aria-label="ملف تعريفي بصيغة كود: أفنان، أخصائية ذكاء اصطناعي وعلوم بيانات، جامعة جدة، أول دفعة ذكاء اصطناعي في الأكاديمية، أكاديمية كاوست، مؤسِّسة بنان">
+      <div data-en-aria="Profile written as code: Afnan, AI and data science specialist, University of Jeddah, EWA AI cohort, KAUST Academy" class="code frame" role="img" aria-label="ملف تعريفي بصيغة كود: أفنان، أخصائية ذكاء اصطناعي وعلوم بيانات، جامعة جدة، أول دفعة ذكاء اصطناعي في الأكاديمية، أكاديمية كاوست">
         <div class="code-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>profile.py</span><span>Python 3</span></div>
-<pre><span class="l"><span class="k">class</span> <span class="n">Afnan</span><span class="p">(</span><span class="f">AISpecialist</span>, <span class="f">Builder</span><span class="p">):</span></span><span class="l">    name     <span class="p">=</span> <span class="s">"Afnan Fahad Aljohani"</span></span><span class="l">    degree   <span class="p">=</span> <span class="s">"BSc Computer Science"</span></span><span class="l">    track    <span class="p">=</span> <span class="s">"Data Science"</span></span><span class="l">    school   <span class="p">=</span> <span class="s">"University of Jeddah"</span></span><span class="l">    focus    <span class="p">=</span> <span class="p">[</span><span class="s">"Computer Vision"</span>, <span class="s">"Deep Learning"</span>,</span><span class="l">                <span class="s">"Data Analytics"</span><span class="p">]</span></span><span class="l">    stack    <span class="p">=</span> <span class="p">[</span><span class="s">"Python"</span>, <span class="s">"PyTorch"</span>, <span class="s">"TensorFlow"</span>,</span><span class="l">                <span class="s">"SQL"</span>, <span class="s">"Power BI"</span><span class="p">]</span></span><span class="l">    program  <span class="p">=</span> <span class="s">"EWA AI Cohort 1"</span></span><span class="l">    studying <span class="p">=</span> <span class="s">"KAUST Academy AI"</span>  <span class="c"># in progress</span></span><span class="l">    founder  <span class="p">=</span> <span class="s">"Bnan AI"</span></span><span class="l">    location <span class="p">=</span> <span class="s">"Saudi Arabia"</span></span><span class="l"> </span><span class="l">    <span class="k">def</span> <span class="n">mission</span><span class="p">(</span>self<span class="p">):</span></span><span class="l">        <span class="k">return</span> <span class="s">"Engineering Intelligence."</span></span></pre>
+<pre><span class="l"><span class="k">class</span> <span class="n">Afnan</span><span class="p">(</span><span class="f">AISpecialist</span>, <span class="f">Builder</span><span class="p">):</span></span><span class="l">    name     <span class="p">=</span> <span class="s">"Afnan Fahad Aljohani"</span></span><span class="l">    degree   <span class="p">=</span> <span class="s">"BSc Computer Science"</span></span><span class="l">    track    <span class="p">=</span> <span class="s">"Data Science"</span></span><span class="l">    school   <span class="p">=</span> <span class="s">"University of Jeddah"</span></span><span class="l">    focus    <span class="p">=</span> <span class="p">[</span><span class="s">"Computer Vision"</span>, <span class="s">"Deep Learning"</span>,</span><span class="l">                <span class="s">"Data Analytics"</span><span class="p">]</span></span><span class="l">    stack    <span class="p">=</span> <span class="p">[</span><span class="s">"Python"</span>, <span class="s">"PyTorch"</span>, <span class="s">"TensorFlow"</span>,</span><span class="l">                <span class="s">"SQL"</span>, <span class="s">"Power BI"</span><span class="p">]</span></span><span class="l">    program  <span class="p">=</span> <span class="s">"EWA AI Cohort 1"</span></span><span class="l">    studying <span class="p">=</span> <span class="s">"KAUST Academy AI"</span>  <span class="c"># in progress</span></span><span class="l">    location <span class="p">=</span> <span class="s">"Saudi Arabia"</span></span><span class="l"> </span><span class="l">    <span class="k">def</span> <span class="n">mission</span><span class="p">(</span>self<span class="p">):</span></span><span class="l">        <span class="k">return</span> <span class="s">"Engineering Intelligence."</span></span></pre>
         <div class="code-foot"><span class="ok">● status: open_to_collab</span><span>UTF-8 · LF</span></div>
       </div>
     </div>
@@ -664,6 +679,21 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   <div class="wrap">
     <div class="my-stage"><canvas id="myCanvas"></canvas><span class="my-hint" data-en="move · tap to scatter">حرّك المؤشر · اضغط للتبعثر</span></div>
     <div class="my-tabs" role="tablist"></div>
+  </div>
+</div>
+
+<!-- ============ TABS: sections as tabs ============ -->
+<div class="tabdock" id="tabdock">
+  <div class="wrap">
+    <nav class="tabbar" aria-label="أقسام الموقع" data-en-aria="Site sections">
+      <button data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-en="About">عني</span></button>
+      <button data-tab="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span data-en="Projects">المشاريع</span></button>
+      <button data-tab="designs"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.3-1-1.4-1-2.4 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4-4-7.5-9-7.5Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span data-en="Designs">التصاميم</span></button>
+      <button data-tab="journey"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-en="Experience">الخبرات</span></button>
+      <button data-tab="stack"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span data-en="Skills">المهارات</span></button>
+      <button data-tab="credentials"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-1.5 7L12 19l4.5 2L15 14"/></svg><span data-en="Awards">الجوائز</span></button>
+      <button data-tab="contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-en="Contact">تواصل</span></button>
+    </nav>
   </div>
 </div>
 
@@ -906,12 +936,11 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
     <!-- SOFTWARE -->
     <div class="panel" id="p-software" role="tabpanel" aria-labelledby="t-software" hidden>
       <article class="card">
-        <div class="card-head"><span class="id"><b>#09</b> product / smart-display</span><span data-en="Bnan AI · 2026" class="meta">بنان · 2026</span></div>
+        <div class="card-head"><span class="id"><b>#09</b> product / smart-display</span><span data-en="Product · 2026" class="meta">منتج · 2026</span></div>
         <div class="card-body">
-          <span class="tag">Bnan AI</span>
           <h3 data-en="Smart Training Screen">الشاشة التدريبية الذكية</h3>
           <p data-en="A smart display that follows the training day moment by moment — the current session, what&#x27;s next, and a timely heads-up so no one misses a beat.">شاشة ذكية تتابع اليوم التدريبي لحظة بلحظة — المحاضرة الحالية، والقادمة، وتنبيه في الوقت المناسب.</p>
-          <div class="csr"><div><h4 data-en="Problem &lt;small&gt;التحدي&lt;/small&gt;">التحدي <small>PROBLEM</small></h4><p data-en="Busy training days with back-to-back sessions make it easy to lose track of time and the schedule.">أيام تدريب مزدحمة بمحاضرات متتالية تخلّي متابعة الوقت والجدول صعبة.</p></div><div><h4 data-en="Approach &lt;small&gt;الحل&lt;/small&gt;">الحل <small>APPROACH</small></h4><p data-en="A live screen with a countdown, the day&#x27;s timeline and automatic alerts between sessions.">شاشة حية بعدّاد تنازلي وجدول اليوم وتنبيهات تلقائية بين المحاضرات.</p></div><div><h4 data-en="Role &lt;small&gt;دوري&lt;/small&gt;">دوري <small>ROLE</small></h4><p data-en="Original idea, design and build — a Bnan AI project.">الفكرة الأصلية والتصميم والبناء — من مشاريع بنان.</p></div></div>
+          <div class="csr"><div><h4 data-en="Problem &lt;small&gt;التحدي&lt;/small&gt;">التحدي <small>PROBLEM</small></h4><p data-en="Busy training days with back-to-back sessions make it easy to lose track of time and the schedule.">أيام تدريب مزدحمة بمحاضرات متتالية تخلّي متابعة الوقت والجدول صعبة.</p></div><div><h4 data-en="Approach &lt;small&gt;الحل&lt;/small&gt;">الحل <small>APPROACH</small></h4><p data-en="A live screen with a countdown, the day&#x27;s timeline and automatic alerts between sessions.">شاشة حية بعدّاد تنازلي وجدول اليوم وتنبيهات تلقائية بين المحاضرات.</p></div><div><h4 data-en="Role &lt;small&gt;دوري&lt;/small&gt;">دوري <small>ROLE</small></h4><p data-en="Original idea, design and build.">الفكرة الأصلية والتصميم والبناء.</p></div></div>
           <div class="chips"><span class="chip">Product Design</span><span class="chip">Real-time UI</span><span class="chip">AI-assisted coding</span></div>
         </div>
       </article>
@@ -1083,12 +1112,6 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
         <div class="when"><span class="d">2026.11 → now</span><br><span data-en="Education" class="type">تعليم</span></div>
         <div class="body"><h3 data-en="AI Specialization">مسار تخصص الذكاء الاصطناعي</h3><div data-en="KAUST Academy" class="org">KAUST Academy — أكاديمية كاوست</div>
           <p data-en="Accepted into the KAUST Academy Artificial Intelligence Specialization 2026–2027; currently in the first (online) stage.">مقبولة في مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست 2026–2027، وحاليًا في المرحلة الأولى (عن بُعد).</p></div>
-      </li>
-      <li class="entry reveal">
-        <div class="when"><span class="d">2026 → now</span><br><span data-en="Venture" class="type">مشروع ناشئ</span></div>
-        <div class="body"><h3 data-en="Founder">المؤسِّسة</h3><div class="org">Bnan AI — بنان</div>
-          <p data-en="An early-stage Saudi AI venture, inspired by the Arabic saying «يُشار إليه بالبنان»: building practical AI prototypes and sharing AI know-how through workshops.">مشروع ناشئ سعودي في الذكاء الاصطناعي، اسمه مستوحى من «يُشار إليه بالبنان»: بناء نماذج أولية عملية بالذكاء الاصطناعي ونشر المعرفة عبر الورش.</p>
-          <div data-en="&lt;b&gt;Projects:&lt;/b&gt; Smart Training Screen, and the Bnan smart platform (in development)." class="key"><b>المشاريع:</b> الشاشة التدريبية الذكية، ومنصة بنان الذكية (قيد التطوير).</div></div>
       </li>
       <li class="entry reveal">
         <div class="when"><span class="d">2026.04 → now</span><br><span data-en="Experience" class="type">خبرة</span></div>
@@ -1346,7 +1369,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 (function(){
   const root=document.documentElement,btn=document.getElementById('langToggle');
   const META={ar:{title:document.title,desc:document.querySelector('meta[name=description]').content},
-    en:{title:'Afnan Aljohani Portfolio',desc:'Portfolio of Afnan Fahad Aljohani — AI & Data Science Specialist, founder of Bnan AI, and creative technologist.'}};
+    en:{title:'Afnan Aljohani Portfolio',desc:'Portfolio of Afnan Fahad Aljohani — AI & Data Science Specialist and creative technologist.'}};
   function apply(l){
     root.lang=l;root.dir=l==='en'?'ltr':'rtl';
     document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ar===undefined)el.dataset.ar=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.ar});
@@ -1443,8 +1466,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
      ar:'أنا **مساعدة أفنان** 🤖 — ولست ChatGPT. أجاوب فقط عن أفنان ومعلوماتها الموجودة في هذا الموقع: مشاريعها، خبراتها، مهاراتها، جوائزها، وطريقة التواصل معها.',
      en:'I\'m **Afnan\'s assistant** 🤖 — and I\'m not ChatGPT. I only answer about Afnan and the information on this site: her projects, experience, skills, awards and how to contact her.'},
     {k:['من هي','مين','عرفني','نبذه','عنها','عن افنان','about','who is','introduce'],
-     ar:'**أفنان فهد الجهني** أخصائية ذكاء اصطناعي وعلوم بيانات، ومؤسِّسة **بنان للذكاء الاصطناعي**.\n- خريجة علوم حاسب من جامعة جدة (مسار علوم البيانات)\n- ضمن أول دفعة ذكاء اصطناعي في أكاديمية الطاقة والمياه\n- تدرس مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست\nتركيزها: الرؤية الحاسوبية، التعلم العميق، وتحليل البيانات. [اقرأ أكثر](#about)',
-     en:'**Afnan Fahad Aljohani** is an AI & Data Science Specialist and the founder of **Bnan AI**.\n- BSc Computer Science, University of Jeddah (Data Science track)\n- First-ever AI cohort at the Energy & Water Academy\n- Studying the KAUST Academy AI Specialization\nFocus: computer vision, deep learning and data analytics. [Read more](#about)'},
+     ar:'**أفنان فهد الجهني** أخصائية ذكاء اصطناعي وعلوم بيانات.\n- خريجة علوم حاسب من جامعة جدة (مسار علوم البيانات)\n- ضمن أول دفعة ذكاء اصطناعي في أكاديمية الطاقة والمياه\n- تدرس مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست\nتركيزها: الرؤية الحاسوبية، التعلم العميق، وتحليل البيانات. [اقرأ أكثر](#about)',
+     en:'**Afnan Fahad Aljohani** is an AI & Data Science Specialist.\n- BSc Computer Science, University of Jeddah (Data Science track)\n- First-ever AI cohort at the Energy & Water Academy\n- Studying the KAUST Academy AI Specialization\nFocus: computer vision, deep learning and data analytics. [Read more](#about)'},
     {k:['دراس','درس','درست','جامع','تخصص','بكالوريوس','تعليم','كاوست','تخرج','university','degree','study','education','kaust','graduat'],
      ar:'🎓 **التعليم**\n- بكالوريوس علوم الحاسب — مسار علوم البيانات، **جامعة جدة**، مع شهادة إتمام المسار المالي من كلية الأعمال\n- مقبولة في **مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست** 2026–2027 (المرحلة الأولى حاليًا)\n- إعداد تقني متقدم من **هولبرتون × أكاديمية طويق**',
      en:'🎓 **Education**\n- BSc Computer Science, Data Science track — **University of Jeddah**, plus a finance-track certificate from the College of Business\n- Accepted into the **KAUST Academy AI Specialization** 2026–2027 (currently in phase one)\n- Advanced technical training at **Holberton × Tuwaiq Academy**'},
@@ -1481,9 +1504,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     {k:['تصميم','تصاميم','عروض','برزنتيشن','بوربوينت','واجهات','جرافيك','موشن','فيديو','انيميشن','design','motion','video','animation','presentation','slides','deck','ui','graphic'],
      ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR)، و**واجهات** تطبيقات ومواقع، و**موشن جرافيك** (فيديو نوفيترو البيئية)، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
      en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR), app and web **interfaces**, **motion graphics** (the Novetiro Environmental video), visual identities and graphics. [See the designs](#designs)'},
-    {k:['بنان','bnan','شركه','ناشئ','مؤسسه','startup','founder','company'],
-     ar:'💡 **بنان للذكاء الاصطناعي** — مشروع سعودي ناشئ أسسته أفنان، اسمه مستوحى من «يُشار إليه بالبنان». يبني نماذج أولية عملية بالذكاء الاصطناعي وينشر المعرفة عبر الورش. من مشاريعه: الشاشة التدريبية الذكية، ومنصة بنان الذكية (قيد التطوير).',
-     en:'💡 **Bnan AI** — a Saudi AI startup founded by Afnan; the name comes from the Arabic phrase for being "pointed at" as outstanding. It builds practical AI prototypes and shares knowledge through workshops. Projects include the Smart Training Display and the Bnan AI platform (in development).'},
     {k:['تواصل','اتواصل','ايميل','بريد','لينكد','رقم','جوال','contact','email','mail','linkedin','reach','github'],
      ar:`📬 **التواصل مع أفنان**\n- البريد: [راسلها بالبريد](${mail})\n- لينكدإن: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nترد خلال ساعات العمل.`,
      en:`📬 **Contact Afnan**\n- Email: [send an email](${mail})\n- LinkedIn: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nShe replies within working hours.`},
@@ -1841,6 +1861,27 @@ box.addEventListener('pointerdown',e=>{look(e.clientX,e.clientY);st.pulse=1;st.p
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!RM&&!run){run=true;raf=requestAnimationFrame(loop)}else if(!vis){run=false;cancelAnimationFrame(raf)}},{threshold:.05}).observe(box);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
 size();
+})();
+</script>
+<script>
+/* ===== Tabs ===== */
+(()=>{const dock=document.getElementById('tabdock');if(!dock)return;
+const btns=[...dock.querySelectorAll('[data-tab]')],ids=btns.map(b=>b.dataset.tab);
+const secs=ids.map(id=>document.getElementById(id));
+document.body.classList.add('tabbed');
+const nav=document.getElementById('nav');
+const navH=()=>{document.documentElement.style.setProperty('--nav-h',(nav?nav.offsetHeight:64)+'px')};navH();addEventListener('resize',navH);
+function show(id,scroll){if(!ids.includes(id))return false;
+  secs.forEach(s=>s&&s.classList.toggle('on',s.id===id));
+  btns.forEach(b=>{const on=b.dataset.tab===id;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(on){const bar=b.parentNode;bar.scrollLeft+=(b.getBoundingClientRect().left+b.offsetWidth/2)-(bar.getBoundingClientRect().left+bar.clientWidth/2)}});
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  if(scroll&&history.replaceState)history.replaceState(null,'','#'+id);
+  if(scroll){const y=dock.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0);if(scrollY>y+2||scroll==='force')scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  return true}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab,'force')));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
+  if(ids.includes(id)){e.preventDefault();show(id,'force');}},true);
+const h=location.hash.slice(1);show(ids.includes(h)?h:'about',false);if(ids.includes(h))setTimeout(()=>show(h,'force'),60);
 })();
 </script>
 </body>
