@@ -435,7 +435,7 @@ footer{border-top:1px solid var(--line);padding:var(--space-5) 0;font:500 12.5px
 .ai-fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(var(--pulse),.55);animation:fab-ring 2.6s ease-out infinite}
 @keyframes fab-ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .ai-fab .tip{position:absolute;bottom:50%;inset-inline-end:calc(100% + 12px);transform:translateY(50%);white-space:nowrap;padding:7px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-code);color:var(--ink);font-size:13.5px;box-shadow:0 10px 24px -14px var(--glow);opacity:0;transition:opacity .3s;pointer-events:none}
-.ai-fab.hint .tip,.ai-fab:hover .tip{opacity:1}
+.ai-fab .tip{display:none}
 .ai-fab[aria-expanded="true"] .tip,.ai-fab[aria-expanded="true"]::after{display:none}
 
 /* panel */
@@ -581,6 +581,7 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 body.tabbed main>section{display:none}
 body.tabbed main>section.on{display:block;animation:tabIn .45s ease both}
 body.tabbed main>section.on .reveal{opacity:1;transform:none}
+body.tabbed #about .hero{padding-top:var(--space-5)}
 @keyframes tabIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .links a.on{color:var(--ink);background:var(--brand-tint)}
 @media (max-width:760px){.tabdock{padding:8px 0}.tabbar{border-radius:18px;width:auto}.tabbar button{padding:9px 13px;font-size:14px;gap:6px}.tabbar button svg{width:16px;height:16px}}
@@ -595,9 +596,9 @@ body.tabbed main>section.on .reveal{opacity:1;transform:none}
   <div class="wrap nav-in">
     <a data-en-aria="Afnan Aljohani — home" href="#top" class="brand" aria-label="أفنان الجهني — الرئيسية"><img class="logo" src="assets/brand/logo-pill.png" width="104" height="34" alt="" />afnan.aljohani<span class="cursor" aria-hidden="true"></span></a>
     <nav data-en-aria="Main navigation" class="links" id="links" aria-label="التنقل الرئيسي">
-      <a href="#about"><span>01.</span>about</a>
-      <a href="#work"><span>02.</span>projects</a>
-      <a href="#designs"><span>03.</span>designs</a>
+      <a href="#work"><span>01.</span>projects</a>
+      <a href="#designs"><span>02.</span>designs</a>
+      <a href="#about"><span>03.</span>afnan</a>
       <a href="#journey"><span>04.</span>experience</a>
       <a href="#stack"><span>05.</span>stack</a>
       <a href="#credentials"><span>06.</span>certs</a>
@@ -618,7 +619,7 @@ body.tabbed main>section.on .reveal{opacity:1;transform:none}
 
 <main id="main">
 <!-- ============ VISION: teaching machines to see ============ -->
-<div class="vision">
+<div class="vision" id="top">
   <div class="wrap vision-grid">
     <div class="vision-copy reveal">
       <span class="path">~/afnan/<em>vision.see()</em></span>
@@ -634,8 +635,32 @@ body.tabbed main>section.on .reveal{opacity:1;transform:none}
   </div>
 </div>
 
-<!-- ============ HERO ============ -->
-<div class="hero" id="top">
+<!-- ============ MYRIAD: identity in grains ============ -->
+<div class="myriad" aria-label="هوية أفنان مرسومة بالحبيبات" data-en-aria="Afnan's identity drawn in grains" role="img">
+  <div class="wrap">
+    <div class="my-stage"><canvas id="myCanvas"></canvas><span class="my-hint" data-en="move · tap to scatter">حرّك المؤشر · اضغط للتبعثر</span></div>
+    <div class="my-tabs" role="tablist"></div>
+  </div>
+</div>
+
+<!-- ============ TABS: sections as tabs ============ -->
+<div class="tabdock" id="tabdock">
+  <div class="wrap">
+    <nav class="tabbar" aria-label="أقسام الموقع" data-en-aria="Site sections">
+      <button data-tab="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span data-en="Projects">المشاريع</span></button>
+      <button data-tab="designs"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.3-1-1.4-1-2.4 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4-4-7.5-9-7.5Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span data-en="Designs">التصاميم</span></button>
+      <button data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-en="Afnan Aljohani">أفنان الجهني</span></button>
+      <button data-tab="journey"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-en="Experience">الخبرات</span></button>
+      <button data-tab="stack"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span data-en="Skills">المهارات</span></button>
+      <button data-tab="credentials"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-1.5 7L12 19l4.5 2L15 14"/></svg><span data-en="Awards">الجوائز</span></button>
+      <button data-tab="contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-en="Contact">تواصل</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+<div class="hero">
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -644,7 +669,7 @@ body.tabbed main>section.on .reveal{opacity:1;transform:none}
         <span class="circuit-name" id="circuitName" aria-hidden="true"></span>
         <h1 data-en="Afnan Fahad Aljohani">أفنان فهد الجهني</h1>
         <p class="role">Computer Vision <span class="sep">/</span> Deep Learning <span class="sep">/</span> Data Analytics</p>
-        <p data-en="I don&#x27;t just learn AI. I build with it. I&#x27;m in the first-ever AI cohort at the Energy &amp; Water Academy, and studying in the KAUST Academy AI Specialization." class="lead">لا أتعلّم الذكاء الاصطناعي فقط، بل أبني به. ضمن أول دفعة للذكاء الاصطناعي في أكاديمية الطاقة والمياه، وأدرس في مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست.</p>
+        <p data-en="I don&#x27;t just learn AI. I build with it. I turn data into smart, practical solutions — from computer vision and deep learning to data analytics and creative design." class="lead">لا أتعلّم الذكاء الاصطناعي فقط، بل أبني به. أحوّل البيانات إلى حلول ذكية وعملية — من الرؤية الحاسوبية والتعلم العميق إلى تحليل البيانات والتصميم الإبداعي.</p>
         <div class="ctas">
           <a data-en="Explore projects
             &lt;svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; viewbox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 5v14M19 12l-7 7-7-7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" href="#work" class="btn btn-primary">استكشف المشاريع
@@ -674,31 +699,6 @@ body.tabbed main>section.on .reveal{opacity:1;transform:none}
   </div>
 </div>
 
-<!-- ============ MYRIAD: identity in grains ============ -->
-<div class="myriad" aria-label="هوية أفنان مرسومة بالحبيبات" data-en-aria="Afnan's identity drawn in grains" role="img">
-  <div class="wrap">
-    <div class="my-stage"><canvas id="myCanvas"></canvas><span class="my-hint" data-en="move · tap to scatter">حرّك المؤشر · اضغط للتبعثر</span></div>
-    <div class="my-tabs" role="tablist"></div>
-  </div>
-</div>
-
-<!-- ============ TABS: sections as tabs ============ -->
-<div class="tabdock" id="tabdock">
-  <div class="wrap">
-    <nav class="tabbar" aria-label="أقسام الموقع" data-en-aria="Site sections">
-      <button data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-en="About">عني</span></button>
-      <button data-tab="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span data-en="Projects">المشاريع</span></button>
-      <button data-tab="designs"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.3-1-1.4-1-2.4 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4-4-7.5-9-7.5Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span data-en="Designs">التصاميم</span></button>
-      <button data-tab="journey"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-en="Experience">الخبرات</span></button>
-      <button data-tab="stack"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span data-en="Skills">المهارات</span></button>
-      <button data-tab="credentials"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-1.5 7L12 19l4.5 2L15 14"/></svg><span data-en="Awards">الجوائز</span></button>
-      <button data-tab="contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-en="Contact">تواصل</span></button>
-    </nav>
-  </div>
-</div>
-
-<!-- ============ ABOUT ============ -->
-<section id="about">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="path">~/afnan/<em>01_about</em></span><h2 data-en="About">عني</h2></div>
@@ -1881,7 +1881,7 @@ function show(id,scroll){if(!ids.includes(id))return false;
 btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab,'force')));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
   if(ids.includes(id)){e.preventDefault();show(id,'force');}},true);
-const h=location.hash.slice(1);show(ids.includes(h)?h:'about',false);if(ids.includes(h))setTimeout(()=>show(h,'force'),60);
+const h=location.hash.slice(1);show(ids.includes(h)?h:'work',false);if(ids.includes(h))setTimeout(()=>show(h,'force'),60);
 })();
 </script>
 </body>
