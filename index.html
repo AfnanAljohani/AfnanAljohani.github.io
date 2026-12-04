@@ -516,6 +516,22 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .my-tabs button[aria-selected="true"] i{background:var(--accent-2);opacity:1;box-shadow:0 0 8px var(--accent-2)}
 .my-tabs button em{font-style:normal;color:var(--brand);opacity:.8}
 @media (max-width:560px){.my-tabs button{padding:6px 9px;font-size:11px}.my-hint{display:none}}
+
+/* ============ Vision eye ============ */
+.vision{border-top:1px solid var(--line);padding:var(--space-8) 0}
+.vision-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--space-7);align-items:center}
+.vision-copy h2{font-size:clamp(32px,4.6vw,56px);line-height:1.2;font-weight:700;margin:var(--space-3) 0 var(--space-4)}
+.vision-copy h2 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vision-copy p{color:var(--ink-muted);max-width:480px;margin-bottom:var(--space-5)}
+.vision-stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:var(--space-5);font:500 12px var(--font-mono);color:var(--ink-subtle)}
+[lang="en"] .vision-stats{justify-content:flex-start}
+.vision-stats b{color:var(--data);font-weight:600;margin-inline-end:3px}
+.vision-eye{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;border-radius:var(--radius-lg);overflow:hidden;cursor:none;
+  background:radial-gradient(circle at 50% 50%,#140a2a 0,#07030f 62%,#030108 100%);border:1px solid var(--line);box-shadow:inset 0 0 80px rgba(0,0,0,.6)}
+.vision-eye canvas{position:absolute;inset:0;width:100%;height:100%}
+.eye-tag{position:absolute;font:500 11px var(--font-mono);color:rgba(190,215,255,.55);letter-spacing:.04em;pointer-events:none;direction:ltr}
+.eye-tag.t1{top:14px;left:16px}.eye-tag.t2{bottom:14px;right:16px}
+@media (max-width:860px){.vision-grid{grid-template-columns:1fr}.vision-eye{max-width:440px;margin-inline:auto}.eye-tag{display:none}}
 </style>
 </head>
 <body>
@@ -616,6 +632,23 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
     </div>
   </div>
 </section>
+
+<!-- ============ VISION: teaching machines to see ============ -->
+<div class="vision">
+  <div class="wrap vision-grid">
+    <div class="vision-copy reveal">
+      <span class="path">~/afnan/<em>vision.see()</em></span>
+      <h2 data-en="Teaching machines <em>to see.</em>">أعلّم الآلة <em>كيف ترى.</em></h2>
+      <p data-en="From 24,000+ medical images in DermaVision to AR lenses and eye-tracking visuals — computer vision is where my curiosity lives.">من أكثر من 24 ألف صورة طبية في DermaVision إلى عدسات الواقع المعزز — الرؤية الحاسوبية هي المكان اللي يعيش فيه شغفي.</p>
+      <div class="vision-stats" dir="ltr"><span><b id="vsFocus">98.2</b>% focus</span><span><b>24K+</b> images</span><span><b>3</b> models</span></div>
+      <a class="btn btn-primary" href="#work" data-en="See what it sees ↓">شوف وش يشوف ↓</a>
+    </div>
+    <div class="vision-eye" role="img" aria-label="عين رقمية تتبع المؤشر" data-en-aria="A digital eye that follows your cursor">
+      <canvas id="eyeCanvas"></canvas>
+      <span class="eye-tag t1">vision.detect()</span><span class="eye-tag t2">iris.scan · live</span>
+    </div>
+  </div>
+</div>
 
 <!-- ============ WORK ============ -->
 <section id="work">
@@ -1620,6 +1653,76 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?start():stop(
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});
 new MutationObserver(()=>{colors();buildTabs();assign(!RM);if(RM)draw(0)}).observe(root,{attributes:true,attributeFilter:['lang','data-theme']});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{colors();buildTabs();size();restart();if(RM)draw(0)});
+})();
+/* ============ Vision eye: a fiber iris that follows the cursor ============ */
+(()=>{
+const cv=document.getElementById('eyeCanvas');if(!cv)return;
+const box=cv.parentElement,ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,focusEl=document.getElementById('vsFocus');
+let S=0,DPR=1,iris=null,ring=null,run=false,raf=0,vis=false;
+let last=-1e4;const st={lx:0,ly:0,x:0,y:0,pupil:.3,pt:.3,hover:false,pulse:0,blink:0,nextBlink:performance.now()+3000};
+function fibers(){
+  iris=document.createElement('canvas');iris.width=iris.height=S*DPR;const c=iris.getContext('2d');c.scale(DPR,DPR);c.translate(S/2,S/2);
+  const R=S*.36,r0=S*.075,N=S<420?700:1200;c.globalCompositeOperation='lighter';
+  const g=c.createRadialGradient(0,0,r0,0,0,R);g.addColorStop(0,'rgba(120,80,255,.55)');g.addColorStop(.6,'rgba(70,120,255,.18)');g.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,7);c.fill();
+  for(let i=0;i<N;i++){
+    const a=Math.random()*Math.PI*2,len=R*(.55+Math.random()*.5),start=r0*(1+Math.random()*.4),bend=(Math.random()-.5)*.25;
+    const t=Math.random(),col=t<.45?[167,139,250]:t<.85?[110,160,255]:[200,230,255];
+    c.strokeStyle=`rgba(${col},${.12+Math.random()*.35})`;c.lineWidth=Math.random()*1.2+.3;
+    c.beginPath();c.moveTo(Math.cos(a)*start,Math.sin(a)*start);
+    const m=start+(len-start)*.5,ab=a+bend;c.quadraticCurveTo(Math.cos(ab)*m,Math.sin(ab)*m,Math.cos(a+bend*1.6)*len,Math.sin(a+bend*1.6)*len);c.stroke();
+  }
+  // collarette sparkle
+  for(let i=0;i<260;i++){const a=Math.random()*7,d=r0*(1.6+Math.random()*1.4);c.fillStyle=`rgba(210,235,255,${Math.random()*.6})`;c.fillRect(Math.cos(a)*d,Math.sin(a)*d,1.2,1.2)}
+  ring=document.createElement('canvas');ring.width=ring.height=S*DPR;const q=ring.getContext('2d');q.scale(DPR,DPR);q.translate(S/2,S/2);
+  const a1=S*.4,a2=S*.455;q.lineCap='round';
+  for(let i=0;i<72;i++){const a=i/72*Math.PI*2,long=i%6===0;q.strokeStyle=`rgba(225,232,255,${long?.85:.45})`;q.lineWidth=long?2.2:1.4;
+    q.beginPath();q.moveTo(Math.cos(a)*a1,Math.sin(a)*a1);q.lineTo(Math.cos(a)*(long?a2+S*.012:a2),Math.sin(a)*(long?a2+S*.012:a2));q.stroke()}
+  q.strokeStyle='rgba(160,200,255,.25)';q.lineWidth=1;q.beginPath();q.arc(0,0,S*.385,0,7);q.stroke();
+}
+function size(){const r=box.getBoundingClientRect();S=Math.round(Math.min(r.width,r.height));DPR=Math.min(2,devicePixelRatio||1);cv.width=cv.height=S*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);fibers();draw(performance.now())}
+function draw(t){
+  const c=S/2;ctx.clearRect(0,0,S,S);
+  if(!RM&&t-last>2500){st.lx=Math.sin(t*.0005)*.55;st.ly=Math.sin(t*.00037+1)*.35}
+  st.x+=(st.lx-st.x)*.08;st.y+=(st.ly-st.y)*.08;st.pupil+=(st.pt-st.pupil)*.06;
+  if(!RM&&t>st.nextBlink){st.blink=1;st.nextBlink=t+3500+Math.random()*4000}
+  st.blink=Math.max(0,st.blink-.06);
+  const ox=st.x*S*.09,oy=st.y*S*.09,rot=RM?0:t*.00005;
+  // ring (counter-rotate, slight parallax)
+  ctx.save();ctx.translate(c+ox*.3,c+oy*.3);ctx.rotate(-rot*2);ctx.drawImage(ring,-c,-c,S,S);ctx.restore();
+  // iris
+  ctx.save();ctx.translate(c+ox,c+oy);ctx.rotate(rot);const breathe=1+(RM?0:Math.sin(t*.0012)*.012);ctx.scale(breathe,breathe);ctx.drawImage(iris,-c,-c,S,S);ctx.restore();
+  // pupil
+  const pr=S*(.06+st.pupil*.07)*(1-st.blink*.15);
+  const pg=ctx.createRadialGradient(c+ox,c+oy,pr*.4,c+ox,c+oy,pr*1.35);pg.addColorStop(0,'#000');pg.addColorStop(.72,'#02010a');pg.addColorStop(1,'rgba(2,1,10,0)');
+  ctx.fillStyle=pg;ctx.beginPath();ctx.arc(c+ox,c+oy,pr*1.35,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(140,190,255,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(c+ox,c+oy,pr,0,7);ctx.stroke();
+  // specular highlight
+  ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(c+ox-pr*.45,c+oy-pr*.5,pr*.18,pr*.12,-.6,0,7);ctx.fill();
+  // HUD scan arc
+  if(!RM){ctx.save();ctx.translate(c,c);ctx.rotate(t*.0009);ctx.strokeStyle='rgba(168,216,255,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,S*.475,0,.7);ctx.stroke();ctx.restore()}
+  // click pulse
+  if(st.pulse>0){ctx.strokeStyle=`rgba(168,216,255,${st.pulse*.7})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(c+ox,c+oy,S*(.48-st.pulse*.4),0,7);ctx.stroke();st.pulse-=.02}
+  // eyelids (blink)
+  if(st.blink>0){const h=S*.5*Math.sin(st.blink*Math.PI);ctx.fillStyle='#05020c';ctx.fillRect(0,0,S,h);ctx.fillRect(0,S-h,S,h)}
+  // crosshair cursor
+  if(st.hover){const mx=c+st.lx*S/2,my=c+st.ly*S/2;ctx.strokeStyle='rgba(200,230,255,.8)';ctx.lineWidth=1;ctx.beginPath();
+    ctx.moveTo(mx-10,my);ctx.lineTo(mx-4,my);ctx.moveTo(mx+4,my);ctx.lineTo(mx+10,my);ctx.moveTo(mx,my-10);ctx.lineTo(mx,my-4);ctx.moveTo(mx,my+4);ctx.lineTo(mx,my+10);ctx.stroke();
+    ctx.strokeRect(mx-16,my-16,32,32)}
+}
+function loop(t){draw(t);if(focusEl&&(t|0)%20===0)focusEl.textContent=(97+Math.random()*2.6).toFixed(1);if(run)raf=requestAnimationFrame(loop)}
+const look=(x,y)=>{const r=cv.getBoundingClientRect();st.lx=Math.max(-1,Math.min(1,(x-r.left-r.width/2)/(r.width/2)));st.ly=Math.max(-1,Math.min(1,(y-r.top-r.height/2)/(r.height/2)))};
+// eye follows the cursor anywhere on the page, dilates when you hover it
+addEventListener('pointermove',e=>{if(!vis)return;last=performance.now();const r=cv.getBoundingClientRect();
+  const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/(r.width*.6));
+  st.lx=dx/d*k;st.ly=dy/d*k},{passive:true});
+box.addEventListener('pointerenter',()=>{st.hover=true;st.pt=.75});
+box.addEventListener('pointerleave',()=>{st.hover=false;st.pt=.3});
+box.addEventListener('pointermove',e=>look(e.clientX,e.clientY));
+box.addEventListener('pointerdown',e=>{look(e.clientX,e.clientY);st.pulse=1;st.pt=.1;setTimeout(()=>st.pt=st.hover?.75:.3,500)});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!RM&&!run){run=true;raf=requestAnimationFrame(loop)}else if(!vis){run=false;cancelAnimationFrame(raf)}},{threshold:.05}).observe(box);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
+size();
 })();
 </script>
 </body>
