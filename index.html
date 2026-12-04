@@ -570,6 +570,14 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .motion-frame{margin-top:var(--space-4);border:1px solid var(--line-strong);border-radius:var(--radius-md,12px);overflow:hidden;background:#000;box-shadow:0 24px 60px -30px var(--glow)}
 .motion-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 #motion .chips{margin-top:var(--space-4)}
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4);margin:var(--space-5) 0}
+.deck-card{margin:0;display:flex;flex-direction:column;gap:10px}
+.deck-card .shot img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.deck-card figcaption{display:flex;flex-direction:column;gap:2px;font-size:14.5px;line-height:1.5}
+.deck-card figcaption .label{font-size:11.5px}
+.pod-body{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:var(--space-6);align-items:center}
+.pod-shot img{aspect-ratio:auto}
+@media (max-width:640px){.deck-grid{grid-template-columns:1fr 1fr;gap:var(--space-3)}.deck-card figcaption{font-size:13px}.pod-body{grid-template-columns:1fr}.pod-shot{max-width:280px;margin-inline:auto}}
 /* ===== Tabs ===== */
 .tabdock{position:sticky;top:var(--nav-h,64px);z-index:40;padding:12px 0;background:linear-gradient(var(--surface-page) 72%,transparent)}
 .tabbar{display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--surface-card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);width:max-content;max-width:100%;margin-inline:auto}
@@ -1044,98 +1052,34 @@ body.tabbed #home .vision{padding-top:var(--space-5)}
       </div>
     </div>
     <div class="design-feature reveal" id="presentations">
-      <div class="card-head"><span class="id"><b>slides</b> presentation-design</span><span data-en="3 decks · 13 slides" class="meta">٣ عروض · ١٣ شريحة</span></div>
+      <div class="card-head"><span class="id"><b>slides</b> presentation-design</span><span data-en="10 decks" class="meta">10 عروض</span></div>
       <div class="card-body">
         <h3 data-en="Presentation Design">تصاميم العروض التقديمية</h3>
-        <p data-en="Pitch decks I designed end to end — structure, visual identity and every slide.">عروض تقديمية صمّمتها من الفكرة للشريحة الأخيرة — البنية والهوية البصرية وكل شريحة.</p>
-        <div class="deck">
-          <div class="deck-title"><b data-en="Nibras — AI study assistant">نبراس — مساعد دراسي بالذكاء الاصطناعي</b><span class="label">deck/nibras</span></div>
-          <div data-en-aria="Nibras deck slides" class="shots strip" role="list" aria-label="شرائح عرض نبراس">
-            <a role="listitem" class="shot" href="assets/nibras/slide-1.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-1.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 1"></a>
-            <a role="listitem" class="shot" href="assets/nibras/slide-2.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-2.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 2"></a>
-            <a role="listitem" class="shot" href="assets/nibras/slide-3.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-3.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 3"></a>
-            <a role="listitem" class="shot" href="assets/nibras/slide-4.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-4.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 4"></a>
-            <a role="listitem" class="shot" href="assets/nibras/slide-5.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-5.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 5"></a>
-          </div>
+        <p data-en="Decks I designed end to end — structure, visual identity and every slide. Tap a cover to open it.">عروض تقديمية صمّمتها من الفكرة للشريحة الأخيرة — البنية والهوية البصرية وكل شريحة. اضغط على الغلاف لفتحه.</p>
+        <div class="deck-grid">
+          <figure class="deck-card"><a class="shot" href="assets/nibras/slide-1.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-1.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 1"></a><figcaption><b data-en="Nibras — AI study assistant">نبراس — مساعد دراسي بالذكاء الاصطناعي</b><span class="label">deck/nibras</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/makkah/slide-3.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-3.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 3"></a><figcaption><b data-en="Makkah to World">من مكة إلى العالم</b><span class="label">deck/makkah-to-world</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/leap-ar/eye.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/eye.webp" width="1280" height="720" loading="lazy" alt="LEAP AR deck — cover"></a><figcaption><b data-en="LEAP AR Lens — LEAP 2026">عدسة LEAP AR — ليب 2026</b><span class="label">deck/leap-ar</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/gov-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/gov-1.webp" width="1280" height="720" loading="lazy" alt="Data Governance Case Study — Cover: governance case study"></a><figcaption><b data-en="Data Governance Case Study">دراسة حالة: حوكمة البيانات لمؤسسة بأربعة قطاعات</b><span class="label">deck/gov</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/portal-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/portal-1.webp" width="1280" height="720" loading="lazy" alt="Use Case — Service Portal Incident — Use case cover"></a><figcaption><b data-en="Use Case — Service Portal Incident">حالة استخدام: حادثة تسريب في مؤسسة تقدم بوابة خدمات</b><span class="label">deck/portal</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/platform-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/platform-1.webp" width="1280" height="720" loading="lazy" alt="Unified Government Service Platform — Four governance principles"></a><figcaption><b data-en="Unified Government Service Platform">منصة خدمة موحدة لجهة حكومية</b><span class="label">deck/platform</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/khadamati-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/khadamati-1.webp" width="1280" height="720" loading="lazy" alt="Khadamati — Data Lifecycle & Governance — Data lifecycle: collect to delete"></a><figcaption><b data-en="Khadamati — Data Lifecycle & Governance">خدماتي — دورة حياة البيانات والحوكمة</b><span class="label">deck/khadamati</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/sehtinow-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/sehtinow-1.webp" width="1280" height="720" loading="lazy" alt="SehtiNow — Health App Case Study — Data flow mapping"></a><figcaption><b data-en="SehtiNow — Health App Case Study">صحتي ناو — دراسة حالة لتطبيق صحي</b><span class="label">deck/sehtinow · gamma</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/tuwaiq-data/vendor-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/vendor-1.webp" width="1280" height="720" loading="lazy" alt="Data Management & Vendor Sharing — Four data-classification levels"></a><figcaption><b data-en="Data Management & Vendor Sharing">إدارة البيانات ومشاركتها مع الموردين</b><span class="label">deck/vendor · gamma</span></figcaption></figure>
+          <figure class="deck-card"><a class="shot" href="assets/badera/cover.webp" target="_blank" rel="noopener"><img src="assets/badera/cover.webp" width="1080" height="1080" loading="lazy" alt="Badera campaign — cover"></a><figcaption><b data-en="Badera — social campaign">بادرة — حملة تعريفية</b><span class="label">deck/badera</span></figcaption></figure>
         </div>
-        <div class="deck">
-          <div class="deck-title"><b data-en="Makkah to World">من مكة إلى العالم</b><span class="label">deck/makkah-to-world</span></div>
-          <div data-en-aria="Makkah to World deck slides" class="shots strip" role="list" aria-label="شرائح عرض من مكة إلى العالم">
-            <a role="listitem" class="shot" href="assets/makkah/slide-3.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-3.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 3"></a>
-            <a role="listitem" class="shot" href="assets/makkah/slide-4.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-4.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 4"></a>
-            <a role="listitem" class="shot" href="assets/makkah/slide-5.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-5.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 5"></a>
-            <a role="listitem" class="shot" href="assets/makkah/slide-6.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-6.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 6"></a>
-            <a role="listitem" class="shot" href="assets/makkah/slide-8.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-8.webp" width="800" height="1000" loading="lazy" alt="Makkah to World deck — closing slide"></a>
-          </div>
-        </div>
-        <div class="deck">
-          <div class="deck-title"><b data-en="LEAP AR Lens — LEAP 2026">عدسة LEAP AR — ليب 2026</b><span class="label">deck/leap-ar</span></div>
-          <div data-en-aria="LEAP AR deck slides" class="shots three" role="list" aria-label="شرائح عرض عدسة LEAP AR">
-            <a role="listitem" class="shot" href="assets/leap-ar/eye.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/eye.webp" width="1280" height="720" loading="lazy" alt="LEAP AR deck — cover"></a>
-            <a role="listitem" class="shot" href="assets/leap-ar/scan.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/scan.webp" width="1280" height="675" loading="lazy" alt="LEAP AR deck — scan to try the lens"></a>
-            <a role="listitem" class="shot" href="assets/leap-ar/portrait.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/portrait.webp" width="1120" height="1120" loading="lazy" alt="LEAP AR deck — LEAP 2026 visual"></a>
-          </div>
-        </div>
+        <div class="chips"><span class="chip">Presentation Design</span><span class="chip">Data Governance</span><span class="chip">Social Media</span><span class="chip">Canva</span><span class="chip">Gamma</span></div>
       </div>
     </div>
-    <div class="design-feature reveal" id="data-use-cases">
-      <div class="card-head"><span class="id"><b>slides</b> data-governance / use-cases</span><span data-en="Tuwaiq Academy · 6 decks · 22 slides" class="meta">أكاديمية طويق · ٦ عروض · ٢٢ شريحة</span></div>
-      <div class="card-body">
-        <h3 data-en="Data Use Cases — Presentation Design">حالات استخدام البيانات — تصاميم عروض</h3>
-        <p data-en="Team decks for data-governance and data-protection case studies at Tuwaiq Academy: data flows, retention, risk, incident response and governance frameworks, turned into clear visual slides.">عروض جماعية لدراسات حالة في حوكمة البيانات وحمايتها ضمن أكاديمية طويق: تدفق البيانات، الاحتفاظ، المخاطر، الاستجابة للحوادث وأُطر الحوكمة — محوّلة إلى شرائح بصرية واضحة.</p>
-        <div class="deck">
-          <div class="deck-title"><b data-en="Data Governance Case Study">دراسة حالة: حوكمة البيانات لمؤسسة بأربعة قطاعات</b><span class="label">deck/gov</span></div>
-          <div data-en-aria="Data Governance Case Study slides" class="shots four" role="list" aria-label="شرائح دراسة حالة: حوكمة البيانات لمؤسسة بأربعة قطاعات">
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/gov-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/gov-1.webp" width="1280" height="720" loading="lazy" alt="Data Governance Case Study — Cover: governance case study"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/gov-2.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/gov-2.webp" width="1280" height="720" loading="lazy" alt="Data Governance Case Study — Hybrid governance model"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/gov-3.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/gov-3.webp" width="1280" height="720" loading="lazy" alt="Data Governance Case Study — DMO governance structure"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/gov-4.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/gov-4.webp" width="1280" height="720" loading="lazy" alt="Data Governance Case Study — Governance KPIs"></a>
-          </div>
+    <div class="design-feature reveal" id="podcast">
+      <div class="card-head"><span class="id"><b>audio</b> podcast-design</span><span data-en="Vogue Podcast" class="meta">بودكاست فوق</span></div>
+      <div class="card-body pod-body">
+        <a class="shot pod-shot" href="assets/podcast/podcast-kawkab.webp" target="_blank" rel="noopener"><img src="assets/podcast/podcast-kawkab.webp" width="800" height="1380" loading="lazy" alt="Planet of Feelings podcast poster"></a>
+        <div>
+          <h3 data-en="Podcast Design">تصميم بودكاست</h3>
+          <p data-en="Covers and posters for podcast episodes — like «Planet of Feelings»: a cosmic look with a sound wave that tells you it's a show to listen to.">أغلفة وبوسترات لحلقات بودكاست — مثل «كوكب المشاعر»: هوية فضائية مع موجة صوت توصل إحساس الحلقة قبل ما تسمعها.</p>
+          <div class="chips"><span class="chip">Podcast Cover</span><span class="chip">Poster Design</span><span class="chip">Social Media</span><span class="chip">Canva</span></div>
         </div>
-        <div class="deck">
-          <div class="deck-title"><b data-en="Use Case — Service Portal Incident">حالة استخدام: حادثة تسريب في مؤسسة تقدم بوابة خدمات</b><span class="label">deck/portal</span></div>
-          <div data-en-aria="Use Case — Service Portal Incident slides" class="shots four" role="list" aria-label="شرائح حالة استخدام: حادثة تسريب في مؤسسة تقدم بوابة خدمات">
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/portal-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/portal-1.webp" width="1280" height="720" loading="lazy" alt="Use Case — Service Portal Incident — Use case cover"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/portal-2.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/portal-2.webp" width="1280" height="720" loading="lazy" alt="Use Case — Service Portal Incident — Risk categories: financial, operational, technical, legal"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/portal-3.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/portal-3.webp" width="1280" height="720" loading="lazy" alt="Use Case — Service Portal Incident — Incident type: misuse, leakage, compromise, loss"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/portal-4.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/portal-4.webp" width="1280" height="720" loading="lazy" alt="Use Case — Service Portal Incident — Lessons learned and DLP"></a>
-          </div>
-        </div>
-        <div class="deck">
-          <div class="deck-title"><b data-en="Unified Government Service Platform">منصة خدمة موحدة لجهة حكومية</b><span class="label">deck/platform</span></div>
-          <div data-en-aria="Unified Government Service Platform slides" class="shots three" role="list" aria-label="شرائح منصة خدمة موحدة لجهة حكومية">
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/platform-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/platform-1.webp" width="1280" height="720" loading="lazy" alt="Unified Government Service Platform — Four governance principles"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/platform-2.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/platform-2.webp" width="1280" height="720" loading="lazy" alt="Unified Government Service Platform — A simple governance framework: roles"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/platform-3.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/platform-3.webp" width="1280" height="720" loading="lazy" alt="Unified Government Service Platform — Six evidence outputs ready for audit"></a>
-          </div>
-        </div>
-        <div class="deck">
-          <div class="deck-title"><b data-en="Khadamati — Data Lifecycle & Governance">خدماتي — دورة حياة البيانات والحوكمة</b><span class="label">deck/khadamati</span></div>
-          <div data-en-aria="Khadamati — Data Lifecycle & Governance slides" class="shots three" role="list" aria-label="شرائح خدماتي — دورة حياة البيانات والحوكمة">
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/khadamati-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/khadamati-1.webp" width="1280" height="720" loading="lazy" alt="Khadamati — Data Lifecycle & Governance — Data lifecycle: collect to delete"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/khadamati-2.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/khadamati-2.webp" width="1280" height="720" loading="lazy" alt="Khadamati — Data Lifecycle & Governance — Governance elements before a churn model"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/khadamati-3.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/khadamati-3.webp" width="1280" height="720" loading="lazy" alt="Khadamati — Data Lifecycle & Governance — Challenges and solutions"></a>
-          </div>
-        </div>
-        <div class="deck">
-          <div class="deck-title"><b data-en="SehtiNow — Health App Case Study">صحتي ناو — دراسة حالة لتطبيق صحي</b><span class="label">deck/sehtinow · gamma</span></div>
-          <div data-en-aria="SehtiNow — Health App Case Study slides" class="shots four" role="list" aria-label="شرائح صحتي ناو — دراسة حالة لتطبيق صحي">
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/sehtinow-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/sehtinow-1.webp" width="1280" height="720" loading="lazy" alt="SehtiNow — Health App Case Study — Data flow mapping"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/sehtinow-2.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/sehtinow-2.webp" width="1280" height="720" loading="lazy" alt="SehtiNow — Health App Case Study — Retention schedule"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/sehtinow-3.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/sehtinow-3.webp" width="1280" height="720" loading="lazy" alt="SehtiNow — Health App Case Study — Compliance gaps and fixes"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/sehtinow-4.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/sehtinow-4.webp" width="1280" height="720" loading="lazy" alt="SehtiNow — Health App Case Study — Evidence pack in 24 hours"></a>
-          </div>
-        </div>
-        <div class="deck">
-          <div class="deck-title"><b data-en="Data Management & Vendor Sharing">إدارة البيانات ومشاركتها مع الموردين</b><span class="label">deck/vendor · gamma</span></div>
-          <div data-en-aria="Data Management & Vendor Sharing slides" class="shots four" role="list" aria-label="شرائح إدارة البيانات ومشاركتها مع الموردين">
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/vendor-1.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/vendor-1.webp" width="1280" height="720" loading="lazy" alt="Data Management & Vendor Sharing — Four data-classification levels"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/vendor-2.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/vendor-2.webp" width="1280" height="720" loading="lazy" alt="Data Management & Vendor Sharing — Vendor data-sharing workflow"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/vendor-3.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/vendor-3.webp" width="1280" height="720" loading="lazy" alt="Data Management & Vendor Sharing — Who approves data sharing: roles"></a>
-            <a role="listitem" class="shot" href="assets/tuwaiq-data/vendor-4.webp" target="_blank" rel="noopener"><img src="assets/tuwaiq-data/vendor-4.webp" width="1280" height="720" loading="lazy" alt="Data Management & Vendor Sharing — Expected business benefits"></a>
-          </div>
-        </div>
-        <div class="chips"><span class="chip">Presentation Design</span><span class="chip">Data Governance</span><span class="chip">PDPL</span><span class="chip">Incident Response</span><span class="chip">Canva</span><span class="chip">Gamma</span></div>
       </div>
     </div>
     <div class="design-feature reveal" id="ui-design">
@@ -1585,8 +1529,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
      ar:'🧰 **المهارات**\n- **ذكاء اصطناعي:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **بيانات:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **تطوير:** HTML/CSS/JS, Git, Linux، والبرمجة المدعومة بالذكاء الاصطناعي\n- **تصميم:** Figma, Canva, UI/UX، العروض التقديمية، التعليق الصوتي\n- **اللغات:** العربية (لغة أم)، الإنجليزية (متقدمة)',
      en:'🧰 **Skills**\n- **AI:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **Data:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **Dev:** HTML/CSS/JS, Git, Linux, AI-assisted coding\n- **Design:** Figma, Canva, UI/UX, presentations, voice-over\n- **Languages:** Arabic (native), English (advanced)'},
     {k:['تصميم','تصاميم','عروض','برزنتيشن','بوربوينت','واجهات','جرافيك','موشن','فيديو','انيميشن','design','motion','video','animation','presentation','slides','deck','ui','graphic'],
-     ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR، وحالات استخدام حوكمة البيانات في أكاديمية طويق)، و**واجهات** تطبيقات ومواقع، و**موشن جرافيك** (فيديو نوفيترو البيئية)، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
-     en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR, and data-governance use cases at Tuwaiq Academy), app and web **interfaces**, **motion graphics** (the Novetiro Environmental video), visual identities and graphics. [See the designs](#designs)'},
+     ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR، وحالات استخدام حوكمة البيانات في أكاديمية طويق)، و**واجهات** تطبيقات ومواقع، و**موشن جرافيك** (فيديو نوفيترو البيئية)، و**تصاميم بودكاست** (كوكب المشاعر)، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
+     en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR, and data-governance use cases at Tuwaiq Academy), app and web **interfaces**, **motion graphics** (the Novetiro Environmental video), **podcast designs** (Planet of Feelings), visual identities and graphics. [See the designs](#designs)'},
     {k:['تواصل','اتواصل','ايميل','بريد','لينكد','رقم','جوال','contact','email','mail','linkedin','reach','github'],
      ar:`📬 **التواصل مع أفنان**\n- البريد: [راسلها بالبريد](${mail})\n- لينكدإن: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nترد خلال ساعات العمل.`,
      en:`📬 **Contact Afnan**\n- Email: [send an email](${mail})\n- LinkedIn: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nShe replies within working hours.`},
