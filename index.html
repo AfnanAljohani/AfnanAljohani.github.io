@@ -502,6 +502,20 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .btn-primary:hover{box-shadow:0 10px 30px -10px rgba(var(--pulse),.55)}
 @media (hover:none){.card::after,.design-feature::after,.skill::after,.award::after{display:none}.card.is-featured::after{display:block}}
 @media (prefers-reduced-motion:reduce){.card::after,.design-feature::after,.skill::after,.award::after{animation:none!important}}
+
+/* ============ Myriad: particle identity ============ */
+.myriad{border-top:1px solid var(--line);padding:var(--space-7) 0 var(--space-6);position:relative}
+.my-stage{position:relative;height:clamp(200px,30vw,360px);border-radius:var(--radius-lg);overflow:hidden;cursor:crosshair;
+  background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(var(--trace),.10),transparent 70%)}
+.my-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.my-hint{position:absolute;bottom:10px;inset-inline-start:14px;font:500 11px var(--font-mono);color:var(--ink-subtle);letter-spacing:.04em;opacity:.8;pointer-events:none}
+.my-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:100%;margin:var(--space-4) auto 0;padding:4px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface-sunk)}
+.my-tabs button{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:0;border-radius:var(--radius-pill);background:none;color:var(--ink-subtle);font:500 12px var(--font-mono);cursor:pointer;transition:color .2s,background .2s}
+.my-tabs button i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+.my-tabs button[aria-selected="true"]{color:var(--ink);background:var(--surface-code)}
+.my-tabs button[aria-selected="true"] i{background:var(--accent-2);opacity:1;box-shadow:0 0 8px var(--accent-2)}
+.my-tabs button em{font-style:normal;color:var(--brand);opacity:.8}
+@media (max-width:560px){.my-tabs button{padding:6px 9px;font-size:11px}.my-hint{display:none}}
 </style>
 </head>
 <body>
@@ -571,6 +585,14 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       <div class="readout"><span class="label">certifications</span><b>30<sup>+</sup></b><span data-en="professional certifications">شهادة واعتمادًا احترافيًا</span></div>
       <div class="readout"><span class="label">experience</span><b>6</b><span data-en="programs, internships &amp; roles">برامج وخبرات تدريبية ومهنية</span></div>
     </div>
+  </div>
+</div>
+
+<!-- ============ MYRIAD: identity in grains ============ -->
+<div class="myriad" aria-label="هوية أفنان مرسومة بالحبيبات" data-en-aria="Afnan's identity drawn in grains" role="img">
+  <div class="wrap">
+    <div class="my-stage"><canvas id="myCanvas"></canvas><span class="my-hint" data-en="move · tap to scatter">حرّك المؤشر · اضغط للتبعثر</span></div>
+    <div class="my-tabs" role="tablist"></div>
   </div>
 </div>
 
@@ -1526,6 +1548,78 @@ if(FINE&&!RM)document.querySelectorAll('.btn-primary').forEach(b=>{
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
   b.addEventListener('pointerleave',()=>{b.style.transform=''});
 });
+})();
+/* ============ Myriad: identity rebuilt from grains ============ */
+(()=>{
+const cv=document.getElementById('myCanvas');if(!cv)return;
+const ctx=cv.getContext('2d'),stage=cv.parentElement,tabs=document.querySelector('.my-tabs'),root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATES={
+  ar:[['name','أفنان','01'],['ai','ذكاء اصطناعي','02'],['data','علم البيانات','03'],['design','تصميم إبداعي','04']],
+  en:[['name','AFNAN','01'],['ai','AI ENGINEER','02'],['data','DATA SCIENTIST','03'],['design','CREATIVE DESIGNER','04']]};
+let W=0,H=0,DPR=1,P=[],cur=0,timer=0,running=false,visible=false,raf=0,mouse={x:-1e4,y:-1e4,on:false},cA,cB;
+const lang=()=>root.lang==='en'?'en':'ar';
+const rgb=v=>{const m=getComputedStyle(root).getPropertyValue(v).trim();const d=document.createElement('i');d.style.color=m;document.body.appendChild(d);const c=getComputedStyle(d).color.match(/\d+/g).map(Number);d.remove();return c};
+function colors(){cA=rgb('--brand');cB=rgb('--accent-2')}
+function buildTabs(){
+  tabs.innerHTML='';STATES[lang()].forEach(([k,w,n],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',i===cur);b.innerHTML=`<i></i>${k}<em>${n}</em>`;b.onclick=()=>{go(i,true)};tabs.appendChild(b)});
+}
+function targets(text){
+  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');
+  const fam=getComputedStyle(document.body).fontFamily;let fs=Math.min(H*.62,W*.2);
+  c.font=`700 ${fs}px ${fam}`;const tw=c.measureText(text).width;if(tw>W*.88){fs*=W*.88/tw;c.font=`700 ${fs}px ${fam}`}
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.direction=lang()==='ar'?'rtl':'ltr';c.fillText(text,W/2,H/2+fs*.04);
+  const d=c.getImageData(0,0,W,H).data,g=W<600?2:3,pts=[];
+  for(let y=0;y<H;y+=g)for(let x=0;x<W;x+=g)if(d[(y*W+x)*4+3]>128)pts.push([x+Math.random()*g*.8,y+Math.random()*g*.8]);
+  for(let i=pts.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
+  return pts;
+}
+function size(){
+  const r=stage.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=Math.round(r.width);H=Math.round(r.height);
+  cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  const N=W<600?2800:11000;
+  if(P.length!==N){P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,tx:W/2,ty:H/2,s:Math.random()*1.1+.8,a:Math.random()*.45+.55,ph:Math.random()*6.28}))}
+  assign(false);
+}
+function assign(burst){
+  const pts=targets(STATES[lang()][cur][1]);if(!pts.length)return;
+  P.forEach((p,i)=>{const t=pts[i%pts.length];p.tx=t[0];p.ty=t[1];
+    if(burst){const a=Math.random()*6.28,f=Math.random()*9+3;p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f}});
+  if(RM)P.forEach(p=>{p.x=p.tx;p.y=p.ty});
+}
+function go(i,user){
+  cur=(i+STATES.ar.length)%STATES.ar.length;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
+  assign(!RM);if(user)restart();if(RM)draw(0);
+}
+function restart(){clearInterval(timer);if(!RM)timer=setInterval(()=>{if(visible)go(cur+1)},4200)}
+function scatter(){P.forEach(p=>{const a=Math.random()*6.28,f=Math.random()*16+6;p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f})}
+function draw(t){
+  ctx.clearRect(0,0,W,H);
+  const dark=root.getAttribute('data-theme')!=='light';ctx.globalCompositeOperation=dark?'lighter':'source-over';
+  for(const p of P){
+    if(!RM){
+      let ax=(p.tx-p.x)*.045,ay=(p.ty-p.y)*.045;
+      if(mouse.on){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;if(d2<8100){const d=Math.sqrt(d2)||1,f=(90-d)/90*3.2;ax+=dx/d*f;ay+=dy/d*f}}
+      p.vx=(p.vx+ax)*.84;p.vy=(p.vy+ay)*.84;p.x+=p.vx;p.y+=p.vy;
+    }
+    const k=Math.max(0,Math.min(1,p.x/W)),tw=RM?1:.75+.25*Math.sin(t*.003+p.ph);
+    const r=cA[0]+(cB[0]-cA[0])*k|0,g=cA[1]+(cB[1]-cA[1])*k|0,b=cA[2]+(cB[2]-cA[2])*k|0;
+    ctx.fillStyle=`rgba(${r},${g},${b},${(dark?p.a:p.a*.9)*tw})`;ctx.fillRect(p.x,p.y,p.s,p.s);
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+function loop(t){draw(t);if(running)raf=requestAnimationFrame(loop)}
+function start(){if(running||RM)return;running=true;raf=requestAnimationFrame(loop)}
+function stop(){running=false;cancelAnimationFrame(raf)}
+const pos=e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top};
+cv.addEventListener('pointermove',e=>{pos(e);mouse.on=true});
+cv.addEventListener('pointerleave',()=>{mouse.on=false});
+cv.addEventListener('pointerdown',e=>{pos(e);if(!RM)scatter()});
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?start():stop()},{threshold:.05}).observe(stage);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)draw(0)},150)});
+new MutationObserver(()=>{colors();buildTabs();assign(!RM);if(RM)draw(0)}).observe(root,{attributes:true,attributeFilter:['lang','data-theme']});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{colors();buildTabs();size();restart();if(RM)draw(0)});
 })();
 </script>
 </body>
