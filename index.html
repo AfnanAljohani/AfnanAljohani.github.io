@@ -586,6 +586,12 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .cr-dots button[aria-current=true]{background:#fff;width:18px;border-radius:4px}
 .pod-body{grid-template-columns:minmax(0,360px) 1fr}
 @media (max-width:640px){.cr{max-width:420px;margin-inline:auto;width:100%}}
+.visits{padding:var(--space-6,32px) 0 0}
+.visits-card{display:flex;align-items:center;justify-content:center;gap:14px;max-width:340px;margin-inline:auto;padding:14px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface-card)}
+.visits-card svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.visits-card div{display:flex;flex-direction:column;gap:2px}
+.visits-card .vl{font-size:13.5px;font-weight:600;color:var(--ink-muted)}
+.visits-n{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);font-family:var(--font-mono,monospace)}
 .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4);margin:var(--space-5) 0}
 .deck-card{margin:0;display:flex;flex-direction:column;gap:10px}
 .deck-card .shot img{aspect-ratio:4/3;object-fit:cover;object-position:top}
@@ -1299,6 +1305,17 @@ location → Saudi Arabia
 </section>
 </main>
 
+<section class="visits" aria-live="polite">
+  <div class="wrap">
+    <div class="visits-card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <div>
+        <span class="vl" data-en="Site visits">عدد زيارات الموقع</span>
+        <b class="visits-n" id="visitsN">—</b>
+      </div>
+    </div>
+  </div>
+</section>
 <footer>
   <div class="wrap foot">
     <img src="assets/signature-white.png" alt="Afnan Aljohani" width="755" height="202" />
@@ -1957,6 +1974,15 @@ t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(i+(getCompu
 var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(mark,60)},{passive:true});
 window.addEventListener('resize',function(){t.scrollLeft=(getComputedStyle(t).direction==='rtl'?-1:1)*i*t.clientWidth});mark();
 })})();
+</script>
+<script>
+(function(){var el=document.getElementById('visitsN');if(!el)return;
+var ns='afnanaljohani-github-io',seen=false;try{seen=sessionStorage.getItem('vCounted')==='1'}catch(e){}
+fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/'+ns+'/visits').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+if(typeof d.value!=='number')return;try{sessionStorage.setItem('vCounted','1')}catch(e){}
+var n=d.value,t0=performance.now(),dur=1200,fmt=new Intl.NumberFormat('en-US');
+(function step(t){var k=Math.min(1,(t-t0)/dur);el.textContent=fmt.format(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)})(t0);
+}).catch(function(){});})();
 </script>
 </body>
 </html>
