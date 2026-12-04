@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://afnanaljohani.github.io/" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#030814" />
+<meta name="theme-color" content="#08040f" />
 <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png" />
 <script>
@@ -41,23 +41,23 @@ if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='lt
 @font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ============ Tokens (mirror of the Afnan design system) ============ */
 :root,[data-theme="dark"]{
-  --surface-page:#030814;--surface-deep:#01040b;--surface-card:rgba(10,20,38,.76);--surface-sunk:rgba(3,8,20,.62);--surface-code:rgba(6,13,28,.9);
-  --ink:#e6edf7;--ink-muted:#9fb0c8;--ink-subtle:#7f91ab;
-  --line:rgba(96,165,250,.13);--line-strong:rgba(96,165,250,.24);--line-control:#4f6a8f;--grid:rgba(96,165,250,.045);
-  --brand:#4da3ff;--brand-hover:#7cbcff;--brand-tint:rgba(77,163,255,.14);--on-brand:#020617;
-  --data:#5ee8f5;--award:#fbbf5a;--award-tint:rgba(251,191,90,.12);--signal:#3ddc97;
-  --nav-bg:rgba(3,8,20,.72);
-  --trace:37,120,255;--pulse:94,232,245;--bits:251,191,90;--glow:rgba(30,120,255,.30);--trace-k:1;
+  --surface-page:#08040f;--surface-deep:#030108;--surface-card:rgba(24,14,42,.76);--surface-sunk:rgba(10,5,22,.62);--surface-code:rgba(15,9,31,.9);
+  --ink:#eeeaf8;--ink-muted:#b5aacb;--ink-subtle:#958aae;
+  --line:rgba(167,139,250,.14);--line-strong:rgba(167,139,250,.26);--line-control:#6b5b93;--grid:rgba(167,139,250,.045);
+  --brand:#a78bfa;--brand-hover:#c4b5fd;--brand-tint:rgba(167,139,250,.14);--on-brand:#12082a;
+  --data:#e9a8ff;--award:#f0abfc;--award-tint:rgba(240,171,252,.12);--signal:#c4b5fd;
+  --nav-bg:rgba(8,4,15,.72);
+  --trace:139,92,246;--pulse:216,140,255;--bits:196,181,253;--glow:rgba(124,58,237,.30);--trace-k:1;
   color-scheme:dark;
 }
 [data-theme="light"]{
-  --surface-page:#eef3fb;--surface-deep:#e2eaf7;--surface-card:rgba(255,255,255,.86);--surface-sunk:rgba(228,236,248,.75);--surface-code:rgba(255,255,255,.94);
-  --ink:#0b1220;--ink-muted:#44526a;--ink-subtle:#56647c;
-  --line:rgba(11,95,214,.12);--line-strong:rgba(11,95,214,.22);--line-control:#7a879b;--grid:rgba(11,95,214,.05);
-  --brand:#0b5fd6;--brand-hover:#084bb0;--brand-tint:rgba(11,95,214,.09);--on-brand:#ffffff;
-  --data:#0b6e85;--award:#9a5506;--award-tint:rgba(154,85,6,.09);--signal:#16794a;
-  --nav-bg:rgba(238,243,251,.82);
-  --trace:11,95,214;--pulse:0,140,210;--bits:154,85,6;--glow:rgba(11,95,214,.13);--trace-k:.7;
+  --surface-page:#f5f2fc;--surface-deep:#ebe4f8;--surface-card:rgba(255,255,255,.86);--surface-sunk:rgba(238,232,250,.75);--surface-code:rgba(255,255,255,.94);
+  --ink:#170f28;--ink-muted:#4e4566;--ink-subtle:#5e5578;
+  --line:rgba(109,40,217,.12);--line-strong:rgba(109,40,217,.22);--line-control:#857a9e;--grid:rgba(109,40,217,.05);
+  --brand:#6d28d9;--brand-hover:#5b21b6;--brand-tint:rgba(109,40,217,.09);--on-brand:#ffffff;
+  --data:#86198f;--award:#a21caf;--award-tint:rgba(162,28,175,.09);--signal:#7e22ce;
+  --nav-bg:rgba(245,242,252,.82);
+  --trace:109,40,217;--pulse:168,85,247;--bits:162,28,175;--glow:rgba(109,40,217,.13);--trace-k:.7;
   color-scheme:light;
 }
 :root{
@@ -118,7 +118,7 @@ img{display:block;max-width:100%}
 .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:600 15px var(--font-mono);direction:ltr}
-.brand .logo{height:34px;width:auto;border-radius:9px;border:1px solid var(--line-strong);box-shadow:0 0 18px -6px rgba(77,163,255,.55);transition:transform .25s ease}
+.brand .logo{height:34px;width:auto;border-radius:9px;border:1px solid var(--line-strong);box-shadow:0 0 18px -6px rgba(167,139,250,.55);transition:transform .25s ease}
 .brand:hover .logo{transform:translateY(-1px) scale(1.03)}
 @media (max-width:420px){.brand .logo{height:30px}}
 .brand .mark{width:30px;height:30px;border:1px solid var(--line-strong);border-radius:var(--radius-md);display:grid;place-items:center;color:var(--brand);font-weight:700}
@@ -279,6 +279,14 @@ section{padding:var(--space-9) 0;border-top:1px solid var(--line)}
 .proj-links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-5)}
 @media (max-width:720px){.shots{grid-template-columns:repeat(2,1fr)}}
 .studio>div{background:var(--surface-code);padding:var(--space-5)}
+.deck+.deck{margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid var(--line)}
+.deck-title{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);flex-wrap:wrap}
+.deck-title b{font-size:17px;font-weight:600}
+.deck-title .label{color:var(--brand);text-transform:none;letter-spacing:0}
+.deck .shots.strip{margin-top:var(--space-3)}
+.design-feature .shots.two{grid-template-columns:repeat(2,1fr)}
+.design-feature .shots.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:720px){.design-feature .shots.four{grid-template-columns:repeat(2,1fr)}}
 .studio .label{color:var(--brand);text-transform:none;letter-spacing:0}
 .studio b{display:block;font-size:17px;font-weight:600;margin:8px 0 2px}
 .studio p{color:var(--ink-muted);font-size:14.5px}
@@ -338,7 +346,7 @@ section{padding:var(--space-9) 0;border-top:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:var(--space-5) 0;font:500 12.5px var(--font-mono);color:var(--ink-subtle)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;direction:ltr}
 .foot img{height:26px;width:auto;opacity:.85}
-[data-theme="light"] .foot img{filter:brightness(0) saturate(100%) invert(6%) sepia(10%) saturate(1500%) hue-rotate(185deg)}
+[data-theme="light"] .foot img{filter:brightness(0) saturate(100%) invert(6%) sepia(10%) saturate(1500%) hue-rotate(230deg)}
 
 /* motion */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
@@ -782,6 +790,60 @@ footer{border-top:1px solid var(--line);padding:var(--space-5) 0;font:500 12.5px
           <a role="listitem" class="shot" href="assets/leap-ar/colors.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/colors.webp" width="1273" height="669" loading="lazy" alt="Colour identity: Saudi Green and Lavender"></a>
           <a role="listitem" class="shot" href="assets/leap-ar/innovation.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/innovation.webp" width="1194" height="615" loading="lazy" alt="Slide: the innovation engine"></a>
           <a role="listitem" class="shot" href="assets/leap-ar/vision-2017.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/vision-2017.webp" width="1280" height="675" loading="lazy" alt="Slide: Saudi Arabia leading the future"></a>
+        </div>
+      </div>
+    </div>
+    <div class="design-feature reveal" id="presentations">
+      <div class="card-head"><span class="id"><b>slides</b> presentation-design</span><span data-en="3 decks · 13 slides" class="meta">٣ عروض · ١٣ شريحة</span></div>
+      <div class="card-body">
+        <h3 data-en="Presentation Design">تصاميم العروض التقديمية</h3>
+        <p data-en="Pitch decks I designed end to end — structure, visual identity and every slide.">عروض تقديمية صمّمتها من الفكرة للشريحة الأخيرة — البنية والهوية البصرية وكل شريحة.</p>
+        <div class="deck">
+          <div class="deck-title"><b data-en="Nibras — AI study assistant">نبراس — مساعد دراسي بالذكاء الاصطناعي</b><span class="label">deck/nibras</span></div>
+          <div data-en-aria="Nibras deck slides" class="shots strip" role="list" aria-label="شرائح عرض نبراس">
+            <a role="listitem" class="shot" href="assets/nibras/slide-1.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-1.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 1"></a>
+            <a role="listitem" class="shot" href="assets/nibras/slide-2.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-2.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 2"></a>
+            <a role="listitem" class="shot" href="assets/nibras/slide-3.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-3.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 3"></a>
+            <a role="listitem" class="shot" href="assets/nibras/slide-4.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-4.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 4"></a>
+            <a role="listitem" class="shot" href="assets/nibras/slide-5.webp" target="_blank" rel="noopener"><img src="assets/nibras/slide-5.webp" width="800" height="1000" loading="lazy" alt="Nibras deck — slide 5"></a>
+          </div>
+        </div>
+        <div class="deck">
+          <div class="deck-title"><b data-en="Makkah to World">من مكة إلى العالم</b><span class="label">deck/makkah-to-world</span></div>
+          <div data-en-aria="Makkah to World deck slides" class="shots strip" role="list" aria-label="شرائح عرض من مكة إلى العالم">
+            <a role="listitem" class="shot" href="assets/makkah/slide-3.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-3.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 3"></a>
+            <a role="listitem" class="shot" href="assets/makkah/slide-4.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-4.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 4"></a>
+            <a role="listitem" class="shot" href="assets/makkah/slide-5.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-5.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 5"></a>
+            <a role="listitem" class="shot" href="assets/makkah/slide-6.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-6.webp" width="864" height="1080" loading="lazy" alt="Makkah to World deck — slide 6"></a>
+            <a role="listitem" class="shot" href="assets/makkah/slide-8.webp" target="_blank" rel="noopener"><img src="assets/makkah/slide-8.webp" width="800" height="1000" loading="lazy" alt="Makkah to World deck — closing slide"></a>
+          </div>
+        </div>
+        <div class="deck">
+          <div class="deck-title"><b data-en="LEAP AR Lens — LEAP 2026">عدسة LEAP AR — ليب 2026</b><span class="label">deck/leap-ar</span></div>
+          <div data-en-aria="LEAP AR deck slides" class="shots three" role="list" aria-label="شرائح عرض عدسة LEAP AR">
+            <a role="listitem" class="shot" href="assets/leap-ar/eye.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/eye.webp" width="1280" height="720" loading="lazy" alt="LEAP AR deck — cover"></a>
+            <a role="listitem" class="shot" href="assets/leap-ar/scan.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/scan.webp" width="1280" height="675" loading="lazy" alt="LEAP AR deck — scan to try the lens"></a>
+            <a role="listitem" class="shot" href="assets/leap-ar/portrait.webp" target="_blank" rel="noopener"><img src="assets/leap-ar/portrait.webp" width="1120" height="1120" loading="lazy" alt="LEAP AR deck — LEAP 2026 visual"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="design-feature reveal" id="ui-design">
+      <div class="card-head"><span class="id"><b>ui</b> interface-design</span><span data-en="Nibras · Makkah to World" class="meta">نبراس · من مكة إلى العالم</span></div>
+      <div class="card-body">
+        <h3 data-en="Interface Design">تصاميم الواجهات</h3>
+        <p data-en="Screens I designed and built for my own products — desktop and mobile, light and dark.">شاشات صمّمتها وبنيتها لمنتجاتي — للكمبيوتر والجوال، بالوضع الفاتح والداكن.</p>
+        <div data-en-aria="Desktop interface designs" class="shots two" role="list" aria-label="تصاميم واجهات الكمبيوتر">
+            <a role="listitem" class="shot" href="assets/nibras/hero.webp" target="_blank" rel="noopener"><img src="assets/nibras/hero.webp" width="1600" height="956" loading="lazy" alt="Nibras — landing page"></a>
+            <a role="listitem" class="shot" href="assets/nibras/assistant-welcome.webp" target="_blank" rel="noopener"><img src="assets/nibras/assistant-welcome.webp" width="1280" height="764" loading="lazy" alt="Nibras — assistant welcome screen"></a>
+            <a role="listitem" class="shot" href="assets/nibras/calendar-dark.webp" target="_blank" rel="noopener"><img src="assets/nibras/calendar-dark.webp" width="1280" height="860" loading="lazy" alt="Nibras — study calendar, dark theme"></a>
+            <a role="listitem" class="shot" href="assets/nibras/desktop-ar.webp" target="_blank" rel="noopener"><img src="assets/nibras/desktop-ar.webp" width="1280" height="860" loading="lazy" alt="Nibras — desktop chat interface"></a>
+        </div>
+        <div data-en-aria="Mobile interface designs" class="shots tall four" role="list" aria-label="تصاميم واجهات الجوال">
+            <a role="listitem" class="shot" href="assets/makkah/site-01.webp" target="_blank" rel="noopener"><img src="assets/makkah/site-01.webp" width="800" height="1000" loading="lazy" alt="Makkah to World — welcome screen"></a>
+            <a role="listitem" class="shot" href="assets/makkah/site-03.webp" target="_blank" rel="noopener"><img src="assets/makkah/site-03.webp" width="800" height="1000" loading="lazy" alt="Makkah to World — live counter"></a>
+            <a role="listitem" class="shot" href="assets/makkah/site-06.webp" target="_blank" rel="noopener"><img src="assets/makkah/site-06.webp" width="800" height="1000" loading="lazy" alt="Makkah to World — statistics"></a>
+            <a role="listitem" class="shot" href="assets/makkah/site-11.webp" target="_blank" rel="noopener"><img src="assets/makkah/site-11.webp" width="800" height="1000" loading="lazy" alt="Makkah to World — assistant chat"></a>
         </div>
       </div>
     </div>
