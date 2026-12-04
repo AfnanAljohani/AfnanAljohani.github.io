@@ -1435,11 +1435,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const mail=(document.querySelector('a[href^="mailto:"]')||{}).href||'#contact';
   const KB=[
     {k:['مرحبا','هلا','السلام','اهلا','هاي','صباح','مساء','hello','hi','hey'],
-     ar:'هلا والله! 👋 أنا **مساعد أفنان**. أقدر أعرّفك على مشاريعها وخبراتها ومهاراتها وطريقة التواصل معها. وش حاب تعرف؟',
+     ar:'هلا والله! 👋 أنا **مساعدة أفنان**. أقدر أعرّفك على مشاريعها وخبراتها ومهاراتها وطريقة التواصل معها. وش حاب تعرف؟',
      en:'Hi there! 👋 I\'m **Afnan\'s assistant**. I can tell you about her projects, experience, skills and how to reach her. What would you like to know?'},
     {k:['انت','مين انت','من انت','روبوت','بوت','chatgpt','شات','who are you','bot','are you'],
-     ar:'أنا مساعد البورتفوليو 🤖 — أجاوب من محتوى هذا الموقع عن أفنان وأعمالها. ما أرسل محادثتك لأي جهة خارجية.',
-     en:'I\'m the portfolio assistant 🤖 — I answer from this site\'s content about Afnan and her work. Your chat isn\'t sent anywhere.'},
+     ar:'أنا **مساعدة أفنان** 🤖 — ولست ChatGPT. أجاوب فقط عن أفنان ومعلوماتها الموجودة في هذا الموقع: مشاريعها، خبراتها، مهاراتها، جوائزها، وطريقة التواصل معها.',
+     en:'I\'m **Afnan\'s assistant** 🤖 — and I\'m not ChatGPT. I only answer about Afnan and the information on this site: her projects, experience, skills, awards and how to contact her.'},
     {k:['من هي','مين','عرفني','نبذه','عنها','عن افنان','about','who is','introduce'],
      ar:'**أفنان فهد الجهني** أخصائية ذكاء اصطناعي وعلوم بيانات، ومؤسِّسة **بنان للذكاء الاصطناعي**.\n- خريجة علوم حاسب من جامعة جدة (مسار علوم البيانات)\n- ضمن أول دفعة ذكاء اصطناعي في أكاديمية الطاقة والمياه\n- تدرس مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست\nتركيزها: الرؤية الحاسوبية، التعلم العميق، وتحليل البيانات. [اقرأ أكثر](#about)',
      en:'**Afnan Fahad Aljohani** is an AI & Data Science Specialist and the founder of **Bnan AI**.\n- BSc Computer Science, University of Jeddah (Data Science track)\n- First-ever AI cohort at the Energy & Water Academy\n- Studying the KAUST Academy AI Specialization\nFocus: computer vision, deep learning and data analytics. [Read more](#about)'},
@@ -1497,15 +1497,15 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     const t=' '+norm(q)+' ';let best=null,score=0;
     KB.forEach(e=>{let s=0;e.n.forEach(k=>{if(k&&t.includes(k.length<4?' '+k:k))s+=1});if(s&&e.g)s-=.5;if(s>score){score=s;best=e}});
     if(best)return best[isEn()?'en':'ar'];
-    return isEn()?'Good question! I only know what\'s on this portfolio — try asking about her **projects**, **experience**, **skills**, **awards** or how to **contact** her.'
-                 :'سؤال حلو! أنا أعرف بس اللي في البورتفوليو — جرّب تسألني عن **المشاريع**، أو **الخبرات**، أو **المهارات**، أو **الجوائز**، أو طريقة **التواصل**.';
+    return isEn()?'I don\'t have any information about that 🙏 and I\'m not ChatGPT — I\'m Afnan\'s assistant and I only answer about her: her **projects**, **experience**, **skills**, **awards** or how to **contact** her.'
+                 :'أنا ما عندي أي معلومة عن هذا 🙏 وأنا مو ChatGPT — أنا مساعدة أفنان، وأجاوب بس عن معلوماتها: **المشاريع**، و**الخبرات**، و**المهارات**، و**الجوائز**، وطريقة **التواصل** معها.';
   }
 
   /* ---------- UI strings ---------- */
   const T={
-    ar:{name:'مساعد أفنان',status:'متصل · يجاوب من محتوى البورتفوليو',tip:'اسألني عن أفنان 👋',ph:'اسأل أي شيء عن أفنان…',note:'يجاوب من محتوى هذا الموقع',close:'إغلاق',send:'إرسال',open:'افتح مساعد أفنان',
-        hello:'هلا! 👋 أنا **مساعد أفنان**. اسألني عن مشاريعها، خبراتها، مهاراتها، أو طريقة التواصل معها.',chips:['من هي أفنان؟','وش أبرز مشاريعها؟','وش الجوائز اللي حققتها؟','كيف أتواصل معها؟'],
-        bubble:'أهلًا 👋 أنا <b>مساعد أفنان</b>',skip:'تخطَّ ←',boot:'> booting afnan.assistant …\n> loading portfolio.json ✓\n> hello, world'},
+    ar:{name:'مساعدة أفنان',status:'متصلة · تجاوب من محتوى البورتفوليو',tip:'اسألني عن أفنان 👋',ph:'اسأل أي شيء عن أفنان…',note:'تجاوب من محتوى هذا الموقع فقط',close:'إغلاق',send:'إرسال',open:'افتح مساعدة أفنان',
+        hello:'هلا! 👋 أنا **مساعدة أفنان**. اسألني عن مشاريعها، خبراتها، مهاراتها، أو طريقة التواصل معها.',chips:['من هي أفنان؟','وش أبرز مشاريعها؟','وش الجوائز اللي حققتها؟','كيف أتواصل معها؟'],
+        bubble:'أهلًا 👋 أنا <b>مساعدة أفنان</b>',skip:'تخطَّ ←',boot:'> booting afnan.assistant …\n> loading portfolio.json ✓\n> hello, world'},
     en:{name:'Afnan\'s Assistant',status:'online · answers from the portfolio',tip:'Ask me about Afnan 👋',ph:'Ask anything about Afnan…',note:'Answers from this site\'s content',close:'Close',send:'Send',open:'Open Afnan\'s assistant',
         hello:'Hi! 👋 I\'m **Afnan\'s assistant**. Ask me about her projects, experience, skills, or how to reach her.',chips:['Who is Afnan?','Top projects?','What awards has she won?','How can I contact her?'],
         bubble:'Hi 👋 I\'m <b>Afnan\'s assistant</b>',skip:'Skip →',boot:'> booting afnan.assistant …\n> loading portfolio.json ✓\n> hello, world'}
@@ -1583,18 +1583,35 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     function lbl(){const v=VL();mic.setAttribute('aria-label',v.mic);mic.title=v.mic;vo.querySelector('.av-title').textContent=v.title;vo.querySelector('.av-x').setAttribute('aria-label',v.end);vo.querySelector('.av-hint').textContent=v.hint;set(state)}
     function set(s,msg){state=s;orb.dataset.s=s;stateEl.textContent=msg||VL()[s]}
     const plain=t=>t.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'').replace(/^- /gm,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/\n+/g,'. ').replace(/—/g,'، ');
-    function voice(lang){const vs=TTS?TTS.getVoices():[];return vs.find(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)))}
-    function speak(text){
+    function voice(lang){const vs=TTS?TTS.getVoices():[];const f=vs.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+      return f.find(v=>/female|laila|zariyah|hoda|salma|mariam|amira|samantha|serena|zira|karen|moira/i.test(v.name))||f.find(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||f[0]}
+    /* recorded HUMAIN Voice clips (female Saudi voice), one per answer; falls back to the device voice */
+    const fnv=t=>{let h=0x811c9dc5;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+    const clip=new Audio();clip.preload='auto';let guard=0,ended=false;
+    const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+    function unlock(){try{clip.muted=true;clip.src=SILENT;const p=clip.play();if(p)p.then(()=>{clip.pause();clip.muted=false}).catch(()=>{clip.muted=false})}catch(e){}
+      try{if(TTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;TTS.speak(u)}}catch(e){}}
+    function done(){clearTimeout(guard);if(on&&state==='speak')listen()}
+    function deviceSpeak(t){
       if(!TTS){set('idle');return}
-      TTS.cancel();const lang=isEn()?'en-US':'ar-SA',u=new SpeechSynthesisUtterance(plain(text));u.lang=lang;const v=voice(lang);if(v)u.voice=v;u.rate=isEn()?1.02:.98;
-      u.onend=()=>{if(on&&state==='speak')listen()};u.onerror=()=>{if(on)set('idle')};
-      set('speak');TTS.speak(u);
+      TTS.cancel();const lang=isEn()?'en-US':'ar-SA',u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=voice(lang);if(v)u.voice=v;u.rate=isEn()?1.02:.98;
+      u.onend=done;u.onerror=()=>{clearTimeout(guard);if(on)set('idle')};TTS.speak(u);
+      clearTimeout(guard);guard=setTimeout(done,Math.min(60000,2500+t.length*90));
+    }
+    function speak(text){
+      const t=plain(text).trim();set('speak');ended=false;
+      clip.onended=()=>{if(!ended){ended=true;done()}};
+      clip.onerror=()=>{if(!ended){ended=true;deviceSpeak(t)}};
+      clip.muted=false;clip.src=`assets/voice/${fnv((isEn()?'en|':'ar|')+t)}.mp3`;
+      const p=clip.play();if(p)p.catch(()=>{if(!ended){ended=true;deviceSpeak(t)}});
+      clearTimeout(guard);guard=setTimeout(()=>{if(!ended&&clip.paused){ended=true;deviceSpeak(t)}},4000);
     }
     function respond(q){
       set('think');bubble(true).textContent=q;const a=answer(q);
       setTimeout(()=>{const box=bubble(false);box.innerHTML=md(a);log.scrollTop=log.scrollHeight;if(on)speak(a)},450);
     }
     function listen(){
+      clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}
       if(TTS)TTS.cancel();try{rec&&rec.abort()}catch(e){}
       rec=new SR();rec.lang=isEn()?'en-US':'ar-SA';rec.interimResults=true;rec.continuous=false;heard='';said.textContent='';
       rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;heard=t;said.textContent=t};
@@ -1602,12 +1619,12 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       rec.onend=()=>{if(!on||state!=='listen')return;if(heard.trim())respond(heard.trim());else set('idle')};
       try{rec.start();set('listen')}catch(e){set('idle')}
     }
-    function open(){on=true;vo.hidden=false;panel.classList.add('voicing');lbl();
+    function open(){unlock();on=true;vo.hidden=false;panel.classList.add('voicing');lbl();
       if(TTS&&TTS.getVoices().length===0)TTS.onvoiceschanged=()=>{};listen()}
-    function close(){on=false;try{rec&&rec.abort()}catch(e){}if(TTS)TTS.cancel();vo.hidden=true;panel.classList.remove('voicing');set('idle');ta.focus({preventScroll:true})}
+    function close(){on=false;clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}try{rec&&rec.abort()}catch(e){}if(TTS)TTS.cancel();vo.hidden=true;panel.classList.remove('voicing');set('idle');ta.focus({preventScroll:true})}
     mic.addEventListener('click',open);
     vo.querySelector('.av-x').addEventListener('click',close);
-    orb.addEventListener('click',()=>{if(state==='listen'){try{rec.stop()}catch(e){}}else if(state!=='think')listen()});
+    orb.addEventListener('click',()=>{unlock();if(state==='listen'){try{rec.stop()}catch(e){}}else if(state!=='think')listen()});
     new MutationObserver(()=>{lbl();if(on)close()}).observe(root,{attributes:true,attributeFilter:['lang']});
     fab.addEventListener('click',()=>{if(on&&!panel.classList.contains('open'))close()});
     panel.querySelector('.ai-x').addEventListener('click',()=>{if(on)close()});
