@@ -586,12 +586,10 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .cr-dots button[aria-current=true]{background:#fff;width:18px;border-radius:4px}
 .pod-body{grid-template-columns:minmax(0,360px) 1fr}
 @media (max-width:640px){.cr{max-width:420px;margin-inline:auto;width:100%}}
-.visits{padding:var(--space-6,32px) 0 0}
-.visits-card{display:flex;align-items:center;justify-content:center;gap:14px;max-width:340px;margin-inline:auto;padding:14px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface-card)}
-.visits-card svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.visits-card div{display:flex;flex-direction:column;gap:2px}
-.visits-card .vl{font-size:13.5px;font-weight:600;color:var(--ink-muted)}
-.visits-n{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);font-family:var(--font-mono,monospace)}
+.visits{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-muted);opacity:.8}
+.visits svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+.visits b{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:640px){footer{padding-bottom:96px}}
 .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4);margin:var(--space-5) 0}
 .deck-card{margin:0;display:flex;flex-direction:column;gap:10px}
 .deck-card .shot img{aspect-ratio:4/3;object-fit:cover;object-position:top}
@@ -1305,22 +1303,12 @@ location → Saudi Arabia
 </section>
 </main>
 
-<section class="visits" aria-live="polite">
-  <div class="wrap">
-    <div class="visits-card">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-      <div>
-        <span class="vl" data-en="Site visits">عدد زيارات الموقع</span>
-        <b class="visits-n" id="visitsN">—</b>
-      </div>
-    </div>
-  </div>
-</section>
 <footer>
   <div class="wrap foot">
     <img src="assets/signature-white.png" alt="Afnan Aljohani" width="755" height="202" />
     <span>Engineering Intelligence. Designing Possibilities.</span>
     <span>© 2026 Afnan Aljohani</span>
+    <span class="visits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="visitsN">—</b> <span data-en="visits">زيارة</span></span>
   </div>
 </footer>
 
