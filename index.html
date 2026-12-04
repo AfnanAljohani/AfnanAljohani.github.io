@@ -563,6 +563,11 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .av-said{font-size:15px;color:var(--ink-muted);min-height:3.2em;max-width:300px;line-height:1.7}
 .av-hint{position:absolute;bottom:18px;inset-inline:16px;font:400 13px var(--font-arabic);color:var(--ink-subtle)}
 @media (prefers-reduced-motion:reduce){.av-core,.av-ring{animation:none!important}}
+
+/* motion graphics video */
+.motion-frame{margin-top:var(--space-4);border:1px solid var(--line-strong);border-radius:var(--radius-md,12px);overflow:hidden;background:#000;box-shadow:0 24px 60px -30px var(--glow)}
+.motion-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+#motion .chips{margin-top:var(--space-4)}
 </style>
 </head>
 <body>
@@ -1038,6 +1043,19 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
         </div>
       </div>
     </div>
+    <div class="design-feature reveal" id="motion">
+      <div class="card-head"><span class="id"><b>motion</b> motion-graphics / video</span><span data-en="Novetiro Environmental · 4 min" class="meta">نوفيترو البيئية · ٤ دقائق</span></div>
+      <div class="card-body">
+        <h3 data-en="Motion Graphics">موشن جرافيك</h3>
+        <p data-en="An animated explainer for Novetiro Environmental — an integrated tire-recycling complex built through a strategic partnership, aligned with Saudi Vision 2030. Script, visuals and animation.">فيديو موشن جرافيك تعريفي لمشروع «نوفيترو البيئية» — مجمع صناعي متكامل لتدوير الإطارات بشراكة استراتيجية، ضمن مستهدفات رؤية 2030. من الفكرة والتصميم إلى التحريك.</p>
+        <div class="motion-frame">
+          <video controls preload="metadata" playsinline poster="assets/motion/novetiro-poster.jpg" width="1024" height="576" aria-label="موشن جرافيك نوفيترو البيئية" data-en-aria="Novetiro Environmental motion graphic">
+            <source src="assets/motion/novetiro.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="chips"><span class="chip">Motion Graphics</span><span class="chip">Storyboard</span><span class="chip">Brand Animation</span><span class="chip">Vision 2030</span></div>
+      </div>
+    </div>
     <div class="reveal">
       <div class="studio">
         <div><span class="label">ui_ux/</span><b data-en="UI / UX Design">تصميم واجهات المستخدم</b><p data-en="Interfaces for apps and digital platforms">واجهات تطبيقات ومنصات رقمية</p></div>
@@ -1458,9 +1476,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     {k:['مهارات','مهاره','ادوات','بايثون','لغات','برمج','تقنيات','skills','stack','tools','python','languages','tech'],
      ar:'🧰 **المهارات**\n- **ذكاء اصطناعي:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **بيانات:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **تطوير:** HTML/CSS/JS, Git, Linux، والبرمجة المدعومة بالذكاء الاصطناعي\n- **تصميم:** Figma, Canva, UI/UX، العروض التقديمية، التعليق الصوتي\n- **اللغات:** العربية (لغة أم)، الإنجليزية (متقدمة)',
      en:'🧰 **Skills**\n- **AI:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **Data:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **Dev:** HTML/CSS/JS, Git, Linux, AI-assisted coding\n- **Design:** Figma, Canva, UI/UX, presentations, voice-over\n- **Languages:** Arabic (native), English (advanced)'},
-    {k:['تصميم','تصاميم','عروض','برزنتيشن','بوربوينت','واجهات','جرافيك','design','presentation','slides','deck','ui','graphic'],
-     ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR)، و**واجهات** تطبيقات ومواقع، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
-     en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR), app and web **interfaces**, visual identities and graphics. [See the designs](#designs)'},
+    {k:['تصميم','تصاميم','عروض','برزنتيشن','بوربوينت','واجهات','جرافيك','موشن','فيديو','انيميشن','design','motion','video','animation','presentation','slides','deck','ui','graphic'],
+     ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR)، و**واجهات** تطبيقات ومواقع، و**موشن جرافيك** (فيديو نوفيترو البيئية)، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
+     en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR), app and web **interfaces**, **motion graphics** (the Novetiro Environmental video), visual identities and graphics. [See the designs](#designs)'},
     {k:['بنان','bnan','شركه','ناشئ','مؤسسه','startup','founder','company'],
      ar:'💡 **بنان للذكاء الاصطناعي** — مشروع سعودي ناشئ أسسته أفنان، اسمه مستوحى من «يُشار إليه بالبنان». يبني نماذج أولية عملية بالذكاء الاصطناعي وينشر المعرفة عبر الورش. من مشاريعه: الشاشة التدريبية الذكية، ومنصة بنان الذكية (قيد التطوير).',
      en:'💡 **Bnan AI** — a Saudi AI startup founded by Afnan; the name comes from the Arabic phrase for being "pointed at" as outstanding. It builds practical AI prototypes and shares knowledge through workshops. Projects include the Smart Training Display and the Bnan AI platform (in development).'},
