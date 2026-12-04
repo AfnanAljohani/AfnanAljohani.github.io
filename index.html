@@ -397,6 +397,91 @@ footer{border-top:1px solid var(--line);padding:var(--space-5) 0;font:500 12.5px
   .table .idx,.table .yr-h{display:none}
   .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* ============ Robot intro + portfolio assistant ============ */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible}
+.rb-svg .rb-eye{transform-box:fill-box;transform-origin:center;animation:rb-blink 4.2s infinite}
+.rb-svg .rb-ant{transform-box:fill-box;transform-origin:center;animation:rb-ant 1.6s ease-in-out infinite}
+.rb-svg .rb-chest{animation:rb-chest 2.4s ease-in-out infinite}
+.rb-svg .rb-arm{transform-box:fill-box;transform-origin:50% 8%}
+.rb-wave .rb-arm{animation:rb-wave .55s ease-in-out 3 alternate}
+@keyframes rb-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes rb-ant{50%{opacity:.45;transform:scale(.8)}}
+@keyframes rb-chest{50%{opacity:.5}}
+@keyframes rb-wave{from{transform:rotate(-8deg)}to{transform:rotate(-150deg)}}
+
+.rb-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse 60% 50% at 50% 45%,var(--glow),transparent 70%),color-mix(in srgb,var(--surface-page) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
+.rb-stage{position:relative;width:min(78vw,380px);aspect-ratio:1/1.05}
+.rb-screen{position:absolute;inset:14% 6% 22%;border:1px solid var(--line-strong);border-radius:18px;background:linear-gradient(180deg,var(--surface-code),var(--surface-deep));box-shadow:0 0 0 6px var(--surface-sunk),0 30px 80px -30px var(--glow),inset 0 0 40px rgba(var(--trace),.18);overflow:hidden}
+.rb-screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(var(--pulse),.05) 0 1px,transparent 1px 4px);pointer-events:none}
+.rb-screen::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(180deg,transparent,rgba(var(--pulse),.12),transparent);animation:rb-scan 2.2s linear infinite}
+@keyframes rb-scan{to{top:110%}}
+.rb-boot{position:absolute;top:12px;inset-inline-start:14px;font:500 12px var(--font-mono);color:var(--data);direction:ltr;text-align:left;white-space:pre;line-height:1.7}
+.rb-stand{position:absolute;bottom:13%;left:50%;width:30%;height:5%;transform:translateX(-50%);border-radius:0 0 12px 12px;background:var(--surface-sunk);border:1px solid var(--line)}
+.rb-burst{position:absolute;left:50%;top:48%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid rgba(var(--pulse),.9);opacity:0}
+.rb-bot{position:absolute;left:50%;bottom:22%;width:44%;transform:translateX(-50%);will-change:transform}
+.rb-bubble{position:absolute;left:50%;top:-4%;transform:translate(-50%,8px);opacity:0;white-space:nowrap;padding:10px 16px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface-code);color:var(--ink);font-size:15px;box-shadow:0 12px 30px -16px var(--glow);transition:opacity .35s,transform .35s}
+.rb-bubble.show{opacity:1;transform:translate(-50%,0)}
+.rb-bubble b{color:var(--brand)}
+.rb-skip{position:fixed;bottom:22px;inset-inline-end:22px;padding:8px 16px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface-code);color:var(--ink-muted);font:500 13px var(--font-mono);cursor:pointer}
+.rb-skip:hover{color:var(--ink)}
+
+/* launcher */
+.ai-fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:90;width:64px;height:64px;padding:7px;border-radius:50%;border:1px solid transparent;cursor:pointer;background:linear-gradient(var(--surface-code),var(--surface-code)) padding-box,linear-gradient(135deg,var(--brand),var(--accent-2)) border-box;box-shadow:0 14px 34px -14px var(--glow),0 0 0 6px color-mix(in srgb,var(--brand) 10%,transparent);transition:transform .25s ease,opacity .3s;opacity:0;transform:scale(.6);pointer-events:none}
+.ai-fab.on{opacity:1;transform:none;pointer-events:auto}
+.ai-fab:hover{transform:translateY(-2px) scale(1.04)}
+.ai-fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(var(--pulse),.55);animation:fab-ring 2.6s ease-out infinite}
+@keyframes fab-ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.ai-fab .tip{position:absolute;bottom:50%;inset-inline-end:calc(100% + 12px);transform:translateY(50%);white-space:nowrap;padding:7px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-code);color:var(--ink);font-size:13.5px;box-shadow:0 10px 24px -14px var(--glow);opacity:0;transition:opacity .3s;pointer-events:none}
+.ai-fab.hint .tip,.ai-fab:hover .tip{opacity:1}
+.ai-fab[aria-expanded="true"] .tip,.ai-fab[aria-expanded="true"]::after{display:none}
+
+/* panel */
+.ai-panel{position:fixed;bottom:100px;inset-inline-end:22px;z-index:95;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 130px));display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--surface-page) 92%,transparent);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 30px 80px -30px var(--glow),0 0 0 1px rgba(var(--trace),.08);transform-origin:bottom right;transform:translateY(12px) scale(.96);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}
+[dir="rtl"] .ai-panel{transform-origin:bottom left}
+.ai-panel.open{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+.ai-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-sunk)}
+.ai-ava{flex:0 0 auto;width:38px;height:38px;padding:4px;border-radius:12px;background:linear-gradient(var(--surface-code),var(--surface-code)) padding-box,linear-gradient(135deg,var(--brand),var(--accent-2)) border-box;border:1px solid transparent}
+.ai-head b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}
+.ai-head small{display:flex;align-items:center;gap:6px;font:500 11.5px var(--font-mono);color:var(--ink-subtle)}
+.ai-head small i{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 8px var(--signal)}
+.ai-x{margin-inline-start:auto;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink-muted);cursor:pointer}
+.ai-x:hover{color:var(--ink);background:var(--surface-code)}
+.ai-x svg{width:16px;height:16px}
+.ai-log{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.ai-msg{display:flex;gap:10px;align-items:flex-start;max-width:100%}
+.ai-msg .ai-ava{width:30px;height:30px;border-radius:9px;padding:3px}
+.ai-msg .txt{font-size:15px;line-height:1.85;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.ai-msg .txt p+p{margin-top:8px}
+.ai-msg .txt b{color:var(--brand);font-weight:700}
+.ai-msg .txt a{color:var(--data);text-decoration:underline;text-decoration-color:var(--line-control);text-underline-offset:3px}
+.ai-msg .txt ul{margin:6px 0 0;padding-inline-start:18px}
+.ai-msg.me{justify-content:flex-end}
+.ai-msg.me .txt{max-width:85%;padding:9px 14px;border-radius:16px;border-end-end-radius:5px;background:var(--brand-tint);border:1px solid var(--line-strong)}
+.ai-typing{display:inline-flex;gap:4px;padding:10px 2px}
+.ai-typing span{width:7px;height:7px;border-radius:50%;background:var(--ink-subtle);animation:ai-dot 1s infinite}
+.ai-typing span:nth-child(2){animation-delay:.15s}.ai-typing span:nth-child(3){animation-delay:.3s}
+@keyframes ai-dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ai-cursor{display:inline-block;width:7px;height:15px;margin-inline-start:2px;vertical-align:-2px;background:var(--accent-2);animation:blink 1s steps(1) infinite}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 12px}
+.ai-chips button{padding:6px 12px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--surface-code);color:var(--ink-muted);font:500 13px var(--font-arabic);cursor:pointer;transition:color .15s,border-color .15s}
+.ai-chips button:hover{color:var(--ink);border-color:var(--brand)}
+.ai-form{display:flex;align-items:flex-end;gap:8px;margin:0 12px 10px;padding:8px 8px 8px 14px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface-code)}
+[dir="rtl"] .ai-form{padding:8px 14px 8px 8px}
+.ai-form:focus-within{border-color:var(--brand)}
+.ai-form textarea{flex:1;resize:none;border:0;background:none;color:var(--ink);font:400 15px/1.6 var(--font-arabic);max-height:110px;outline:none;padding:4px 0}
+.ai-form textarea::placeholder{color:var(--ink-subtle)}
+.ai-send{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;border:0;cursor:pointer;color:var(--on-brand);background:linear-gradient(135deg,var(--brand),var(--accent-2));transition:opacity .2s}
+.ai-send:disabled{opacity:.35;cursor:default}
+.ai-send svg{width:18px;height:18px}
+.ai-note{padding:0 16px 10px;text-align:center;font:500 11px var(--font-mono);color:var(--ink-subtle)}
+@media (max-width:560px){
+  .ai-panel{inset:auto 8px 8px 8px;width:auto;height:calc(100dvh - 80px);bottom:8px;border-radius:16px}
+  .ai-fab{bottom:16px;inset-inline-end:16px;width:58px;height:58px}
+  .ai-panel.open~.ai-fab{opacity:0;pointer-events:none}
+  .rb-bubble{font-size:13.5px;padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.rb-svg *,.ai-fab::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1193,6 +1278,209 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   function render(){host.classList.remove('draw');host.replaceChildren(build(document.documentElement.lang==='en'?['AFNAN','ALJOHANI']:['AFNAN ALJOHANI']));void host.offsetWidth;host.classList.add('draw')}
   render();
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+
+/* ===== Robot intro + portfolio assistant (answers from this page's content; no external calls) ===== */
+(function(){
+  const root=document.documentElement,isEn=()=>root.lang==='en';
+  let uid=0;
+  function robot(){
+    const g='rb'+(++uid);
+    return `<svg class="rb-svg" viewBox="0 0 120 140" aria-hidden="true"><defs>
+<linearGradient id="${g}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ccff"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="${g}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<filter id="${g}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<line x1="60" y1="24" x2="60" y2="10" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
+<circle class="rb-ant" cx="60" cy="8" r="5" fill="#a8d8ff" filter="url(#${g}g)"/>
+<rect x="15" y="44" width="9" height="18" rx="4.5" fill="#7c3aed"/><rect x="96" y="44" width="9" height="18" rx="4.5" fill="#7c3aed"/>
+<rect x="22" y="22" width="76" height="60" rx="24" fill="url(#${g}h)"/>
+<rect x="31" y="35" width="58" height="34" rx="15" fill="#120a26"/>
+<rect x="31" y="35" width="58" height="34" rx="15" fill="none" stroke="#a8d8ff" stroke-opacity=".25"/>
+<ellipse class="rb-eye" cx="48" cy="51" rx="6" ry="7" fill="#a8d8ff" filter="url(#${g}g)"/>
+<ellipse class="rb-eye" cx="72" cy="51" rx="6" ry="7" fill="#a8d8ff" filter="url(#${g}g)"/>
+<path d="M53 61q7 5 14 0" fill="none" stroke="#a8d8ff" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="52" y="80" width="16" height="8" rx="3" fill="#6d28d9"/>
+<rect x="34" y="86" width="52" height="40" rx="17" fill="url(#${g}b)"/>
+<circle class="rb-chest" cx="60" cy="104" r="6" fill="#a8d8ff" filter="url(#${g}g)"/>
+<rect x="24" y="90" width="10" height="28" rx="5" fill="#8b5cf6"/>
+<rect class="rb-arm" x="86" y="90" width="10" height="28" rx="5" fill="#8b5cf6"/>
+</svg>`;
+  }
+
+  /* ---------- knowledge base (mirrors the portfolio content) ---------- */
+  const mail=(document.querySelector('a[href^="mailto:"]')||{}).href||'#contact';
+  const KB=[
+    {k:['مرحبا','هلا','السلام','اهلا','هاي','صباح','مساء','hello','hi','hey'],
+     ar:'هلا والله! 👋 أنا **مساعد أفنان**. أقدر أعرّفك على مشاريعها وخبراتها ومهاراتها وطريقة التواصل معها. وش حاب تعرف؟',
+     en:'Hi there! 👋 I\'m **Afnan\'s assistant**. I can tell you about her projects, experience, skills and how to reach her. What would you like to know?'},
+    {k:['انت','مين انت','من انت','روبوت','بوت','chatgpt','شات','who are you','bot','are you'],
+     ar:'أنا مساعد البورتفوليو 🤖 — أجاوب من محتوى هذا الموقع عن أفنان وأعمالها. ما أرسل محادثتك لأي جهة خارجية.',
+     en:'I\'m the portfolio assistant 🤖 — I answer from this site\'s content about Afnan and her work. Your chat isn\'t sent anywhere.'},
+    {k:['من هي','مين','عرفني','نبذه','عنها','افنان','about','who is','introduce'],
+     ar:'**أفنان فهد الجهني** أخصائية ذكاء اصطناعي وعلوم بيانات، ومؤسِّسة **بنان للذكاء الاصطناعي**.\n- خريجة علوم حاسب من جامعة جدة (مسار علوم البيانات)\n- ضمن أول دفعة ذكاء اصطناعي في أكاديمية الطاقة والمياه\n- تدرس مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست\nتركيزها: الرؤية الحاسوبية، التعلم العميق، وتحليل البيانات. [اقرأ أكثر](#about)',
+     en:'**Afnan Fahad Aljohani** is an AI & Data Science Specialist and the founder of **Bnan AI**.\n- BSc Computer Science, University of Jeddah (Data Science track)\n- First-ever AI cohort at the Energy & Water Academy\n- Studying the KAUST Academy AI Specialization\nFocus: computer vision, deep learning and data analytics. [Read more](#about)'},
+    {k:['دراس','درس','درست','جامع','تخصص','بكالوريوس','تعليم','كاوست','تخرج','university','degree','study','education','kaust','graduat'],
+     ar:'🎓 **التعليم**\n- بكالوريوس علوم الحاسب — مسار علوم البيانات، **جامعة جدة**، مع شهادة إتمام المسار المالي من كلية الأعمال\n- مقبولة في **مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست** 2026–2027 (المرحلة الأولى حاليًا)\n- إعداد تقني متقدم من **هولبرتون × أكاديمية طويق**',
+     en:'🎓 **Education**\n- BSc Computer Science, Data Science track — **University of Jeddah**, plus a finance-track certificate from the College of Business\n- Accepted into the **KAUST Academy AI Specialization** 2026–2027 (currently in phase one)\n- Advanced technical training at **Holberton × Tuwaiq Academy**'},
+    {k:['خبر','خبرات','تدريب','شغل','عمل','وظيف','اكاديميه الطاقه','الطيران','سدايا','experience','intern','work','job','career','ewa','gaca','sdaia'],
+     ar:'💼 **أبرز الخبرات**\n- **أخصائية ذكاء اصطناعي وعلوم بيانات** — أكاديمية الطاقة والمياه (أول دفعة، برنامج 12 شهر منتهٍ بالتوظيف)\n- **متدربة ذكاء اصطناعي وبيانات** — Outstanding Knowledge Consultancy\n- **هندسة برمجيات متقدمة** — هولبرتون × طويق\n- **تدريب تعاوني** — الهيئة العامة للطيران المدني (لوحات Power BI و Tableau)\n- **تحليل بيانات** — سدايا 2022\n[شوف المسيرة كاملة](#journey)',
+     en:'💼 **Experience highlights**\n- **AI & Data Science Specialist** — Energy & Water Academy (first cohort, 12-month program ending in employment)\n- **AI & Data Intern** — Outstanding Knowledge Consultancy\n- **Advanced Software Engineering** — Holberton × Tuwaiq\n- **Co-op** — General Authority of Civil Aviation (Power BI & Tableau dashboards)\n- **Data Analysis Intern** — SDAIA, 2022\n[See the full timeline](#journey)'},
+    {k:['مشاريع','مشروع','اعمال','اعمالها','بورتفوليو','projects','project','portfolio','work samples'],
+     ar:'🚀 **أبرز المشاريع**\n- **DermaVision** — تعلم عميق لتصنيف الصور الطبية (+24 ألف صورة)\n- **نبراس** — وكيل دراسي ذكي ثنائي اللغة\n- **من مكة إلى العالم** — موقع تفاعلي ومرشد ذكي اسمه «رشيد»\n- **LEAP AR Lens** — المركز الثاني في Snap AR Lens Challenge\n- **Kanz AI Hackathon** — الشهادة الذهبية+\nاسألني عن أي واحد منها، أو [افتح المشاريع](#work).',
+     en:'🚀 **Featured projects**\n- **DermaVision** — deep learning for medical image classification (24K+ images)\n- **Nibras** — a bilingual AI study agent\n- **Makkah to World** — an interactive site with an AI guide called "Rasheed"\n- **LEAP AR Lens** — 2nd prize, Snap AR Lens Challenge\n- **Kanz AI Hackathon** — Gold+ award\nAsk me about any of them, or [open the projects](#work).'},
+    {k:['ديرما','dermavision','طبي','جلد','صور طبيه','medical','skin','vit','efficientnet','densenet'],
+     ar:'🩺 **DermaVision** — مشروع التخرج البحثي بجامعة جدة (2024–2025).\nخط معالجة متكامل للتعلم العميق يصنّف الصور الطبية الجلدية على **أكثر من 24,000 صورة**، مع زيادة بيانات لمعالجة عدم توازن الفئات، ومقارنة بين **EfficientNet و DenseNet و ViT**، ومقاييس F1 و Precision و Recall عالية، وعرض حي عبر تطبيق ويب.',
+     en:'🩺 **DermaVision** — research graduation project at the University of Jeddah (2024–2025).\nAn end-to-end deep-learning pipeline classifying dermatology images on **24,000+ images**, with augmentation for class imbalance, a benchmark of **EfficientNet, DenseNet and ViT**, strong F1/Precision/Recall, and a live web demo.'},
+    {k:['نبراس','nibras','مذاكر','دراسي','study agent','study'],
+     ar:'📚 **نبراس** — وكيل دراسي ذكي ثنائي اللغة يحوّل المواد وتواريخ الاختبارات إلى **خطة مذاكرة يومية**، مع مؤقت تركيز وتحدٍّ يومي.\n- وكيل بتسع أدوات و Function Calling (Gemini أو Groq)\n- حماية من Prompt Injection و 18 اختبارًا تلقائيًا\n- أفنان سوّت الفكرة والتصميم والبناء من البداية للنهاية',
+     en:'📚 **Nibras** — a bilingual AI study agent that turns your subjects and exam dates into a **daily study plan**, with a focus timer and daily challenge.\n- Nine-tool agent with Function Calling (Gemini or Groq)\n- Prompt-injection protection and 18 automated tests\n- Afnan did the idea, design and build end to end'},
+    {k:['مكه','مكة','حج','عمره','رشيد','makkah','mecca','hajj','umrah','rasheed'],
+     ar:'🕋 **من مكة إلى العالم** — موقع تفاعلي عن جهود المملكة في موسم الحج والعمرة 2026: أرقام من مصادر رسمية، وعشر تقنيات استُخدمت في الموسم، ومرشد ذكي اسمه **«رشيد»** — روبوت بالشماغ يرحّب بالزوار باللهجة السعودية.',
+     en:'🕋 **Makkah to World** — an interactive site on Saudi Arabia\'s Hajj & Umrah 2026 season: official figures, ten technologies used this season, and an AI guide called **"Rasheed"** — a robot in a shemagh who greets visitors in Saudi dialect.'},
+    {k:['ليب','leap','سناب','snap','عدسه','عدسة','واقع معزز','ar lens','augmented'],
+     ar:'🥈 **LEAP AR Lens — Human × Robot**\nعدسة واقع معزز تبني جسر فهم بين الإنسان والروبوت، تترجم لغة الآلة إلى «هالة» بصرية. فازت بـ**المركز الثاني** في هاكاثون Snap AR Lens Challenge السعودية (Snap Inc. × الأكاديمية السعودية الرقمية) وعُرضت في **LEAP 2026**.',
+     en:'🥈 **LEAP AR Lens — Human × Robot**\nAn AR lens that builds a bridge of understanding between humans and robots, turning machine language into a visual "aura". It won **2nd prize** in the Saudi Snap AR Lens Challenge (Snap Inc. × Saudi Digital Academy) and was shown at **LEAP 2026**.'},
+    {k:['كنز','غينيس','جينيس','kanz','guinness','record','رقم قياسي'],
+     ar:'🏆 في **هاكاثون كنز 2026** حصلت أفنان على **الشهادة الذهبية+** (تعزيز تحليلات البيانات بالذكاء الاصطناعي التوليدي)، وشاركت في تحقيق **رقم قياسي في موسوعة غينيس** لتدريب الذكاء الاصطناعي.',
+     en:'🏆 At the **Kanz Hackathon 2026** Afnan earned the **Gold+ certificate** (generative-AI analytics) and took part in a **Guinness World Record** for AI training.'},
+    {k:['جوائز','جائزه','فوز','فازت','مركز','انجاز','award','prize','won','achievement'],
+     ar:'🏅 **الجوائز**\n- رقم قياسي في **موسوعة غينيس** — هاكاثون كنز\n- **المركز الأول** من 16 فريقًا في النمذجة (الفئة البلاتينية) — أكاديمية الطاقة والمياه\n- **المركز الثالث** في أول 3 مراحل من CRISP-DM + جائزة أكثر موقع ابتكاري\n- **الشهادة الذهبية+** — Kanz AI Hackathon\n- **المركز الثاني** — Snap AR Lens Challenge\n[شوف الجوائز](#credentials)',
+     en:'🏅 **Awards**\n- **Guinness World Record** — Kanz hackathon\n- **1st place** of 16 teams in modelling (Platinum) — Energy & Water Academy\n- **3rd place** in the first 3 CRISP-DM stages + Most Innovative Website\n- **Gold+ certificate** — Kanz AI Hackathon\n- **2nd prize** — Snap AR Lens Challenge\n[See awards](#credentials)'},
+    {k:['شهادات','شهاده','اعتماد','كورس','aws','huawei','هواوي','ibm','red hat','certif','course'],
+     ar:'📜 عندها **أكثر من 30 شهادة**، أبرزها:\n- AWS Certified AI Practitioner — Learning Path\n- HCIA-AI 4.0 و HCIA-IoT و HCIA OpenEuler — Huawei\n- IBM SkillsBuild Student Ambassador\n- RH124 — Red Hat System Administration\n- شهادات SDAIA و IBM في البيانات\n[القائمة كاملة](#credentials)',
+     en:'📜 She holds **30+ certifications**, including:\n- AWS Certified AI Practitioner — Learning Path\n- HCIA-AI 4.0, HCIA-IoT and HCIA OpenEuler — Huawei\n- IBM SkillsBuild Student Ambassador\n- RH124 — Red Hat System Administration\n- SDAIA and IBM data certificates\n[Full list](#credentials)'},
+    {k:['مهارات','مهاره','ادوات','بايثون','لغات','برمج','تقنيات','skills','stack','tools','python','languages','tech'],
+     ar:'🧰 **المهارات**\n- **ذكاء اصطناعي:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **بيانات:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **تطوير:** HTML/CSS/JS, Git, Linux، والبرمجة المدعومة بالذكاء الاصطناعي\n- **تصميم:** Figma, Canva, UI/UX، العروض التقديمية، التعليق الصوتي\n- **اللغات:** العربية (لغة أم)، الإنجليزية (متقدمة)',
+     en:'🧰 **Skills**\n- **AI:** Python, PyTorch, TensorFlow, Keras, Scikit-learn, Computer Vision, CNNs, ViT\n- **Data:** SQL, PostgreSQL, Power BI, Tableau, EDA\n- **Dev:** HTML/CSS/JS, Git, Linux, AI-assisted coding\n- **Design:** Figma, Canva, UI/UX, presentations, voice-over\n- **Languages:** Arabic (native), English (advanced)'},
+    {k:['تصميم','تصاميم','عروض','برزنتيشن','بوربوينت','واجهات','جرافيك','design','presentation','slides','deck','ui','graphic'],
+     ar:'🎨 أفنان تصمّم منتجاتها بنفسها: **عروض تقديمية** (نبراس، من مكة إلى العالم، LEAP AR)، و**واجهات** تطبيقات ومواقع، وهويات بصرية وجرافيك. [شوف التصاميم](#designs)',
+     en:'🎨 Afnan designs her own products: **presentation decks** (Nibras, Makkah to World, LEAP AR), app and web **interfaces**, visual identities and graphics. [See the designs](#designs)'},
+    {k:['بنان','bnan','شركه','ناشئ','مؤسسه','startup','founder','company'],
+     ar:'💡 **بنان للذكاء الاصطناعي** — مشروع سعودي ناشئ أسسته أفنان، اسمه مستوحى من «يُشار إليه بالبنان». يبني نماذج أولية عملية بالذكاء الاصطناعي وينشر المعرفة عبر الورش. من مشاريعه: الشاشة التدريبية الذكية، ومنصة بنان الذكية (قيد التطوير).',
+     en:'💡 **Bnan AI** — a Saudi AI startup founded by Afnan; the name comes from the Arabic phrase for being "pointed at" as outstanding. It builds practical AI prototypes and shares knowledge through workshops. Projects include the Smart Training Display and the Bnan AI platform (in development).'},
+    {k:['تواصل','اتواصل','ايميل','بريد','لينكد','رقم','جوال','contact','email','mail','linkedin','reach','github'],
+     ar:`📬 **التواصل مع أفنان**\n- البريد: [راسلها بالبريد](${mail})\n- لينكدإن: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nترد خلال ساعات العمل.`,
+     en:`📬 **Contact Afnan**\n- Email: [send an email](${mail})\n- LinkedIn: [afnan-fahad-aljohani](https://www.linkedin.com/in/afnan-fahad-aljohani-0b5a70315/)\n- GitHub: [AfnanAljohani](https://github.com/AfnanAljohani)\nShe replies within working hours.`},
+    {k:['متاحه','متاح','توظيف','فرص','فرصه','تعاون','توظفون','hire','hiring','available','opportunit','collaborat','freelance'],
+     ar:'✅ نعم، أفنان **متاحة للتعاون والفرص** في الذكاء الاصطناعي وعلوم البيانات والمنتجات الذكية. أفضل طريقة: البريد أو لينكدإن — اكتب «تواصل» وأعطيك الروابط.',
+     en:'✅ Yes — Afnan is **open to collaborations and opportunities** in AI, data science and smart products. Email or LinkedIn is the best way — type "contact" for the links.'},
+    {k:['شكرا','يعطيك','مشكور','تسلم','thanks','thank','thx'],
+     ar:'العفو! 💜 إذا عندك سؤال ثاني أنا موجود.',en:'You\'re welcome! 💜 I\'m here if you have another question.'}
+  ];
+  const norm=t=>(t||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\w؀-ۿ\s]/g,' ').replace(/\s+/g,' ').trim();
+  const GEN=['مرحبا','انت','من هي','مشاريع','شكرا'];KB.forEach(e=>{e.n=e.k.map(norm);e.g=GEN.includes(e.k[0])});
+  function answer(q){
+    const t=' '+norm(q)+' ';let best=null,score=0;
+    KB.forEach(e=>{let s=0;e.n.forEach(k=>{if(k&&t.includes(k.length<4?' '+k:k))s+=1});if(s&&e.g)s-=.5;if(s>score){score=s;best=e}});
+    if(best)return best[isEn()?'en':'ar'];
+    return isEn()?'Good question! I only know what\'s on this portfolio — try asking about her **projects**, **experience**, **skills**, **awards** or how to **contact** her.'
+                 :'سؤال حلو! أنا أعرف بس اللي في البورتفوليو — جرّب تسألني عن **المشاريع**، أو **الخبرات**، أو **المهارات**، أو **الجوائز**، أو طريقة **التواصل**.';
+  }
+
+  /* ---------- UI strings ---------- */
+  const T={
+    ar:{name:'مساعد أفنان',status:'متصل · يجاوب من محتوى البورتفوليو',tip:'اسألني عن أفنان 👋',ph:'اسأل أي شيء عن أفنان…',note:'يجاوب من محتوى هذا الموقع',close:'إغلاق',send:'إرسال',open:'افتح مساعد أفنان',
+        hello:'هلا! 👋 أنا **مساعد أفنان**. اسألني عن مشاريعها، خبراتها، مهاراتها، أو طريقة التواصل معها.',chips:['من هي أفنان؟','وش أبرز مشاريعها؟','وش الجوائز اللي حققتها؟','كيف أتواصل معها؟'],
+        bubble:'أهلًا 👋 أنا <b>مساعد أفنان</b>',skip:'تخطَّ ←',boot:'> booting afnan.assistant …\n> loading portfolio.json ✓\n> hello, world'},
+    en:{name:'Afnan\'s Assistant',status:'online · answers from the portfolio',tip:'Ask me about Afnan 👋',ph:'Ask anything about Afnan…',note:'Answers from this site\'s content',close:'Close',send:'Send',open:'Open Afnan\'s assistant',
+        hello:'Hi! 👋 I\'m **Afnan\'s assistant**. Ask me about her projects, experience, skills, or how to reach her.',chips:['Who is Afnan?','Top projects?','What awards has she won?','How can I contact her?'],
+        bubble:'Hi 👋 I\'m <b>Afnan\'s assistant</b>',skip:'Skip →',boot:'> booting afnan.assistant …\n> loading portfolio.json ✓\n> hello, world'}
+  };
+  const L=()=>T[isEn()?'en':'ar'];
+
+  /* ---------- build widget ---------- */
+  const panel=document.createElement('div');panel.className='ai-panel';panel.setAttribute('role','dialog');panel.id='aiPanel';
+  panel.innerHTML=`<div class="ai-head"><div class="ai-ava">${robot()}</div><div><b class="ai-name"></b><small><i></i><span class="ai-status"></span></small></div>
+<button class="ai-x" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div class="ai-log" aria-live="polite"></div><div class="ai-chips"></div>
+<form class="ai-form"><textarea rows="1" maxlength="400"></textarea><button class="ai-send" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+<div class="ai-note"></div>`;
+  const fab=document.createElement('button');fab.type='button';fab.className='ai-fab';fab.setAttribute('aria-controls','aiPanel');fab.setAttribute('aria-expanded','false');
+  fab.innerHTML=robot()+'<span class="tip"></span>';
+  document.body.append(panel,fab);
+  const log=panel.querySelector('.ai-log'),chips=panel.querySelector('.ai-chips'),form=panel.querySelector('.ai-form'),ta=form.querySelector('textarea'),send=form.querySelector('.ai-send');
+  let busy=false,greeted=false;
+
+  function labels(){const s=L();panel.setAttribute('aria-label',s.name);panel.querySelector('.ai-name').textContent=s.name;panel.querySelector('.ai-status').textContent=s.status;
+    panel.querySelector('.ai-note').textContent=s.note;panel.querySelector('.ai-x').setAttribute('aria-label',s.close);ta.placeholder=s.ph;send.setAttribute('aria-label',s.send);
+    fab.setAttribute('aria-label',s.open);fab.querySelector('.tip').textContent=s.tip;
+    chips.replaceChildren(...s.chips.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);return b}))}
+  labels();new MutationObserver(labels).observe(root,{attributes:true,attributeFilter:['lang']});
+
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function md(src){
+    const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,h)=>{const ext=/^https?:/.test(h);return `<a href="${h}"${ext?' target="_blank" rel="noopener"':''}>${t}</a>`});
+    let html='',list=false;
+    src.split('\n').forEach(line=>{if(/^- /.test(line)){if(!list){html+='<ul>';list=true}html+='<li>'+inline(line.slice(2))+'</li>'}else{if(list){html+='</ul>';list=false}if(line.trim())html+='<p>'+inline(line)+'</p>'}});
+    return html+(list?'</ul>':'');
+  }
+  function bubble(me){const m=document.createElement('div');m.className='ai-msg'+(me?' me':'');m.innerHTML=(me?'':`<div class="ai-ava">${robot()}</div>`)+'<div class="txt"></div>';log.appendChild(m);log.scrollTop=log.scrollHeight;return m.querySelector('.txt')}
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function say(text){
+    const box=bubble(false);box.innerHTML='<span class="ai-typing"><span></span><span></span><span></span></span>';log.scrollTop=log.scrollHeight;
+    await wait(500+Math.random()*350);
+    const words=text.split(/(\s+)/);let out='';
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){box.innerHTML=md(text);return}
+    for(let i=0;i<words.length;i++){out+=words[i];if(i%2===0){box.innerHTML=md(out)+'<span class="ai-cursor"></span>';log.scrollTop=log.scrollHeight;await wait(22)}}
+    box.innerHTML=md(text);log.scrollTop=log.scrollHeight;
+  }
+  async function ask(q){
+    q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;chips.hidden=true;
+    bubble(true).textContent=q;ta.value='';ta.style.height='';
+    await say(answer(q));busy=false;chips.hidden=false;send.disabled=!ta.value.trim();ta.focus({preventScroll:true});
+  }
+  log.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&innerWidth<=560)toggle(false)});
+  form.addEventListener('submit',e=>{e.preventDefault();ask(ta.value)});
+  ta.addEventListener('input',()=>{send.disabled=busy||!ta.value.trim();ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,110)+'px'});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(ta.value)}});
+  function toggle(open){
+    panel.classList.toggle('open',open);fab.setAttribute('aria-expanded',open);fab.classList.remove('hint');
+    if(open){if(!greeted){greeted=true;say(L().hello)}setTimeout(()=>ta.focus({preventScroll:true}),250)}else fab.focus({preventScroll:true});
+  }
+  fab.addEventListener('click',()=>toggle(!panel.classList.contains('open')));
+  panel.querySelector('.ai-x').addEventListener('click',()=>toggle(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))toggle(false)});
+  function showFab(){fab.classList.add('on');setTimeout(()=>{if(!panel.classList.contains('open'))fab.classList.add('hint');setTimeout(()=>fab.classList.remove('hint'),4500)},600)}
+
+  /* ---------- intro: the robot steps out of the screen, then docks as the chat button ---------- */
+  let seen=false;try{seen=sessionStorage.getItem('rbIntro')==='1'}catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate){showFab();return}
+  try{sessionStorage.setItem('rbIntro','1')}catch(e){}
+  const s=L(),ov=document.createElement('div');ov.className='rb-intro';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',s.name);
+  ov.innerHTML=`<div class="rb-stage"><div class="rb-screen"><div class="rb-boot"></div></div><div class="rb-stand"></div><div class="rb-burst"></div><div class="rb-bot">${robot()}</div><div class="rb-bubble">${s.bubble}</div></div><button class="rb-skip" type="button">${s.skip}</button>`;
+  document.body.appendChild(ov);
+  const scr=ov.querySelector('.rb-screen'),bot=ov.querySelector('.rb-bot'),boot=ov.querySelector('.rb-boot'),burst=ov.querySelector('.rb-burst'),bub=ov.querySelector('.rb-bubble');
+  let done=false;const anims=[];
+  const A=(el,kf,o)=>{const a=el.animate(kf,Object.assign({fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'},o));anims.push(a);return a.finished.catch(()=>{})};
+  function finish(){if(done)return;done=true;anims.forEach(a=>{try{a.cancel()}catch(e){}});ov.remove();showFab()}
+  ov.querySelector('.rb-skip').addEventListener('click',e=>{e.stopPropagation();finish()});
+  ov.addEventListener('click',finish);
+  document.addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'){document.removeEventListener('keydown',k);finish()}});
+  (async()=>{
+    A(ov,[{opacity:0},{opacity:1}],{duration:300});
+    await A(scr,[{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:420});
+    const lines=s.boot;for(let i=0;i<=lines.length&&!done;i+=3){boot.textContent=lines.slice(0,i);await wait(16)}
+    if(done)return;
+    /* rise inside the screen */
+    await A(bot,[{transform:'translate(-50%,60%) scale(.7)',opacity:0,clipPath:'inset(0 0 100% 0)'},{transform:'translate(-50%,0) scale(.8)',opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:700});
+    if(done)return;
+    /* pop out of the screen */
+    A(burst,[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(14)'}],{duration:700,easing:'ease-out'});
+    A(scr,[{filter:'brightness(1)'},{filter:'brightness(.55)'}],{duration:500});
+    await A(bot,[{transform:'translate(-50%,0) scale(.8)'},{transform:'translate(-50%,-14%) scale(1.25)',offset:.7},{transform:'translate(-50%,-8%) scale(1.15)'}],{duration:620,easing:'cubic-bezier(.3,1.4,.5,1)'});
+    if(done)return;
+    bot.classList.add('rb-wave');bub.classList.add('show');
+    await wait(1700);if(done)return;
+    bub.classList.remove('show');
+    /* fly to the dock */
+    fab.classList.add('on');fab.style.visibility='hidden';
+    const a=bot.getBoundingClientRect(),b=fab.getBoundingClientRect();
+    const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),k=(b.width*.78)/(a.width/1.15);
+    ov.style.transition='background .65s ease,backdrop-filter .65s ease,-webkit-backdrop-filter .65s ease';ov.style.background='transparent';ov.style.backdropFilter=ov.style.webkitBackdropFilter='blur(0px)';
+    A(scr,[{opacity:1},{opacity:0,transform:'scale(.9)'}],{duration:400});A(ov.querySelector('.rb-stand'),[{opacity:1},{opacity:0}],{duration:300});
+    await A(bot,[{transform:'translate(-50%,-8%) scale(1.15)'},{transform:`translate(calc(-50% + ${dx}px),calc(-8% + ${dy}px)) scale(${k})`}],{duration:750,easing:'cubic-bezier(.6,0,.2,1)'});
+    fab.style.visibility='';finish();
+  })();
 })();
 </script>
 </body>
