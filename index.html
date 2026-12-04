@@ -482,6 +482,26 @@ footer{border-top:1px solid var(--line);padding:var(--space-5) 0;font:500 12.5px
   .rb-bubble{font-size:13.5px;padding:8px 12px}
 }
 @media (prefers-reduced-motion:reduce){.rb-svg *,.ai-fab::after{animation:none!important}}
+
+/* ============ FX layer (border beam, spotlight, grain, progress) ============ */
+@property --beam{syntax:'<angle>';inherits:false;initial-value:0deg}
+.card,.design-feature,.skill,.award{position:relative;isolation:isolate}
+.fx-spot{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--trace),.13),transparent 60%);background-repeat:no-repeat}
+.card::after,.design-feature::after,.skill::after,.award::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--beam),transparent 0 72%,rgba(var(--pulse),.95) 82%,rgba(var(--bits),1) 88%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  opacity:0;transition:opacity .4s}
+.card:hover::after,.design-feature:hover::after,.skill:hover::after,.award:hover::after,.card.is-featured::after{opacity:1;animation:beam 4s linear infinite}
+.card.is-featured::after{animation-duration:6s}
+@keyframes beam{to{--beam:360deg}}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fx-progress{position:fixed;top:0;inset-inline:0;height:2px;z-index:120;transform-origin:var(--po,right);transform:scaleX(0);background:linear-gradient(90deg,var(--brand),var(--accent-2));box-shadow:0 0 10px rgba(var(--pulse),.6);pointer-events:none}
+[dir="ltr"] .fx-progress{--po:left}
+.btn-primary{transition:transform .2s ease,box-shadow .2s ease}
+.btn-primary:hover{box-shadow:0 10px 30px -10px rgba(var(--pulse),.55)}
+@media (hover:none){.card::after,.design-feature::after,.skill::after,.award::after{display:none}.card.is-featured::after{display:block}}
+@media (prefers-reduced-motion:reduce){.card::after,.design-feature::after,.skill::after,.award::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1481,6 +1501,31 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     await A(bot,[{transform:'translate(-50%,-8%) scale(1.15)'},{transform:`translate(calc(-50% + ${dx}px),calc(-8% + ${dy}px)) scale(${k})`}],{duration:750,easing:'cubic-bezier(.6,0,.2,1)'});
     fab.style.visibility='';finish();
   })();
+})();
+/* ============ FX layer ============ */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const feat=document.querySelector('#work .card');if(feat)feat.classList.add('is-featured');
+// cursor spotlight
+if(FINE)document.querySelectorAll('.card,.design-feature,.skill,.award').forEach(el=>{
+  el.classList.add('fx-spot');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+// scroll progress
+const bar=document.createElement('div');bar.className='fx-progress';document.body.appendChild(bar);
+let tk=0;const upd=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});upd();
+// terminal decode on section paths
+const G='01<>/{}[]#$%&*+=_-~';
+if(!RM){const pio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;pio.unobserve(e.target);
+  const em=e.target.querySelector('em');if(!em)return;const fin=em.textContent;let f=0;const n=fin.length;
+  const id=setInterval(()=>{f++;em.textContent=fin.split('').map((c,i)=>i<f/2?c:G[(Math.random()*G.length)|0]).join('');if(f/2>=n){clearInterval(id);em.textContent=fin}},35);
+}),{threshold:.6});document.querySelectorAll('.sec-head .path').forEach(p=>pio.observe(p));}
+// magnetic primary buttons
+if(FINE&&!RM)document.querySelectorAll('.btn-primary').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transform=''});
+});
 })();
 </script>
 </body>
