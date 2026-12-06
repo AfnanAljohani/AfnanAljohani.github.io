@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EWA Safety Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an inspector's tool — clear, factual, calm, bilingual.
+   IDEA: a safety inspection tag clipped to a photo — boxes, labels, a JHA row for each finding.
+   PICTURE: the live detector itself: a photo with thin coloured boxes and filled label chips.
+   COLOUR and TYPE: EWA teal field, safety amber accent, charcoal ink, white; IBM Plex Sans Arabic for both languages.
+   LAYOUT: tool on top (photo + findings), then gallery carousel, academy rules, class→JHA table, how it works. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a20);--ink:light-dark(#22303a,#e8eef0);--mut:light-dark(#5b6b75,#9fb0b8);--teal:#1B7F80;--teal2:#27A3A4;--amb:#F2B705;--red:#D92D20;--line:light-dark(#dfe7ea,#24343d);--card:light-dark(#f4f8f9,#16242c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.mut{color:var(--mut)}.small{font-size:13px}
+body.en .ar{display:none}body:not(.en) .en{display:none}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,.btn:focus-visible,label:focus-within{outline:3px solid var(--amb);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal);color:#fff;padding:12px max(5vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo svg{flex:none}
+header nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+header nav a{color:#fff;text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px}
+header nav a:hover{background:#ffffff22}
+#lang{background:var(--amb);color:#22303a;border:0;font-weight:700}
+</style>
+<header>
+  <div class="logo">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="28" height="28" rx="4" fill="none" stroke="#F2B705" stroke-width="2.5"/><rect x="3" y="3" width="16" height="8" rx="2" fill="#F2B705"/><circle cx="17" cy="21" r="6" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+    <span><span class="ar">رؤية السلامة</span><span class="en">EWA Safety Vision</span></span>
+  </div>
+  <nav>
+    <a href="#try"><span class="ar">جرّب</span><span class="en">Try it</span></a>
+    <a href="#gallery"><span class="ar">المعرض</span><span class="en">Gallery</span></a>
+    <a href="#rules"><span class="ar">قواعد الأكاديمية</span><span class="en">Academy rules</span></a>
+    <a href="#classes"><span class="ar">الفئات و JHA</span><span class="en">Classes & JHA</span></a>
+    <a href="#how"><span class="ar">كيف يعمل</span><span class="en">How it works</span></a>
+  </nav>
+  <button id="lang" type="button">EN</button>
+</header>
+
+<style>
+#try{background:linear-gradient(180deg,light-dark(#e9f5f5,#11272b),var(--bg))}
+.tool{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:relative;background:#22303a;border-radius:14px;overflow:hidden;min-height:340px;display:grid;place-items:center}
+.stage canvas{display:block;max-width:100%;height:auto}
+.drop{position:absolute;inset:14px;border:2px dashed #ffffff66;border-radius:12px;display:grid;place-items:center;text-align:center;color:#fff;padding:20px;cursor:pointer}
+.drop.hide{display:none}.drop b{display:block;font-size:20px;margin-bottom:6px}
+.drop.over{background:#27A3A433;border-color:var(--amb)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.primary{background:var(--amb);border-color:var(--amb);color:#22303a;font-weight:700}
+#status{font-size:14px}
+.prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;width:0;background:var(--teal2);transition:width .2s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.verdict{border-radius:10px;padding:12px 14px;font-weight:700;margin-bottom:12px;font-size:17px}
+.v-ok{background:#1B7F8022;color:var(--teal)}.v-bad{background:#D92D201f;color:var(--red)}.v-none{background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px;border-radius:6px;color:#fff;font-weight:600}
+.jha{border-top:1px solid var(--line);padding:10px 0}
+.jha h4{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.jha dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:14px}.jha dt{color:var(--mut)}.jha dd{margin:0}
+.pri{font-size:12px;padding:1px 8px;border-radius:20px;font-weight:700}.p-H{background:var(--red);color:#fff}.p-M{background:var(--amb);color:#22303a}.p-L{background:var(--teal2);color:#fff}
+#thr{width:120px;accent-color:var(--teal)}
+@media(max-width:860px){.tool{grid-template-columns:1fr}}
+</style>
+<section class="band" id="try"><div class="wrap">
+  <h1 style="font-size:clamp(30px,4.4vw,48px)"><span class="ar">ارفعي صورة… والنموذج يكشف معدات السلامة والمخالفات</span><span class="en">Drop a photo — the model finds PPE and violations</span></h1>
+  <p class="mut" style="max-width:70ch"><span class="ar">يعمل بالكامل داخل المتصفح (YOLO11 + ONNX Runtime Web)، والصورة ما تنرفع لأي سيرفر. كل كشف يتحوّل إلى صف تحليل مخاطر (JHA): خطر ← نتيجة ← إجراء تحكّم.</span><span class="en">Runs fully in your browser (YOLO11 + ONNX Runtime Web); the photo never leaves your device. Every detection becomes a JHA row: hazard → consequence → control.</span></p>
+  <div class="tool">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="960" height="640" aria-label="detection result"></canvas>
+        <label class="drop" id="drop" tabindex="0">
+          <input type="file" id="file" accept="image/*" hidden>
+          <span><b><span class="ar">اسحبي صورة هنا أو اضغطي للاختيار</span><span class="en">Drag a photo here or tap to choose</span></b>
+          <span class="small"><span class="ar">صور جولة التشييك، ورش، ممرات، أشخاص بمعدات الوقاية…</span><span class="en">Inspection-round photos, workshops, walkways, people in PPE…</span></span></span>
+        </label>
+      </div>
+      <div class="bar">
+        <label class="btn primary" style="display:inline-flex;align-items:center"><input type="file" id="file2" accept="image/*" hidden><span class="ar">اختيار صورة</span><span class="en">Choose photo</span></label>
+        <button type="button" id="sample"><span class="ar">صورة تجريبية</span><span class="en">Sample photo</span></button>
+        <label class="small" style="display:inline-flex;gap:8px;align-items:center"><span class="ar">حد الثقة</span><span class="en">Confidence</span> <input type="range" id="thr" min="10" max="80" value="35"> <output id="thrv">0.35</output></label>
+      </div>
+      <div id="status" class="mut" role="status"></div>
+      <div class="prog" id="prog"><i></i></div>
+    </div>
+    <div class="panel" id="result">
+      <div class="verdict v-none" id="verdict"><span class="ar">بانتظار صورة</span><span class="en">Waiting for a photo</span></div>
+      <div class="chips" id="chips"></div>
+      <div id="jha"></div>
+      <p class="small mut" style="margin:10px 0 0"><span class="ar">مبدأ "الإنسان في الحلقة": أي كشف يحتاج تأكيد أو تعديل أو رفض من المفتّش قبل ما يصير ملاحظة رسمية.</span><span class="en">Human-in-the-loop: every detection must be confirmed, edited or rejected by an inspector before it becomes a finding.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.card{flex:0 0 min(340px,86vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card canvas{width:100%;height:auto;display:block;background:#22303a}
+.card .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .src{font-size:12px;color:var(--mut)}
+.card button{margin-top:auto;align-self:start}
+.gh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+</style>
+<section class="band" id="gallery"><div class="wrap">
+  <div class="gh">
+    <div><h2><span class="ar">معرض الكشف: صور حقيقية مع شرح</span><span class="en">Detection gallery: real photos, explained</span></h2>
+    <p class="mut" style="margin:0"><span class="ar">صور جولة التشييك في الأكاديمية (توسيم يدوي)، ونتائج النموذج على صور عرض السلامة وصور مواقع عمل ما شافها وقت التدريب.</span><span class="en">Academy inspection-round photos (labelled by hand), plus the model's output on induction-slide photos and work-site photos it never saw in training.</span></p></div>
+    <div class="tabs" id="gtabs"></div>
+  </div>
+  <div class="car" id="car" tabindex="0"></div>
+  <div class="bar"><button type="button" id="prev" aria-label="previous">‹</button><button type="button" id="next" aria-label="next">›</button></div>
+</div></section>
+
+<style>
+#rules{background:var(--teal);color:#fff}
+#rules .mut{color:#d7efef}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:18px}
+.rule{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:16px}
+.rule svg{display:block;margin-bottom:8px}
+.rule h3{margin-bottom:4px}.rule p{margin:0;font-size:15px;color:#e6f5f5}
+.rule .cls{margin-top:8px;font-size:13px;color:var(--amb);font-weight:600}
+</style>
+<section class="band" id="rules"><div class="wrap">
+  <h2><span class="ar">قواعد السلامة في الأكاديمية — وكيف يراقبها النظام</span><span class="en">EWA campus safety rules — and how the system watches them</span></h2>
+  <p class="mut" style="margin:0;max-width:70ch"><span class="ar">مأخوذة من عرض التعريف بالسلامة (QHSSE) للزوار والمتدربين.</span><span class="en">Taken from the academy's QHSSE safety-induction slides for visitors and trainees.</span></p>
+  <div class="rgrid" id="rgrid"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.live{color:var(--teal);font-weight:700}.plan{color:var(--mut)}
+.grp td{background:var(--card);font-weight:700;color:var(--teal)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.filters button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.grp td{padding-inline-start:0}.grp td::before{display:none}}
+</style>
+<section class="band" id="classes"><div class="wrap">
+  <h2><span class="ar">كل فئة لها خطر وإجراء تحكّم جاهز</span><span class="en">Every class maps to a default risk and control</span></h2>
+  <p class="mut" style="max-width:72ch"><span class="ar">ترتيب التحكّم حسب هرم الضوابط: إزالة ← استبدال ← هندسي ← إداري ← معدات وقاية. الفئات المعلّمة "يعمل الآن" يكشفها النموذج الحالي؛ الباقي يحتاج صور من جولات الأكاديمية للتدريب.</span><span class="en">Controls follow the hierarchy: Elimination → Substitution → Engineering → Administrative → PPE. Classes marked "live" are detected by the current model; the rest need academy round photos to train.</span></p>
+  <div class="filters" id="filters"></div>
+  <table class="stack"><thead><tr>
+    <th><span class="ar">الفئة</span><span class="en">Class</span></th>
+    <th><span class="ar">الخطر / النتيجة</span><span class="en">Risk / consequence</span></th>
+    <th><span class="ar">إجراء التحكّم</span><span class="en">Control measure</span></th>
+    <th><span class="ar">نوع التحكّم</span><span class="en">Control type</span></th>
+    <th><span class="ar">الأولوية</span><span class="en">Priority</span></th>
+    <th><span class="ar">الحالة</span><span class="en">Status</span></th>
+  </tr></thead><tbody id="ctable"></tbody></table>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:18px 0}
+.step{border-top:4px solid var(--teal2);background:var(--card);border-radius:0 0 12px 12px;padding:14px}
+.step b{color:var(--teal);font-size:22px}
+.metrics{display:flex;gap:28px;flex-wrap:wrap;margin:8px 0 16px}
+.metrics div{font-size:13px;color:var(--mut)}.metrics strong{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+footer{background:#22303a;color:#cfd8dc;font-size:14px}footer a{color:var(--amb)}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2><span class="ar">كيف يعمل</span><span class="en">How it works</span></h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3><span class="ar">تصوير ورفع</span><span class="en">Capture & upload</span></h3><p class="small"><span class="ar">صورة من الجوال أثناء الجولة مع المبنى (R, F, I, A, G, E, D, H) والموقع. موافقة التصوير وطمس الوجوه (نظام حماية البيانات الشخصية) قبل الحفظ.</span><span class="en">Phone photo during the round, tagged with building (R, F, I, A, G, E, D, H) and location. Photo consent and face blurring (PDPL) before saving.</span></p></div>
+    <div class="step"><b>2</b><h3><span class="ar">كشف بالنموذج</span><span class="en">Model detection</span></h3><p class="small"><span class="ar">YOLO11n مدرّب على صور معدات الوقاية، يرسم مربع + اسم الفئة + نسبة الثقة.</span><span class="en">YOLO11n fine-tuned on PPE photos draws a box, class name and confidence.</span></p></div>
+    <div class="step"><b>3</b><h3><span class="ar">مراجعة بشرية</span><span class="en">Human review</span></h3><p class="small"><span class="ar">المفتّش يؤكد أو يعدّل أو يرفض، والتصحيحات تنحفظ كبيانات تدريب (YOLO / COCO).</span><span class="en">The inspector confirms, edits or rejects; corrections are saved as training data (YOLO / COCO).</span></p></div>
+    <div class="step"><b>4</b><h3><span class="ar">JHA ومتابعة</span><span class="en">JHA & follow-up</span></h3><p class="small"><span class="ar">كل ملاحظة مؤكدة ← خطر ونتيجة وإجراء، مع أولوية ومسؤول وموعد وحالة (مفتوح ← قيد التنفيذ ← تم ← تم التحقق).</span><span class="en">Each confirmed finding → hazard, consequence and control, with priority, owner, due date and status (Open → In progress → Fixed → Verified).</span></p></div>
+  </div>
+  <h3><span class="ar">أداء النموذج على صور التحقق (200 صورة)</span><span class="en">Model performance on the validation split (200 photos)</span></h3>
+  <div class="metrics" id="metrics"></div>
+  <p class="small mut" style="max-width:75ch"><span class="ar">تنبيه: هذا نموذج تجريبي (MVP). يكشف معدات الوقاية الشخصية والمخالفات المرتبطة فيها والرافعات الشوكية. مخاطر الأكاديمية الخاصة (طفايات، مخارج طوارئ، كيابل، تسريبات) تحتاج صور من جولات التشييك عشان ندرّب عليها. قد يخطئ النموذج، ولا يغني عن المفتّش.</span><span class="en">Note: this is an MVP. It detects PPE, missing-PPE violations and forklifts. Academy-specific hazards (extinguishers, exits, cables, leaks) need inspection-round photos to train. The model can be wrong and does not replace the inspector.</span></p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0 0 6px"><span class="ar">نادي السلامة — أكاديمية الطاقة والمياه. تصميم وتطوير: أفنان الجهني</span><span class="en">Safety Club — Energy & Water Academy. Design by Afnan Aljohani — AI & Data Science Engineer</span></p>
+  <p class="small" style="margin:0"><span class="ar">صور التدريب والمعرض:</span><span class="en">Training and gallery photos:</span> Ultralytics Construction-PPE Dataset, Ultralytics team, CC BY 4.0 (<a href="https://docs.ultralytics.com/datasets/detect/construction-ppe">dataset</a>, <a href="https://creativecommons.org/licenses/by/4.0/">license</a>) — <span class="ar">مصغّرة ومرسوم عليها نتائج النموذج.</span><span class="en">resized, with model detections drawn on them.</span> <span class="ar">صور الأكاديمية مقتطعة من عرض التعريف بالسلامة.</span><span class="en">Academy images are cropped from the safety-induction slides.</span></p>
+</div></footer>
+
+<script type="module">
+import * as ort from './ort.wasm.bundle.min.mjs';
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let EN = false;
+const T = (ar, en) => EN ? en : ar;
+
+// ---------- classes & JHA mapping ----------
+const CT = {E:['إزالة','Elimination'],S:['استبدال','Substitution'],N:['هندسي','Engineering'],A:['إداري','Administrative'],P:['معدات وقاية','PPE']};
+const GROUPS = {ppe:['معدات الوقاية (أشخاص)','PPE (people)'],veh:['المركبات','Vehicles'],fire:['الحريق','Fire'],exit:['المخارج','Exits'],elec:['الكهرباء','Electrical'],floor:['الأرضيات والمناطق','Floors & areas'],waste:['النفايات','Waste']};
+// [id, ar, en, group, colour, live, violation, risk ar, risk en, control ar, control en, type, priority, due ar, due en]
+const C = [
+ ['helmet','خوذة','helmet','ppe','#F2B705',1,0,'حماية الرأس متوفرة','Head protection present','يستمر الالتزام','Keep compliance','P','L','—','—'],
+ ['no_helmet','بدون خوذة','no_helmet','ppe','#D92D20',1,1,'إصابة الرأس من سقوط أجسام أو اصطدام','Head injury from falling objects or impact','إيقاف العمل حتى لبس الخوذة، وتطبيق شرط الخط الأحمر (تصريح + معدات وقاية)','Stop work until a helmet is worn; enforce the Red Line rule (permit + PPE)','P','H','فوري','Immediate'],
+ ['hi_vis_vest','سترة عاكسة','hi_vis_vest','ppe','#27A3A4',1,0,'الظهور واضح للمركبات','Visible to vehicles','يستمر الالتزام','Keep compliance','P','L','—','—'],
+ ['no_vest','بدون سترة عاكسة','no_vest','ppe','#E8590C',1,1,'دهس أو اصطدام بسبب ضعف الرؤية','Struck by vehicle due to low visibility','لبس سترة عاكسة والالتزام بممرات المشاة الصفراء','Wear a hi-vis vest and keep to the yellow walkways','P','H','فوري','Immediate'],
+ ['safety_glasses','نظارة سلامة','safety_glasses','ppe','#3478F6',1,0,'حماية العين متوفرة','Eye protection present','يستمر الالتزام','Keep compliance','P','L','—','—'],
+ ['no_safety_glasses','بدون نظارة','no_safety_glasses','ppe','#B42318',1,1,'إصابة العين من شرر أو شظايا','Eye injury from sparks or particles','لبس نظارة أو واقي وجه، وحاجز حول أعمال الجلخ واللحام','Wear glasses or a face shield; screen grinding and welding','N','M','قبل استئناف العمل','Before resuming work'],
+ ['gloves','قفازات','gloves','ppe','#9650DC',1,0,'حماية اليد متوفرة','Hand protection present','يستمر الالتزام','Keep compliance','P','L','—','—'],
+ ['no_gloves','بدون قفازات','no_gloves','ppe','#C4320A',1,1,'جروح أو حروق في اليد','Cuts or burns to the hands','لبس قفازات مناسبة لنوع العمل','Wear gloves suited to the task','P','M','قبل استئناف العمل','Before resuming work'],
+ ['safety_shoes','حذاء سلامة','safety_shoes','ppe','#0E9384',1,0,'حماية القدم متوفرة','Foot protection present','يستمر الالتزام','Keep compliance','P','L','—','—'],
+ ['no_safety_shoes','بدون حذاء سلامة','no_safety_shoes','ppe','#A15C07',1,1,'إصابة القدم أو انزلاق','Foot injury or slipping','لبس حذاء سلامة قبل دخول الورشة','Wear safety shoes before entering the workshop','A','M','نفس اليوم','Same day'],
+ ['person','شخص','person','ppe','#22303A',1,0,'وجود شخص في منطقة العمل','Person in the work area','التحقق من التصريح ومعدات الوقاية','Check permit and PPE','A','L','—','—'],
+ ['forklift','رافعة شوكية','forklift','veh','#7A5AF8',1,0,'اصطدام بين المركبة والمشاة','Vehicle–pedestrian collision','فصل ممرات المشاة وتخطيط أرضية مسار المركبات','Separate pedestrian walkways and mark vehicle lanes','N','M','خلال أسبوع','Within a week'],
+ ['empty_extinguisher','طفاية فارغة','empty_extinguisher','fire','#D92D20',0,1,'عدم القدرة على إطفاء حريق مبكر','Unable to fight an early fire','استبدال الطفاية فوراً وجدولة فحص شهري','Replace now; schedule monthly checks','A','H','خلال 24 ساعة','Within 24h'],
+ ['extinguisher_no_label','طفاية بدون ملصق','extinguisher_no_label','fire','#D92D20',0,1,'استخدام طفاية غير مناسبة أو منتهية','Wrong or expired extinguisher used','تركيب ملصق الفحص والنوع','Fit inspection and type labels','A','H','خلال 24 ساعة','Within 24h'],
+ ['blocked_extinguisher','طفاية معاقة','blocked_extinguisher','fire','#D92D20',0,1,'تأخر الوصول للطفاية وقت الحريق','Delayed access during a fire','إزالة العوائق وتخطيط منطقة ممنوع الوقوف','Clear obstruction; mark a keep-clear zone','N','H','خلال 24 ساعة','Within 24h'],
+ ['alarm_no_sign','إنذار بدون لوحة','alarm_no_sign','fire','#D92D20',0,1,'صعوبة إيجاد زر الإنذار','Alarm point hard to find','تركيب لوحة إرشادية','Install a sign','A','M','خلال أسبوع','Within a week'],
+ ['blocked_emergency_door','باب طوارئ معاق','blocked_emergency_door','exit','#D92D20',0,1,'تعطّل الإخلاء','Evacuation blocked','إزالة العوائق فوراً ومنع التخزين أمام الباب','Clear now; ban storage in front of the door','E','H','فوري','Immediate'],
+ ['locked_emergency_door','باب طوارئ مقفل','locked_emergency_door','exit','#D92D20',0,1,'محاصرة الأشخاص وقت الطوارئ','People trapped in an emergency','تركيب قفل ذعر (Panic bar)','Fit a panic bar','N','H','فوري','Immediate'],
+ ['narrow_corridor','ممر ضيق','narrow_corridor','exit','#D92D20',0,1,'ازدحام وتعثر أثناء الإخلاء','Crowding and trips during evacuation','نقل المعدات وتوسيع الممر','Relocate equipment; widen the path','E','M','خلال أسبوع','Within a week'],
+ ['open_socket_box','علبة كهرباء مفتوحة','open_socket_box','elec','#D92D20',0,1,'صعق كهربائي','Electric shock','تركيب الغطاء وعزل الدائرة','Refit the cover; isolate the circuit','N','H','خلال 24 ساعة','Within 24h'],
+ ['exposed_wires','أسلاك مكشوفة','exposed_wires','elec','#D92D20',0,1,'صعق أو حريق كهربائي','Shock or electrical fire','فصل التيار وإصلاح بواسطة فني مختص','Isolate and repair by a qualified electrician','E','H','فوري','Immediate'],
+ ['cables_on_floor','كيابل على الأرض','cables_on_floor','elec','#D92D20',0,1,'تعثر وسقوط','Trip and fall','تمرير الكيابل على الجدار وتغطية نقاط العبور','Route along the wall and cover crossings','N','M','خلال 3 أيام','Within 3 days'],
+ ['daisy_chained_extension','توصيلات متسلسلة','daisy_chained_extension','elec','#D92D20',0,1,'حمل زائد وحريق','Overload and fire','تركيب مقابس ثابتة إضافية','Install fixed outlets','S','M','خلال أسبوع','Within a week'],
+ ['water_leak','تسريب مياه','water_leak','floor','#D92D20',0,1,'انزلاق، وخطر كهربائي قرب المقابس','Slips; electrical risk near outlets','إصلاح المصدر ووضع لوحة أرضية مبللة','Fix the source; place a wet-floor sign','N','H','خلال 24 ساعة','Within 24h'],
+ ['open_drain_cover','غطاء تصريف مفتوح','open_drain_cover','floor','#D92D20',0,1,'سقوط أو إصابة القدم','Fall or foot injury','إعادة الغطاء وتثبيته','Refit and secure the cover','N','H','خلال 24 ساعة','Within 24h'],
+ ['hazard_area_no_warning','منطقة خطرة بدون تحذير','hazard_area_no_warning','floor','#D92D20',0,1,'دخول غير مصرّح لمنطقة عمل','Unauthorised entry to a work zone','حواجز وخط أحمر ولوحات تحذير','Barriers, red line and warning signs','N','H','خلال 24 ساعة','Within 24h'],
+ ['vehicle_no_floor_marking','مسار مركبات بدون تخطيط','vehicle_no_floor_marking','floor','#D92D20',0,1,'اصطدام مركبة بمشاة','Vehicle hits pedestrian','تخطيط الأرضية وفصل الممرات الصفراء','Floor marking; separate yellow walkways','N','M','خلال أسبوع','Within a week'],
+ ['batteries_left_outside','بطاريات مرمية بالخارج','batteries_left_outside','waste','#D92D20',0,1,'تسرب مواد كيميائية أو حريق','Chemical leak or fire','نقلها لحاوية نفايات خطرة مخصصة','Move to a hazardous-waste container','A','M','خلال 3 أيام','Within 3 days'],
+];
+const CM = Object.fromEntries(C.map(c => [c[0], c]));
+// model output index -> class id
+const MODEL = ['helmet','gloves','hi_vis_vest','safety_shoes','safety_glasses','person','no_helmet','no_safety_glasses','no_gloves','no_safety_shoes','forklift','no_vest'];
+const PRI = {H:['عالية','High'],M:['متوسطة','Medium'],L:['منخفضة','Low']};
+
+// ---------- drawing (thin box + filled label chip) ----------
+function drawDets(cv, img, dets, maxW) {
+  const s = Math.min(1, maxW / img.naturalWidth);
+  cv.width = Math.round(img.naturalWidth * s); cv.height = Math.round(img.naturalHeight * s);
+  const g = cv.getContext('2d');
+  g.drawImage(img, 0, 0, cv.width, cv.height);
+  const lw = Math.max(2, cv.width / 400), fs = Math.max(12, Math.round(cv.width / 55));
+  g.font = `600 ${fs}px "IBM Plex Sans Arabic", system-ui, sans-serif`; g.textBaseline = 'top'; g.direction = 'ltr';
+  const order = [...dets].sort((a, b) => (a.c === 'person') - (b.c === 'person')).reverse();
+  for (const d of order) {
+    const k = CM[d.c]; const col = k[4];
+    const [x1, y1, x2, y2] = d.b.map(v => v * s);
+    g.strokeStyle = col; g.lineWidth = k[6] ? lw * 1.8 : lw; g.strokeRect(x1, y1, x2 - x1, y2 - y1);
+    const lab = d.m ? `${EN ? k[2] : k[1]} · ${T('توسيم يدوي', 'manual')}` : `${EN ? k[2] : k[1]} ${d.p.toFixed(2)}`;
+    const tw = g.measureText(lab).width + 10, th = fs + 8;
+    let ty = y1 - th; if (ty < 0) ty = y1;
+    let tx = Math.min(x1, cv.width - tw);
+    g.fillStyle = col; g.fillRect(tx, ty, tw, th);
+    g.fillStyle = '#fff'; g.fillText(lab, tx + 5, ty + 4);
+  }
+}
+
+function report(dets) {
+  const v = dets.filter(d => CM[d.c][6]);
+  const counts = {};
+  for (const d of dets) counts[d.c] = (counts[d.c] || 0) + 1;
+  const vd = $('#verdict');
+  if (!dets.length) { vd.className = 'verdict v-none'; vd.textContent = T('ما انكشف شيء بهذا الحد — جرّبي تخفيض حد الثقة', 'Nothing detected at this threshold — try lowering it'); }
+  else if (v.length) { vd.className = 'verdict v-bad'; vd.textContent = T(`⚠ ${v.length} مخالفة تحتاج مراجعة`, `⚠ ${v.length} violation(s) to review`); }
+  else { vd.className = 'verdict v-ok'; vd.textContent = T('✓ ما فيه مخالفات ظاهرة — معدات الوقاية موجودة', '✓ No visible violations — PPE in place'); }
+  $('#chips').innerHTML = Object.entries(counts).map(([c, n]) => `<span class="chip" style="background:${CM[c][4]}">${esc(EN ? CM[c][2] : CM[c][1])} × ${n}</span>`).join('');
+  const seen = [...new Set(v.map(d => d.c))];
+  $('#jha').innerHTML = seen.map(c => { const k = CM[c]; return `<div class="jha"><h4>${esc(EN ? k[2] : k[1])} <span class="pri p-${k[12]}">${esc(T(...PRI[k[12]]))}</span></h4><dl>
+    <dt>${T('الخطر', 'Hazard')}</dt><dd>${esc(EN ? k[8] : k[7])}</dd>
+    <dt>${T('التحكّم', 'Control')}</dt><dd>${esc(EN ? k[10] : k[9])} <span class="mut">(${esc(T(...CT[k[11]]))})</span></dd>
+    <dt>${T('الموعد', 'Due')}</dt><dd>${esc(EN ? k[14] : k[13])}</dd></dl></div>`; }).join('');
+}
+
+// ---------- model ----------
+let session = null, loading = null;
+const SZ = 480;
+async function fetchBytes(url, label, part, parts) {
+  const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
+  const total = +r.headers.get('Content-Length') || 0; const rd = r.body.getReader(); const chunks = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+    $('#status').textContent = `${label} ${(got / 1048576).toFixed(1)} MB${total ? ' / ' + (total / 1048576).toFixed(1) + ' MB' : ''}`;
+    if (total) $('#prog i').style.width = ((part + got / total) / parts * 100) + '%'; }
+  const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
+}
+function loadModel() {
+  if (loading) return loading;
+  loading = (async () => {
+    const wasm = await fetchBytes('ort-wasm-simd-threaded.wasm', T('تحميل المحرك…', 'Loading runtime…'), 0, 2);
+    ort.env.wasm.wasmBinary = wasm.buffer; ort.env.wasm.numThreads = 1;
+    const raw = await fetchBytes('ppe-yolo11n.json', T('تحميل النموذج…', 'Loading model…'), 1, 2);
+    const b64 = JSON.parse(new TextDecoder().decode(raw)).data, bin = atob(b64), model = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) model[i] = bin.charCodeAt(i);
+    session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'] });
+    $('#status').textContent = T('النموذج جاهز ✓', 'Model ready ✓'); $('#prog i').style.width = '100%';
+  })().catch(e => { loading = null; $('#status').textContent = T('تعذّر تحميل النموذج: ', 'Could not load the model: ') + e.message; throw e; });
+  return loading;
+}
+function iou(a, b) { const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]), x2 = Math.min(a[2], b[2]), y2 = Math.min(a[3], b[3]);
+  const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1); return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i); }
+async function detect(img) {
+  await loadModel();
+  const W = img.naturalWidth, H = img.naturalHeight, r = Math.min(SZ / W, SZ / H);
+  const nw = Math.round(W * r), nh = Math.round(H * r), px = (SZ - nw) / 2, py = (SZ - nh) / 2;
+  const c = document.createElement('canvas'); c.width = c.height = SZ; const g = c.getContext('2d');
+  g.fillStyle = 'rgb(114,114,114)'; g.fillRect(0, 0, SZ, SZ); g.drawImage(img, px, py, nw, nh);
+  const d = g.getImageData(0, 0, SZ, SZ).data, n = SZ * SZ, f = new Float32Array(3 * n);
+  for (let i = 0; i < n; i++) { f[i] = d[i * 4] / 255; f[n + i] = d[i * 4 + 1] / 255; f[2 * n + i] = d[i * 4 + 2] / 255; }
+  const t0 = performance.now();
+  const out = await session.run({ [session.inputNames[0]]: new ort.Tensor('float32', f, [1, 3, SZ, SZ]) });
+  const o = out[session.outputNames[0]], nc = o.dims[1] - 4, N = o.dims[2], a = o.data;
+  const raw = [];
+  for (let j = 0; j < N; j++) { let best = 0, bc = 0; for (let k = 0; k < nc; k++) { const v = a[(4 + k) * N + j]; if (v > best) { best = v; bc = k; } }
+    if (best < 0.1) continue;
+    const cx = a[j], cy = a[N + j], w = a[2 * N + j], h = a[3 * N + j];
+    raw.push({ c: MODEL[bc], p: best, b: [(cx - w / 2 - px) / r, (cy - h / 2 - py) / r, (cx + w / 2 - px) / r, (cy + h / 2 - py) / r].map((v, i) => Math.max(0, Math.min(i % 2 ? H : W, v))) }); }
+  raw.sort((x, y) => y.p - x.p); const keep = [];
+  for (const d of raw) if (!keep.some(k => k.c === d.c && iou(k.b, d.b) > 0.5)) keep.push(d);
+  return { dets: keep, ms: Math.round(performance.now() - t0) };
+}
+
+// ---------- tool ----------
+let cur = null;
+async function run(img) {
+  cur = img; $('#drop').classList.add('hide');
+  const cv = $('#cv'); drawDets(cv, img, [], 960);
+  $('#verdict').className = 'verdict v-none'; $('#verdict').textContent = T('جاري الكشف…', 'Detecting…');
+  try { const r = await detect(img); cur.res = r; render(); $('#status').textContent = T(`تم الكشف في ${r.ms} ملي ثانية`, `Detected in ${r.ms} ms`); }
+  catch (e) { console.error(e); }
+}
+function render() {
+  if (!cur || !cur.res) return; const th = +$('#thr').value / 100;
+  const dets = cur.res.dets.filter(d => d.p >= th);
+  drawDets($('#cv'), cur, dets, 960); report(dets);
+}
+function loadFile(file) { if (!file || !file.type.startsWith('image/')) return;
+  const img = new Image(); img.onload = () => run(img); img.src = URL.createObjectURL(file); }
+for (const id of ['#file', '#file2']) $(id).addEventListener('change', e => loadFile(e.target.files[0]));
+const drop = $('#stage');
+drop.addEventListener('dragover', e => { e.preventDefault(); $('#drop').classList.add('over'); });
+drop.addEventListener('dragleave', () => $('#drop').classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); $('#drop').classList.remove('over'); loadFile(e.dataTransfer.files[0]); });
+$('#drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
+$('#thr').addEventListener('input', () => { $('#thrv').textContent = (+$('#thr').value / 100).toFixed(2); render(); });
+function tryUrl(url) { const img = new Image(); img.onload = () => run(img); img.src = url; $('#try').scrollIntoView({ behavior: 'smooth' }); }
+
+// ---------- gallery ----------
+let G = [], gsrc = 'all';
+const SRC = { round: ['جولة التشييك بالأكاديمية — توسيم يدوي', 'Academy inspection round — manual labels'], academy: ['من عرض السلامة بالأكاديمية', 'From the academy induction'], site: ['صور مواقع عمل (مجموعة بيانات مفتوحة)', 'Work-site photos (open dataset)'] };
+function renderGallery() {
+  $('#gtabs').innerHTML = [['all', ['الكل', 'All']], ...Object.entries(SRC)].map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === gsrc}">${esc(T(...v))}</button>`).join('');
+  const items = G.filter(x => gsrc === 'all' || x.src === gsrc);
+  $('#car').innerHTML = items.map((x, i) => `<article class="card"><canvas data-i="${G.indexOf(x)}"></canvas><div class="body">
+    <span class="src">${esc(T(...SRC[x.src]))}</span><h3>${esc(EN ? x.en : x.ar)}</h3><p class="small" style="margin:0">${esc(EN ? x.note_en : x.note_ar)}</p>
+    <div class="chips">${[...new Set(x.dets.map(d => d.c))].map(c => `<span class="chip" style="background:${CM[c][4]}">${esc(EN ? CM[c][2] : CM[c][1])}</span>`).join('')}</div>
+    ${x.src === 'round' ? `<p class="small mut" style="margin:auto 0 0">${T('مثال على بيانات تدريب: هذي الفئات يتعلّمها النموذج بعد جمع صور كافية من الجولات.', 'Training-data example: the model learns these classes once enough round photos are labelled.')}</p>` : `<button type="button" data-try="${esc(x.file)}">${T('شغّل النموذج عليها', 'Run the model on it')}</button>`}</div></article>`).join('');
+  for (const cv of $('#car').querySelectorAll('canvas')) { const x = G[+cv.dataset.i];
+    const img = new Image(); img.onload = () => drawDets(cv, img, x.dets, 680); img.src = x.file; }
+}
+$('#gtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { gsrc = b.dataset.k; renderGallery(); } });
+$('#car').addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (b) tryUrl(b.dataset.try); });
+const step = d => { const c = $('#car'); c.scrollBy({ left: d * c.clientWidth * 0.9 * (EN ? 1 : -1), behavior: 'smooth' }); };
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+$('#car').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(EN ? -1 : 1); if (e.key === 'ArrowRight') step(EN ? 1 : -1); });
+$('#sample').onclick = () => { const s = G.filter(x => x.src === 'site'); if (s.length) tryUrl(s[Math.floor(Math.random() * s.length)].file); };
+
+// ---------- rules ----------
+const R = [
+ ['ممنوع التدخين','No smoking','التدخين ممنوع في كل مواقع الأكاديمية، وغرامة المخالفة 200 ريال.','Smoking is banned everywhere on campus; the fine is SAR 200.','smoking (planned)','M12 4h8v16h-8zM4 14h6M24 4c-3 3 3 5 0 8','#E8590C'],
+ ['ممرات المشاة الصفراء','Yellow walkways','الالتزام بممرات المشاة المحددة بالخطوط الصفراء دائماً.','Always keep to the yellow-line walkways.','vehicle_no_floor_marking · forklift · no_vest','M6 26h20M10 26l4-20M22 26l-4-20M15 12h2M15 18h2','#F2B705'],
+ ['منطقة الخط الأحمر','Red Line work zone','الخطوط الحمراء = مناطق عمل نشطة؛ الدخول ممنوع بدون تصريح ومعدات وقاية.','Red lines mark active work zones; no entry without a permit and PPE.','no_helmet · no_vest · no_safety_glasses · hazard_area_no_warning','M4 22l24-12M4 16l24-12M8 28V18M24 28V8','#D92D20'],
+ ['معدات الوقاية','PPE required','خوذة، سترة عاكسة، نظارة، قفازات وحذاء سلامة حسب نوع العمل.','Helmet, hi-vis vest, glasses, gloves and safety shoes as the task needs.','helmet · hi_vis_vest · safety_glasses · gloves · safety_shoes','M8 18a8 8 0 0116 0zM6 18h20M12 24h8','#27A3A4'],
+ ['الإخلاء ونقاط التجمع','Evacuation & assembly','نقطتا تجمع: موقف السيارات الأمامي، وبجانب المبنى الأكاديمي C. العيادة في المبنى E.','Two assembly points: front car park and next to Academic Building C. Clinic in Building E.','blocked_emergency_door · locked_emergency_door · narrow_corridor','M16 4v6M10 12h12l-3 14h-6zM6 28h20','#1B7F80'],
+ ['أرقام الطوارئ','Emergency contacts','البوابة الرئيسية للأمن تحويلة 156، عيادة الأكاديمية (المبنى E) تحويلة 105.','Security main gate ext. 156; EWA Clinic (Building E) ext. 105.','—','M8 4h6l2 7-4 2a14 14 0 006 6l2-4 7 2v6c-12 1-20-7-19-19z','#fff'],
+];
+function renderRules() {
+  $('#rgrid').innerHTML = R.map(r => `<div class="rule"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${r[6]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r[5]}"/></svg>
+    <h3>${esc(EN ? r[1] : r[0])}</h3><p>${esc(EN ? r[3] : r[2])}</p><div class="cls">${T('فئات الكشف: ', 'Detection classes: ')}${esc(r[4])}</div></div>`).join('');
+}
+
+// ---------- class table ----------
+let cf = 'all';
+function renderTable() {
+  const F = [['all', ['الكل', 'All']], ['live', ['يعمل الآن', 'Live now']], ['viol', ['مخالفات فقط', 'Violations only']]];
+  $('#filters').innerHTML = F.map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === cf}">${esc(T(...v))}</button>`).join('');
+  const rows = C.filter(c => cf === 'all' || (cf === 'live' && c[5]) || (cf === 'viol' && c[6]));
+  let html = '', last = '';
+  for (const c of rows) {
+    if (c[3] !== last) { last = c[3]; html += `<tr class="grp"><td colspan="6">${esc(T(...GROUPS[c[3]]))}</td></tr>`; }
+    html += `<tr><td><span class="dot" style="background:${c[4]}"></span><b>${esc(EN ? c[2] : c[1])}</b><br><code class="small mut">${esc(c[0])}</code></td><td>${esc(EN ? c[8] : c[7])}</td><td>${esc(EN ? c[10] : c[9])}</td><td>${esc(T(...CT[c[11]]))}</td><td><span class="pri p-${c[12]}">${esc(T(...PRI[c[12]]))}</span><br><span class="small mut">${esc(EN ? c[14] : c[13])}</span></td><td class="${c[5] ? 'live' : 'plan'}">${c[5] ? T('يعمل الآن', 'Live') : T('يحتاج صور الأكاديمية', 'Needs academy photos')}</td></tr>`;
+  }
+  $('#ctable').innerHTML = html;
+  for (const td of document.querySelectorAll('.stack td')) delete td.dataset.l;
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cf = b.dataset.k; renderTable(); } });
+
+// ---------- metrics ----------
+let M = null;
+function renderMetrics() { if (!M) return;
+  $('#metrics').innerHTML = [['mAP50', M.map50], ['mAP50-95', M.map], [T('الدقة', 'Precision'), M.p], [T('الاسترجاع', 'Recall'), M.r]].map(([k, v]) => `<div><strong>${(v * 100).toFixed(1)}%</strong>${esc(k)}</div>`).join('') +
+  `<div><strong>${esc(M.epochs)}</strong>${T('دورة تدريب', 'training epochs')}</div>`; }
+
+// ---------- language ----------
+function setLang(en) { EN = en; document.body.classList.toggle('en', en); document.documentElement.lang = en ? 'en' : 'ar'; document.documentElement.dir = en ? 'ltr' : 'rtl';
+  $('#lang').textContent = en ? 'عربي' : 'EN'; try { localStorage.setItem('ewa-lang', en ? 'en' : 'ar'); } catch (e) {}
+  renderGallery(); renderRules(); renderTable(); renderMetrics(); render();
+  if (!cur) { $('#verdict').className = 'verdict v-none'; $('#verdict').innerHTML = `<span>${T('بانتظار صورة', 'Waiting for a photo')}</span>`; } }
+$('#lang').onclick = () => setLang(!EN);
+
+let saved = null; try { saved = localStorage.getItem('ewa-lang'); } catch (e) {}
+fetch('gallery.json').then(r => r.json()).then(j => { G = j.items; M = j.metrics; setLang(saved === 'en'); }).catch(() => setLang(saved === 'en'));
+setLang(saved === 'en');
+$('#status').textContent = T('النموذج (≈25 MB مع المحرك) ينحمّل أول ما ترفعين صورة.', 'The model (~25 MB with runtime) loads when you add a photo.');
+}
+</script>
+</body>
+</html>
