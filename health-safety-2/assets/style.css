@@ -188,3 +188,25 @@ td .ar,th .ar{font-size:.9em}
 
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 10px 40px;border-top:1px solid var(--line);background:#fff}
 footer b{color:var(--teal-d)}
+
+/* mind maps */
+.mm{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 12px 16px;margin-bottom:18px;scroll-margin-top:70px}
+.mm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mm-center{margin:0 auto;max-width:340px;text-align:center;background:radial-gradient(circle at 30% 20%,var(--teal),var(--teal-d));color:#fff;border-radius:999px;padding:14px 22px;box-shadow:0 8px 22px rgba(15,76,85,.25);position:relative}
+.mm.final .mm-center{background:radial-gradient(circle at 30% 20%,#f59a64,#c9561c)}
+.mm-center .en{text-align:center;font-weight:800;font-size:1.15rem}
+.mm-center .ar{text-align:center;color:#e6f7f5;font-weight:700}
+.mm-trunk{width:3px;height:22px;background:var(--line);margin:0 auto}
+.mm-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 12px;position:relative;padding-top:20px;border-top:3px solid var(--line)}
+.mm-b{position:relative;border-radius:14px;background:#fafdfd;border:2px solid var(--c);padding:0 0 8px}
+.mm-b::before{content:"";position:absolute;top:-23px;left:50%;width:3px;height:21px;background:var(--line)}
+.mm-b .bt{background:var(--c);color:#fff;border-radius:11px 11px 0 0;padding:7px 8px;text-align:center}
+.mm-b .bt .en,.mm-b .bt .ar{text-align:center;color:#fff}
+.mm-b .bt .en{font-weight:800;font-size:.95rem}
+.mm-b .bt .ar{opacity:.92;font-size:.85rem}
+.mm-b ul{list-style:none;margin:8px 8px 0;padding:0}
+.mm-b li{position:relative;padding:4px 6px 4px 16px;margin-bottom:5px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:.86rem;line-height:1.35}
+.mm-b li::before{content:"";position:absolute;left:5px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.mm-b li .ar{font-size:.82rem}
+@media(max-width:520px){.mm-branches{grid-template-columns:1fr 1fr;gap:20px 8px}.mm-b li{font-size:.8rem}}
+@media(min-width:721px){.mm-branches{grid-template-columns:repeat(3,1fr)}}

@@ -283,6 +283,34 @@
   bindQuestions($("#kList"), false);
   $("#hideAns").addEventListener("change", renderKahoot);
 
+  /* ---------------- mind maps ---------------- */
+  var COLORS = ["#0f4c55", "#1a9a96", "#f07a3a", "#6aa6c6", "#d64545", "#7b4fb8", "#26890c"];
+  var mapFilter = "all";
+  function renderMaps() {
+    var list = MAPS.map(function (m, i) { m.i = i; return m; }).filter(function (m) { return mapFilter === "all" || m.p === mapFilter; });
+    $("#mapJump").innerHTML = list.map(function (m) {
+      return '<a class="chip' + (m.p === "final" ? " o" : "") + '" href="#maps" data-jump="mm' + m.i + '" style="text-decoration:none">' + (m.c[0] === m.c[1] ? m.c[0] : m.c[1] + ' · ' + m.c[0]) + '</a>';
+    }).join("");
+    $("#mapList").innerHTML = list.map(function (m, n) {
+      return '<div class="mm ' + m.p + '" id="mm' + m.i + '"><div class="mm-head"><span class="qn" style="background:var(--teal-d);color:#fff;border-radius:10px;padding:2px 9px;font-weight:800">' + (n + 1) + '</span>' + badge(m.p) + '</div>' +
+        '<div class="mm-center">' + pair(m.c[0], m.c[1]) + '</div><div class="mm-trunk"></div><div class="mm-branches">' +
+        m.b.map(function (b, j) {
+          return '<div class="mm-b" style="--c:' + COLORS[j % COLORS.length] + '"><div class="bt">' + pair(b.t[0], b.t[1]) + '</div><ul>' +
+            b.k.map(function (k) { return '<li>' + pair(k[0], k[1]) + '</li>'; }).join("") + '</ul></div>';
+        }).join("") + '</div></div>';
+    }).join("");
+  }
+  $("#mapFilter").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    mapFilter = b.dataset.f;
+    $$("#mapFilter button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    renderMaps();
+  });
+  $("#mapJump").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-jump]"); if (!a) return;
+    e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: "smooth" });
+  });
+
   /* ---------------- init ---------------- */
-  renderDates(); renderSummary(); buildDeck(false); renderBank(); renderKahoot(); route();
+  renderDates(); renderSummary(); renderMaps(); buildDeck(false); renderBank(); renderKahoot(); route();
 })();
