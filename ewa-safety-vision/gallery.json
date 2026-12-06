@@ -153,9 +153,9 @@
   },
   {
    "src": "academy",
-   "file": "img/academy-grinding_worker.jpg",
-   "ar": "أعمال جلخ بخوذة وواقي وجه — شريحة الخط الأحمر",
-   "en": "Grinding with helmet and face shield — Red Line slide",
+   "file": "img/academy-metal_cutting.jpg",
+   "ar": "أعمال قطع المعادن بخوذة وواقي وجه — شريحة الخط الأحمر",
+   "en": "Metal cutting with helmet and face shield — Red Line slide",
    "note_ar": "الكشف: بدون سترة ×2 — تحتاج مراجعة المفتّش.",
    "note_en": "Found: no_vest ×2 — needs inspector review.",
    "dets": [
