@@ -542,6 +542,11 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 .ai-voice{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;
   background:radial-gradient(ellipse 70% 50% at 50% 42%,rgba(var(--trace),.22),transparent 70%),var(--surface-page)}
 .ai-voice[hidden]{display:none}
+.av-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:340px}
+.av-chips button{padding:8px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-card);color:var(--ink);font:500 13.5px var(--font-arabic);cursor:pointer}
+.av-chips button:hover,.av-chips button:active{border-color:var(--brand);background:var(--brand);color:var(--on-brand)}
+.ai-voice{justify-content:center;padding-bottom:48px}
+@media (max-height:640px){.av-orb{width:120px;height:120px}}
 .av-top{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
 .av-title{font:500 12px var(--font-mono);color:var(--ink-subtle);letter-spacing:.06em}
 .av-x{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink-muted);cursor:pointer}
@@ -1523,7 +1528,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   /* ---------- knowledge base (mirrors the portfolio content) ---------- */
   const mail=(document.querySelector('a[href^="mailto:"]')||{}).href||'#contact';
   const KB=[
-    {k:['مرحبا','هلا','السلام','اهلا','هاي','صباح','مساء','hello','hi','hey'],
+    {k:['السلام عليكم','سلام عليكم','السلام','سلام','salam','assalam','as salam'],
+     ar:'وعليكم السلام ورحمة الله وبركاته 👋 أنا **مساعدة أفنان**، وش تبغى تعرف عن أفنان؟',
+     en:'Wa alaikum assalam! 👋 I\'m **Afnan\'s assistant**. What would you like to know about Afnan?'},
+    {k:['مرحبا','هلا','اهلا','هاي','صباح','مساء','hello','hi','hey'],
      ar:'هلا والله! 👋 أنا **مساعدة أفنان**. أقدر أعرّفك على مشاريعها وخبراتها ومهاراتها وطريقة التواصل معها. وش حاب تعرف؟',
      en:'Hi there! 👋 I\'m **Afnan\'s assistant**. I can tell you about her projects, experience, skills and how to reach her. What would you like to know?'},
     {k:['انت','مين انت','من انت','روبوت','بوت','chatgpt','شات','who are you','bot','are you'],
@@ -1652,9 +1660,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))toggle(false)});
   /* ---------- voice mode: talk to the assistant (Web Speech API, runs in the browser) ---------- */
   (()=>{
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS=window.speechSynthesis;if(!SR)return;
-    const V={ar:{mic:'تحدّث صوتيًا',idle:'اضغط على الدائرة وتكلّم',listen:'أستمع لك…',think:'أفكّر…',speak:'أتكلّم… اضغط للمقاطعة',end:'إنهاء المحادثة الصوتية',err:'ما قدرت أسمعك — تأكد من السماح للمايك',title:'المحادثة الصوتية',hint:'جرّب: «وش أبرز مشاريع أفنان؟»'},
-             en:{mic:'Voice chat',idle:'Tap the orb and speak',listen:'Listening…',think:'Thinking…',speak:'Speaking… tap to interrupt',end:'End voice chat',err:'I couldn\'t hear you — please allow the microphone',title:'Voice chat',hint:'Try: "What are Afnan\'s top projects?"'}};
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS=window.speechSynthesis;
+    const V={ar:{mic:'تحدّث صوتيًا',idle:'اضغط على الدائرة وتكلّم',listen:'أستمع لك…',think:'أفكّر…',speak:'أتكلّم… اضغط للمقاطعة',end:'إنهاء المحادثة الصوتية',err:'ما قدرت أسمعك — تأكد من السماح للمايك',title:'المحادثة الصوتية',hint:'تكلّم، أو اختر سؤال 👆',pick:'اختر سؤال من تحت 👇',hello:'أنا مساعدة أفنان 👋 وش تبغى تعرف عن أفنان؟',chips:['من هي أفنان؟','وش أبرز مشاريعها؟','وش الجوائز اللي حققتها؟','وش مهاراتها؟','كيف أتواصل معها؟']},
+             en:{mic:'Voice chat',idle:'Tap the orb and speak',listen:'Listening…',think:'Thinking…',speak:'Speaking… tap to interrupt',end:'End voice chat',err:'I couldn\'t hear you — please allow the microphone',title:'Voice chat',hint:'Speak, or pick a question 👆',pick:'Pick a question below 👇',hello:'I\'m Afnan\'s assistant 👋 What would you like to know about Afnan?',chips:['Who is Afnan?','Top projects?','What awards has she won?','What are her skills?','How can I contact her?']}};
     const VL=()=>V[isEn()?'en':'ar'];
     const mic=document.createElement('button');mic.type='button';mic.className='ai-mic';
     mic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>';
@@ -1662,11 +1670,12 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     const vo=document.createElement('div');vo.className='ai-voice';vo.hidden=true;
     vo.innerHTML=`<div class="av-top"><span class="av-title"></span><button type="button" class="av-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <button type="button" class="av-orb" data-s="idle"><span class="av-core"></span><span class="av-ring r1"></span><span class="av-ring r2"></span></button>
-<p class="av-state"></p><p class="av-said" dir="auto"></p><p class="av-hint"></p>`;
+<p class="av-state"></p><p class="av-said" dir="auto"></p><div class="av-chips"></div><p class="av-hint"></p>`;
     panel.appendChild(vo);
-    const orb=vo.querySelector('.av-orb'),stateEl=vo.querySelector('.av-state'),said=vo.querySelector('.av-said');
+    const orb=vo.querySelector('.av-orb'),stateEl=vo.querySelector('.av-state'),said=vo.querySelector('.av-said'),vchips=vo.querySelector('.av-chips');
     let rec=null,on=false,state='idle',heard='';
-    function lbl(){const v=VL();mic.setAttribute('aria-label',v.mic);mic.title=v.mic;vo.querySelector('.av-title').textContent=v.title;vo.querySelector('.av-x').setAttribute('aria-label',v.end);vo.querySelector('.av-hint').textContent=v.hint;set(state)}
+    function lbl(){const v=VL();mic.setAttribute('aria-label',v.mic);mic.title=v.mic;vo.querySelector('.av-title').textContent=v.title;vo.querySelector('.av-x').setAttribute('aria-label',v.end);vo.querySelector('.av-hint').textContent=SR?v.hint:'';
+      vchips.replaceChildren(...v.chips.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{unlock();hush();said.textContent=c;respond(c)};return b}));set(state)}
     function set(s,msg){state=s;orb.dataset.s=s;stateEl.textContent=msg||VL()[s]}
     const plain=t=>t.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'').replace(/^- /gm,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/\n+/g,'. ').replace(/—/g,'، ');
     function voice(lang){const vs=TTS?TTS.getVoices():[];const f=vs.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
@@ -1677,7 +1686,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
     function unlock(){try{clip.muted=true;clip.src=SILENT;const p=clip.play();if(p)p.then(()=>{clip.pause();clip.muted=false}).catch(()=>{clip.muted=false})}catch(e){}
       try{if(TTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;TTS.speak(u)}}catch(e){}}
-    function done(){clearTimeout(guard);if(on&&state==='speak')listen()}
+    function done(){clearTimeout(guard);if(on&&state==='speak'){if(SR)listen();else set('idle',VL().pick)}}
     function deviceSpeak(t){
       if(!TTS){set('idle');return}
       TTS.cancel();const lang=isEn()?'en-US':'ar-SA',u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=voice(lang);if(v)u.voice=v;u.rate=isEn()?1.02:.98;
@@ -1696,17 +1705,18 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       set('think');bubble(true).textContent=q;const a=answer(q);
       setTimeout(()=>{const box=bubble(false);box.innerHTML=md(a);log.scrollTop=log.scrollHeight;if(on)speak(a)},450);
     }
+    function hush(){clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}if(TTS)TTS.cancel();try{rec&&(rec.onend=null,rec.abort())}catch(e){}}
     function listen(){
-      clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}
-      if(TTS)TTS.cancel();try{rec&&rec.abort()}catch(e){}
+      hush();if(!SR){set('idle',VL().pick);return}
       rec=new SR();rec.lang=isEn()?'en-US':'ar-SA';rec.interimResults=true;rec.continuous=false;heard='';said.textContent='';
       rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;heard=t;said.textContent=t};
-      rec.onerror=e=>{if(!on)return;set('idle',e.error==='not-allowed'||e.error==='service-not-allowed'?VL().err:VL().idle)};
-      rec.onend=()=>{if(!on||state!=='listen')return;if(heard.trim())respond(heard.trim());else set('idle')};
+      rec.onerror=e=>{if(!on)return;set('idle',e.error==='not-allowed'||e.error==='service-not-allowed'?VL().err:VL().pick)};
+      rec.onend=()=>{if(!on||state!=='listen')return;if(heard.trim())respond(heard.trim());else set('idle',VL().pick)};
       try{rec.start();set('listen')}catch(e){set('idle')}
     }
     function open(){unlock();on=true;vo.hidden=false;panel.classList.add('voicing');lbl();
-      if(TTS&&TTS.getVoices().length===0)TTS.onvoiceschanged=()=>{};listen()}
+      if(TTS&&TTS.getVoices().length===0)TTS.onvoiceschanged=()=>{};
+      said.textContent='';const h=VL().hello;const box=bubble(false);box.innerHTML=md(h);log.scrollTop=log.scrollHeight;speak(h)}
     function close(){on=false;clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}try{rec&&rec.abort()}catch(e){}if(TTS)TTS.cancel();vo.hidden=true;panel.classList.remove('voicing');set('idle');ta.focus({preventScroll:true})}
     mic.addEventListener('click',open);
     vo.querySelector('.av-x').addEventListener('click',close);
