@@ -1537,7 +1537,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     {k:['انت','مين انت','من انت','روبوت','بوت','chatgpt','شات','who are you','bot','are you'],
      ar:'أنا **مساعدة أفنان** 🤖 — ولست ChatGPT. أجاوب فقط عن أفنان ومعلوماتها الموجودة في هذا الموقع: مشاريعها، خبراتها، مهاراتها، جوائزها، وطريقة التواصل معها.',
      en:'I\'m **Afnan\'s assistant** 🤖 — and I\'m not ChatGPT. I only answer about Afnan and the information on this site: her projects, experience, skills, awards and how to contact her.'},
-    {k:['من هي','مين','عرفني','نبذه','عنها','عن افنان','about','who is','introduce'],
+    {k:['من هي','مين','عرفني','نبذه','عنها','عن افنان','about','who is','introduce'],w:['افنان','الجهني','تكلم','كلمني','قولي','اخبرني','احكي','tell me','afnan'],
      ar:'**أفنان فهد الجهني** أخصائية ذكاء اصطناعي وعلوم بيانات.\n- خريجة علوم حاسب من جامعة جدة (مسار علوم البيانات)\n- ضمن أول دفعة ذكاء اصطناعي في أكاديمية الطاقة والمياه\n- تدرس مسار تخصص الذكاء الاصطناعي بأكاديمية كاوست\nتركيزها: الرؤية الحاسوبية، التعلم العميق، وتحليل البيانات. [اقرأ أكثر](#about)',
      en:'**Afnan Fahad Aljohani** is an AI & Data Science Specialist.\n- BSc Computer Science, University of Jeddah (Data Science track)\n- First-ever AI cohort at the Energy & Water Academy\n- Studying the KAUST Academy AI Specialization\nFocus: computer vision, deep learning and data analytics. [Read more](#about)'},
     {k:['دراس','درس','درست','جامع','تخصص','بكالوريوس','تعليم','كاوست','تخرج','university','degree','study','education','kaust','graduat'],
@@ -1586,10 +1586,14 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
      ar:'العفو! 💜 إذا عندك سؤال ثاني أنا موجود.',en:'You\'re welcome! 💜 I\'m here if you have another question.'}
   ];
   const norm=t=>(t||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\w؀-ۿ\s]/g,' ').replace(/\s+/g,' ').trim();
-  const GEN=['مرحبا','انت','من هي','مشاريع','شكرا'];KB.forEach(e=>{e.n=e.k.map(norm);e.g=GEN.includes(e.k[0])});
+  const GEN=['مرحبا','انت','من هي','مشاريع','شكرا'];KB.forEach(e=>{e.n=e.k.map(norm);e.wn=(e.w||[]).map(norm);e.g=GEN.includes(e.k[0])});
+  function match(q){
+    const t=' '+norm(q)+' ',hit=k=>k&&t.includes(k.length<4?' '+k:k);let best=null,score=0;
+    KB.forEach(e=>{let s=0;e.n.forEach(k=>{if(hit(k))s+=1});e.wn.forEach(k=>{if(hit(k))s+=.3});if(s&&e.g)s-=.5;if(s>score){score=s;best=e}});
+    return [best,score];
+  }
   function answer(q){
-    const t=' '+norm(q)+' ';let best=null,score=0;
-    KB.forEach(e=>{let s=0;e.n.forEach(k=>{if(k&&t.includes(k.length<4?' '+k:k))s+=1});if(s&&e.g)s-=.5;if(s>score){score=s;best=e}});
+    const [best]=match(q);
     if(best)return best[isEn()?'en':'ar'];
     return isEn()?'I don\'t have any information about that 🙏 and I\'m not ChatGPT — I\'m Afnan\'s assistant and I only answer about her: her **projects**, **experience**, **skills**, **awards** or how to **contact** her.'
                  :'أنا ما عندي أي معلومة عن هذا 🙏 وأنا مو ChatGPT — أنا مساعدة أفنان، وأجاوب بس عن معلوماتها: **المشاريع**، و**الخبرات**، و**المهارات**، و**الجوائز**، وطريقة **التواصل** معها.';
@@ -1673,7 +1677,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 <p class="av-state"></p><p class="av-said" dir="auto"></p><div class="av-chips"></div><p class="av-hint"></p>`;
     panel.appendChild(vo);
     const orb=vo.querySelector('.av-orb'),stateEl=vo.querySelector('.av-state'),said=vo.querySelector('.av-said'),vchips=vo.querySelector('.av-chips');
-    let rec=null,on=false,state='idle',heard='';
+    let rec=null,on=false,state='idle',heard='',alts=[],sil=0,cap=0;
     function lbl(){const v=VL();mic.setAttribute('aria-label',v.mic);mic.title=v.mic;vo.querySelector('.av-title').textContent=v.title;vo.querySelector('.av-x').setAttribute('aria-label',v.end);vo.querySelector('.av-hint').textContent=SR?v.hint:'';
       vchips.replaceChildren(...v.chips.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{unlock();hush();said.textContent=c;respond(c)};return b}));set(state)}
     function set(s,msg){state=s;orb.dataset.s=s;stateEl.textContent=msg||VL()[s]}
@@ -1705,13 +1709,17 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       set('think');bubble(true).textContent=q;const a=answer(q);
       setTimeout(()=>{const box=bubble(false);box.innerHTML=md(a);log.scrollTop=log.scrollHeight;if(on)speak(a)},450);
     }
-    function hush(){clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}if(TTS)TTS.cancel();try{rec&&(rec.onend=null,rec.abort())}catch(e){}}
+    function hush(){clearTimeout(guard);clearTimeout(sil);clearTimeout(cap);ended=true;try{clip.pause()}catch(e){}if(TTS)TTS.cancel();try{rec&&(rec.onend=null,rec.abort())}catch(e){}}
     function listen(){
       hush();if(!SR){set('idle',VL().pick);return}
-      rec=new SR();rec.lang=isEn()?'en-US':'ar-SA';rec.interimResults=true;rec.continuous=false;heard='';said.textContent='';
-      rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;heard=t;said.textContent=t};
+      rec=new SR();rec.lang=isEn()?'en-US':'ar-SA';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=3;heard='';alts=[];said.textContent='';
+      const r0=rec;clearTimeout(sil);clearTimeout(cap);cap=setTimeout(()=>{try{r0.stop()}catch(_){}},12000);
+      rec.onresult=e=>{let t='',pre='';const n=e.results.length;for(let i=0;i<n;i++){t+=e.results[i][0].transcript;if(i<n-1)pre+=e.results[i][0].transcript}
+        heard=t;said.textContent=t;alts=[...e.results[n-1]].map(a=>pre+a.transcript);
+        clearTimeout(sil);sil=setTimeout(()=>{try{r0.stop()}catch(_){}},1500)};
       rec.onerror=e=>{if(!on)return;set('idle',e.error==='not-allowed'||e.error==='service-not-allowed'?VL().err:VL().pick)};
-      rec.onend=()=>{if(!on||state!=='listen')return;if(heard.trim())respond(heard.trim());else set('idle',VL().pick)};
+      rec.onend=()=>{clearTimeout(sil);clearTimeout(cap);if(!on||state!=='listen')return;if(!heard.trim()){set('idle',VL().pick);return}
+        let q=heard.trim(),bs=match(q)[1];alts.forEach(a=>{const sc=match(a)[1];if(sc>bs){bs=sc;q=a.trim()}});respond(q)};
       try{rec.start();set('listen')}catch(e){set('idle')}
     }
     function open(){unlock();on=true;vo.hidden=false;panel.classList.add('voicing');lbl();
