@@ -562,7 +562,7 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 @keyframes av-ripple{from{transform:scale(1);opacity:.8}to{transform:scale(1.55);opacity:0}}
 .av-orb[data-s="listen"] .av-ring{animation:av-ripple 1.6s ease-out infinite}
 .av-orb[data-s="listen"] .r2{animation-delay:.8s}
-.av-orb[data-s="listen"] .av-core{animation:av-spin 4s linear infinite,av-breathe 1.2s ease-in-out infinite}
+.av-orb[data-s="listen"] .av-core{animation:av-spin 4s linear infinite,av-breathe 1.2s ease-in-out infinite;transform:scale(calc(1 + var(--lvl,0) * .18));transition:transform .08s}
 .av-orb[data-s="think"] .av-core{animation:av-spin 1.1s linear infinite;filter:saturate(1.3)}
 .av-orb[data-s="speak"] .av-core{animation:av-spin 6s linear infinite,av-talk .7s ease-in-out infinite}
 .av-orb[data-s="idle"] .av-core{filter:saturate(.75) brightness(.9)}
@@ -1680,7 +1680,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     const orb=vo.querySelector('.av-orb'),stateEl=vo.querySelector('.av-state'),said=vo.querySelector('.av-said'),vchips=vo.querySelector('.av-chips');
     let rec=null,on=false,state='idle',heard='',alts=[],sil=0,cap=0;
     function lbl(){const v=VL();mic.setAttribute('aria-label',v.mic);mic.title=v.mic;vo.querySelector('.av-title').textContent=v.title;vo.querySelector('.av-x').setAttribute('aria-label',v.end);vo.querySelector('.av-hint').textContent=SR?v.hint:'';
-      vchips.replaceChildren(...v.chips.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{unlock();hush();said.textContent=c;respond(c)};return b}));set(state)}
+      vchips.replaceChildren(...v.chips.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{unlock();wake();hush();said.textContent=c;respond(c)};return b}));set(state)}
     function set(s,msg){state=s;orb.dataset.s=s;stateEl.textContent=msg||VL()[s]}
     const plain=t=>t.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'').replace(/^- /gm,'').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/\n+/g,'. ').replace(/—/g,'، ');
     function voice(lang){const vs=TTS?TTS.getVoices():[];const f=vs.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
@@ -1691,7 +1691,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
     function unlock(){try{clip.muted=true;clip.src=SILENT;const p=clip.play();if(p)p.then(()=>{clip.pause();clip.muted=false}).catch(()=>{clip.muted=false})}catch(e){}
       try{if(TTS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;TTS.speak(u)}}catch(e){}}
-    function done(){clearTimeout(guard);if(on&&state==='speak'){if(!SR)set('idle',VL().pick);else if(SEG)set('idle',VL().tap);else listen()}}
+    function done(){clearTimeout(guard);if(on&&state==='speak'){if(srv)listen();else if(!SR)set('idle',VL().pick);else if(SEG)set('idle',VL().tap);else listen()}}
     function deviceSpeak(t){
       if(!TTS){set('idle');return}
       TTS.cancel();const lang=isEn()?'en-US':'ar-SA',u=new SpeechSynthesisUtterance(t);u.lang=lang;const v=voice(lang);if(v)u.voice=v;u.rate=isEn()?1.02:.98;
@@ -1710,7 +1710,57 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       set('think');bubble(true).textContent=q;const a=answer(q);
       setTimeout(()=>{const box=bubble(false);box.innerHTML=md(a);log.scrollTop=log.scrollHeight;if(on)speak(a)},450);
     }
-    function hush(){clearTimeout(guard);clearTimeout(sil);clearTimeout(cap);ended=true;try{clip.pause()}catch(e){}if(TTS)TTS.cancel();try{rec&&(rec.onend=null,rec.abort())}catch(e){}}
+    function hush(){clearTimeout(guard);clearTimeout(sil);clearTimeout(cap);if(take){take=null;micOff()}ended=true;try{clip.pause()}catch(e){}if(TTS)TTS.cancel();try{rec&&(rec.onend=null,rec.abort())}catch(e){}}
+    /* ---- primary path: record the question in the browser and transcribe it with HUMAIN Voice (api/stt) ----
+       Works the same on iPhone, Android and laptops. Falls back to the browser's speech recognition if unavailable. */
+    const AC=window.AudioContext||window.webkitAudioContext;
+    const STT=(/vercel\.app$/.test(location.hostname)?'':'https://afnan-aljohani.vercel.app')+'/api/stt';
+    let srv=!!(AC&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.fetch),actx=null,mst=null,msrc=null,proc=null,take=null;
+    function wake(){try{if(!actx&&AC)actx=new AC();if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
+    async function micOn(){
+      if(mst)return true;
+      try{wake();if(!actx)return false;if(actx.state==='suspended')await actx.resume();
+        mst=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+        msrc=actx.createMediaStreamSource(mst);proc=actx.createScriptProcessor(4096,1,1);proc.onaudioprocess=hear;msrc.connect(proc);proc.connect(actx.destination);return true
+      }catch(e){micOff();return false}
+    }
+    function micOff(){try{proc&&(proc.onaudioprocess=null,proc.disconnect())}catch(e){}try{msrc&&msrc.disconnect()}catch(e){}if(mst)mst.getTracks().forEach(t=>t.stop());mst=msrc=proc=null;orb.style.removeProperty('--lvl')}
+    function hear(e){
+      const t=take;if(!t)return;const d=e.inputBuffer.getChannelData(0);let sum=0;for(let i=0;i<d.length;i++)sum+=d[i]*d[i];
+      const rms=Math.sqrt(sum/d.length),now=performance.now(),frame=d.length/e.inputBuffer.sampleRate*1000;t.rate=e.inputBuffer.sampleRate;
+      orb.style.setProperty('--lvl',Math.min(1,rms*10).toFixed(2));t.chunks.push(new Float32Array(d));
+      const loud=rms>Math.max(.012,t.noise*2.6);
+      if(loud){t.voiced+=frame;t.last=now;if(!t.speech&&t.voiced>=180)t.speech=true}
+      else if(!t.speech){t.voiced=Math.max(0,t.voiced-frame/2);t.noise=t.noise*.9+rms*.1;const keep=Math.ceil(600/frame);if(t.chunks.length>keep)t.chunks.splice(0,t.chunks.length-keep)}
+      if(t.speech&&now-t.last>1300)endTake(true);
+      else if(!t.speech&&now-t.start>8000)endTake(false);
+      else if(now-t.start>15000)endTake(t.speech);
+    }
+    function wav(chunks,rate){
+      const n=chunks.reduce((a,c)=>a+c.length,0),src=new Float32Array(n);let o=0;chunks.forEach(c=>{src.set(c,o);o+=c.length});
+      const r=rate/16000,len=Math.floor(n/r),pcm=new Int16Array(len);
+      for(let i=0;i<len;i++){const a=Math.floor(i*r),b=Math.min(n,Math.floor((i+1)*r));let s=0;for(let j=a;j<b;j++)s+=src[j];const v=Math.max(-1,Math.min(1,s/Math.max(1,b-a)));pcm[i]=v<0?v*32768:v*32767}
+      const buf=new ArrayBuffer(44+pcm.length*2),dv=new DataView(buf),w=(p,str)=>{for(let i=0;i<str.length;i++)dv.setUint8(p+i,str.charCodeAt(i))};
+      w(0,'RIFF');dv.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);
+      dv.setUint32(24,16000,true);dv.setUint32(28,32000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,pcm.length*2,true);
+      new Int16Array(buf,44).set(pcm);return new Blob([buf],{type:'audio/wav'});
+    }
+    async function endTake(spoke){
+      const t=take;take=null;micOff();if(!t||!on||state!=='listen')return;
+      if(!spoke){set('idle',VL().miss);return}
+      set('think');said.textContent='…';
+      try{
+        const r=await fetch(STT+'?lang=codeswitch',{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav(t.chunks,t.rate)});
+        if(r.status===503||r.status===404||r.status===403){srv=false;if(on&&state==='think')set('idle',SR?(SEG?VL().tap:VL().idle):VL().pick);return}
+        const j=await r.json();const q=(j.text||'').trim();if(!on||state!=='think')return;
+        if(!q){set('idle',VL().miss);return}said.textContent=q;respond(q);
+      }catch(e){if(on&&state==='think')set('idle',VL().miss)}
+    }
+    function srvListen(){
+      said.textContent='';set('listen');
+      micOn().then(ok=>{if(!on||state!=='listen')return;if(!ok){srv=false;listen();return}
+        take={chunks:[],start:performance.now(),last:0,voiced:0,speech:false,noise:.01,rate:actx.sampleRate}});
+    }
     /* iPhone/Safari speech recognition stops at the first pause and often returns nothing in continuous mode,
        so there we listen in short segments and stitch them together until the speaker goes quiet */
     let acc='',segs=0;
@@ -1734,18 +1784,18 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       rec.start();
     }
     function listen(){
-      hush();if(!SR){set('idle',VL().pick);return}
+      hush();if(srv){srvListen();return}if(!SR){set('idle',VL().pick);return}
       acc='';segs=0;said.textContent='';clearTimeout(cap);
       cap=setTimeout(()=>{try{rec&&rec.stop()}catch(_){}},14000);
       try{segment(true);set('listen')}catch(e){set('idle',VL().pick)}
     }
-    function open(){unlock();on=true;vo.hidden=false;panel.classList.add('voicing');lbl();
+    function open(){unlock();wake();on=true;vo.hidden=false;panel.classList.add('voicing');lbl();
       if(TTS&&TTS.getVoices().length===0)TTS.onvoiceschanged=()=>{};
       said.textContent='';const h=VL().hello;const box=bubble(false);box.innerHTML=md(h);log.scrollTop=log.scrollHeight;speak(h)}
-    function close(){on=false;clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}try{rec&&rec.abort()}catch(e){}if(TTS)TTS.cancel();vo.hidden=true;panel.classList.remove('voicing');set('idle');ta.focus({preventScroll:true})}
+    function close(){on=false;take=null;micOff();clearTimeout(guard);ended=true;try{clip.pause()}catch(e){}try{rec&&rec.abort()}catch(e){}if(TTS)TTS.cancel();vo.hidden=true;panel.classList.remove('voicing');set('idle');ta.focus({preventScroll:true})}
     mic.addEventListener('click',open);
     vo.querySelector('.av-x').addEventListener('click',close);
-    orb.addEventListener('click',()=>{unlock();if(state==='listen'){segs=99;try{rec.stop()}catch(e){}}else if(state!=='think')listen()});
+    orb.addEventListener('click',()=>{unlock();wake();if(state==='listen'){if(take){endTake(take.speech)}else if(srv){}else{segs=99;try{rec.stop()}catch(e){}}}else if(state!=='think')listen()});
     new MutationObserver(()=>{lbl();if(on)close()}).observe(root,{attributes:true,attributeFilter:['lang']});
     fab.addEventListener('click',()=>{if(on&&!panel.classList.contains('open'))close()});
     panel.querySelector('.ai-x').addEventListener('click',()=>{if(on)close()});
