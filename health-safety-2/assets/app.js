@@ -118,10 +118,11 @@
     }
   };
   var sumFilter = "mid";
-  function renderSummary() {
+  function renderSummary() { $("#sumList").innerHTML = summaryHTML(sumFilter, false); }
+  function summaryHTML(sumFilter, openAll) {
     var list = SUMMARY.filter(function (s) { return sumFilter === "all" || s.part === sumFilter; });
     var lastPart = null, n = 0;
-    $("#sumList").innerHTML = list.map(function (s) {
+    return list.map(function (s) {
       var head = "";
       if (sumFilter === "all" && s.part !== lastPart) {
         lastPart = s.part; n = 0;
@@ -131,7 +132,7 @@
       n++;
       var body = blockHTML(s);
       if (s.sub) body += s.sub.map(function (b) { return '<h4>' + pair(b.en, b.ar) + '</h4>' + blockHTML(b); }).join("");
-      return head + '<details class="sec ' + s.part + '"' + (n === 1 ? " open" : "") + '><summary><span class="num">' + n + '</span><span class="t">' + pair(s.en, s.ar) + '</span></summary><div class="sec-body">' + body + '</div></details>';
+      return head + '<details class="sec ' + s.part + '"' + (n === 1 || openAll ? " open" : "") + '><summary><span class="num">' + n + '</span><span class="t">' + pair(s.en, s.ar) + '</span></summary><div class="sec-body">' + body + '</div></details>';
     }).join("");
   }
   $("#sumFilter").addEventListener("click", function (e) {
@@ -205,7 +206,9 @@
     }
     return h + '</div></div>';
   }
-  function essayHTML(q, num) {
+  function essayHTML(q, num, reveal) {
+    if (reveal) return '<div class="q"><div class="qh"><span class="qn">' + num + '</span><div class="qt">' + pair(q.q[0], q.q[1]) + (q.p ? badge(q.p) : "") + '</div></div>' +
+      '<div class="exp on"><b class="lbl">📝 Model answer · الإجابة النموذجية</b>' + pair(q.ans[0], q.ans[1]) + '</div></div>';
     return '<div class="q"><div class="qh"><span class="qn">' + num + '</span><div class="qt">' + pair(q.q[0], q.q[1]) + (q.p ? badge(q.p) : "") + '</div></div>' +
       '<button class="btn g ans-btn" data-show>👁 إظهار الإجابة النموذجية · Show model answer</button>' +
       '<div class="exp"><b class="lbl">📝 Model answer · الإجابة النموذجية</b>' + pair(q.ans[0], q.ans[1]) + '</div></div>';
@@ -242,24 +245,28 @@
   var bankFilter = "all";
   function renderBank() {
     answered = 0; correct = 0; updateScore();
+    $("#bankList").innerHTML = bankHTML(bankFilter, false);
+  }
+  function bankHTML(bankFilter, reveal) {
+    var o = { reveal: reveal };
     var f = function (x) { return bankFilter === "all" || x.p === bankFilter; };
     var h = "";
     if (bankFilter !== "final") {
       h += '<div class="group-h o">' + pair("🧪 Mock Midterm — same format as the exam (6 MCQ + 3 T/F + 3 Essay)", "🧪 نموذج ميد تجريبي — نفس شكل الاختبار (6 اختياري + 3 صح وخطأ + 3 مقالي)") + '</div>';
       h += '<h4 style="margin:6px 0">' + pair("Part 1 — Multiple Choice", "الجزء 1 — اختياري") + '</h4>';
-      h += MOCK.mcq.map(function (q, i) { return mcqHTML(q, i + 1); }).join("");
+      h += MOCK.mcq.map(function (q, i) { return mcqHTML(q, i + 1, o); }).join("");
       h += '<h4 style="margin:6px 0">' + pair("Part 2 — True / False", "الجزء 2 — صح وخطأ") + '</h4>';
-      h += MOCK.tf.map(function (q, i) { return tfHTML(q, i + 1); }).join("");
+      h += MOCK.tf.map(function (q, i) { return tfHTML(q, i + 1, o); }).join("");
       h += '<h4 style="margin:6px 0">' + pair("Part 3 — Essay", "الجزء 3 — مقالي") + '</h4>';
-      h += MOCK.essay.map(function (q, i) { return essayHTML(q, i + 1); }).join("");
+      h += MOCK.essay.map(function (q, i) { return essayHTML(q, i + 1, reveal); }).join("");
     }
     var m = BANK_MCQ.filter(f), t = BANK_TF.filter(f), es = BANK_ESSAY.filter(f);
-    h += '<div class="group-h">' + pair("Multiple Choice (" + m.length + ")", "أسئلة اختيارية (" + m.length + ")") + '</div>' + m.map(function (q, i) { return mcqHTML(q, i + 1); }).join("");
-    h += '<div class="group-h">' + pair("True / False (" + t.length + ")", "صح وخطأ (" + t.length + ")") + '</div>' + t.map(function (q, i) { return tfHTML(q, i + 1); }).join("");
+    h += '<div class="group-h">' + pair("Multiple Choice (" + m.length + ")", "أسئلة اختيارية (" + m.length + ")") + '</div>' + m.map(function (q, i) { return mcqHTML(q, i + 1, o); }).join("");
+    h += '<div class="group-h">' + pair("True / False (" + t.length + ")", "صح وخطأ (" + t.length + ")") + '</div>' + t.map(function (q, i) { return tfHTML(q, i + 1, o); }).join("");
     h += '<div class="group-h">' + pair("Essay with short model answers (" + es.length + ")", "مقالي مع إجابات نموذجية مختصرة (" + es.length + ")") + '</div>' +
       '<div class="tip t" style="margin-bottom:12px">' + pair("Model answers are short — write them in your own words.", "الإجابات النموذجية مختصرة — تقدرين تكتبينها بأسلوبك.") + '</div>' +
-      es.map(function (q, i) { return essayHTML(q, i + 1); }).join("");
-    $("#bankList").innerHTML = h;
+      es.map(function (q, i) { return essayHTML(q, i + 1, reveal); }).join("");
+    return h;
   }
   bindQuestions($("#bankList"), true);
   $("#bankFilter").addEventListener("click", function (e) {
@@ -269,8 +276,9 @@
   });
 
   /* ---------------- kahoot ---------------- */
-  function renderKahoot() {
-    var hide = $("#hideAns").checked, o = { reveal: !hide };
+  function renderKahoot() { $("#kList").innerHTML = kahootHTML(!$("#hideAns").checked); }
+  function kahootHTML(reveal) {
+    var o = { reveal: reveal };
     var k1 = KAHOOT_MCQ.filter(function (q) { return q.k === 1; }), k2 = KAHOOT_MCQ.filter(function (q) { return q.k === 2; });
     var h = '<div class="group-h o">' + pair("Kahoot 1 — Hazard recognition, inspection & HIRA (" + k1.length + ")", "كاهوت 1 (" + k1.length + " سؤال) — التعرف على المخاطر والتفتيش وتقييمها") + '</div>';
     h += k1.map(function (q) { return mcqHTML(q, q.n, o); }).join("");
@@ -278,7 +286,7 @@
     h += k2.map(function (q) { return mcqHTML(q, q.n, o); }).join("");
     h += '<div class="group-h">' + pair("Kahoot — True / False (" + KAHOOT_TF.length + ")", "كاهوت — صح وخطأ (" + KAHOOT_TF.length + " سؤال)") + '</div>';
     h += KAHOOT_TF.map(function (q) { return tfHTML(q, q.n, o); }).join("");
-    $("#kList").innerHTML = h;
+    return h;
   }
   bindQuestions($("#kList"), false);
   $("#hideAns").addEventListener("change", renderKahoot);
@@ -291,7 +299,10 @@
     $("#mapJump").innerHTML = list.map(function (m) {
       return '<a class="chip' + (m.p === "final" ? " o" : "") + '" href="#maps" data-jump="mm' + m.i + '" style="text-decoration:none">' + (m.c[0] === m.c[1] ? m.c[0] : m.c[1] + ' · ' + m.c[0]) + '</a>';
     }).join("");
-    $("#mapList").innerHTML = list.map(function (m, n) {
+    $("#mapList").innerHTML = mapsHTML(list);
+  }
+  function mapsHTML(list) {
+    return list.map(function (m, n) {
       return '<div class="mm ' + m.p + '" id="mm' + m.i + '"><div class="mm-head"><span class="qn" style="background:var(--teal-d);color:#fff;border-radius:10px;padding:2px 9px;font-weight:800">' + (n + 1) + '</span>' + badge(m.p) + '</div>' +
         '<div class="mm-center">' + pair(m.c[0], m.c[1]) + '</div><div class="mm-trunk"></div><div class="mm-branches">' +
         m.b.map(function (b, j) {
@@ -311,6 +322,45 @@
     e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: "smooth" });
   });
 
+  /* ---------------- print / PDF mode (?print=key) ---------------- */
+  function cardsHTML() {
+    return ["mid", "final"].map(function (part) {
+      return '<div class="group-h' + (part === "mid" ? " o" : "") + '">' + (part === "mid" ? pair("Midterm flashcards", "بطاقات الميد") : pair("Final flashcards", "بطاقات الفاينل")) + '</div><div class="pcards">' +
+        CARDS.filter(function (c) { return c[0] === part; }).map(function (c, i) {
+          return '<div class="pcard"><div class="pf"><span class="pn">' + (i + 1) + '</span>' + pair(c[1], c[2]) + '</div><div class="pb">' + pair(c[3], c[4]) + '</div></div>';
+        }).join("") + '</div>';
+    }).join("");
+  }
+  var DOCS = {
+    "summary-mid":   { t: ["Summary — Midterm part", "الملخص — جزئية الميد ترم"], h: function () { return summaryHTML("mid", true); } },
+    "summary-final": { t: ["Summary — Final part", "الملخص — جزئية الفاينل"], h: function () { return summaryHTML("final", true); } },
+    "maps":          { t: ["Mind Maps", "الخرائط الذهنية"], h: function () { return mapsHTML(MAPS.map(function (m, i) { m.i = i; return m; })); } },
+    "cards":         { t: ["Flashcards", "البطاقات"], h: cardsHTML },
+    "bank":          { t: ["Test Bank (with answers)", "بنك الأسئلة (مع الإجابات)"], h: function () { return bankHTML("all", true); } },
+    "kahoot":        { t: ["Kahoot Questions (with answers)", "أسئلة الكاهوت (مع الإجابات)"], h: function () { return '<div class="credit"><div>تجميع <b>سارة الشمراني</b></div><div dir="ltr">Compiled by <b>Sara Alshamrani</b></div></div>' + kahootHTML(true); } }
+  };
+  var ORDER = ["summary-mid", "summary-final", "maps", "cards", "bank", "kahoot"];
+  function docHead(t) {
+    return '<div class="phead"><div class="pt">' + pair(t[0], t[1]) + '</div><div class="pmeta">Health &amp; Safety 2 — TCC-201 · مادة الصحة والسلامة 2 · Website by Afnan Aljohani</div></div>';
+  }
+  function renderPrint(key) {
+    document.body.classList.add("printing");
+    var keys = key === "all" ? ORDER : [key], h = "";
+    if (key === "all") {
+      h += '<div class="pcover"><div class="pill">برنامج الذكاء الاصطناعي وعلم البيانات · AI Diploma Program</div><h1>مادة الصحة والسلامة 2</h1><div class="en" style="text-align:center;font-size:1.3rem">Health &amp; Safety 2 — TCC-201</div>' +
+        '<div style="margin-top:18px">' + pair("Complete study pack: Summary · Mind Maps · Flashcards · Test Bank · Kahoot", "ملف المذاكرة الكامل: الملخص · الخرائط الذهنية · البطاقات · بنك الأسئلة · الكاهوت") + '</div>' +
+        '<div style="margin-top:22px;font-weight:800">إعداد الموقع / Website by Afnan Aljohani</div>' +
+        '<div style="margin-top:8px">Midterm: Tue 8 Dec 2026 · 1:00 PM — Final: Tue 15 Dec 2026 · 1:00 PM</div></div>';
+    }
+    keys.forEach(function (k, i) {
+      var d = DOCS[k];
+      h += '<div class="pdoc' + (i > 0 || key === "all" ? " pbreak" : "") + ' pdoc-' + k + '">' + docHead(d.t) + d.h() + '</div>';
+    });
+    $("#printRoot").innerHTML = h;
+  }
+
   /* ---------------- init ---------------- */
+  var printKey = new URLSearchParams(location.search).get("print");
+  if (printKey && (DOCS[printKey] || printKey === "all")) { renderPrint(printKey); return; }
   renderDates(); renderSummary(); renderMaps(); buildDeck(false); renderBank(); renderKahoot(); route();
 })();

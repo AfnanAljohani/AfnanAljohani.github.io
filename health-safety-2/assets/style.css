@@ -210,3 +210,59 @@ footer b{color:var(--teal-d)}
 .mm-b li .ar{font-size:.82rem}
 @media(max-width:520px){.mm-branches{grid-template-columns:1fr 1fr;gap:20px 8px}.mm-b li{font-size:.8rem}}
 @media(min-width:721px){.mm-branches{grid-template-columns:repeat(3,1fr)}}
+
+/* download buttons */
+.dlrow{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
+.dl{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px dashed var(--teal);color:var(--teal-d);border-radius:12px;padding:7px 12px;font-weight:800;font-size:.88rem;text-decoration:none}
+.dl:hover{background:var(--teal-l)}
+.all-dl{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--teal-d),var(--teal));border-radius:var(--r);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.all-dl.o{background:linear-gradient(135deg,#c9561c,var(--orange))}
+.all-dl b{font-size:1.1rem}
+.all-dl .en{color:#eafaf8;font-size:.9rem}
+.dllist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.dllist a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.dllist a>span:first-child{font-size:1.5rem}
+.dllist a>span:nth-child(2){flex:1}
+.dllist a small{display:block;color:var(--muted);font-family:Inter,sans-serif;font-size:.8rem}
+.dllist a em{font-style:normal;font-weight:800;font-size:.75rem;background:var(--orange-l);color:#a5461a;border-radius:8px;padding:3px 8px;font-family:Inter,sans-serif}
+/* slides */
+.slide-card{background:#fff;border:2px solid var(--teal);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.slide-card.o{border-color:var(--orange)}
+.slide-card .sc-top{background:var(--teal);color:#fff;padding:18px 10px;text-align:center}
+.slide-card.o .sc-top{background:var(--orange)}
+.slide-card .big{font-size:1.6rem;font-weight:800}
+.slide-card .sc-body{padding:14px;display:flex;flex-direction:column;gap:8px}
+.slide-card .btn{text-align:center;text-decoration:none}
+
+/* ---------- print / PDF mode ---------- */
+#printRoot{display:none}
+body.printing>header,body.printing>nav,body.printing>main,body.printing>footer{display:none}
+body.printing{background:#fff;font-size:13px}
+body.printing #printRoot{display:block;padding:0 4px}
+body.printing *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pbreak{break-before:page}
+.phead{border-bottom:3px solid var(--teal);padding-bottom:8px;margin-bottom:14px}
+.phead .pt .en{font-size:1.6rem;font-weight:800;color:var(--teal-d)}
+.phead .pt .ar{font-size:1.3rem;font-weight:800;color:var(--orange)}
+.phead .pmeta{font-size:.8rem;color:var(--muted);margin-top:4px;text-align:center}
+.pcover{text-align:center;padding:180px 30px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-radius:20px}
+.pcover h1{font-size:2.6rem;margin:16px 0 6px}
+.pcover .pill{display:inline-block;background:rgba(255,255,255,.15);border-radius:99px;padding:4px 14px}
+.pcover .ar,.pcover .en{color:#fff;text-align:center}
+.printing .q,.printing .def,.printing ul.pts li,.printing ol.steps li,.printing .mm-b,.printing tr,.printing .pcard,.printing .credit{break-inside:avoid}
+.printing details.sec{box-shadow:none}
+.printing details.sec>summary::after{content:""}
+.printing .ans-btn{display:none}
+.printing .q,.printing .card{box-shadow:none}
+.printing .mm{box-shadow:none;break-inside:avoid;break-after:page;border:none;padding:0}
+.printing .mm-branches{grid-template-columns:repeat(3,1fr)}
+.printing .group-h{break-after:avoid}
+.printing .score{display:none}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pcard{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.pcard .pf{background:var(--teal-l);padding:8px 10px;position:relative}
+.pcard .pf .en{font-weight:800;color:var(--teal-d)}
+.pcard .pb{padding:8px 10px}
+.pcard .pn{float:right;background:var(--teal-d);color:#fff;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:800;font-family:Inter,sans-serif;margin-left:6px}
+@media print{body:not(.printing)>nav{display:none}}
+.printing details.sec{break-inside:auto}.printing details.sec>summary{break-after:avoid}.printing .sec-body h4{break-after:avoid}
