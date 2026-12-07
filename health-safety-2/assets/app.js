@@ -118,7 +118,7 @@
     }
   };
   var sumFilter = "mid";
-  function renderSummary() { $("#sumList").innerHTML = summaryHTML(sumFilter, false); }
+  function renderSummary() { $("#sumList").innerHTML = summaryHTML(sumFilter, false); document.dispatchEvent(new CustomEvent("hs:render", { detail: "summary" })); }
   function summaryHTML(sumFilter, openAll) {
     var list = SUMMARY.filter(function (s) { return sumFilter === "all" || s.part === sumFilter; });
     var lastPart = null, n = 0;
@@ -132,7 +132,7 @@
       n++;
       var body = blockHTML(s);
       if (s.sub) body += s.sub.map(function (b) { return '<h4>' + pair(b.en, b.ar) + '</h4>' + blockHTML(b); }).join("");
-      return head + '<details class="sec ' + s.part + '"' + (n === 1 || openAll ? " open" : "") + '><summary><span class="num">' + n + '</span><span class="t">' + pair(s.en, s.ar) + '</span></summary><div class="sec-body">' + body + '</div></details>';
+      return head + '<details class="sec ' + s.part + '" data-id="' + s.id + '"' + (n === 1 || openAll ? " open" : "") + '><summary><span class="num">' + n + '</span><span class="t">' + pair(s.en, s.ar) + '</span>' + (openAll ? "" : '<button class="done-btn" type="button" data-done="' + s.id + '" title="Mark as done">✓</button>') + '</summary><div class="sec-body">' + body + '</div></details>';
     }).join("");
   }
   $("#sumFilter").addEventListener("click", function (e) {
@@ -146,7 +146,9 @@
   /* ---------------- flashcards ---------------- */
   var deck = [], idx = 0, fcFilter = "all";
   function buildDeck(shuffle) {
-    deck = CARDS.filter(function (c) { return fcFilter === "all" || c[0] === fcFilter; });
+    var known = (window.HSV3 && HSV3.known()) || {};
+    deck = CARDS.filter(function (c) { return fcFilter === "all" || c[0] === fcFilter || (fcFilter === "review" && !known[c[1]]); });
+    if (!deck.length) deck = CARDS.slice();
     if (shuffle) for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
     idx = 0; showCard();
   }
@@ -158,12 +160,14 @@
       $("#fcFe").textContent = c[1]; $("#fcFa").textContent = c[2];
       $("#fcBe").textContent = c[3]; $("#fcBa").textContent = c[4];
     }, 120);
+    window.HS_card = c; document.dispatchEvent(new CustomEvent("hs:render", { detail: "card" }));
     $("#fcCount").textContent = (idx + 1) + " / " + deck.length;
     $("#fcProg").style.width = ((idx + 1) / deck.length * 100) + "%";
   }
   function move(d) { idx = (idx + d + deck.length) % deck.length; showCard(); }
   $("#fc").addEventListener("click", function () { this.classList.toggle("flip"); });
   $("#fcNext").addEventListener("click", function () { move(1); });
+  window.HS_rebuildDeck = function () { buildDeck(false); };
   $("#fcPrev").addEventListener("click", function () { move(-1); });
   $("#fcShuf").addEventListener("click", function () { buildDeck(true); });
   $("#fcFilter").addEventListener("click", function (e) {
@@ -186,7 +190,7 @@
   function mcqHTML(q, num, opts) {
     opts = opts || {};
     var reveal = opts.reveal;
-    var h = '<div class="q" data-type="mcq" data-a="' + q.a + '"><div class="qh"><span class="qn">' + num + '</span><div class="qt">' + pair(q.q[0], q.q[1]) + (q.p ? badge(q.p) : "") + '</div></div><div class="opts">';
+    var h = '<div class="q" data-type="mcq" data-k="' + encodeURIComponent(q.q[0]) + '" data-a="' + q.a + '"><div class="qh"><span class="qn">' + num + '</span><div class="qt">' + pair(q.q[0], q.q[1]) + (q.p ? badge(q.p) : "") + '</div></div><div class="opts">';
     h += q.o.map(function (o, i) {
       var cls = reveal ? (i === q.a ? " ok" : " dim") : "";
       return '<button class="opt' + cls + '" data-i="' + i + '"' + (reveal ? " disabled" : "") + '><span class="l k' + i + '">' + L[i] + '</span><span class="tx">' + pair(o[0], o[1]) + '</span></button>';
@@ -198,7 +202,7 @@
     opts = opts || {};
     var reveal = opts.reveal;
     var ansTxt = q.a ? "True · صح" : "False · خطأ";
-    var h = '<div class="q" data-type="tf" data-a="' + q.a + '"><div class="qh"><span class="qn">' + num + '</span><div class="qt">' + pair(q.q[0], q.q[1]) + (q.p ? badge(q.p) : "") + '</div></div>';
+    var h = '<div class="q" data-type="tf" data-k="' + encodeURIComponent(q.q[0]) + '" data-a="' + q.a + '"><div class="qh"><span class="qn">' + num + '</span><div class="qt">' + pair(q.q[0], q.q[1]) + (q.p ? badge(q.p) : "") + '</div></div>';
     h += '<div class="tf"><button data-v="true"' + (reveal ? ' disabled class="' + (q.a ? "ok" : "") + '"' : "") + '>✔ True · صح</button><button data-v="false"' + (reveal ? ' disabled class="' + (!q.a ? "ok" : "") + '"' : "") + '>✘ False · خطأ</button></div>';
     h += '<div class="exp' + (reveal ? " on" : "") + '"><b class="lbl">✅ ' + ansTxt + '</b>' + pair(q.e[0], q.e[1]);
     if (q.kahootSaid !== undefined && q.kahootSaid !== q.a) {
@@ -238,6 +242,7 @@
       }
       $(".exp", q).classList.add("on");
       if (counted) { answered++; if (ok) correct++; updateScore(); }
+      document.dispatchEvent(new CustomEvent("hs:answer", { detail: { k: decodeURIComponent(q.dataset.k || ""), ok: ok } }));
     });
   }
 
@@ -245,7 +250,7 @@
   var bankFilter = "all";
   function renderBank() {
     answered = 0; correct = 0; updateScore();
-    $("#bankList").innerHTML = bankHTML(bankFilter, false);
+    $("#bankList").innerHTML = bankFilter === "mistakes" && window.HSV3 ? HSV3.mistakesHTML(mcqHTML, tfHTML) : bankHTML(bankFilter, false);
   }
   function bankHTML(bankFilter, reveal) {
     var o = { reveal: reveal };
@@ -295,6 +300,7 @@
   var COLORS = ["#0f4c55", "#1a9a96", "#f07a3a", "#6aa6c6", "#d64545", "#7b4fb8", "#26890c"];
   var mapFilter = "all";
   function renderMaps() {
+    setTimeout(function () { document.dispatchEvent(new CustomEvent("hs:render", { detail: "maps" })); }, 0);
     var list = MAPS.map(function (m, i) { m.i = i; return m; }).filter(function (m) { return mapFilter === "all" || m.p === mapFilter; });
     $("#mapJump").innerHTML = list.map(function (m) {
       return '<a class="chip' + (m.p === "final" ? " o" : "") + '" href="#maps" data-jump="mm' + m.i + '" style="text-decoration:none">' + (m.c[0] === m.c[1] ? m.c[0] : m.c[1] + ' · ' + m.c[0]) + '</a>';
@@ -359,6 +365,7 @@
     $("#printRoot").innerHTML = h;
   }
 
+  window.HS = { pair: pair, badge: badge, renderBank: renderBank, renderSummary: renderSummary };
   /* ---------------- init ---------------- */
   var printKey = new URLSearchParams(location.search).get("print");
   if (printKey && (DOCS[printKey] || printKey === "all")) { renderPrint(printKey); return; }
