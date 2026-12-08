@@ -390,11 +390,11 @@ function renderRules() {
 }
 
 // ---------- class table ----------
-let cf = 'all';
+let cf = 'live';
 function renderTable() {
-  const F = [['all', ['الكل', 'All']], ['live', ['يعمل الآن', 'Live now']], ['viol', ['مخالفات فقط', 'Violations only']]];
+  const F = [['live', ['يعمل الآن', 'Live now']], ['plan', ['يحتاج صور الأكاديمية', 'Needs academy photos']], ['viol', ['مخالفات فقط', 'Violations only']]];
   $('#filters').innerHTML = F.map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === cf}">${esc(T(...v))}</button>`).join('');
-  const rows = C.filter(c => cf === 'all' || (cf === 'live' && c[5]) || (cf === 'viol' && c[6]));
+  const rows = C.filter(c => (cf === 'live' && c[5]) || (cf === 'plan' && !c[5]) || (cf === 'viol' && c[6]));
   let html = '', last = '';
   for (const c of rows) {
     if (c[3] !== last) { last = c[3]; html += `<tr class="grp"><td colspan="6">${esc(T(...GROUPS[c[3]]))}</td></tr>`; }
