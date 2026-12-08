@@ -357,7 +357,7 @@ function tryUrl(url) { const img = new Image(); img.onload = () => run(img); img
 
 // ---------- gallery ----------
 let G = [], gsrc = 'all';
-const SRC = { round: ['تفتيش الأكاديمية Safety', 'Academy Safety Inspection'], academy: ['من عرض السلامة بالأكاديمية', 'From the academy induction'], site: ['صور مواقع عمل (مجموعة بيانات مفتوحة)', 'Work-site photos (open dataset)'] };
+const SRC = { site: ['صور مواقع عمل (مجموعة بيانات مفتوحة)', 'Work-site photos (open dataset)'], academy: ['من عرض السلامة بالأكاديمية', 'From the academy induction'], round: ['تفتيش الأكاديمية Safety', 'Academy Safety Inspection'] };
 function renderGallery() {
   $('#gtabs').innerHTML = [['all', ['الكل', 'All']], ...Object.entries(SRC)].map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === gsrc}">${esc(T(...v))}</button>`).join('');
   const items = G.filter(x => gsrc === 'all' || x.src === gsrc);

@@ -8,190 +8,6 @@
  },
  "items": [
   {
-   "src": "round",
-   "file": "img/round-A04-cables.jpg",
-   "ar": "A-04 · مبنى A — كيابل على الأرض",
-   "en": "A-04 · Building A — cables on the floor",
-   "note_ar": "خطر تعثر وسقوط ← تمرير الكيابل على الجدار وتغطية نقاط العبور (هندسي).",
-   "note_en": "Trip and fall → route cables along the wall and cover crossings (Engineering).",
-   "dets": [
-    {
-     "c": "cables_on_floor",
-     "p": 1.0,
-     "b": [
-      25,
-      380,
-      418,
-      508
-     ],
-     "m": true
-    }
-   ]
-  },
-  {
-   "src": "round",
-   "file": "img/round-G03-sockets.jpg",
-   "ar": "G-03 · مبنى G — علب أفياش مفتوحة",
-   "en": "G-03 · Building G — open socket boxes",
-   "note_ar": "خطر صعق كهربائي ← تركيب الغطاء وعزل الدائرة خلال 24 ساعة.",
-   "note_en": "Electric shock → refit covers and isolate the circuit within 24h.",
-   "dets": [
-    {
-     "c": "open_socket_box",
-     "p": 1.0,
-     "b": [
-      146,
-      92,
-      238,
-      208
-     ],
-     "m": true
-    }
-   ]
-  },
-  {
-   "src": "round",
-   "file": "img/round-I01-exit.jpg",
-   "ar": "I-01 · مبنى I — أشياء أمام باب الطوارئ",
-   "en": "I-01 · Building I — items blocking the emergency door",
-   "note_ar": "تعطّل الإخلاء ← إزالة العوائق فوراً ومنع التخزين أمام الباب (إزالة).",
-   "note_en": "Evacuation blocked → clear now and ban storage in front of the door (Elimination).",
-   "dets": [
-    {
-     "c": "blocked_emergency_door",
-     "p": 1.0,
-     "b": [
-      8,
-      205,
-      292,
-      434
-     ],
-     "m": true
-    }
-   ]
-  },
-  {
-   "src": "round",
-   "file": "img/round-A02-door.jpg",
-   "ar": "A-02 · مبنى A — باب الطوارئ الخارجي مقفل",
-   "en": "A-02 · Building A — external emergency door locked",
-   "note_ar": "محاصرة الأشخاص وقت الطوارئ ← تركيب قفل ذعر (Panic bar).",
-   "note_en": "People trapped in an emergency → fit a panic bar.",
-   "dets": [
-    {
-     "c": "locked_emergency_door",
-     "p": 1.0,
-     "b": [
-      205,
-      185,
-      272,
-      265
-     ],
-     "m": true
-    }
-   ]
-  },
-  {
-   "src": "academy",
-   "file": "img/academy-visitor_engineers.jpg",
-   "ar": "مهندسان بخوذة ونظارة — شريحة بطاقة الزائر",
-   "en": "Two engineers in helmets and glasses — visitor ID slide",
-   "note_ar": "ما فيه مخالفات ظاهرة؛ معدات الوقاية المكتشفة: خوذة.",
-   "note_en": "No visible violations; PPE found: helmet.",
-   "dets": [
-    {
-     "c": "person",
-     "p": 0.64,
-     "b": [
-      81.8,
-      186.0,
-      510.0,
-      600.0
-     ]
-    },
-    {
-     "c": "helmet",
-     "p": 0.39,
-     "b": [
-      241.9,
-      198.5,
-      482.1,
-      393.2
-     ]
-    }
-   ]
-  },
-  {
-   "src": "academy",
-   "file": "img/academy-vest_engineer.jpg",
-   "ar": "مهندس بسترة عاكسة وخوذة — شريحة قواعد السلامة",
-   "en": "Engineer in hi-vis vest and helmet — safety rules slide",
-   "note_ar": "ما فيه مخالفات ظاهرة؛ معدات الوقاية المكتشفة: خوذة.",
-   "note_en": "No visible violations; PPE found: helmet.",
-   "dets": [
-    {
-     "c": "person",
-     "p": 0.81,
-     "b": [
-      157.8,
-      110.5,
-      565.8,
-      804.1
-     ]
-    },
-    {
-     "c": "helmet",
-     "p": 0.75,
-     "b": [
-      236.1,
-      121.1,
-      435.7,
-      293.2
-     ]
-    }
-   ]
-  },
-  {
-   "src": "academy",
-   "file": "img/academy-metal_cutting.jpg",
-   "ar": "أعمال قطع المعادن بخوذة وواقي وجه — شريحة الخط الأحمر",
-   "en": "Metal cutting with helmet and face shield — Red Line slide",
-   "note_ar": "الكشف: بدون سترة ×2 — تحتاج مراجعة المفتّش.",
-   "note_en": "Found: no_vest ×2 — needs inspector review.",
-   "dets": [
-    {
-     "c": "no_vest",
-     "p": 0.71,
-     "b": [
-      404.1,
-      169.0,
-      633.8,
-      470.1
-     ]
-    },
-    {
-     "c": "helmet",
-     "p": 0.65,
-     "b": [
-      444.0,
-      76.7,
-      622.6,
-      238.9
-     ]
-    },
-    {
-     "c": "no_vest",
-     "p": 0.51,
-     "b": [
-      223.4,
-      255.8,
-      426.3,
-      534.1
-     ]
-    }
-   ]
-  },
-  {
    "src": "site",
    "file": "img/site-00f1fb.jpg",
    "ar": "عامل يدخل الموقع",
@@ -1408,6 +1224,190 @@
       493.3,
       231.5
      ]
+    }
+   ]
+  },
+  {
+   "src": "academy",
+   "file": "img/academy-visitor_engineers.jpg",
+   "ar": "مهندسان بخوذة ونظارة — شريحة بطاقة الزائر",
+   "en": "Two engineers in helmets and glasses — visitor ID slide",
+   "note_ar": "ما فيه مخالفات ظاهرة؛ معدات الوقاية المكتشفة: خوذة.",
+   "note_en": "No visible violations; PPE found: helmet.",
+   "dets": [
+    {
+     "c": "person",
+     "p": 0.64,
+     "b": [
+      81.8,
+      186.0,
+      510.0,
+      600.0
+     ]
+    },
+    {
+     "c": "helmet",
+     "p": 0.39,
+     "b": [
+      241.9,
+      198.5,
+      482.1,
+      393.2
+     ]
+    }
+   ]
+  },
+  {
+   "src": "academy",
+   "file": "img/academy-vest_engineer.jpg",
+   "ar": "مهندس بسترة عاكسة وخوذة — شريحة قواعد السلامة",
+   "en": "Engineer in hi-vis vest and helmet — safety rules slide",
+   "note_ar": "ما فيه مخالفات ظاهرة؛ معدات الوقاية المكتشفة: خوذة.",
+   "note_en": "No visible violations; PPE found: helmet.",
+   "dets": [
+    {
+     "c": "person",
+     "p": 0.81,
+     "b": [
+      157.8,
+      110.5,
+      565.8,
+      804.1
+     ]
+    },
+    {
+     "c": "helmet",
+     "p": 0.75,
+     "b": [
+      236.1,
+      121.1,
+      435.7,
+      293.2
+     ]
+    }
+   ]
+  },
+  {
+   "src": "academy",
+   "file": "img/academy-metal_cutting.jpg",
+   "ar": "أعمال قطع المعادن بخوذة وواقي وجه — شريحة الخط الأحمر",
+   "en": "Metal cutting with helmet and face shield — Red Line slide",
+   "note_ar": "الكشف: بدون سترة ×2 — تحتاج مراجعة المفتّش.",
+   "note_en": "Found: no_vest ×2 — needs inspector review.",
+   "dets": [
+    {
+     "c": "no_vest",
+     "p": 0.71,
+     "b": [
+      404.1,
+      169.0,
+      633.8,
+      470.1
+     ]
+    },
+    {
+     "c": "helmet",
+     "p": 0.65,
+     "b": [
+      444.0,
+      76.7,
+      622.6,
+      238.9
+     ]
+    },
+    {
+     "c": "no_vest",
+     "p": 0.51,
+     "b": [
+      223.4,
+      255.8,
+      426.3,
+      534.1
+     ]
+    }
+   ]
+  },
+  {
+   "src": "round",
+   "file": "img/round-A04-cables.jpg",
+   "ar": "A-04 · مبنى A — كيابل على الأرض",
+   "en": "A-04 · Building A — cables on the floor",
+   "note_ar": "خطر تعثر وسقوط ← تمرير الكيابل على الجدار وتغطية نقاط العبور (هندسي).",
+   "note_en": "Trip and fall → route cables along the wall and cover crossings (Engineering).",
+   "dets": [
+    {
+     "c": "cables_on_floor",
+     "p": 1.0,
+     "b": [
+      25,
+      380,
+      418,
+      508
+     ],
+     "m": true
+    }
+   ]
+  },
+  {
+   "src": "round",
+   "file": "img/round-G03-sockets.jpg",
+   "ar": "G-03 · مبنى G — علب أفياش مفتوحة",
+   "en": "G-03 · Building G — open socket boxes",
+   "note_ar": "خطر صعق كهربائي ← تركيب الغطاء وعزل الدائرة خلال 24 ساعة.",
+   "note_en": "Electric shock → refit covers and isolate the circuit within 24h.",
+   "dets": [
+    {
+     "c": "open_socket_box",
+     "p": 1.0,
+     "b": [
+      146,
+      92,
+      238,
+      208
+     ],
+     "m": true
+    }
+   ]
+  },
+  {
+   "src": "round",
+   "file": "img/round-I01-exit.jpg",
+   "ar": "I-01 · مبنى I — أشياء أمام باب الطوارئ",
+   "en": "I-01 · Building I — items blocking the emergency door",
+   "note_ar": "تعطّل الإخلاء ← إزالة العوائق فوراً ومنع التخزين أمام الباب (إزالة).",
+   "note_en": "Evacuation blocked → clear now and ban storage in front of the door (Elimination).",
+   "dets": [
+    {
+     "c": "blocked_emergency_door",
+     "p": 1.0,
+     "b": [
+      8,
+      205,
+      292,
+      434
+     ],
+     "m": true
+    }
+   ]
+  },
+  {
+   "src": "round",
+   "file": "img/round-A02-door.jpg",
+   "ar": "A-02 · مبنى A — باب الطوارئ الخارجي مقفل",
+   "en": "A-02 · Building A — external emergency door locked",
+   "note_ar": "محاصرة الأشخاص وقت الطوارئ ← تركيب قفل ذعر (Panic bar).",
+   "note_en": "People trapped in an emergency → fit a panic bar.",
+   "dets": [
+    {
+     "c": "locked_emergency_door",
+     "p": 1.0,
+     "b": [
+      205,
+      185,
+      272,
+      265
+     ],
+     "m": true
     }
    ]
   }
