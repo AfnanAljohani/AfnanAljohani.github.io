@@ -356,11 +356,11 @@ $('#thr').addEventListener('input', () => { $('#thrv').textContent = (+$('#thr')
 function tryUrl(url) { const img = new Image(); img.onload = () => run(img); img.src = url; $('#try').scrollIntoView({ behavior: 'smooth' }); }
 
 // ---------- gallery ----------
-let G = [], gsrc = 'all';
+let G = [], gsrc = 'site';
 const SRC = { site: ['صور مواقع عمل (مجموعة بيانات مفتوحة)', 'Work-site photos (open dataset)'], academy: ['من عرض السلامة بالأكاديمية', 'From the academy induction'], round: ['تفتيش الأكاديمية Safety', 'Academy Safety Inspection'] };
 function renderGallery() {
-  $('#gtabs').innerHTML = [['all', ['الكل', 'All']], ...Object.entries(SRC)].map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === gsrc}">${esc(T(...v))}</button>`).join('');
-  const items = G.filter(x => gsrc === 'all' || x.src === gsrc);
+  $('#gtabs').innerHTML = Object.entries(SRC).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === gsrc}">${esc(T(...v))}</button>`).join('');
+  const items = G.filter(x => x.src === gsrc);
   $('#car').innerHTML = items.map((x, i) => `<article class="card"><canvas data-i="${G.indexOf(x)}"></canvas><div class="body">
     <span class="src">${esc(T(...SRC[x.src]))}</span><h3>${esc(EN ? x.en : x.ar)}</h3><p class="small" style="margin:0">${esc(EN ? x.note_en : x.note_ar)}</p>
     <div class="chips">${[...new Set(x.dets.map(d => d.c))].map(c => `<span class="chip" style="background:${CM[c][4]}">${esc(EN ? CM[c][2] : CM[c][1])}</span>`).join('')}</div>
@@ -419,7 +419,7 @@ function setLang(en) { EN = en; document.body.classList.toggle('en', en); docume
 $('#lang').onclick = () => setLang(!EN);
 
 let saved = null; try { saved = localStorage.getItem('ewa-lang'); } catch (e) {}
-fetch('gallery.json').then(r => r.json()).then(j => { G = j.items; M = j.metrics; setLang(saved === 'en'); }).catch(() => setLang(saved === 'en'));
+fetch('gallery.json?v=4', { cache: 'no-cache' }).then(r => r.json()).then(j => { G = j.items; M = j.metrics; setLang(saved === 'en'); }).catch(() => setLang(saved === 'en'));
 setLang(saved === 'en');
 $('#status').textContent = T('النموذج (≈25 MB مع المحرك) ينحمّل أول ما ترفعين صورة.', 'The model (~25 MB with runtime) loads when you add a photo.');
 }
