@@ -303,6 +303,8 @@
       }
       blk(s, s.ar); (s.sub || []).forEach(function (b) { blk(b, s.ar); });
     });
+    ENUMS.forEach(function (e) { add("enums", "التعدادات · " + e.t[1], e.t[0] + " (" + e.i.length + "): " + e.i.map(function (x) { return x[0]; }).join(" · "), e.t[1] + " (" + e.i.length + "): " + e.i.map(function (x) { return x[1]; }).join(" · ")); });
+    DEFS.forEach(function (d) { add("defs", "التعاريف", d.t[0] + ": " + d.d[0], d.t[1] + ": " + d.d[1]); });
     CARDS.forEach(function (c) { add("cards", "البطاقات", c[1] + " — " + c[3], c[2] + " — " + c[4]); });
     MAPS.forEach(function (m) { m.b.forEach(function (b) { add("maps", "الخرائط · " + m.c[1], b.t[0] + ": " + b.k.map(function (k) { return k[0]; }).join(", "), b.t[1] + ": " + b.k.map(function (k) { return k[1]; }).join("، ")); }); });
     allQuestions().forEach(function (x) {

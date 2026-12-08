@@ -22,6 +22,8 @@
 <nav id="nav">
   <a href="#home" data-p="home">الرئيسية<small>Home</small></a>
   <a href="#summary" data-p="summary">الملخص<small>Summary</small></a>
+  <a href="#enums" data-p="enums">التعدادات<small>Lists</small></a>
+  <a href="#defs" data-p="defs">التعاريف<small>Definitions</small></a>
   <a href="#maps" data-p="maps">خرائط ذهنية<small>Mind Maps</small></a>
   <a href="#cards" data-p="cards">البطاقات<small>Flashcards</small></a>
   <a href="#bank" data-p="bank">بنك الأسئلة<small>Test Bank</small></a>
@@ -99,6 +101,37 @@
       <button data-x="close">إغلاق · Collapse</button>
     </div>
     <div id="sumList"></div>
+  </section>
+
+  <!-- ================= ENUMERATIONS ================= -->
+  <section class="page" id="enums">
+    <h2 class="title">التعدادات <small>Enumerations · Lists</small></h2>
+    <div class="dlrow"><a class="dl" href="files/pdf/HS2_7_Enumerations.pdf" download>⬇ حفظ PDF · Save PDF</a></div>
+    <div class="tip t" style="margin-bottom:12px"><div class="pair"><div class="en">Every "list / mention / state the steps" question in one place. The big number tells you how many points to write. <b>🔢 Order matters</b> = write them in this order.</div><div class="ar">كل أسئلة «عددي / اذكري / رتبي الخطوات» في مكان واحد. الرقم الكبير يقول لك كم نقطة لازم تكتبين. <b>🔢 الترتيب مهم</b> = اكتبيها بنفس الترتيب.</div></div></div>
+    <div class="filters" id="enumFilter">
+      <button data-f="all" class="on">الكل · All</button>
+      <button data-f="mid">الميد · Midterm</button>
+      <button data-f="final">الفاينل · Final</button>
+      <span class="sp"></span>
+      <label class="switch"><input type="checkbox" id="enumHide"> اختبري نفسك (إخفاء النقاط) · Test yourself</label>
+    </div>
+    <div id="enumList"></div>
+  </section>
+
+  <!-- ================= DEFINITIONS ================= -->
+  <section class="page" id="defs">
+    <h2 class="title">التعاريف <small>Definitions</small></h2>
+    <div class="dlrow"><a class="dl" href="files/pdf/HS2_8_Definitions.pdf" download>⬇ حفظ PDF · Save PDF</a></div>
+    <div class="filters" id="defFilter">
+      <button data-f="all" class="on">الكل · All</button>
+      <button data-f="mid">الميد · Midterm</button>
+      <button data-f="final">الفاينل · Final</button>
+      <span class="sp"></span>
+      <label class="switch"><input type="checkbox" id="defHide"> اختبري نفسك (إخفاء التعريف) · Test yourself</label>
+    </div>
+    <input id="defQ" class="defq" type="search" placeholder="🔍 دوري على مصطلح… · Find a term" autocomplete="off">
+    <div class="chips" id="defJump"></div>
+    <div id="defList"></div>
   </section>
 
   <!-- ================= MIND MAPS ================= -->
@@ -206,12 +239,14 @@
     </a>
     <a class="all-dl o" href="files/pdf/HS2_All_in_One.pdf" download>
       <span style="font-size:2rem">📚</span>
-      <span><b>ملف واحد فيه كل الأجزاء (PDF)</b><br><span class="en" style="display:block">All-in-one PDF — summary, mind maps, flashcards, test bank, Kahoot</span></span>
+      <span><b>ملف واحد فيه كل الأجزاء (PDF)</b><br><span class="en" style="display:block">All-in-one PDF — summary, enumerations, definitions, mind maps, flashcards, test bank, Kahoot</span></span>
     </a>
     <h3 style="margin:18px 0 8px">كل جزء لحاله · Each part</h3>
     <div class="dllist">
       <a href="files/pdf/HS2_1_Summary_Midterm.pdf" download><span>📝</span><span><b>ملخص الميد</b><small>Summary — Midterm</small></span><em>PDF</em></a>
       <a href="files/pdf/HS2_2_Summary_Final.pdf" download><span>📝</span><span><b>ملخص الفاينل</b><small>Summary — Final</small></span><em>PDF</em></a>
+      <a href="files/pdf/HS2_7_Enumerations.pdf" download><span>🔢</span><span><b>التعدادات</b><small>Enumerations (lists)</small></span><em>PDF</em></a>
+      <a href="files/pdf/HS2_8_Definitions.pdf" download><span>📖</span><span><b>التعاريف</b><small>Definitions</small></span><em>PDF</em></a>
       <a href="files/pdf/HS2_3_Mind_Maps.pdf" download><span>🧠</span><span><b>الخرائط الذهنية</b><small>Mind Maps</small></span><em>PDF</em></a>
       <a href="files/pdf/HS2_4_Flashcards.pdf" download><span>🃏</span><span><b>البطاقات</b><small>Flashcards</small></span><em>PDF</em></a>
       <a href="files/pdf/HS2_5_Test_Bank.pdf" download><span>✅</span><span><b>بنك الأسئلة مع الإجابات</b><small>Test Bank with answers</small></span><em>PDF</em></a>
@@ -235,6 +270,7 @@
 <script src="assets/data-bank.js"></script>
 <script src="assets/data-kahoot.js"></script>
 <script src="assets/data-maps.js"></script>
+<script src="assets/data-lists.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/v3.js"></script>
 </body>

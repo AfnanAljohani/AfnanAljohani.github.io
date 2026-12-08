@@ -337,15 +337,79 @@
         }).join("") + '</div>';
     }).join("");
   }
+
+  /* ---------------- enumerations & definitions ---------------- */
+  var enumFilter = "all", defFilter = "all";
+  function enumsHTML(filter, hide) {
+    var n = 0;
+    return ["mid", "final"].filter(function (p) { return filter === "all" || filter === p; }).map(function (p) {
+      var list = ENUMS.filter(function (e) { return e.p === p; });
+      return '<div class="group-h' + (p === "final" ? " o" : "") + '">' + pair(p === "mid" ? "Midterm enumerations" : "Final enumerations", p === "mid" ? "تعدادات الميد" : "تعدادات الفاينل") + '</div><div class="enums">' +
+        list.map(function (e) {
+          n++;
+          return '<div class="enum ' + e.p + (hide ? " hid" : "") + '"><div class="enum-h"><span class="enum-n">' + e.i.length + '</span><div class="enum-t">' + pair(e.t[0], e.t[1]) +
+            '<div class="enum-tags">' + badge(e.p) + (e.ord ? '<span class="ordtag">🔢 الترتيب مهم · Order matters</span>' : "") + '</div></div><span class="enum-k">#' + n + '</span></div>' +
+            '<ol class="enum-l">' + e.i.map(function (x) { return '<li>' + pair(x[0], x[1]) + '</li>'; }).join("") + '</ol>' +
+            (e.tip ? '<div class="enum-tip">💡 ' + pair(e.tip[0], e.tip[1]) + '</div>' : "") +
+            '<div class="enum-rev">👆 اضغطي عشان تشوفين النقاط · Tap to reveal</div></div>';
+        }).join("") + '</div>';
+    }).join("");
+  }
+  function renderEnums() { $("#enumList").innerHTML = enumsHTML(enumFilter, $("#enumHide").checked); }
+  function defsHTML(filter, hide, q) {
+    q = (q || "").trim().toLowerCase();
+    var out = ["mid", "final"].filter(function (p) { return filter === "all" || filter === p; }).map(function (p) {
+      var list = DEFS.filter(function (d) {
+        return d.p === p && (!q || (d.t[0] + " " + d.t[1] + " " + d.d[0] + " " + d.d[1]).toLowerCase().indexOf(q) >= 0);
+      });
+      if (!list.length) return "";
+      return '<div class="group-h' + (p === "final" ? " o" : "") + '">' + pair(p === "mid" ? "Midterm definitions" : "Final definitions", p === "mid" ? "تعاريف الميد" : "تعاريف الفاينل") + '<span class="gh-n">' + list.length + ' تعريف · terms</span></div><div class="defs">' +
+        list.map(function (d) {
+          return '<div class="defc ' + d.p + (hide ? " hid" : "") + '" id="def-' + DEFS.indexOf(d) + '"><div class="def-t">' + pair(d.t[0], d.t[1]) + '</div>' +
+            '<div class="def-d">' + pair(d.d[0], d.d[1]) + (d.ex ? '<div class="def-ex"><b>Example · مثال:</b> ' + pair(d.ex[0], d.ex[1]) + '</div>' : "") + '</div>' +
+            '<div class="enum-rev">👆 اضغطي عشان تشوفين التعريف · Tap to reveal</div></div>';
+        }).join("") + '</div>';
+    }).join("");
+    return out || '<div class="empty" style="text-align:center;padding:20px;color:var(--muted)">' + pair("No matching term", "ما فيه مصطلح مطابق") + '</div>';
+  }
+  function renderDefs() {
+    var q = $("#defQ").value;
+    $("#defList").innerHTML = defsHTML(defFilter, $("#defHide").checked, q);
+    $("#defJump").innerHTML = q ? "" : DEFS.filter(function (d) { return defFilter === "all" || d.p === defFilter; }).map(function (d) {
+      return '<a class="chip' + (d.p === "final" ? " o" : "") + '" href="#defs" data-djump="def-' + DEFS.indexOf(d) + '" style="text-decoration:none">' + d.t[0] + '</a>';
+    }).join("");
+  }
+  function filterBtns(box, cb) {
+    $(box).addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-f]"); if (!b) return;
+      $$(box + " button[data-f]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      cb(b.dataset.f);
+    });
+  }
+  filterBtns("#enumFilter", function (f) { enumFilter = f; renderEnums(); });
+  filterBtns("#defFilter", function (f) { defFilter = f; renderDefs(); });
+  $("#enumHide").addEventListener("change", renderEnums);
+  $("#defHide").addEventListener("change", renderDefs);
+  $("#defQ").addEventListener("input", renderDefs);
+  ["#enumList", "#defList"].forEach(function (id) {
+    $(id).addEventListener("click", function (e) { var c = e.target.closest(".hid"); if (c) c.classList.add("shown"); });
+  });
+  $("#defJump").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-djump]"); if (!a) return; e.preventDefault();
+    var el = document.getElementById(a.dataset.djump);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1400); }
+  });
   var DOCS = {
     "summary-mid":   { t: ["Summary — Midterm part", "الملخص — جزئية الميد ترم"], h: function () { return summaryHTML("mid", true); } },
     "summary-final": { t: ["Summary — Final part", "الملخص — جزئية الفاينل"], h: function () { return summaryHTML("final", true); } },
+    "enums":         { t: ["Enumerations (lists to memorise)", "التعدادات"], h: function () { return enumsHTML("all", false); } },
+    "defs":          { t: ["Definitions", "التعاريف"], h: function () { return defsHTML("all", false, ""); } },
     "maps":          { t: ["Mind Maps", "الخرائط الذهنية"], h: function () { return mapsHTML(MAPS.map(function (m, i) { m.i = i; return m; })); } },
     "cards":         { t: ["Flashcards", "البطاقات"], h: cardsHTML },
     "bank":          { t: ["Test Bank (with answers)", "بنك الأسئلة (مع الإجابات)"], h: function () { return bankHTML("all", true); } },
     "kahoot":        { t: ["Kahoot Questions (with answers)", "أسئلة الكاهوت (مع الإجابات)"], h: function () { return '<div class="credit"><div>تجميع <b>سارة الشمراني</b></div><div dir="ltr">Compiled by <b>Sara Alshamrani</b></div></div>' + kahootHTML(true); } }
   };
-  var ORDER = ["summary-mid", "summary-final", "maps", "cards", "bank", "kahoot"];
+  var ORDER = ["summary-mid", "summary-final", "enums", "defs", "maps", "cards", "bank", "kahoot"];
   function docHead(t) {
     return '<div class="phead"><div class="pt">' + pair(t[0], t[1]) + '</div><div class="pmeta">Health &amp; Safety 2 — TCC-201 · مادة الصحة والسلامة 2 · Website by Afnan Aljohani</div></div>';
   }
@@ -354,7 +418,7 @@
     var keys = key === "all" ? ORDER : [key], h = "";
     if (key === "all") {
       h += '<div class="pcover"><div class="pill">برنامج الذكاء الاصطناعي وعلم البيانات · AI Diploma Program</div><h1>مادة الصحة والسلامة 2</h1><div class="en" style="text-align:center;font-size:1.3rem">Health &amp; Safety 2 — TCC-201</div>' +
-        '<div style="margin-top:18px">' + pair("Complete study pack: Summary · Mind Maps · Flashcards · Test Bank · Kahoot", "ملف المذاكرة الكامل: الملخص · الخرائط الذهنية · البطاقات · بنك الأسئلة · الكاهوت") + '</div>' +
+        '<div style="margin-top:18px">' + pair("Complete study pack: Summary · Enumerations · Definitions · Mind Maps · Flashcards · Test Bank · Kahoot", "ملف المذاكرة الكامل: الملخص · التعدادات · التعاريف · الخرائط الذهنية · البطاقات · بنك الأسئلة · الكاهوت") + '</div>' +
         '<div style="margin-top:22px;font-weight:800">إعداد الموقع / Website by Afnan Aljohani</div>' +
         '<div style="margin-top:8px">Midterm: Tue 8 Dec 2026 · 1:00 PM — Final: Tue 15 Dec 2026 · 1:00 PM</div></div>';
     }
@@ -369,5 +433,5 @@
   /* ---------------- init ---------------- */
   var printKey = new URLSearchParams(location.search).get("print");
   if (printKey && (DOCS[printKey] || printKey === "all")) { renderPrint(printKey); return; }
-  renderDates(); renderSummary(); renderMaps(); buildDeck(false); renderBank(); renderKahoot(); route();
+  renderDates(); renderSummary(); renderEnums(); renderDefs(); renderMaps(); buildDeck(false); renderBank(); renderKahoot(); route();
 })();
