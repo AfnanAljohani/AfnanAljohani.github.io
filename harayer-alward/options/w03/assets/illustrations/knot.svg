@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="kk" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7A2338"/><stop offset=".45" stop-color="#B4506A"/><stop offset=".55" stop-color="#7A2338"/><stop offset="1" stop-color="#4A1222"/></linearGradient>
+<pattern id="tk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#EFE3D3"/><path d="M0 8L8 0" stroke="#E2D3BF" stroke-width="1"/></pattern></defs>
+<rect width="600" height="600" fill="url(#tk)"/>
+<path d="M-20 250 C150 270 450 270 620 250 L620 350 C450 330 150 330 -20 350Z" fill="url(#kk)"/>
+<path d="M300 300 C210 160 60 170 80 260 C100 340 220 340 300 300Z" fill="url(#kk)"/>
+<path d="M300 300 C390 160 540 170 520 260 C500 340 380 340 300 300Z" fill="url(#kk)"/>
+<path d="M290 310 C250 400 200 470 150 560 L190 545 L195 590 C240 500 290 420 320 320Z" fill="url(#kk)"/>
+<path d="M310 310 C350 410 410 480 470 560 L430 550 L425 590 C380 510 330 420 285 320Z" fill="#4A1222"/>
+<ellipse cx="300" cy="302" rx="40" ry="34" fill="#5E1A2B"/></svg>

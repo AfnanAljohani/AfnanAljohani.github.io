@@ -1,0 +1,22 @@
+@font-face{font-family:"El Messiri";font-weight:600;font-display:swap;src:url(../assets/fonts/el-messiri-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Readex;font-weight:300;font-display:swap;src:url(../assets/fonts/readex-pro-arabic-300-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Readex;font-weight:500;font-display:swap;src:url(../assets/fonts/readex-pro-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Readex;font-weight:300;font-display:swap;src:url(../assets/fonts/readex-pro-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Readex;font-weight:500;font-display:swap;src:url(../assets/fonts/readex-pro-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+.optbar{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;background:#1C1316;color:#F4EAE0;font:500 13px/1.4 var(--body);padding:7px 12px}.optbar a{color:#E8CFC6}.optbar b{color:#fff}
+:root,:root[data-theme]{color-scheme:dark;--bg:#22141A;--paper:#2E1B23;--ink:#F5EBDF;--soft:#BFAEA6;--burg:#C9A86A;--burg-ink:#22141A;--burg-band:#2E1B23;--olive:#C9A86A;--blush:#3A2530;--line:#43303A;--head:"El Messiri",serif;--body:Readex,"Plex Arabic",sans-serif}
+body{font-family:Readex,"Plex Arabic",sans-serif;font-weight:300}b,strong,.btn,label,.lbl,summary,.chip,.sw{font-weight:500}
+.top{background:color-mix(in srgb,var(--bg) 92%,transparent)}.brand b{color:var(--ink)}
+.card .ph,.big-ph,.insp .ph{background:#3A2530}.ribbon-band .pic{background:#2E1B23}
+.card-preview{background:#FBF7F1;color:#7A2338}
+.story{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fr{position:relative;border-radius:18px;overflow:hidden;min-height:420px}.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fr::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(26,12,18,.75))}
+.fr .cap{position:absolute;z-index:2;inset:auto 14px 12px 14px;color:#fff;font-weight:500}.fr .cap i{font-style:normal;color:var(--burg);font:600 26px "El Messiri";display:block}
+.fr .lab{position:absolute;z-index:2;top:8px;inset-inline-end:8px;font-size:11px;background:rgba(0,0,0,.45);color:#fff;border-radius:8px;padding:0 6px}
+.w3hero .pills{grid-column:1/-1;margin:0}.w3hero .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(18px,4vw,48px);align-items:center;padding-block:clamp(16px,4vw,48px)}
+.w3hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.25}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.w3hero .btn{min-height:58px;font-size:19px;width:100%;max-width:380px}
+@media(max-width:760px){.w3hero .wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:10px}.story{grid-template-columns:1fr 1fr;gap:8px}.story .fr{min-height:112px}.story .fr:first-child{grid-column:1/-1;min-height:170px}.w3hero .txt{order:2}.w3hero h1{font-size:30px;margin-bottom:4px}.w3hero .txt>p.muted{font-size:15px;margin:0 0 12px}}
+.hacts{display:flex;gap:8px;align-items:center}.hbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);background:var(--paper)}.hwa{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #1F8F55;color:#1F8F55;text-decoration:none;font-weight:600;font-size:14px;background:var(--paper)}.fabs{display:none}body{padding-bottom:24px}@media(max-width:760px){.hacts{margin-inline-start:auto}.menu-btn{margin-inline-start:0!important;order:5}.brand small{display:none}}
