@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KAUST Exam Prep · مذاكرة اختبار كاوست</title>
 <meta name="description" content="دليل مذاكرة ثنائي اللغة لاختبار المرحلة الأولى من برنامج كاوست للذكاء الاصطناعي: بايثون، الجبر الخطي، الذكاء الاصطناعي — ملخصات، مصادر لكل موضوع، وبنك أسئلة MCQ.">
-<meta name="claude:search" content="Bilingual Arabic/English study guide for the KAUST Academy AI stage-1 exam: countdown and day-by-day plan, summaries for Python, linear algebra and AI with common traps and per-topic links, an interactive multiple-choice quiz with a mistakes list, and an organized resource library. Dark neural-network themed page with a language toggle.">
+<meta name="claude:search" content="Bilingual Arabic/English study guide for the KAUST Academy AI stage-1 exam: countdown and day-by-day plan, summaries for Python, linear algebra and AI with common traps and per-topic links, an exam simulator with beginner, intermediate and hard levels, an interactive multiple-choice quiz with a mistakes list, and a LinkedIn QR code, and an organized resource library. Dark neural-network themed page with a language toggle.">
 <meta property="og:title" content="KAUST Exam Prep · مذاكرة اختبار كاوست">
-<meta property="og:description" content="Python · Linear Algebra · AI — summaries, links per topic, and 60 practice MCQs.">
+<meta property="og:description" content="Python · Linear Algebra · AI — section summaries, links per topic, a level-based exam simulator and 94 practice MCQs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +89,7 @@ h1 b{color:var(--cy);font-weight:700}
   <a href="#python"><span class="ar">بايثون</span><span class="en">Python</span></a>
   <a href="#linear"><span class="ar">الجبر الخطي</span><span class="en">Linear Algebra</span></a>
   <a href="#ai"><span class="ar">الذكاء الاصطناعي</span><span class="en">AI</span></a>
+  <a href="#sim"><span class="ar">محاكي الاختبار</span><span class="en">Exam simulator</span></a>
   <a href="#quiz"><span class="ar">تدرّب</span><span class="en">Practice</span></a>
   <a href="#library"><span class="ar">المكتبة</span><span class="en">Library</span></a>
 </div></nav>
@@ -187,11 +188,19 @@ html[dir=rtl] .trap{border-radius:8px 0 0 8px}
 .src li{margin:4px 0;display:flex;gap:8px;align-items:baseline}
 .src li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc,var(--cy));transform:translateY(-2px)}
 .src .file{color:var(--mut)}
+.sum{margin-top:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,transparent),transparent 55%),var(--card);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:16px;padding:18px 20px}
+.sum h3{font-size:18px;display:flex;align-items:center;gap:10px}
+.sum h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.sum dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;margin:12px 0 0}
+.sum .r{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.55}
+.sum dt{color:var(--acc);font-weight:700}.sum dd{margin:0}
+@media(max-width:760px){.sum dl{grid-template-columns:minmax(0,1fr)}.sum .r{grid-template-columns:minmax(0,1fr);gap:0}}
 #python{--acc:#3fe0ff}#linear{--acc:#5cf0b4}#ai{--acc:#ffc65c}
 </style>
 <section class="band" id="python">
   <span class="lbl">03 · python</span>
   <div class="secHead"><div><h2><span class="ar">بايثون</span><span class="en">Python</span></h2><p><span class="ar">٨ محاضرات. أغلب الأسئلة «وش يطلع الكود؟»، فركّز على المخرجات وأنواع الأخطاء.</span><span class="en">8 lectures. Most questions are “what does this code print?”, so focus on outputs and error types.</span></p></div><button class="go" data-sec="py"><span class="ar">تدرّب على بايثون</span><span class="en">Practice Python</span></button></div>
+  <div class="sum" id="pySum"></div>
   <div class="secLinks" id="pyLinks"></div>
   <div class="topics" id="pyCards"></div>
 </section>
@@ -199,6 +208,7 @@ html[dir=rtl] .trap{border-radius:8px 0 0 8px}
 <section class="band" id="linear">
   <span class="lbl">04 · linear algebra</span>
   <div class="secHead"><div><h2><span class="ar">الجبر الخطي</span><span class="en">Linear Algebra</span></h2><p><span class="ar">حسابات قصيرة ومفاهيم: متى يكون للنظام حل؟ ومتى يكون للمصفوفة معكوس؟ احفظ القوانين في الكروت.</span><span class="en">Short calculations and concepts: when does a system have a solution, and when is a matrix invertible? Memorize the formulas on the cards.</span></p></div><button class="go" data-sec="la"><span class="ar">تدرّب على الجبر</span><span class="en">Practice Linear Algebra</span></button></div>
+  <div class="sum" id="laSum"></div>
   <div class="secLinks" id="laLinks"></div>
   <div class="topics" id="laCards"></div>
 </section>
@@ -206,6 +216,7 @@ html[dir=rtl] .trap{border-radius:8px 0 0 8px}
 <section class="band" id="ai">
   <span class="lbl">05 · artificial intelligence</span>
   <div class="secHead"><div><h2><span class="ar">الذكاء الاصطناعي</span><span class="en">Artificial Intelligence</span></h2><p><span class="ar">مفاهيم بدون رياضيات ثقيلة: أنواع التعلم، والرؤية الحاسوبية، والشات بوتات، والـPrompting، والأخلاقيات.</span><span class="en">Concepts without heavy math: learning types, computer vision, chatbots and prompting, and ethics.</span></p></div><button class="go" data-sec="ai"><span class="ar">تدرّب على الذكاء</span><span class="en">Practice AI</span></button></div>
+  <div class="sum" id="aiSum"></div>
   <div class="secLinks" id="aiLinks"></div>
   <div class="topics" id="aiCards"></div>
 </section>
@@ -237,11 +248,40 @@ html[dir=rtl] .trap{border-radius:8px 0 0 8px}
 .small{font-size:14px;color:var(--mut)}
 @media(max-width:820px){.qwrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.lv .bars{display:flex;gap:4px;direction:ltr}.lv .bars i{width:22px;height:8px;border-radius:3px;background:var(--line)}
+.lv[data-l=e] .bars i:nth-child(-n+1),.lv[data-l=m] .bars i:nth-child(-n+2),.lv[data-l=h] .bars i{background:var(--lc)}
+.lv[data-l=e]{--lc:var(--mi)}.lv[data-l=m]{--lc:var(--am)}.lv[data-l=h]{--lc:var(--co)}
+.lv h3{font-size:20px}.lv p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.6}
+.lv .go{margin-top:auto;border-color:var(--lc);color:var(--lc);background:transparent}.lv .go:hover{background:var(--lc);color:#04101a}
+.simrun{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:none}
+.simrun.on{display:block}
+.simtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font:500 13px "IBM Plex Mono"}
+.prog{height:6px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--cy);width:0;transition:width .3s}
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.res3 div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.res3 b{display:block;font:700 26px "Space Grotesk"}
+.rev{list-style:none;padding:0;margin:10px 0 0}.rev li{border-top:1px solid var(--line);padding:12px 0}
+.rev .qq{direction:ltr;text-align:left;font-family:"Space Grotesk",sans-serif}
+.rev .aa{font-size:14.5px;color:var(--mut)}.rev .aa b{color:var(--mi)}.rev .aa s{color:var(--co)}
+@media(max-width:760px){.levels{grid-template-columns:minmax(0,1fr)}.res3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sim">
+  <span class="lbl">06 · exam simulator</span>
+  <h2><span class="ar">محاكي الاختبار حسب المستوى</span><span class="en">Exam simulator by level</span></h2>
+  <p style="color:var(--mut);margin:8px 0 0;max-width:46em"><span class="ar">١٥ سؤال متنوع (٥ من كل قسم) بدون تصحيح أثناء الحل، مثل الاختبار الحقيقي. في الآخر تطلع لك النتيجة لكل قسم ومراجعة للأسئلة اللي غلطت فيها مع الشرح.</span><span class="en">15 mixed questions (5 per section) with no feedback while you answer, like the real exam. At the end you get a score per section and a review of every wrong answer with explanations.</span></p>
+  <div class="levels" id="levels"></div>
+  <div class="simrun" id="simrun"></div>
+</section>
+
 <section class="band" id="quiz">
-  <span class="lbl">06 · practice</span>
-  <h2><span class="ar">تدرّب: ٦٠ سؤال MCQ</span><span class="en">Practice: 60 MCQs</span></h2>
+  <span class="lbl">07 · practice</span>
+  <h2><span class="ar">تدرّب: <span class="qn">90</span> سؤال MCQ</span><span class="en">Practice: <span class="qn">90</span> MCQs</span></h2>
   <p style="color:var(--mut);margin:8px 0 0;max-width:46em"><span class="ar">الأسئلة على نفس مواضيع المرحلة وبنفس أسلوب الـAssessments، ومكتوبة بالإنجليزي مثل الاختبار. اختر جواب وبيطلع لك الشرح، واللي تغلط فيه ينحفظ في «أخطائي». هذي أسئلة تدريب، مو من الاختبار الرسمي.</span><span class="en">Written on the stage topics, in the same style as the assessments. Pick an answer to see the explanation; wrong answers are saved under “Mistakes”. These are practice questions, not official exam questions.</span></p>
   <div class="filters" id="filters"></div>
+  <div class="filters" id="lvf" style="margin-top:8px"></div>
   <div class="qwrap"><div class="qbox" id="qbox"></div><aside class="score" id="score"></aside></div>
 </section>
 
@@ -257,9 +297,12 @@ html[dir=rtl] .trap{border-radius:8px 0 0 8px}
 .star{color:var(--mi);font:700 12px "IBM Plex Mono";margin-inline-end:6px}
 footer{border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:14px}
 footer b{color:var(--ink)}
+.qr{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px auto 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:fit-content;max-width:100%;text-align:start}
+.qrc{display:block;width:150px;height:150px;background:#fff;border-radius:12px;padding:6px;flex:none;box-shadow:0 0 30px rgba(63,224,255,.25)}
+.qrc svg{width:100%;height:100%;display:block}
 </style>
 <section class="band" id="library">
-  <span class="lbl">07 · library</span>
+  <span class="lbl">08 · library</span>
   <h2><span class="ar">مكتبة المصادر كاملة</span><span class="en">Full resource library</span></h2>
   <p style="color:var(--mut);margin:8px 0 0"><span class="ar">الملفات اللي بدون رابط انشاركت في قروبات تيليجرام حق كاوست. <span class="star">PRIORITY</span> يعني ابدأ فيه.</span><span class="en">Files without a link were shared in the KAUST Telegram groups. <span class="star">PRIORITY</span> means start here.</span></p>
   <div class="lib" id="lib"></div>
@@ -267,6 +310,12 @@ footer b{color:var(--ink)}
 
 <footer class="band">
   <p><span class="ar">جُمعت المصادر من قروبات طلاب كاوست حتى ٩ ديسمبر ٢٠٢٦. الصفحة مبادرة شخصية ومو تابعة لكاوست.</span><span class="en">Resources collected from KAUST student groups up to 9 Dec 2026. A personal initiative, not affiliated with KAUST.</span></p>
+  <div class="qr">
+    <a class="qrc" href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" target="_blank" rel="noopener"><svg role="img" aria-label="LinkedIn QR" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#070b14" d="M2 2.5h7m5 0h2m2 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h6m6 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m3 0h3m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m1 0h2m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h11m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h1m4 0h3m1 0h1m-25 1h1m1 0h5m3 0h6m1 0h1m4 0h1m1 0h1m1 0h5m-28 1h1m4 0h1m1 0h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h1m2 0h1m2 0h1m5 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h1m2 0h1m6 0h1m1 0h1m1 0h6m4 0h3m1 0h1m-32 1h4m1 0h1m1 0h1m1 0h2m6 0h3m1 0h2m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h1m1 0h1m5 0h2m1 0h7m3 0h2m1 0h1m2 0h1m1 0h2m-32 1h3m2 0h1m1 0h1m4 0h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h4m-30 1h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m3 0h2m1 0h3m-27 1h3m1 0h5m1 0h1m2 0h1m4 0h4m1 0h2m3 0h1m-33 1h1m2 0h1m1 0h1m2 0h3m1 0h2m3 0h5m1 0h5m1 0h2m1 0h1m-31 1h5m2 0h1m1 0h3m1 0h1m1 0h1m2 0h2m5 0h2m1 0h2m-32 1h2m2 0h1m6 0h2m3 0h3m2 0h3m1 0h1m1 0h5m-32 1h3m1 0h3m1 0h5m3 0h1m2 0h2m3 0h2m1 0h3m-30 1h1m2 0h1m1 0h1m2 0h1m5 0h2m1 0h3m2 0h3m1 0h1m3 0h1m1 0h1m-33 1h1m2 0h1m2 0h4m1 0h1m2 0h3m3 0h1m4 0h1m1 0h5m-32 1h1m3 0h1m3 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h8m-32 1h1m2 0h2m1 0h1m2 0h1m5 0h1m1 0h2m3 0h7m2 0h1m-24 1h1m3 0h3m1 0h1m1 0h4m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m4 0h2m2 0h2m1 0h1m3 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m1 0h2m2 0h1m4 0h5m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m4 0h1m1 0h1m3 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h4m1 0h1m1 0h3m1 0h1m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h6m3 0h1m3 0h7m2 0h1m-31 1h1m5 0h1m4 0h4m1 0h1m4 0h2m2 0h2m1 0h3m-31 1h7m1 0h1m2 0h4m2 0h1m4 0h3m1 0h2m3 0h1"/></svg></a>
+    <div><b style="font-size:19px"><span class="ar">تواصل معي على LinkedIn</span><span class="en">Connect with me on LinkedIn</span></b>
+    <p style="margin:6px 0"><span class="ar">امسح الرمز بالجوال أو اضغط عليه</span><span class="en">Scan with your phone or tap it</span></p>
+    <a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/afnan-aljohani-0b5a70315</a></div>
+  </div>
   <p>Design by <b>Afnan Aljohani</b> — AI &amp; Data Science Engineer</p>
 </footer>
 
@@ -496,17 +545,60 @@ const Q=[
 {s:'ai',q:'The safest practice with public chatbots is:',c:'',o:['Paste confidential company data','Avoid sharing sensitive personal or confidential data','Share passwords to get help','Trust every answer'],a:1,e:['الخصوصية أولًا.','Privacy first.']},
 {s:'ai',q:'"Review my code and point out bugs" is:',c:'',o:['Evaluate','Expand','Synthesize','Input Images'],a:0,e:['طلب تقييم لشغلك.','Asking for a critique.']}
 ];
+
+/* levels for the original 60 questions (order preserved so saved mistakes stay valid) */
+const LV='mmmeeeemhemmhmmeemhmh'+'eememmmmmmheeemmhhehm'+'eeeeemmmmmehhmeheh';
+Q.forEach((q,i)=>{q.l=LV[i]});
+Q.push(
+{s:'py',l:'e',q:'What is the output?',c:'print(3 == 3.0)',o:['True','False','Error','None'],a:0,e:['المقارنة بالقيمة، و3 تساوي 3.0.','Equality compares values; 3 equals 3.0.']},
+{s:'py',l:'e',q:'What is the output?',c:'print(len("KAUST"))',o:['4','5','6','Error'],a:1,e:['خمس حروف.','Five characters.']},
+{s:'py',l:'m',q:'What is printed?',c:'s = "hello"\ns.upper()\nprint(s)',o:['HELLO','hello','None','Error'],a:1,e:['النصوص ما تتعدل. <code>upper()</code> يرجّع نص جديد وما خزّناه.','Strings are immutable; <code>upper()</code> returns a new string that was not stored.']},
+{s:'py',l:'m',q:'What is the output?',c:'print([i * i for i in range(5) if i % 2])',o:['[0, 4, 16]','[1, 9]','[1, 3]','[0, 1, 4, 9, 16]'],a:1,e:['<code>i % 2</code> صحيح للأرقام الفردية 1 و3، ومربعاتها 1 و9.','<code>i % 2</code> is truthy for odd 1 and 3; squares are 1 and 9.']},
+{s:'py',l:'m',q:'What is the output?',c:'d = {"a": 1, "b": 2}\nprint(list(d))',o:["['a', 'b']",'[1, 2]',"[('a', 1), ('b', 2)]",'Error'],a:0,e:['المرور على dict يعطي المفاتيح.','Iterating a dict yields its keys.']},
+{s:'py',l:'m',q:'What is the output?',c:'print("ab" * 3)',o:['ababab','ab3','Error','aabbb'],a:0,e:['ضرب النص في رقم يكرره.','Multiplying a string repeats it.']},
+{s:'py',l:'h',q:'What happens?',c:'x = 5\ndef f():\n    x += 1\nf()',o:['x becomes 6','UnboundLocalError','NameError is impossible, prints 6','Nothing'],a:1,e:['الإسناد داخل الدالة يخلي x محلي، وقرأناه قبل ما ينعرّف. الحل <code>global x</code>.','Assignment makes x local, and it is read before being defined. Fix with <code>global x</code>.']},
+{s:'py',l:'h',q:'What is printed?',c:'class C:\n    items = []\n\na, b = C(), C()\na.items.append(1)\nprint(len(b.items))',o:['0','1','2','AttributeError'],a:1,e:['<code>items</code> خاصية كلاس مشتركة بين كل الكائنات.','<code>items</code> is a class attribute shared by all instances.']},
+{s:'py',l:'h',q:'What is printed?',c:'import numpy as np\na = np.arange(5)\nb = a[1:3]\nb[0] = 99\nprint(a)',o:['[0 1 2 3 4]','[ 0 99  2  3  4]','[99  2]','Error'],a:1,e:['التقطيع في numpy يعطي view، فالتعديل يوصل للأصل.','numpy slicing returns a view, so the original changes.']},
+{s:'py',l:'h',q:'What is the shape?',c:'import numpy as np\nprint((np.ones((3, 1)) + np.ones((1, 4))).shape)',o:['(3, 1)','(1, 4)','(3, 4)','Error'],a:2,e:['Broadcasting: البعد اللي قيمته 1 يتمدد، فيصير (3,4).','Broadcasting stretches size-1 dimensions → (3, 4).']},
+{s:'py',l:'h',q:'What is printed?',c:'def g():\n    try:\n        return 1\n    finally:\n        print("x")\n\nprint(g())',o:['1','x then 1','1 then x','x'],a:1,e:['الـfinally تتنفذ قبل ما ترجع الدالة فعليًا.','finally runs before the function actually returns.']},
+{s:'py',l:'h',q:'What is the output?',c:'def h(*a):\n    return type(a).__name__\n\nprint(h(1, 2))',o:['list','tuple','dict','int'],a:1,e:['<code>*args</code> تتجمع في tuple.','<code>*args</code> are packed into a tuple.']},
+{s:'la',l:'e',q:'[1, 2] + [3, 4] (as vectors) = ?',c:'',o:['[4, 6]','[3, 8]','10','[1, 2, 3, 4]'],a:0,e:['الجمع عنصر بعنصر.','Add element by element.']},
+{s:'la',l:'e',q:'2 · [1, −1] = ?',c:'',o:['[2, −2]','[3, 1]','0','[2, −1]'],a:0,e:['نضرب كل عنصر في 2.','Multiply each entry by 2.']},
+{s:'la',l:'e',q:'For any square matrix A, AI equals:',c:'',o:['I','A','0','Aᵀ'],a:1,e:['مصفوفة الوحدة مثل الرقم 1 في الضرب.','The identity acts like 1.']},
+{s:'la',l:'m',q:'det([[1, 2, 3], [0, 4, 5], [0, 0, 6]]) = ?',c:'',o:['11','24','0','15'],a:1,e:['مثلثية: 1 × 4 × 6 = 24.','Triangular: 1 × 4 × 6 = 24.']},
+{s:'la',l:'m',q:'For which k is [[1, 2], [3, k]] singular?',c:'',o:['k = 3','k = 6','k = 2','k = 0'],a:1,e:['k − 6 = 0، يعني k = 6.','det = k − 6 = 0 → k = 6.']},
+{s:'la',l:'m',q:'The maximum possible rank of a 4×6 matrix is:',c:'',o:['4','6','10','24'],a:0,e:['الرتبة ما تتعدى الأصغر بين عدد الصفوف والأعمدة.','Rank ≤ min(rows, cols).']},
+{s:'la',l:'m',q:'cos θ between [1, 0] and [1, 1] = ?',c:'',o:['1','0','1/√2','√2'],a:2,e:['a·b / (‖a‖‖b‖) = 1 / (1·√2).','a·b / (‖a‖‖b‖) = 1/√2.']},
+{s:'la',l:'m',q:'det(Aᵀ) equals:',c:'',o:['−det(A)','det(A)','1/det(A)','0'],a:1,e:['المنقول ما يغيّر المحدد.','Transposing does not change the determinant.']},
+{s:'la',l:'m',q:'Least squares linear regression minimizes:',c:'',o:['The sum of absolute x-values','The sum of squared errors (residuals)','The number of data points','The determinant'],a:1,e:['يقلل مجموع مربعات الأخطاء.','It minimizes the sum of squared residuals.']},
+{s:'la',l:'h',q:'A 3×3 matrix has eigenvalues 1, 2, 3. det(A) = ?',c:'',o:['6','5','3','0'],a:0,e:['المحدد = حاصل ضرب القيم الذاتية.','det = product of eigenvalues.']},
+{s:'la',l:'h',q:'A is 3×3 with rank 2. The dimension of its null space is:',c:'',o:['0','1','2','3'],a:1,e:['عدد الأعمدة − الرتبة = 3 − 2 = 1.','n − rank = 3 − 2 = 1.']},
+{s:'la',l:'h',q:'If A is invertible with eigenvalue λ, then A⁻¹ has eigenvalue:',c:'',o:['λ','−λ','1/λ','λ²'],a:2,e:['من Av = λv نطلع A⁻¹v = (1/λ)v.','From Av = λv we get A⁻¹v = (1/λ)v.']},
+{s:'ai',l:'e',q:'Unlocking a phone with your face is an example of:',c:'',o:['Computer vision','Machine translation','Reinforcement learning','Spreadsheets'],a:0,e:['التعرف على الوجه رؤية حاسوبية.','Face recognition is computer vision.']},
+{s:'ai',l:'e',q:'Google Translate is an example of:',c:'',o:['Object detection','Machine translation','Clustering','Robotics'],a:1,e:['ترجمة آلية.','Machine translation.']},
+{s:'ai',l:'m',q:'Which helps reduce overfitting?',c:'',o:['Training longer on the same small data','More data and regularization','Removing the test set','Adding more features only'],a:1,e:['بيانات أكثر وregularization يساعدون النموذج يعمّم.','More data and regularization help generalization.']},
+{s:'ai',l:'m',q:'Labeling every pixel of an image with a class is:',c:'',o:['Image classification','Object detection','Semantic segmentation','Translation'],a:2,e:['تصنيف لكل بكسل يسمى segmentation.','Per-pixel labels = segmentation.']},
+{s:'ai',l:'m',q:'LLMs read and generate text as:',c:'',o:['Whole documents','Tokens (word pieces)','Images','Single letters only'],a:1,e:['النص يتقسم لـtokens.','Text is split into tokens.']},
+{s:'ai',l:'m',q:'A chatbot without web search may not know recent events because:',c:'',o:['It has a training data cutoff','It is offline forever','It forgets after each word','It only knows math'],a:0,e:['معرفته تنتهي عند تاريخ بيانات التدريب.','Its knowledge stops at its training cutoff.']},
+{s:'ai',l:'h',q:'95% of samples are “negative”. A model always predicts “negative” and gets 95% accuracy. Best conclusion?',c:'',o:['The model is excellent','Accuracy is misleading; check precision/recall','The data has no labels','It is overfitting'],a:1,e:['مع البيانات غير المتوازنة، الـaccuracy تخدع. شوف precision وrecall.','With imbalanced data, accuracy misleads; use precision/recall.']},
+{s:'ai',l:'h',q:'Raising an LLM’s temperature makes outputs:',c:'',o:['More deterministic','More random/creative','Shorter only','Always correct'],a:1,e:['Temperature أعلى يعني عشوائية وتنوع أكثر.','Higher temperature means more randomness.']},
+{s:'ai',l:'h',q:'Test data accidentally used during training leads to:',c:'',o:['Data leakage and over-optimistic scores','Underfitting','Lower training accuracy','Better generalization'],a:0,e:['تسريب بيانات، فالنتيجة تطلع أحسن من الحقيقة.','Data leakage inflates scores.']},
+{s:'ai',l:'h',q:'The key mechanism inside Transformer models is:',c:'',o:['Convolution only','Attention','k-means','Decision rules'],a:1,e:['الـattention يخلي كل token ينتبه للباقي.','Attention lets each token weigh the others.']}
+);
+document.querySelectorAll('.qn').forEach(e=>e.textContent=Q.length);
+const LN={all:['كل المستويات','All levels'],e:['مبتدئ','Beginner'],m:['متوسط','Intermediate'],h:['صعب','Hard']};
 const SN={all:['الكل','All'],py:['بايثون','Python'],la:['الجبر الخطي','Linear Algebra'],ai:['الذكاء الاصطناعي','AI'],mis:['أخطائي','Mistakes']};
 let mistakes=store.get('kq_mis',[]);
-const st={f:'all',list:[],i:0,ans:{}};
+const st={f:'all',lv:'all',list:[],i:0,ans:{}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function build(f){st.f=f;st.i=0;st.ans={};st.list=shuffle(Q.map((q,i)=>i).filter(i=>f==='all'||(f==='mis'?mistakes.includes(i):Q[i].s===f)));render()}
+function build(f){st.f=f;st.i=0;st.ans={};st.list=shuffle(Q.map((q,i)=>i).filter(i=>(f==='all'||(f==='mis'?mistakes.includes(i):Q[i].s===f))&&(st.lv==='all'||Q[i].l===st.lv)));render()}
 function render(){
  $('#filters').innerHTML=Object.keys(SN).map(k=>{const n=k==='all'?Q.length:k==='mis'?mistakes.length:Q.filter(q=>q.s===k).length;return `<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${L(SN[k][0],SN[k][1])}<span class="c">${n}</span></button>`}).join('');
+ $('#lvf').innerHTML=Object.keys(LN).map(k=>`<button class="chip" data-lvf="${k}" aria-pressed="${st.lv===k}">${L(LN[k][0],LN[k][1])}<span class="c">${k==='all'?Q.length:Q.filter(q=>q.l===k).length}</span></button>`).join('');
  const box=$('#qbox');
  if(!st.list.length){box.innerHTML=`<p style="font-size:17px">${st.f==='mis'?L('ما عندك أخطاء محفوظة. حل أسئلة وارجع هنا.','No saved mistakes yet. Solve some questions first.'):L('ما فيه أسئلة.','No questions.')}</p>`;score();return}
  const id=st.list[st.i],q=Q[id],my=st.ans[id];
- box.innerHTML=`<div class="qmeta"><span>${L(SN[q.s][0],SN[q.s][1])}</span><span>${st.i+1} / ${st.list.length}</span></div>
+ box.innerHTML=`<div class="qmeta"><span>${L(SN[q.s][0],SN[q.s][1])} · ${L(LN[q.l][0],LN[q.l][1])}</span><span>${st.i+1} / ${st.list.length}</span></div>
  <p class="qtext">${esc(q.q)}</p>${q.c?`<pre>${esc(q.c)}</pre>`:''}
  <div class="opts">${q.o.map((o,j)=>{let cl='';if(my!==undefined){if(j===q.a)cl=' right';else if(j===my)cl=' wrong'}return `<button class="opt${cl}" data-j="${j}" ${my!==undefined?'disabled':''}><span class="k">${'ABCD'[j]}</span>${q.s==='py'?`<code>${esc(o)}</code>`:esc(o)}</button>`}).join('')}</div>
  <div class="exp${my!==undefined?' on':''}"><b>${my===q.a?L('صح. ','Correct. '):L('الجواب الصحيح '+'ABCD'[q.a]+'. ','Answer: '+'ABCD'[q.a]+'. ')}</b>${L(q.e[0],q.e[1])}</div>
@@ -522,6 +614,10 @@ document.addEventListener('click',ev=>{
  const t=ev.target.closest('button');if(!t)return;
  if(t.dataset.lang){setLang(t.dataset.lang);return}
  if(t.dataset.f){build(t.dataset.f);return}
+ if(t.dataset.lvf){st.lv=t.dataset.lvf;build(st.f);return}
+ if(t.dataset.sim){startSim(t.dataset.sim);return}
+ if(t.dataset.sj!==undefined){simAnswer(+t.dataset.sj);return}
+ if(t.id==='simq'){sim=null;$('#simrun').classList.remove('on');clearInterval(simT);return}
  if(t.dataset.sec){build(t.dataset.sec);document.getElementById('quiz').scrollIntoView();return}
  if(t.classList.contains('opt')){const id=st.list[st.i],j=+t.dataset.j;st.ans[id]=j;if(j!==Q[id].a){if(!mistakes.includes(id))mistakes.push(id)}else mistakes=mistakes.filter(x=>x!==id);store.set('kq_mis',mistakes);render();return}
  if(t.id==='next'){st.i<st.list.length-1?(st.i++,render()):build(st.f);return}
@@ -529,6 +625,80 @@ document.addEventListener('click',ev=>{
  if(t.id==='clr'){mistakes=[];store.set('kq_mis',mistakes);st.f==='mis'?build('mis'):render()}
 });
 build('all');
+
+/* ---------- exam simulator ---------- */
+const LD={e:['أسئلة مباشرة: تعريفات، مخرجات كود بسيطة، وقوانين أساسية.','Direct questions: definitions, simple outputs and core formulas.'],m:['نفس مستوى الـAssessments تقريبًا: فخاخ شائعة وحسابات قصيرة.','Close to the assessments: common traps and short calculations.'],h:['أسئلة تحتاج تفكير: scope، وviews، والقيم الذاتية، وbroadcasting، ومقاييس التقييم.','Tougher reasoning: scope, views, eigenvalues, broadcasting, evaluation metrics.']};
+$('#levels').innerHTML=['e','m','h'].map(l=>`<div class="lv" data-l="${l}"><div class="bars"><i></i><i></i><i></i></div><h3>${L(LN[l][0],LN[l][1])}</h3><p>${L(LD[l][0],LD[l][1])}</p><p class="small">${L('في البنك: ','In bank: ')}${['py','la','ai'].map(x=>`${L(SN[x][0],SN[x][1])} ${Q.filter(q=>q.l===l&&q.s===x).length}`).join(' · ')}</p><button class="go" data-sim="${l}">${L('ابدأ ١٥ سؤال','Start 15 questions')}</button></div>`).join('');
+let sim=null,simT=null;
+function startSim(l){
+ const pick=x=>shuffle(Q.map((q,i)=>i).filter(i=>Q[i].l===l&&Q[i].s===x)).slice(0,5);
+ sim={l,list:shuffle([...pick('py'),...pick('la'),...pick('ai')]),i:0,ans:{},t0:Date.now()};
+ clearInterval(simT);simT=setInterval(()=>{const e=document.getElementById('simclock');if(e&&sim&&!sim.done)e.textContent=fmt(Date.now()-sim.t0)},1000);
+ $('#simrun').classList.add('on');simRender();$('#simrun').scrollIntoView({block:'start'});
+}
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function simRender(){
+ const r=$('#simrun');
+ if(sim.done){
+  const e=sim.list.map(i=>[i,sim.ans[i]]),ok=e.filter(([i,v])=>Q[i].a===v).length,pct=Math.round(ok/e.length*100);
+  const by=['py','la','ai'].map(x=>{const y=e.filter(([i])=>Q[i].s===x);return `<div>${L(SN[x][0],SN[x][1])}<b>${y.filter(([i,v])=>Q[i].a===v).length}/${y.length}</b></div>`}).join('');
+  const wrong=e.filter(([i,v])=>Q[i].a!==v);
+  const msg=pct>=80?L('ممتاز! جاهز لهالمستوى، جرّب اللي أصعب منه.','Excellent! Ready for this level, try a harder one.'):pct>=60?L('زين، راجع الأسئلة اللي غلطت فيها تحت.','Good. Review the wrong answers below.'):L('راجع ملخص القسم الأضعف، وبعدين أعد المحاولة.','Review the weakest section’s summary, then try again.');
+  r.innerHTML=`<div class="simtop"><span>${L('النتيجة','Result')} · ${L(LN[sim.l][0],LN[sim.l][1])}</span><span>${L('الوقت','Time')} ${fmt(sim.t1-sim.t0)}</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:8px"><span style="font:700 64px/1 'Space Grotesk';color:var(--cy)">${pct}%</span><span>${L(`${ok} صح من ${e.length}`,`${ok} of ${e.length} correct`)}. ${msg}</span></div>
+  <div class="res3">${by}</div>
+  ${wrong.length?`<h3 style="font-size:17px">${L('مراجعة الأخطاء','Review mistakes')}</h3><ul class="rev">${wrong.map(([i,v])=>{const q=Q[i];return `<li><div class="qq">${esc(q.q)}</div>${q.c?`<pre>${esc(q.c)}</pre>`:''}<div class="aa">${L('جوابك','Yours')}: <s><bdi dir="ltr">${v===undefined?'—':esc(q.o[v])}</bdi></s> · ${L('الصحيح','Correct')}: <b><bdi dir="ltr">${esc(q.o[q.a])}</bdi></b></div><div class="aa">${L(q.e[0],q.e[1])}</div></li>`}).join('')}</ul>`:`<p>${L('ولا غلطة! 👏','No mistakes! 👏')}</p>`}
+  <div class="qnav"><button class="go" data-sim="${sim.l}">${L('محاولة جديدة','New attempt')}</button>${sim.l!=='h'?`<button class="go" data-sim="${sim.l==='e'?'m':'h'}">${L('المستوى الأصعب','Next level')}</button>`:''}<button class="go" id="simq">${L('إغلاق','Close')}</button></div>`;
+  return;
+ }
+ const id=sim.list[sim.i],q=Q[id];
+ r.innerHTML=`<div class="simtop"><span>${L(LN[sim.l][0],LN[sim.l][1])} · ${L(SN[q.s][0],SN[q.s][1])}</span><span>${sim.i+1} / ${sim.list.length} · <span id="simclock">${fmt(Date.now()-sim.t0)}</span></span></div>
+ <div class="prog"><i style="width:${sim.i/sim.list.length*100}%"></i></div>
+ <p class="qtext">${esc(q.q)}</p>${q.c?`<pre>${esc(q.c)}</pre>`:''}
+ <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-sj="${j}"><span class="k">${'ABCD'[j]}</span>${q.s==='py'?`<code>${esc(o)}</code>`:esc(o)}</button>`).join('')}</div>
+ <div class="qnav"><button class="go" id="simq">${L('إنهاء','Quit')}</button></div>`;
+}
+function simAnswer(j){
+ const id=sim.list[sim.i];sim.ans[id]=j;
+ if(j!==Q[id].a){if(!mistakes.includes(id))mistakes.push(id)}else mistakes=mistakes.filter(x=>x!==id);
+ store.set('kq_mis',mistakes);
+ if(sim.i<sim.list.length-1)sim.i++;else{sim.done=1;sim.t1=Date.now();clearInterval(simT);render()}
+ simRender();
+}
+
+/* ---------- section summaries ---------- */
+const SUM={
+ py:[['ملخص بايثون','Python summary'],[
+  ['العمليات','Operators','<code>/</code> يرجع float، و<code>//</code> قسمة لتحت، و<code>%</code> الباقي، و<code>**</code> يُحسب من اليمين','<code>/</code> float, <code>//</code> floor, <code>%</code> remainder, <code>**</code> right-associative'],
+  ['الأنواع','Types','<code>int float str bool</code>. والنصوص والـtuple ما تتعدل','<code>int float str bool</code>; strings and tuples are immutable'],
+  ['الحاويات','Containers','list مرتبة وتتعدل، tuple ثابتة، set بدون تكرار، dict مفتاح وقيمة','list mutable, tuple fixed, set unique, dict key→value'],
+  ['النسخ','Copying','<code>b=a</code> نفس الكائن، و<code>a.copy()</code> نسخة جديدة. والـ<code>sort()</code> يرجّع None','<code>b=a</code> same object; <code>a.copy()</code> new one; <code>sort()</code> returns None'],
+  ['التحكم','Control','<code>range</code> ما يشمل الـstop، والـ<code>for…else</code> تتنفذ بدون break، والقيم الفاضية False','<code>range</code> excludes stop; <code>for…else</code> runs without break; empty = False'],
+  ['الدوال','Functions','بدون return ترجع None، والقائمة الافتراضية تنحفظ، و<code>*args</code> tuple و<code>**kwargs</code> dict','no return → None; default list persists; <code>*args</code> tuple, <code>**kwargs</code> dict'],
+  ['OOP','OOP','<code>__init__</code> و<code>self</code> والوراثة و<code>super()</code>. وخاصية الكلاس مشتركة','<code>__init__</code>, <code>self</code>, inheritance, <code>super()</code>; class attrs shared'],
+  ['الأخطاء','Errors','Name (ما انعرّف)، Type (نوع غلط)، Value (قيمة غلط)، Index، Key، ZeroDivision','Name, Type, Value, Index, Key, ZeroDivision'],
+  ['NumPy','NumPy','<code>*</code> عنصر بعنصر و<code>@</code> مصفوفات، و<code>axis=0</code> لكل عمود، وbroadcasting، والتقطيع view','<code>*</code> element-wise, <code>@</code> matrix, <code>axis=0</code> per column, broadcasting, slices are views']]],
+ la:[['ملخص الجبر الخطي','Linear Algebra summary'],[
+  ['الضرب النقطي','Dot product','<code>a·b = Σaᵢbᵢ = ‖a‖‖b‖cosθ</code>. ويساوي 0 لو متعامدين','<code>a·b = Σaᵢbᵢ = ‖a‖‖b‖cosθ</code>; 0 ⇒ orthogonal'],
+  ['الأبعاد','Shapes','<code>(m×n)(n×p)=m×p</code>، و<code>AB≠BA</code>، و<code>(AB)ᵀ=BᵀAᵀ</code>','<code>(m×n)(n×p)=m×p</code>, <code>AB≠BA</code>, <code>(AB)ᵀ=BᵀAᵀ</code>'],
+  ['المحدد','Determinant','<code>ad−bc</code>، و<code>det(AB)=detA·detB</code>، و<code>det(A⁻¹)=1/detA</code>، و<code>det(kA)=kⁿdetA</code>','<code>ad−bc</code>; <code>det(AB)=detA·detB</code>; <code>det(A⁻¹)=1/detA</code>; <code>det(kA)=kⁿdetA</code>'],
+  ['المفردة','Singular','det=0 ⇔ صفوف معتمدة ⇔ الرتبة أقل من n ⇔ ما فيه معكوس ⇔ ما فيه حل وحيد','det=0 ⇔ dependent ⇔ rank&lt;n ⇔ no inverse ⇔ no unique solution'],
+  ['الأنظمة','Systems','حل وحيد، أو ما فيه حل (متوازية)، أو لا نهائي (نفس المستقيم)','unique / none (parallel) / infinite (same line)'],
+  ['الرتبة','Rank','عدد الـpivots. والمتغيرات الحرة = n − rank، والرتبة ≤ أصغر بُعد','number of pivots; free vars = n − rank; rank ≤ min(m,n)'],
+  ['المعكوس','Inverse','<code>(1/det)[[d,−b],[−c,a]]</code>، و<code>(AB)⁻¹=B⁻¹A⁻¹</code>','<code>(1/det)[[d,−b],[−c,a]]</code>; <code>(AB)⁻¹=B⁻¹A⁻¹</code>'],
+  ['القيم الذاتية','Eigen','<code>Av=λv</code> و<code>det(A−λI)=0</code>. المجموع = trace، والضرب = det، والمثلثية = القطر','<code>Av=λv</code>, <code>det(A−λI)=0</code>; sum = trace, product = det; triangular = diagonal'],
+  ['الإسقاط وLS وPCA','Proj · LS · PCA','<code>(a·b/b·b)b</code>، و<code>AᵀAx̂=Aᵀb</code>، وPCA = متجه ذاتي بأكبر λ لمصفوفة التغاير','<code>(a·b/b·b)b</code>; <code>AᵀAx̂=Aᵀb</code>; PCA = top-λ eigenvector of covariance']]],
+ ai:[['ملخص الذكاء الاصطناعي','AI summary'],[
+  ['التسلسل','Hierarchy','AI ⊃ ML ⊃ DL','AI ⊃ ML ⊃ DL'],
+  ['أنواع التعلم','Learning','إشرافي (تصنيف أو انحدار)، غير إشرافي (تجميع)، تعزيزي (مكافأة)','supervised (classification/regression), unsupervised (clustering), reinforcement (reward)'],
+  ['التقييم','Evaluation','train/val/test. Overfitting: تدريب ممتاز واختبار ضعيف. ومع البيانات غير المتوازنة الـaccuracy تخدع','train/val/test; overfitting = great train, poor test; accuracy misleads on imbalanced data'],
+  ['الرؤية','Vision','classification وش هو، detection وينه، segmentation لكل بكسل. والـCNN للصور','classification what, detection where, segmentation per pixel; CNN for images'],
+  ['LLMs','LLMs','توقع الـtoken الجاي، وTransformer + attention، وhallucination، وcontext window، وتاريخ معرفة محدود','next-token prediction, Transformer + attention, hallucination, context window, knowledge cutoff'],
+  ['الاستخدامات السبع','7 chatbot uses','Expand، Synthesize (دمج)، Transform (تحويل الشكل)، Evaluate (تقييم)، Chat، Take Actions، Images+Text','Expand, Synthesize, Transform, Evaluate, Chat, Take Actions, Images+Text'],
+  ['Prompting','Prompting','دور + سياق + مهمة + شكل المخرج. وzero-shot مقابل few-shot','role + context + task + format; zero-shot vs few-shot'],
+  ['الأخلاقيات','Ethics','التحيز من البيانات، والخصوصية، ومراجعة الإنسان','data bias, privacy, human review']]]
+};
+for(const k of ['py','la','ai']){const [h,rows]=SUM[k];$('#'+k+'Sum').innerHTML=`<h3>${L(h[0],h[1])}</h3><dl>${rows.map(r=>`<div class="r"><dt>${L(r[0],r[1])}</dt><dd>${L(r[2],r[3])}</dd></div>`).join('')}</dl>`}
 
 /* ---------- library ---------- */
 const R=[
