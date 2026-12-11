@@ -91,6 +91,8 @@ h1 b{color:var(--cy);font-weight:700}
   <a href="#ai"><span class="ar">الذكاء الاصطناعي</span><span class="en">AI</span></a>
   <a href="#sim"><span class="ar">محاكي الاختبار</span><span class="en">Exam simulator</span></a>
   <a href="#quiz"><span class="ar">تدرّب</span><span class="en">Practice</span></a>
+  <a href="#fast"><span class="ar">الحل السريع</span><span class="en">Fast solving</span></a>
+  <a href="#maps"><span class="ar">الخرائط الذهنية</span><span class="en">Mind maps</span></a>
   <a href="#library"><span class="ar">المكتبة</span><span class="en">Library</span></a>
 </div></nav>
 
@@ -129,7 +131,7 @@ h1 b{color:var(--cy);font-weight:700}
       <li><span class="ar">ما فيه شهادة ولا بادج ولا إيميل إتمام بعد هالمرحلة.</span><span class="en">No certificate, badge or completion email for this stage.</span></li>
     </ul></div>
     <div class="box q"><h3><i></i><span class="ar">لسه مو واضح</span><span class="en">Still unknown</span></h3><ul>
-      <li><span class="ar">عدد الأسئلة، وهل الاختبار موقّت.</span><span class="en">Number of questions and whether it is timed.</span></li>
+      <li><span class="ar">حسب آخر الأخبار في القروبات: ٨٠ سؤال في ٩٠ دقيقة، والحاسبة مسموحة هالسنة. تأكدي من الإيميل.</span><span class="en">Latest group posts: 80 questions in 90 minutes, and calculators are allowed this year. Confirm in your email.</span></li>
       <li><span class="ar">السنة الماضية حسب الطلاب: حوالي ٨٠ سؤال MCQ، نصها ماث ونصها بايثون، والحضوري كان ورقي والحاسبة والأجهزة ممنوعة. هذا مو رسمي لهالسنة.</span><span class="en">Last year, per students: about 80 MCQs, half math and half Python; in-person was on paper, with no calculators or devices. Not official for this year.</span></li>
       <li><span class="ar">المكان لكل مدينة. في جدة يقولون غالبًا جامعة الملك عبدالعزيز، بس هذا كلام طلاب ومو رسمي.</span><span class="en">Venue per city. Students say Jeddah will likely be at KAU, but that is unofficial.</span></li>
       <li><span class="ar">لا تشغل بالك بالإيميل. أول ما يبدأ الإرسال بيعلنون في قنوات تيليجرام.</span><span class="en">Don’t worry about the email: the Telegram groups will announce once sending starts.</span></li>
@@ -302,8 +304,58 @@ footer b{color:var(--ink)}
 .qrc{display:block;width:150px;height:150px;background:#fff;border-radius:12px;padding:6px;flex:none;box-shadow:0 0 30px rgba(63,224,255,.25)}
 .qrc svg{width:100%;height:100%;display:block}
 </style>
+<style>
+.fastgrid bdi,.mmb bdi{display:inline-block;max-width:100%}
+.qar{font:17px/1.6 "IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right;color:var(--mut);margin:-6px 0 12px}
+.opt .ot{display:flex;flex-direction:column;gap:2px;min-width:0}
+.oar{display:block;font:13.5px/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--mut);direction:rtl;text-align:right}
+.fastgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.fastgrid .box h3{margin-top:0}
+.fastgrid ul{margin:0;padding-inline-start:18px}
+.fastgrid li{margin:6px 0}
+.pace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.pace div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.pace b{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif;color:var(--cy)}
+.drill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px}
+.drill .clock{font:700 26px "Space Grotesk";color:var(--am)}
+.drill .clock.low{color:var(--co)}
+.drill .fastm{display:none;margin-top:12px;border-inline-start:3px solid var(--mi);padding:8px 12px;background:var(--bg2);border-radius:8px}
+.drill .fastm.on{display:block}
+.mmtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.mmc{margin:10px auto 22px;width:fit-content;max-width:100%;padding:14px 28px;border-radius:40px;font:700 21px "Space Grotesk","IBM Plex Sans Arabic",sans-serif;background:radial-gradient(circle at 30% 30%,rgba(63,224,255,.25),transparent 70%),var(--card);border:2px solid var(--cy);box-shadow:0 0 34px rgba(63,224,255,.22);text-align:center}
+.mmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px 14px}
+.mmb{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;padding:14px 16px;position:relative}
+.mmb::before{content:"";position:absolute;top:-21px;left:50%;width:2px;height:18px;background:var(--c);opacity:.8}
+.mmb h4{margin:0 0 8px;font-size:16.5px;color:var(--c)}
+.mmb h4 .n{font:700 13px "IBM Plex Mono";opacity:.8;margin-inline-end:6px}
+.mmb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mmb li{padding-inline-start:16px;position:relative;font-size:14.5px;line-height:1.6}
+.mmb li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+@media (max-width:640px){.pace{grid-template-columns:1fr 1fr 1fr}.pace b{font-size:24px}}
+</style>
+<section class="band" id="fast">
+  <span class="lbl">08 · speed</span>
+  <h2><span class="ar">الحل السريع: دقيقة لكل سؤال</span><span class="en">Fast solving: one minute per question</span></h2>
+  <p style="color:var(--mut);margin:8px 0 0"><span class="ar">حسب آخر الأخبار في القروبات: ٨٠ سؤال في ٩٠ دقيقة، والحاسبة مسموحة هالسنة. تأكدي من إيميل الاختبار، ومن نوع الحاسبة المسموح.</span><span class="en">Per the latest group posts: 80 questions in 90 minutes, and calculators are allowed this year. Confirm in your exam email, including which calculator is allowed.</span></p>
+  <div class="pace">
+    <div><b>67s</b><span class="ar">لكل سؤال بالمتوسط</span><span class="en">per question on average</span></div>
+    <div><b>40s</b><span class="ar">هدفك للسؤال السهل</span><span class="en">target for easy ones</span></div>
+    <div><b><bdi dir="ltr">5 min</bdi></b><span class="ar">آخر الوقت للمراجعة</span><span class="en">kept for the final check</span></div>
+  </div>
+  <div class="fastgrid" id="fastTips"></div>
+  <div class="drill" id="drill"></div>
+</section>
+
+<section class="band" id="maps">
+  <span class="lbl">09 · mind maps</span>
+  <h2><span class="ar">الخرائط الذهنية</span><span class="en">Mind maps</span></h2>
+  <p style="color:var(--mut);margin:8px 0 0"><span class="ar">مبنية على محاضرات بايثون الثمان، وموديولات الجبر الخطي الخمسة، وكورس Introduction to Modern AI ومراجعات الملفات.</span><span class="en">Built from the 8 Python lectures, the 5 linear algebra modules, the Introduction to Modern AI course and the review files.</span></p>
+  <div class="mmtabs" id="mmtabs"></div>
+  <div id="mm"></div>
+</section>
+
 <section class="band" id="library">
-  <span class="lbl">08 · library</span>
+  <span class="lbl">10 · library</span>
   <h2><span class="ar">مكتبة المصادر كاملة</span><span class="en">Full resource library</span></h2>
   <p style="color:var(--mut);margin:8px 0 0"><span class="ar">الملفات اللي بدون رابط انشاركت في قروبات تيليجرام حق كاوست. <span class="star">PRIORITY</span> يعني ابدأ فيه.</span><span class="en">Files without a link were shared in the KAUST Telegram groups. <span class="star">PRIORITY</span> means start here.</span></p>
   <div class="lib" id="lib"></div>
@@ -589,6 +641,22 @@ Q.push(
 document.querySelectorAll('.qn').forEach(e=>e.textContent=Q.length);
 const LN={all:['كل المستويات','All levels'],e:['مبتدئ','Beginner'],m:['متوسط','Intermediate'],h:['صعب','Hard']};
 const SN={all:['الكل','All'],py:['بايثون','Python'],la:['الجبر الخطي','Linear Algebra'],ai:['الذكاء الاصطناعي','AI'],mis:['أخطائي','Mistakes']};
+/* ---------- Arabic translations for the question bank (same order as Q) ---------- */
+const QA=[
+['ما الناتج؟'],['وش يطبع؟',['3','4','خطأ','None']],['وش يصير؟',['t تصير (9, 2, 3)','IndexError','TypeError','SyntaxError']],['ما الناتج؟',['6','3','1','خطأ']],['ما الناتج؟'],['ما الناتج؟'],['ما الناتج؟'],['وش يطبع؟',['ولا شي','done','0 1 2','خطأ']],['وش يطبع؟',['[2]','[1, 2]','[1]','خطأ']],['أي خطأ يطلع؟'],
+['أي خطأ يطلع؟',['TypeError','ValueError','SyntaxError','ما فيه خطأ، ويرجّع 3']],['وش يطبع؟',['[1, 2, 3]','[3, 1, 2]','None','خطأ']],['ما الناتج؟'],['ما الناتج؟'],['وش يطبع؟'],['داخل method في الكلاس، وش يقصد بـ self؟',['الكلاس نفسه','الكائن الحالي (instance)','الكلاس الأب','متغير عام (global)']],['ما الناتج؟',['[1 2 3 1 2 3]','[2 4 6]','[1, 2, 3, 1, 2, 3]','خطأ']],['ما الناتج؟'],['ما الناتج؟'],['ما الناتج؟'],
+['وش الشكل (shape)؟'],['الضرب النقطي لـ a = [1, 2, 3] و b = [4, −5, 6]:'],['طول (norm) المتجه v = [3, 4]:'],['A حجمها 2×3 و B حجمها 3×4. أي عبارة صحيحة؟',['AB حجمها 2×4، و BA غير معرّفة','AB حجمها 3×3','AB و BA الاثنين معرّفين','AB حجمها 4×2']],['كم det([[2, 3], [1, 4]])؟'],['المصفوفة [[2, 4], [1, 2]]:',['غير منفردة و det = 4','منفردة (singular)، فما لها معكوس','قابلة للعكس و det = 8','مصفوفة الوحدة']],['معكوس A = [[4, 7], [2, 6]]:'],['كم حل للنظام؟ x + y = 2 و 2x + 2y = 5',['حل واحد بالضبط','ما فيه حل','عدد لا نهائي','حلّين']],['رتبة (rank) المصفوفة [[1, 2, 3], [2, 4, 6], [1, 0, 1]]:'],['det(A) = 3 و det(B) = −2. كم det(AB)؟'],
+['det(A) = 4. كم det(A⁻¹)؟'],['لمصفوفة 3×3، كم det(2I)؟'],['أي زوج متعامد؟',['[1, 2] و [2, 4]','[1, 2] و [−2, 1]','[1, 1] و [1, 2]','[3, 0] و [1, 1]']],['هل [1, 2] و [2, 4] مستقلين خطيًا؟',['نعم','لا، واحد مضاعف للثاني','بس في 3D','ما نقدر نحدد']],['القيم الذاتية (eigenvalues) لـ [[3, 1], [0, 7]]:',['3 و 7','1 و 0','4 و 6','10 و 21']],['A = [[2, 1], [1, 2]] و v = [1, 1]. إذا Av = λv، كم λ؟'],['إسقاط a = [2, 3] على b = [1, 0]:'],['حل المربعات الصغرى x̂ يحقق:',['Ax̂ = b بالضبط','AᵀA x̂ = Aᵀb','A x̂ = Aᵀb','x̂ = A b']],['A مربعة و det(A) = 0. النظام Ax = b له:',['دايمًا حل واحد بالضبط','يا ما فيه حل، يا عدد لا نهائي','دايمًا عدد لا نهائي','دايمًا ما فيه حل']],['(AB)ᵀ تساوي:'],
+['في PCA، المكوّن الرئيسي الأول هو:',['المتجه الذاتي لمصفوفة التغاير صاحب أكبر قيمة ذاتية','العمود اللي متوسطه أكبر','أصغر قيمة ذاتية','أول صف في البيانات']],['مصفوفة 3×5 رتبتها 3. كم متغير حر في Ax = 0؟'],['أي عبارة توصف العلاقة صح؟',['ML ⊃ AI ⊃ DL','AI ⊃ ML ⊃ DL','DL ⊃ ML ⊃ AI','مجالات ما لها علاقة ببعض']],['تصنيف الإيميلات إلى spam وغير spam باستخدام أمثلة معنونة هو:',['تعلم غير موجّه','تصنيف موجّه','تعلم معزز','انحدار موجّه']],['توقع سعر بيت من مساحته وموقعه هو:',['تصنيف','انحدار (regression)','تجميع (clustering)','تعلم معزز']],['تقسيم العملاء لمجموعات بدون أي عناوين (labels) هو:',['تجميع (غير موجّه)','تصنيف','انحدار','ترجمة']],['وكيل (agent) يتعلم لعبة من المكافآت والعقوبات هو:',['تعلم موجّه','تعلم غير موجّه','تعلم معزز','نقل التعلم (transfer)']],['دقة 99% على بيانات التدريب و60% على بيانات الاختبار تعني:',['Underfitting','Overfitting','تعميم مثالي','تسريب البيانات مستحيل']],['ليش نخلي مجموعة اختبار (test set) منفصلة؟',['عشان التدريب يصير أسرع','عشان نقيّم على بيانات ما شافها النموذج','عشان نرفع دقة التدريب','عشان نعنون البيانات']],['نموذج اللغة الكبير (LLM) يولّد النص أساسًا عن طريق:',['البحث في قاعدة بيانات أجوبة','توقع الـ token اللي بعده','النسخ من الإنترنت مباشرة','قواعد نحوية ثابتة']],
+['جواب واثق من الشات بوت بس غلط أو مخترع يسمّى:',['Overfitting','هلوسة (Hallucination)','تقطيع (Tokenization)','تحيّز (Bias)']],['لما تحطين كم مثال مدخل ← مخرج داخل الـ prompt، هذا:',['Zero-shot prompting','Few-shot prompting','Fine-tuning','تعلم معزز']],['أي prompt أكثر فعالية؟',['«اكتب عن الذكاء الاصطناعي.»','«أنت معلم. اشرح الـ overfitting لطلاب ثانوي في 3 نقاط مع مثال واحد.»','«AI؟»','«قل لي كل شي.»']],['«ادمج هالثلاث مقالات في ملخص قصير واحد» هو:',['Expand (توسيع)','Synthesize (دمج وتجميع)','Transform (تحويل)','Take Actions (تنفيذ)']],['«حوّل هالفقرة إلى جدول» هو:',['Evaluate (تقييم)','Transform (تحويل)','Expand (توسيع)','Chat (محادثة)']],['تحديد مكان الأشياء في صورة بمربعات (bounding boxes) هو:',['تصنيف الصور','كشف الأشياء (Object detection)','ترجمة آلية','تقسيم الصورة (Segmentation)']],['أي معمارية تُستخدم تقليديًا للصور؟',['CNN','انحدار خطي','شجرة قرار بس','k-means']],['نموذج توظيف يرفض فئة معينة بشكل غير عادل. السبب الأساسي:',['تحيّز في بيانات التدريب','طبقات قليلة','هلوسة','التقطيع (Tokenization)']],['أأمن طريقة مع الشات بوتات العامة:',['تلصقين بيانات الشركة السرية','تتجنبين مشاركة البيانات الشخصية أو السرية','تشاركين كلمات المرور عشان يساعدك','تصدّقين كل جواب']],['«راجع الكود حقي وطلّع الأخطاء» هو:',['Evaluate (تقييم)','Expand (توسيع)','Synthesize (دمج)','Input Images (إدخال صور)']],
+['ما الناتج؟'],['ما الناتج؟',['4','5','6','خطأ']],['وش يطبع؟',['HELLO','hello','None','خطأ']],['ما الناتج؟'],['ما الناتج؟',["['a', 'b']",'[1, 2]',"[('a', 1), ('b', 2)]",'خطأ']],['ما الناتج؟',['ababab','ab3','خطأ','aabbb']],['وش يصير؟',['x تصير 6','UnboundLocalError','NameError مستحيل، ويطبع 6','ولا شي']],['وش يطبع؟'],['وش يطبع؟',['[0 1 2 3 4]','[ 0 99  2  3  4]','[99  2]','خطأ']],['وش الشكل (shape)؟',['(3, 1)','(1, 4)','(3, 4)','خطأ']],
+['وش يطبع؟',['1','x وبعدها 1','1 وبعدها x','x']],['ما الناتج؟'],['[1, 2] + [3, 4] (كمتجهات) = ؟'],['2 · [1, −1] = ؟'],['لأي مصفوفة مربعة A، الناتج AI يساوي:'],['كم det([[1, 2, 3], [0, 4, 5], [0, 0, 6]])؟'],['عند أي k تكون [[1, 2], [3, k]] منفردة (singular)؟'],['أكبر رتبة ممكنة لمصفوفة 4×6:'],['كم cos θ بين [1, 0] و [1, 1]؟'],['det(Aᵀ) تساوي:'],
+['انحدار المربعات الصغرى الخطي يقلّل:',['مجموع القيم المطلقة لـ x','مجموع مربعات الأخطاء (residuals)','عدد نقاط البيانات','المحدد']],['مصفوفة 3×3 قيمها الذاتية 1 و2 و3. كم det(A)؟'],['A حجمها 3×3 ورتبتها 2. كم بُعد فضاء الصفر (null space)؟'],['إذا A قابلة للعكس ولها قيمة ذاتية λ، فـ A⁻¹ لها قيمة ذاتية:'],['فتح الجوال بالوجه مثال على:',['الرؤية الحاسوبية','الترجمة الآلية','التعلم المعزز','الجداول الإلكترونية']],['ترجمة قوقل مثال على:',['كشف الأشياء','الترجمة الآلية','التجميع','الروبوتات']],['وش يساعد يقلل الـ overfitting؟',['تدريب أطول على نفس البيانات القليلة','بيانات أكثر و regularization','حذف مجموعة الاختبار','إضافة خصائص أكثر بس']],['تعنون كل بكسل في الصورة بفئة، هذا:',['تصنيف الصور','كشف الأشياء','التقسيم الدلالي (Semantic segmentation)','ترجمة']],['نماذج اللغة الكبيرة تقرأ وتولّد النص على شكل:',['مستندات كاملة','Tokens (أجزاء كلمات)','صور','حروف مفردة بس']],['شات بوت بدون بحث في الويب ممكن ما يعرف الأحداث الجديدة لأن:',['عنده تاريخ توقف لبيانات التدريب','غير متصل للأبد','ينسى بعد كل كلمة','يعرف رياضيات بس']],
+['95% من العينات «سلبية». نموذج دايمًا يتوقع «سلبي» ويجيب دقة 95%. أفضل استنتاج؟',['النموذج ممتاز','الدقة (accuracy) مضللة؛ شيّكي precision و recall','البيانات ما فيها عناوين','عنده overfitting']],['رفع الـ temperature في الـ LLM يخلي المخرجات:',['أكثر ثباتًا','أكثر عشوائية وإبداع','أقصر بس','دايمًا صحيحة']],['استخدام بيانات الاختبار بالغلط أثناء التدريب يؤدي إلى:',['تسريب بيانات ونتائج متفائلة زيادة','Underfitting','دقة تدريب أقل','تعميم أفضل']],['الآلية الأساسية داخل نماذج Transformer هي:',['Convolution بس','الانتباه (Attention)','k-means','قواعد قرار']]
+];
+const qAr=id=>QA[id]?`<p class="qar" dir="rtl">${esc(QA[id][0])}</p>`:'';
+const oAr=(id,j)=>{const t=QA[id]&&QA[id][1];return t&&t[j]&&t[j]!==Q[id].o[j]?`<small class="oar" dir="rtl">${esc(t[j])}</small>`:''};
+const optHTML=(q,id,j,o)=>`<span class="ot">${q.s==='py'?`<code>${esc(o)}</code>`:esc(o)}${oAr(id,j)}</span>`;
 let mistakes=store.get('kq_mis',[]);
 const st={f:'all',lv:'all',list:[],i:0,ans:{}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -600,8 +668,8 @@ function render(){
  if(!st.list.length){box.innerHTML=`<p style="font-size:17px">${st.f==='mis'?L('ما عندك أخطاء محفوظة. حل أسئلة وارجع هنا.','No saved mistakes yet. Solve some questions first.'):L('ما فيه أسئلة.','No questions.')}</p>`;score();return}
  const id=st.list[st.i],q=Q[id],my=st.ans[id];
  box.innerHTML=`<div class="qmeta"><span>${L(SN[q.s][0],SN[q.s][1])} · ${L(LN[q.l][0],LN[q.l][1])}</span><span>${st.i+1} / ${st.list.length}</span></div>
- <p class="qtext">${esc(q.q)}</p>${q.c?`<pre>${esc(q.c)}</pre>`:''}
- <div class="opts">${q.o.map((o,j)=>{let cl='';if(my!==undefined){if(j===q.a)cl=' right';else if(j===my)cl=' wrong'}return `<button class="opt${cl}" data-j="${j}" ${my!==undefined?'disabled':''}><span class="k">${'ABCD'[j]}</span>${q.s==='py'?`<code>${esc(o)}</code>`:esc(o)}</button>`}).join('')}</div>
+ <p class="qtext">${esc(q.q)}</p>${qAr(id)}${q.c?`<pre>${esc(q.c)}</pre>`:''}
+ <div class="opts">${q.o.map((o,j)=>{let cl='';if(my!==undefined){if(j===q.a)cl=' right';else if(j===my)cl=' wrong'}return `<button class="opt${cl}" data-j="${j}" ${my!==undefined?'disabled':''}><span class="k">${'ABCD'[j]}</span>${optHTML(q,id,j,o)}</button>`}).join('')}</div>
  <div class="exp${my!==undefined?' on':''}"><b>${my===q.a?L('صح. ','Correct. '):L('الجواب الصحيح '+'ABCD'[q.a]+'. ','Answer: '+'ABCD'[q.a]+'. ')}</b>${L(q.e[0],q.e[1])}</div>
  <div class="qnav"><button class="go" id="prev" ${st.i===0?'disabled':''}>${L('السابق','Previous')}</button><button class="go" id="next">${st.i===st.list.length-1?L('من جديد','Restart'):L('التالي','Next')}</button></div>`;
  score();
@@ -617,6 +685,10 @@ document.addEventListener('click',ev=>{
  if(t.dataset.f){build(t.dataset.f);return}
  if(t.dataset.lvf){st.lv=t.dataset.lvf;build(st.f);return}
  if(t.dataset.sim){startSim(t.dataset.sim);return}
+ if(t.dataset.mm){mmK=t.dataset.mm;mmRender();return}
+ if(t.dataset.dj!==undefined){drPick(+t.dataset.dj);return}
+ if(t.id==='drgo'){drStart();return}
+ if(t.id==='drnext'){dr.i++;dr.i<dr.list.length?drQ():(clearInterval(drT),drRender());return}
  if(t.dataset.sj!==undefined){simAnswer(+t.dataset.sj);return}
  if(t.id==='simq'){sim=null;$('#simrun').classList.remove('on');clearInterval(simT);return}
  if(t.dataset.sec){build(t.dataset.sec);document.getElementById('quiz').scrollIntoView();return}
@@ -648,15 +720,15 @@ function simRender(){
   r.innerHTML=`<div class="simtop"><span>${L('النتيجة','Result')} · ${L(LN[sim.l][0],LN[sim.l][1])}</span><span>${L('الوقت','Time')} ${fmt(sim.t1-sim.t0)}</span></div>
   <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:8px"><span style="font:700 64px/1 'Space Grotesk';color:var(--cy)">${pct}%</span><span>${L(`${ok} صح من ${e.length}`,`${ok} of ${e.length} correct`)}. ${msg}</span></div>
   <div class="res3">${by}</div>
-  ${wrong.length?`<h3 style="font-size:17px">${L('مراجعة الأخطاء','Review mistakes')}</h3><ul class="rev">${wrong.map(([i,v])=>{const q=Q[i];return `<li><div class="qq">${esc(q.q)}</div>${q.c?`<pre>${esc(q.c)}</pre>`:''}<div class="aa">${L('جوابك','Yours')}: <s><bdi dir="ltr">${v===undefined?'—':esc(q.o[v])}</bdi></s> · ${L('الصحيح','Correct')}: <b><bdi dir="ltr">${esc(q.o[q.a])}</bdi></b></div><div class="aa">${L(q.e[0],q.e[1])}</div></li>`}).join('')}</ul>`:`<p>${L('ولا غلطة! 👏','No mistakes! 👏')}</p>`}
+  ${wrong.length?`<h3 style="font-size:17px">${L('مراجعة الأخطاء','Review mistakes')}</h3><ul class="rev">${wrong.map(([i,v])=>{const q=Q[i];return `<li><div class="qq">${esc(q.q)}</div>${qAr(i)}${q.c?`<pre>${esc(q.c)}</pre>`:''}<div class="aa">${L('جوابك','Yours')}: <s><bdi dir="ltr">${v===undefined?'—':esc(q.o[v])}</bdi></s> · ${L('الصحيح','Correct')}: <b><bdi dir="ltr">${esc(q.o[q.a])}</bdi></b>${oAr(i,q.a)}</div><div class="aa">${L(q.e[0],q.e[1])}</div></li>`}).join('')}</ul>`:`<p>${L('ولا غلطة! 👏','No mistakes! 👏')}</p>`}
   <div class="qnav"><button class="go" data-sim="${sim.l}">${L('محاولة جديدة','New attempt')}</button>${sim.l!=='h'?`<button class="go" data-sim="${sim.l==='e'?'m':'h'}">${L('المستوى الأصعب','Next level')}</button>`:''}<button class="go" id="simq">${L('إغلاق','Close')}</button></div>`;
   return;
  }
  const id=sim.list[sim.i],q=Q[id];
  r.innerHTML=`<div class="simtop"><span>${L(LN[sim.l][0],LN[sim.l][1])} · ${L(SN[q.s][0],SN[q.s][1])}</span><span>${sim.i+1} / ${sim.list.length} · <span id="simclock">${fmt(Date.now()-sim.t0)}</span></span></div>
  <div class="prog"><i style="width:${sim.i/sim.list.length*100}%"></i></div>
- <p class="qtext">${esc(q.q)}</p>${q.c?`<pre>${esc(q.c)}</pre>`:''}
- <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-sj="${j}"><span class="k">${'ABCD'[j]}</span>${q.s==='py'?`<code>${esc(o)}</code>`:esc(o)}</button>`).join('')}</div>
+ <p class="qtext">${esc(q.q)}</p>${qAr(id)}${q.c?`<pre>${esc(q.c)}</pre>`:''}
+ <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-sj="${j}"><span class="k">${'ABCD'[j]}</span>${optHTML(q,id,j,o)}</button>`).join('')}</div>
  <div class="qnav"><button class="go" id="simq">${L('إنهاء','Quit')}</button></div>`;
 }
 function simAnswer(j){
@@ -666,6 +738,118 @@ function simAnswer(j){
  if(sim.i<sim.list.length-1)sim.i++;else{sim.done=1;sim.t1=Date.now();clearInterval(simT);render()}
  simRender();
 }
+
+/* ---------- fast solving ---------- */
+const TIPS=[
+ [['خطة الوقت','Time plan'],[
+  ['لفة أولى: حلّي السهل بأقل من ٤٠ ثانية، وعلّمي الصعب وكمّلي.','Pass 1: answer the easy ones in under 40 s, flag the hard ones and move on.'],
+  ['لفة ثانية: ارجعي للمعلّم. إذا عدّت دقيقة ونص على سؤال، اختاري أقرب جواب.','Pass 2: return to flagged ones. Past 90 s on one, pick the closest answer.'],
+  ['آخر ٥ دقايق: تأكدي ما فيه سؤال فاضي.','Last 5 minutes: make sure nothing is left blank.'],
+  ['اقري الخيارات قبل ما تحسبين. كثير أسئلة تنحل بالحذف: الأبعاد، الإشارة، نوع الناتج.','Read the options before computing. Many fall to elimination: dimensions, sign, type of result.']]],
+ [['بايثون بسرعة','Python, fast'],[
+  ['تتبّعي المتغيرات في جدول صغير بالمسودة، سطر بسطر.','Trace variables in a small table on scratch paper, line by line.'],
+  ['<code>//</code> مع السالب يقرّب لتحت: <code>-17//5 = -4</code>، والباقي <code>a - b*(a//b) = 3</code>.','<code>//</code> floors: <code>-17//5 = -4</code>; remainder <code>a - b*(a//b) = 3</code>.'],
+  ['طول <bdi dir="ltr"><code>range(a, b, s)</code> = ceil((b − a) / s)</bdi>','Length of <code>range(a, b, s)</code> = ceil((b − a) / s).'],
+  ['<bdi dir="ltr"><code>sum(range(1, n+1))</code> = n(n+1)/2</bdi>','<bdi dir="ltr"><code>sum(range(1, n+1))</code> = n(n+1)/2</bdi>'],
+  ['slicing بخطوة: اكتبي الفهارس 0، 1، 2 فوق الحروف وعدّي.','Step slicing: write indexes 0, 1, 2 above the characters and count.'],
+  ['<code>b = a</code> نفس القائمة. str وtuple ما يتعدلون. دالة بدون return ترجّع None.','<code>b = a</code> is the same list. str and tuple are immutable. No return gives None.'],
+  ['NumPy: <code>*</code> عنصر بعنصر، و<code>@</code> ضرب مصفوفات، و<code>axis=0</code> ينزل مع الأعمدة.','NumPy: <code>*</code> is element-wise, <code>@</code> is matrix product, <code>axis=0</code> runs down the columns.']]],
+ [['الجبر الخطي بسرعة','Linear algebra, fast'],[
+  ['<bdi dir="ltr">det = ad − bc</bdi> للـ 2×2. المصفوفة المثلثية: det = ضرب القطر. صف فيه أصفار؟ وسّعي عليه.','2×2 det = ad − bc. Triangular: det = product of the diagonal. A row of zeros? Expand along it.'],
+  ['<bdi dir="ltr">det(AB) = det(A)·det(B)</bdi> ، <bdi dir="ltr">det(kA) = kⁿ·det(A)</bdi> ، <bdi dir="ltr">det(A⁻¹) = 1/det(A)</bdi> ، <bdi dir="ltr">det(Aᵀ) = det(A)</bdi>','det(AB) = det(A)·det(B), det(kA) = kⁿ·det(A), det(A⁻¹) = 1/det(A), det(Aᵀ) = det(A).'],
+  ['معكوس 2×2: بدّلي a وd، اعكسي إشارة b وc، واقسمي على det.','2×2 inverse: swap a and d, negate b and c, divide by det.'],
+  ['eigenvalues لـ 2×2: <bdi dir="ltr">λ² − (trace)·λ + det = 0</bdi>. مجموعها = trace، وضربها = det.','2×2 eigenvalues: λ² − (trace)·λ + det = 0. Sum = trace, product = det.'],
+  ['عوّضي الخيار بدل ما تحلين من الصفر: تحققي من <bdi dir="ltr">Ax = b</bdi> أو <bdi dir="ltr">Av = λv</bdi>.','Plug the options in instead of solving from scratch: check Ax = b or Av = λv.'],
+  ['<bdi dir="ltr">(m×n)(n×p) = m×p</bdi>. احذفي أي خيار أبعاده غلط.','(m×n)(n×p) = m×p. Drop any option with the wrong size.'],
+  ['rank + المتغيرات الحرة = عدد الأعمدة.','rank + free variables = number of columns.'],
+  ['<bdi dir="ltr">cos θ = u·v / (‖u‖‖v‖)</bdi> ، والإسقاط <bdi dir="ltr">(a·b / b·b)·b</bdi>','cos θ = u·v / (‖u‖‖v‖); projection = (a·b / b·b)·b.'],
+  ['خط الانحدار: <bdi dir="ltr">m = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²</bdi> ، و <bdi dir="ltr">c = ȳ − m·x̄</bdi>','Regression line: m = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², c = ȳ − m·x̄.']]],
+ [['الحاسبة','The calculator'],[
+  ['إذا آلتك فيها وضع MATRIX أو VECTOR (مثل Casio fx-991): det والمعكوس والضرب النقطي مباشرة.','If yours has MATRIX or VECTOR mode (e.g. Casio fx-991): det, inverse and dot product directly.'],
+  ['تدرّبي على أزرارها الليلة، مو أول مرة في الاختبار.','Practice its buttons tonight, not for the first time in the exam.'],
+  ['استخدمي Ans أو STO بدل ما تعيدين كتابة النواتج.','Use Ans or STO instead of retyping results.'],
+  ['حوّلي الجذور والكسور لعشري وقارنيها بالخيارات.','Turn roots and fractions into decimals and compare with the options.'],
+  ['الحاسبة ما تحل أسئلة المفاهيم. لا تضيعين وقت فيها هناك.','The calculator won’t help with concept questions. Don’t waste time on it there.']]]
+];
+$('#fastTips').innerHTML=TIPS.map(([h,l])=>`<div class="box"><h3>${L(h[0],h[1])}</h3><ul>${l.map(x=>`<li>${L(x[0],x[1])}</li>`).join('')}</ul></div>`).join('');
+
+const FQ=[
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'print(-17 // 5, -17 % 5)',o:['-3 -2','-4 3','-3 2','-4 -3'],a:1,f:['‎-17/5 = ‎-3.4، و// تقرّب لتحت فتصير ‎-4. الباقي = ‎-17 − 5×(‎-4) = 3.','-17/5 = -3.4, floored to -4. Remainder = -17 − 5×(-4) = 3.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'print(sum(range(1, 101)))',o:['5000','5050','4950','5150'],a:1,f:['n(n+1)/2 = 100×101/2 = 5050.','n(n+1)/2 = 100×101/2 = 5050.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'print(len(range(3, 50, 4)))',o:['11','12','13','47'],a:1,f:['ceil((50 − 3)/4) = ceil(11.75) = 12.','ceil((50 − 3)/4) = ceil(11.75) = 12.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'print(2 ** 10 // 3)',o:['341','341.33','342','6'],a:0,f:['** قبل //: ‏1024 // 3 = 341، والناتج int.','** comes before //: 1024 // 3 = 341, an int.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'s = "data science"\nprint(s[2:9:2])',o:['t ce','ta s','tacie','t sc'],a:0,f:['الفهارس 2، 4، 6، 8: t، مسافة، c، e.','Indexes 2, 4, 6, 8: t, space, c, e.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'x = [3, 1, 4, 1, 5, 9, 2, 6]\nprint(sum(x) / len(x))',o:['3.875','3.5','4.0','31'],a:0,f:['المجموع 31 والعدد 8، وبالحاسبة 31 ÷ 8 = 3.875.','Sum 31, count 8; 31 ÷ 8 = 3.875.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'print(round(7 / 3, 2))',o:['2.33','2.34','2.3','2'],a:0,f:['7 ÷ 3 = 2.333، ومنزلتين = 2.33.','7 ÷ 3 = 2.333, two decimals = 2.33.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'import numpy as np\na = np.arange(12).reshape(3, 4)\nprint(a[1:, 2].sum())',o:['16','6','18','21'],a:0,f:['الصفوف [4 5 6 7] و[8 9 10 11]، والعمود 2 = 6 و10، فالمجموع 16.','Rows [4 5 6 7] and [8 9 10 11]; column 2 gives 6 and 10, sum 16.']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'import numpy as np\nprint(np.array([2, 4, 6, 8]).mean() * 3)',o:['15.0','20.0','60','5.0'],a:0,f:['المتوسط 5.0، وضرب 3 = 15.0 (float).','Mean 5.0, times 3 = 15.0 (a float).']},
+{s:'py',q:'What is the output?',qa:'ما الناتج؟',c:'print(int("12") * 3 + float("0.5"))',o:['36.5','121212.5','36','Error'],a:0,f:['بعد التحويل أرقام: 12×3 + 0.5 = 36.5.','After conversion they are numbers: 12×3 + 0.5 = 36.5.']},
+{s:'la',q:'det([[3, 2], [5, 4]]) = ?',qa:'كم المحدد؟',o:['2','22','−2','7'],a:0,f:['ad − bc = 12 − 10 = 2.','ad − bc = 12 − 10 = 2.']},
+{s:'la',q:'det([[2, 0, 1], [1, 3, 2], [1, 1, 1]]) = ?',qa:'كم المحدد؟',o:['0','4','−2','2'],a:0,f:['وسّعي على الصف الأول (فيه صفر): 2(3 − 2) − 0 + 1(1 − 3) = 0.','Expand along row 1 (it has a zero): 2(3 − 2) − 0 + 1(1 − 3) = 0.']},
+{s:'la',q:'cos θ between a = [1, 2, 2] and b = [2, 0, 1] ≈ ?',qa:'كم cos θ تقريبًا؟',o:['0.60','0.89','0.45','4'],a:0,f:['a·b = 4، ‏‖a‖ = 3، ‏‖b‖ = √5، فـ 4 ÷ (3×2.236) ≈ 0.60.','a·b = 4, ‖a‖ = 3, ‖b‖ = √5, so 4 ÷ (3×2.236) ≈ 0.60.']},
+{s:'la',q:'‖[2, −3, 6]‖ = ?',qa:'كم طول المتجه؟',o:['7','5','11','49'],a:0,f:['√(4 + 9 + 36) = √49 = 7.','√(4 + 9 + 36) = √49 = 7.']},
+{s:'la',q:'Distance between [2, −1, 3] and [5, 3, 3]:',qa:'كم المسافة بين المتجهين؟',o:['5','7','25','√7'],a:0,f:['الفرق (3, 4, 0)، وطوله √25 = 5.','Difference (3, 4, 0), length √25 = 5.']},
+{s:'la',q:'Inverse of [[2, 1], [5, 3]]:',qa:'كم المعكوس؟',o:['[[3, −1], [−5, 2]]','[[3, 1], [5, 2]]','[[2, −1], [−5, 3]]','[[−3, 1], [5, −2]]'],a:0,f:['det = 6 − 5 = 1. بدّلي 2 و3، واعكسي إشارة 1 و5.','det = 6 − 5 = 1. Swap 2 and 3, negate 1 and 5.']},
+{s:'la',q:'Projection of a = [3, 4] onto b = [1, 1]:',qa:'كم إسقاط a على b؟',o:['[3.5, 3.5]','[7, 7]','[1.5, 2]','[3, 4]'],a:0,f:['(a·b / b·b)·b = (7/2)·[1, 1] = [3.5, 3.5].','(a·b / b·b)·b = (7/2)·[1, 1] = [3.5, 3.5].']},
+{s:'la',q:'Least-squares line y = c + mx through (0, 1), (1, 3), (2, 4):',qa:'كم c و m لخط المربعات الصغرى؟',o:['c ≈ 1.17, m = 1.5','c = 1, m = 1.5','c = 1.5, m ≈ 1.17','c = 0, m = 2'],a:0,f:['x̄ = 1 و ȳ = 8/3. ‏m = 3/2 = 1.5، و c = 2.67 − 1.5 ≈ 1.17.','x̄ = 1, ȳ = 8/3. m = 3/2 = 1.5, c = 2.67 − 1.5 ≈ 1.17.']},
+{s:'la',q:'Eigenvalues of [[4, 1], [2, 3]]:',qa:'كم القيم الذاتية؟',o:['5 and 2','4 and 3','7 and 10','6 and 1'],a:0,f:['trace = 7 و det = 10. رقمين مجموعهم 7 وضربهم 10: 5 و2.','trace = 7, det = 10. Two numbers with sum 7 and product 10: 5 and 2.']},
+{s:'la',q:'RMS error of residuals [1, −2, 2]:',qa:'كم خطأ RMS للبواقي؟',o:['1.73','0.33','3','1.0'],a:0,f:['√((1 + 4 + 4)/3) = √3 ≈ 1.73.','√((1 + 4 + 4)/3) = √3 ≈ 1.73.']},
+{s:'la',q:'A is 3×3 with det(A) = 2. det(3A) = ?',qa:'A حجمها 3×3 و det(A) = 2. كم det(3A)؟',o:['54','6','18','8'],a:0,f:['kⁿ·det = 3³ × 2 = 54.','kⁿ·det = 3³ × 2 = 54.']},
+{s:'la',q:'Solve x + 2y = 5 and 3x − y = 1:',qa:'حلّي النظام:',o:['(1, 2)','(2, 1)','(−1, 3)','(3, 1)'],a:0,f:['عوّضي الخيارات: (1, 2) تعطي 1 + 4 = 5 و 3 − 2 = 1.','Plug in options: (1, 2) gives 1 + 4 = 5 and 3 − 2 = 1.']}
+];
+let dr=null,drT=null;
+function drStart(){dr={list:shuffle(FQ.map((q,i)=>i)),i:0,ok:0,t:[],ans:null,left:60};drQ()}
+function drQ(){dr.ans=null;dr.left=60;dr.t0=Date.now();clearInterval(drT);drT=setInterval(()=>{dr.left=60-Math.floor((Date.now()-dr.t0)/1000);const c=document.getElementById('drclock');if(c){c.textContent=Math.max(dr.left,0)+'s';c.classList.toggle('low',dr.left<=15)}if(dr.left<=0)drPick(-1)},250);drRender()}
+function drPick(j){if(!dr||dr.ans!==null)return;clearInterval(drT);dr.ans=j;dr.t.push(Math.min(60,(Date.now()-dr.t0)/1000));if(j===FQ[dr.list[dr.i]].a)dr.ok++;drRender()}
+function drRender(){
+ const b=$('#drill');
+ if(!dr){b.innerHTML=`<h3 style="margin-top:0">${L('تدريب الدقيقة الواحدة مع الحاسبة','One-minute drill with a calculator')}</h3><p>${L(`${FQ.length} سؤال بايثون وجبر خطي تنحل أسرع بالحاسبة. لكل سؤال ٦٠ ثانية، وبعدها تشوفين طريقة الحل السريع.`,`${FQ.length} Python and linear algebra questions that go faster with a calculator. 60 seconds each, then the fast method.`)}</p><button class="go" id="drgo">${L('ابدأ التدريب','Start the drill')}</button>`;return}
+ if(dr.i>=dr.list.length){const avg=dr.t.reduce((a,x)=>a+x,0)/dr.t.length;b.innerHTML=`<h3 style="margin-top:0">${L('النتيجة','Result')}</h3><p style="font:700 44px/1 'Space Grotesk';color:var(--cy);margin:6px 0">${dr.ok}/${dr.list.length}</p><p>${L(`متوسط وقتك ${avg.toFixed(0)} ثانية للسؤال.`,`Average ${avg.toFixed(0)} s per question.`)} ${avg<=60?L('ضمن الوقت 👏','Within pace 👏'):L('أبطأ من الوقت، ركّزي على الحيل فوق.','Slower than pace; focus on the tricks above.')}</p><button class="go" id="drgo">${L('من جديد','Again')}</button>`;return}
+ const id=dr.list[dr.i],q=FQ[id],my=dr.ans;
+ b.innerHTML=`<div class="qmeta"><span>${L(SN[q.s][0],SN[q.s][1])}</span><span>${dr.i+1} / ${dr.list.length} · <span class="clock" id="drclock">${Math.max(dr.left,0)}s</span></span></div>
+ <p class="qtext">${esc(q.q)}</p><p class="qar" dir="rtl">${esc(q.qa)}</p>${q.c?`<pre>${esc(q.c)}</pre>`:''}
+ <div class="opts">${q.o.map((o,j)=>{let cl='';if(my!==null){if(j===q.a)cl=' right';else if(j===my)cl=' wrong'}return `<button class="opt${cl}" data-dj="${j}" ${my!==null?'disabled':''}><span class="k">${'ABCD'[j]}</span><span class="ot">${q.s==='py'?`<code>${esc(o)}</code>`:esc(o)}</span></button>`}).join('')}</div>
+ <div class="fastm${my!==null?' on':''}"><b>${my===q.a?L('صح. ','Correct. '):my===-1?L('خلص الوقت. ','Time’s up. '):L('الجواب '+'ABCD'[q.a]+'. ','Answer: '+'ABCD'[q.a]+'. ')}</b>${L('الحل السريع: '+q.f[0],'Fast method: '+q.f[1])}</div>
+ ${my!==null?`<div class="qnav"><button class="go" id="drnext">${dr.i===dr.list.length-1?L('النتيجة','Result'):L('التالي','Next')}</button></div>`:''}`;
+}
+drRender();
+
+/* ---------- mind maps ---------- */
+const MMC=['#3fe0ff','#5cf0b4','#ffc65c','#ff6b81','#b48cff','#7fb3ff','#ff9f5c','#5ce1c6'];
+const MM={
+ py:[['بايثون','Python'],[
+  [['مقدمة البرمجة','Intro to programming'],[['ليش الكمبيوتر يحتاج تعليمات دقيقة','Why computers need precise instructions'],['CPU والذاكرة والتخزين','CPU, memory and storage'],['الكود ← bytecode ← PVM','Source → bytecode → PVM'],['ملفات .py ونوتبوك .ipynb','.py scripts and .ipynb notebooks'],['Colab: الـ runtime مؤقت','Colab: the runtime is temporary']]],
+  [['print والمتغيرات والأخطاء','print, variables & errors'],[['print بقيمة أو أكثر','print with one or many values'],['المتغيرات وأنواعها','Variables and their types'],['int وfloat والتحويل بينها','int, float and converting'],['النصوص: methods وindexing وslicing وf-strings','Strings: methods, indexing, slicing, f-strings'],['المقارنات ترجّع True أو False','Comparisons give True or False'],['قراءة رسالة الخطأ','Reading an error message']]],
+  [['الحاويات','Containers'],[['list: مرتّبة وتتغير','list: ordered, changeable'],['tuple: ما تتغير','tuple: cannot change'],['dict: بالمفتاح بدل الموقع','dict: look up by key'],['set: بدون تكرار ولا ترتيب','set: no duplicates, no order'],['أي حاوية لأي شغل','Which container for which job']]],
+  [['الشروط','Conditions'],[['input() يرجّع str دايمًا','input() always returns str'],['if وelif وelse والمسافة البادئة','if, elif, else and indentation'],['and وor وnot','and, or, not'],['Truthiness: الفاضي والصفر False','Truthiness: empty and zero are False'],['التداخل وif بسطر والتحقق من المدخل','Nesting, one-line if, validating input']]],
+  [['الحلقات','Loops'],[['for مع range','for with range'],['while وتجنّب الحلقة اللانهائية','while, and avoiding infinite loops'],['أنماط: مجموع، عدّ، أكبر قيمة، بحث، بناء قائمة','Patterns: sum, count, max, search, build a list'],['حلقات داخل حلقات وأخطاؤها الصامتة','Nested loops and silent mistakes'],['Comprehensions بسطر واحد','Comprehensions in one line']]],
+  [['الدوال','Functions'],[['def: تسمية شغلة وإعادة استخدامها','def: name work once, reuse it'],['return مو مثل print','return is not print'],['المعاملات: positional وkeyword وdefault','Arguments: positional, keyword, default'],['تمرير قائمة يغيّر الأصل','Passing a list can change the original'],['Scope: المتغير الداخلي ما يطلع برا','Scope: local names stay inside'],['دوال صغيرة تبني برنامج','Small functions build a program']]],
+  [['البرمجة الكائنية','OOP'],[['class قالب وobject نسخة منه','class is a blueprint, object an instance'],['__init__ وself','__init__ and self'],['Methods: دوال داخل الكلاس','Methods: functions inside the class'],['Dunder: __str__ و__eq__ و__len__ و__add__','Dunder: __str__, __eq__, __len__, __add__'],['Encapsulation ورفض القيم الغلط','Encapsulation and rejecting bad values'],['Inheritance وPolymorphism وsuper()','Inheritance, polymorphism, super()'],['Composition ومتى ما نكتب كلاس','Composition, and when not to write a class']]],
+  [['NumPy','NumPy'],[['ليش NumPy: سرعة وذاكرة','Why NumPy: speed and memory'],['المصفوفة: shape وdtype ونوع واحد','The array: shape, dtype, one type'],['Indexing وmasks وviews','Indexing, masks and views'],['العمليات عنصر بعنصر','Element-wise maths'],['Broadcasting','Broadcasting'],['التجميع وaxis','Aggregation and axis'],['reshape وrandom وlinalg','reshape, random, linalg']]]]],
+ la:[['الجبر الخطي','Linear Algebra'],[
+  [['المتجهات والهندسة','Vectors & geometry'],[['الجمع والضرب في عدد','Addition and scaling'],['الضرب النقطي يعطي رقم','Dot product gives a number'],['الطول <bdi dir="ltr">‖v‖</bdi> والمتجه الوحدة','Norm ‖v‖ and unit vector'],['المسافة <bdi dir="ltr">‖u − v‖</bdi>','Distance ‖u − v‖'],['cosine similarity والتعامد <bdi dir="ltr">(dot = 0)</bdi>','Cosine similarity, orthogonal (dot = 0)'],['متباينة المثلث','Triangle inequality'],['التوقع <bdi dir="ltr">ŷ = wᵀx + b</bdi>','Prediction ŷ = wᵀx + b']]],
+  [['المصفوفات','Matrices'],[['قراءة الأبعاد <bdi dir="ltr">m×n</bdi>','Reading shapes m×n'],['<bdi dir="ltr">(m×n)(n×p) = m×p</bdi>','(m×n)(n×p) = m×p'],['<bdi dir="ltr">AB ≠ BA</bdi>','AB ≠ BA'],['المنقول و <bdi dir="ltr">(AB)ᵀ = BᵀAᵀ</bdi>','Transpose and (AB)ᵀ = BᵀAᵀ'],['مصفوفة الوحدة I','Identity matrix I'],['المحدد ومعكوس <bdi dir="ltr">2×2</bdi>','Determinant and 2×2 inverse']]],
+  [['أنظمة المعادلات','Systems of equations'],[['<bdi dir="ltr">Ax = b</bdi> والمصفوفة الموسّعة','Ax = b and the augmented matrix'],['الحذف (Gaussian elimination)','Gaussian elimination'],['الصيغة الدرجية','Row echelon form'],['حل واحد، ما فيه حل، لا نهائي','One, none or infinitely many'],['<bdi dir="ltr">det ≠ 0</bdi> يعني حل وحيد','det ≠ 0 means a unique solution'],['الأنظمة غير الخطية <bdi dir="ltr">(x²)</bdi> ما تنحل بالحذف','Nonlinear (x²) systems are not solved by elimination']]],
+  [['فضاء الأعمدة والرتبة والإسقاط','Column space, rank & projections'],[['span والاستقلال الخطي','Span and linear independence'],['الأساس (basis)','Basis'],['الرتبة = عدد الأعمدة المستقلة','Rank = independent columns'],['المتغيرات الحرة = <bdi dir="ltr">n − rank</bdi>','Free variables = n − rank'],['فضاء الصفر (null space)','Null space'],['الإسقاط <bdi dir="ltr">(a·b / b·b)·b</bdi>','Projection (a·b / b·b)·b'],['الباقي متعامد على الاتجاه','The residual is orthogonal']]],
+  [['المربعات الصغرى والانحدار','Least squares & regression'],[['لما <bdi dir="ltr">Ax = b</bdi> ما له حل بالضبط','When Ax = b has no exact solution'],['<bdi dir="ltr">AᵀA x̂ = Aᵀb</bdi>','AᵀA x̂ = Aᵀb'],['يقلل مجموع مربعات الأخطاء','Minimizes the sum of squared errors'],['خطأ RMS','RMS error'],['ملاءمة خط <bdi dir="ltr">y = c + mx</bdi>','Fitting a line y = c + mx']]]]],
+ ai:[['الذكاء الاصطناعي','Artificial Intelligence'],[
+  [['الأساسيات','Basics'],[['<bdi dir="ltr">AI ⊃ ML ⊃ DL</bdi>','AI ⊃ ML ⊃ DL'],['البيانات والنموذج والتدريب','Data, model, training'],['النموذج يتعلم أنماط من الأمثلة','Models learn patterns from examples']]],
+  [['أنواع التعلم','Types of learning'],[['موجّه: تصنيف وانحدار','Supervised: classification, regression'],['غير موجّه: تجميع','Unsupervised: clustering'],['معزّز: مكافأة وعقوبة','Reinforcement: rewards and penalties']]],
+  [['تقييم النموذج','Evaluating models'],[['train وvalidation وtest','Train, validation, test'],['Overfitting وUnderfitting','Overfitting and underfitting'],['accuracy مضللة مع البيانات غير المتوازنة','Accuracy misleads on imbalanced data'],['precision وrecall وF1','Precision, recall, F1'],['تسريب البيانات (data leakage)','Data leakage'],['k-fold وstratified','k-fold and stratified CV']]],
+  [['الرؤية الحاسوبية','Computer vision'],[['تصنيف الصور','Image classification'],['كشف الأشياء بمربعات','Object detection with boxes'],['التقسيم: تصنيف كل بكسل','Segmentation: label every pixel'],['CNN للصور','CNNs for images']]],
+  [['اللغة والترجمة','Language & translation'],[['الترجمة الآلية','Machine translation'],['النص يتقطع لـ tokens','Text becomes tokens'],['Transformer والـ attention','Transformers and attention']]],
+  [['النماذج اللغوية الكبيرة','Large language models'],[['توقع الـ token اللي بعده','Next-token prediction'],['الهلوسة','Hallucination'],['تاريخ توقف بيانات التدريب','Training data cutoff'],['temperature: أعلى = أكثر عشوائية','Temperature: higher = more random']]],
+  [['الـ Prompting','Prompting'],[['دور + مهمة + سياق + شكل المخرج','Role + task + context + output format'],['Zero-shot وFew-shot','Zero-shot and few-shot'],['أنواع المهام: Expand، Synthesize، Transform، Evaluate','Task types: Expand, Synthesize, Transform, Evaluate'],['Take Actions وChat وإدخال الصور (multimodal)','Take Actions, Chat, image input (multimodal)']]],
+  [['الاستخدام المسؤول','Responsible use'],[['التحيّز يجي من البيانات','Bias comes from the data'],['لا تشاركين بيانات سرية','Don’t share confidential data'],['تحققي من الأجوبة','Verify the answers']]],
+  [['أدوات علم البيانات','Data science tools'],[['NumPy للحساب','NumPy for computing'],['Pandas: DataFrame وdropna وgroupby','Pandas: DataFrame, dropna, groupby'],['الاحتمالات: Bayes والتوزيعات','Probability: Bayes, distributions'],['الإحصاء: المتوسط والتباين وCI','Statistics: mean, variance, CI'],['PCA لتقليل الأبعاد','PCA for dimensionality reduction']]]]]
+};
+let mmK='py';
+function mmRender(){
+ $('#mmtabs').innerHTML=Object.keys(MM).map(k=>`<button class="chip" data-mm="${k}" aria-pressed="${k===mmK}">${L(MM[k][0][0],MM[k][0][1])}</button>`).join('');
+ const [c,br]=MM[mmK];
+ $('#mm').innerHTML=`<div class="mmc">${L(c[0],c[1])}</div><div class="mmg">${br.map(([h,l],i)=>`<div class="mmb" style="--c:${MMC[i%MMC.length]}"><h4><span class="n">${String(i+1).padStart(2,'0')}</span>${L(h[0],h[1])}</h4><ul>${l.map(x=>`<li>${L(x[0],x[1])}</li>`).join('')}</ul></div>`).join('')}</div>`;
+}
+mmRender();
 
 /* ---------- section summaries ---------- */
 const SUM={
