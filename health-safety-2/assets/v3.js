@@ -160,6 +160,7 @@
     add(MOCK.mcq, "mcq", "mock"); add(MOCK.tf, "tf", "mock");
     add(BANK_MCQ, "mcq", "bank"); add(BANK_TF, "tf", "bank");
     add(KAHOOT_MCQ, "mcq", "kahoot"); add(KAHOOT_TF, "tf", "kahoot");
+    if (window.FINAL_REVIEW) { add([FINAL_REVIEW.krMcq].concat(FINAL_REVIEW.mcq), "mcq", "review"); add(FINAL_REVIEW.tf, "tf", "review"); }
     return out;
   }
   function mistakesHTML(mcqHTML, tfHTML) {
@@ -180,10 +181,12 @@
   var bankGames = document.createElement("div");
   bankGames.className = "launch";
   bankGames.innerHTML =
-    '<button class="lcard o" data-game="mock"><span class="li">⏱</span><b>الميد التجريبي بوقت</b><small>Timed mock midterm · 6 MCQ + 3 T/F</small></button>' +
+    '<button class="lcard k only-final" data-game="review"><span class="li">⭐</span><b>لعبة مراجعة الفاينل (20 سؤال)</b><small>Final review game · random 20</small></button>' +
+    '<button class="lcard o only-final" data-game="review-all"><span class="li">🏁</span><b>كل أسئلة المراجعة (59)</b><small>All final review MCQ + T/F</small></button>' +
+    '<button class="lcard o only-mid" data-game="mock"><span class="li">⏱</span><b>الميد التجريبي بوقت</b><small>Timed mock midterm · 6 MCQ + 3 T/F</small></button>' +
     '<button class="lcard" data-game="quick"><span class="li">⚡</span><b>اختبار سريع (10 أسئلة)</b><small>Quick quiz · random questions</small></button>' +
-    '<button class="lcard d" data-game="quick-mid"><span class="li">📘</span><b>اختبار الميد (15 سؤال)</b><small>Midterm-only quiz</small></button>' +
-    '<button class="lcard b" data-game="quick-final"><span class="li">📗</span><b>اختبار الفاينل (15 سؤال)</b><small>Final-only quiz</small></button>';
+    '<button class="lcard d only-mid" data-game="quick-mid"><span class="li">📘</span><b>اختبار الميد (15 سؤال)</b><small>Midterm-only quiz</small></button>' +
+    '<button class="lcard b only-final" data-game="quick-final"><span class="li">📗</span><b>اختبار الفاينل (15 سؤال)</b><small>Final-only quiz</small></button>';
   $("#bankFilter").parentNode.insertBefore(bankGames, $("#bankFilter"));
   var kGame = document.createElement("div");
   kGame.className = "launch";
@@ -197,7 +200,9 @@
   /* ---------- game engine (Kahoot style) ---------- */
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var MODES = {
-    kahoot:      { t: ["Kahoot mode", "وضع الكاهوت"], time: 20, pick: function () { return shuffle(allQuestions().filter(function (x) { return x.src === "kahoot"; })); } },
+    kahoot:      { t: ["Kahoot mode", "وضع الكاهوت"], time: 20, pick: function () { return shuffle(allQuestions().filter(function (x) { return x.src === "kahoot" && x.q.p === st.part; })); } },
+    review:      { t: ["Final review game", "لعبة مراجعة الفاينل"], time: 20, pick: function () { return shuffle(allQuestions().filter(function (x) { return x.src === "review"; })).slice(0, 20); } },
+    "review-all": { t: ["Final review — all questions", "مراجعة الفاينل — كل الأسئلة"], time: 20, pick: function () { return allQuestions().filter(function (x) { return x.src === "review"; }); } },
     mock:        { t: ["Timed mock midterm", "الميد التجريبي بوقت"], time: 30, pick: function () { return allQuestions().filter(function (x) { return x.src === "mock"; }); } },
     quick:       { t: ["Quick quiz", "اختبار سريع"], time: 20, pick: function () { return shuffle(allQuestions()).slice(0, 10); } },
     "quick-mid": { t: ["Midterm quiz", "اختبار الميد"], time: 20, pick: function () { return shuffle(allQuestions().filter(function (x) { return x.q.p === "mid" || x.src === "mock"; })).slice(0, 15); } },
@@ -359,11 +364,49 @@
   document.body.appendChild(top);
   window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 600); }, { passive: true });
 
+
+  /* ---------- Midterm (done ✅) / Final (remaining ⏳) split ---------- */
+  if (st.part !== "mid" && st.part !== "final") st.part = "final";
+  var FINAL_AT = new Date("2026-12-15T13:00:00+03:00").getTime();
+  var pb = document.createElement("div");
+  pb.className = "partbar"; pb.id = "partbar";
+  pb.innerHTML =
+    '<button data-part="mid" class="pb-mid"><span class="pb-ic">✅</span><span class="pb-tx"><b>جزئية الميد — خلصناها</b><small>Midterm · Done</small></span></button>' +
+    '<button data-part="final" class="pb-final"><span class="pb-ic">⏳</span><span class="pb-tx"><b>جزئية الفاينل — باقي</b><small id="pbLeft">Final · Remaining</small></span></button>';
+  $("main").insertBefore(pb, $("main").firstChild);
+  var pnote = document.createElement("div");
+  pnote.id = "partNote"; pnote.className = "partnote";
+  pb.parentNode.insertBefore(pnote, pb.nextSibling);
+  ["#sumFilter", "#enumFilter", "#defFilter", "#mapFilter", "#fcFilter", "#bankFilter"].forEach(function (id) { var el = $(id); if (el) el.classList.add("partfilt"); });
+  function clickF(id, f) { var b = $(id + ' [data-f="' + f + '"]'); if (b && !b.classList.contains("on")) b.click(); }
+  function leftText() {
+    var ms = FINAL_AT - Date.now();
+    if (ms <= 0) return "انتهى الفاينل ✔ · Final done";
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+    return "باقي " + d + " يوم و " + h + " ساعة · " + d + "d " + h + "h left";
+  }
+  function applyPart(p, first) {
+    st.part = p; save();
+    document.body.classList.toggle("part-mid", p === "mid");
+    document.body.classList.toggle("part-final", p === "final");
+    $$("#partbar button").forEach(function (b) { b.classList.toggle("on", b.dataset.part === p); });
+    $("#pbLeft").textContent = leftText();
+    $("#partNote").innerHTML = p === "mid"
+      ? pair("✅ Midterm done (8 Dec) — the whole site shows midterm content, for review only.", "✅ خلصنا الميد (8 ديسمبر) — الموقع كله يعرض محتوى الميد، للمراجعة بس.")
+      : pair("⏳ Final: Tue 15 Dec · 1:00 PM — the whole site shows final content only.", "⏳ الفاينل: الثلاثاء 15 ديسمبر · 1:00 الظهر — الموقع كله يعرض محتوى الفاينل بس.");
+    clickF("#sumFilter", p); clickF("#enumFilter", p); clickF("#defFilter", p); clickF("#mapFilter", p); clickF("#fcFilter", p);
+    var bm = $("#bankFilter [data-f=mistakes]");
+    if (!(bm && bm.classList.contains("on"))) clickF("#bankFilter", p);
+    HS.setKahootPart(p);
+    if (!first) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  pb.addEventListener("click", function (e) { var b = e.target.closest("[data-part]"); if (b) applyPart(b.dataset.part); });
+  setInterval(function () { var el = $("#pbLeft"); if (el) el.textContent = leftText(); }, 60000);
   /* ---------- wire up ---------- */
   document.addEventListener("hs:render", function (e) {
     if (e.detail === "summary") decorateSummary();
     else if (e.detail === "maps") decorateMaps();
     else if (e.detail === "card") decorateCard();
   });
-  applySettings(); decorateSummary(); decorateMaps(); decorateCard(); refreshStats();
+  applySettings(); applyPart(st.part, true); decorateSummary(); decorateMaps(); decorateCard(); refreshStats();
 })();

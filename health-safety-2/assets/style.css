@@ -452,3 +452,27 @@ body.dark .ordtag{background:#3d3412;color:#f0d77a}
 .printing .enum{break-inside:auto}
 .printing ol.enum-l li{break-inside:avoid}
 .printing .enum-h{break-after:avoid}
+
+/* ===== Midterm / Final split ===== */
+.partbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}
+.partbar button{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 12px;cursor:pointer;font-family:inherit;text-align:start;box-shadow:var(--shadow);transition:all .2s}
+.partbar .pb-ic{font-size:1.6rem;flex:0 0 auto}
+.partbar .pb-tx{display:flex;flex-direction:column;line-height:1.3}
+.partbar .pb-tx b{font-size:.98rem}.partbar .pb-tx small{font-family:Inter,Tajawal,sans-serif;color:var(--muted);font-size:.75rem;font-weight:700}
+.partbar .pb-mid.on{background:linear-gradient(135deg,#1f9d55,#2fbf71);border-color:#1f9d55;color:#fff}
+.partbar .pb-final.on{background:linear-gradient(135deg,#c9561c,var(--orange));border-color:var(--orange);color:#fff}
+.partbar button.on small{color:rgba(255,255,255,.9)}
+.partbar .pb-mid:not(.on) b{text-decoration:line-through;text-decoration-color:rgba(31,157,85,.5)}
+.partnote{border-radius:12px;padding:8px 12px;margin-bottom:12px;font-size:.88rem;font-weight:600}
+body.part-mid .partnote{background:var(--ok-l);border-inline-start:5px solid var(--ok)}
+body.part-final .partnote{background:var(--orange-l);border-inline-start:5px solid var(--orange)}
+body.part-mid .only-final,body.part-final .only-mid{display:none!important}
+.partfilt>button[data-f="all"],.partfilt>button[data-f="mid"],.partfilt>button[data-f="final"]{display:none}
+.fr-head{background:linear-gradient(135deg,#46178f,#864cbf);color:#fff;border-radius:var(--r);padding:14px 16px;margin:6px 0 10px}
+.fr-head .fr-t{font-weight:800;font-size:1.15rem;margin-bottom:4px}
+.fr-head .ar{color:#e8dcff}.fr-head .en{color:#fff}
+.slide-tag{display:inline-block;background:#ffd54a;color:#3a2600;border-radius:99px;padding:1px 9px;font:800 .72rem Inter,sans-serif;margin-bottom:4px}
+.upd{display:inline-block;background:#ffd54a;color:#3a2600;border-radius:99px;padding:3px 12px;font-weight:800;font-size:.85rem;margin-bottom:6px;animation:updpulse 1.6s ease-in-out infinite}
+@keyframes updpulse{50%{transform:scale(1.05)}}
+.sc-top{text-align:center}
+@media(max-width:420px){.partbar .pb-tx b{font-size:.86rem}.partbar .pb-ic{font-size:1.3rem}}

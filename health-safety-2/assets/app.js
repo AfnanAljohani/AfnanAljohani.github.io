@@ -265,6 +265,17 @@
       h += '<h4 style="margin:6px 0">' + pair("Part 3 — Essay", "الجزء 3 — مقالي") + '</h4>';
       h += MOCK.essay.map(function (q, i) { return essayHTML(q, i + 1, reveal); }).join("");
     }
+    if (bankFilter !== "mid" && window.FINAL_REVIEW) {
+      var FR = FINAL_REVIEW;
+      h += '<div class="fr-head"><div class="fr-t">⭐ أسئلة المراجعة للفاينل · Final Review Questions</div>' + pair("From the teacher's review file — all from the updated 73-slide final deck: " + (FR.kr.length + 1) + " Knowledge Review · " + FR.mcq.length + " MCQ · " + FR.tf.length + " True/False · " + FR.essay.length + " Essay.", "من ملف المراجعة — كلها من سلايد الفاينل المحدّث (73 سلايد): " + (FR.kr.length + 1) + " مراجعة معرفة · " + FR.mcq.length + " اختياري · " + FR.tf.length + " صح وخطأ · " + FR.essay.length + " مقالي.") + '</div>';
+      h += '<div class="group-h o">' + pair("⭐ Knowledge Review — Important (slides 63–69)", "⭐ مراجعة المعرفة — مهمة (سلايد 63–69)") + '</div>';
+      h += FR.kr.map(function (q, i) { return essayHTML(q, i + 1, reveal).replace('<div class="qt">', '<div class="qt"><span class="slide-tag">⭐ Slide ' + q.s + '</span>'); }).join("");
+      h += mcqHTML(FR.krMcq, FR.kr.length + 1, o).replace('<div class="qt">', '<div class="qt"><span class="slide-tag">⭐ Slide 69</span>');
+      h += '<div class="group-h o">' + pair("Final Review — Part 1: Multiple Choice (" + FR.mcq.length + ")", "مراجعة الفاينل — الجزء 1: اختياري (" + FR.mcq.length + ")") + '</div>' + FR.mcq.map(function (q, i) { return mcqHTML(q, i + 1, o); }).join("");
+      h += '<div class="group-h o">' + pair("Final Review — Part 2: True / False (" + FR.tf.length + ")", "مراجعة الفاينل — الجزء 2: صح وخطأ (" + FR.tf.length + ")") + '</div>' + FR.tf.map(function (q, i) { return tfHTML(q, i + 1, o); }).join("");
+      h += '<div class="group-h o">' + pair("Final Review — Part 3: Essay (" + FR.essay.length + ")", "مراجعة الفاينل — الجزء 3: مقالي (" + FR.essay.length + ")") + '</div>' + FR.essay.map(function (q, i) { return essayHTML(q, i + 1, reveal); }).join("");
+      h += '<div class="fr-head" style="background:linear-gradient(135deg,var(--teal-d),var(--teal))"><div class="fr-t">📚 بنك الأسئلة الإضافي · Extra Test Bank</div></div>';
+    }
     var m = BANK_MCQ.filter(f), t = BANK_TF.filter(f), es = BANK_ESSAY.filter(f);
     h += '<div class="group-h">' + pair("Multiple Choice (" + m.length + ")", "أسئلة اختيارية (" + m.length + ")") + '</div>' + m.map(function (q, i) { return mcqHTML(q, i + 1, o); }).join("");
     h += '<div class="group-h">' + pair("True / False (" + t.length + ")", "صح وخطأ (" + t.length + ")") + '</div>' + t.map(function (q, i) { return tfHTML(q, i + 1, o); }).join("");
@@ -281,16 +292,19 @@
   });
 
   /* ---------------- kahoot ---------------- */
-  function renderKahoot() { $("#kList").innerHTML = kahootHTML(!$("#hideAns").checked); }
-  function kahootHTML(reveal) {
+  var kahootPart = "all";
+  function renderKahoot() { $("#kList").innerHTML = kahootHTML(!$("#hideAns").checked, kahootPart); }
+  function kahootHTML(reveal, part) {
     var o = { reveal: reveal };
-    var k1 = KAHOOT_MCQ.filter(function (q) { return q.k === 1; }), k2 = KAHOOT_MCQ.filter(function (q) { return q.k === 2; });
-    var h = '<div class="group-h o">' + pair("Kahoot 1 — Hazard recognition, inspection & HIRA (" + k1.length + ")", "كاهوت 1 (" + k1.length + " سؤال) — التعرف على المخاطر والتفتيش وتقييمها") + '</div>';
+    var pf = function (q) { return !part || part === "all" || q.p === part; };
+    var k1 = KAHOOT_MCQ.filter(function (q) { return q.k === 1 && pf(q); }), k2 = KAHOOT_MCQ.filter(function (q) { return q.k === 2 && pf(q); });
+    var ktf = KAHOOT_TF.filter(pf);
+    var h = !k1.length ? "" : '<div class="group-h o">' + pair("Kahoot 1 — Hazard recognition, inspection & HIRA (" + k1.length + ")", "كاهوت 1 (" + k1.length + " سؤال) — التعرف على المخاطر والتفتيش وتقييمها") + '</div>';
     h += k1.map(function (q) { return mcqHTML(q, q.n, o); }).join("");
-    h += '<div class="group-h">' + pair("Kahoot 2 — HAZID & identification techniques (" + k2.length + ")", "كاهوت 2 (" + k2.length + " سؤال) — أساليب تحديد المخاطر") + '</div>';
+    if (k2.length) h += '<div class="group-h">' + pair("Kahoot 2 — HAZID & identification techniques (" + k2.length + ")", "كاهوت 2 (" + k2.length + " سؤال) — أساليب تحديد المخاطر") + '</div>';
     h += k2.map(function (q) { return mcqHTML(q, q.n, o); }).join("");
-    h += '<div class="group-h">' + pair("Kahoot — True / False (" + KAHOOT_TF.length + ")", "كاهوت — صح وخطأ (" + KAHOOT_TF.length + " سؤال)") + '</div>';
-    h += KAHOOT_TF.map(function (q) { return tfHTML(q, q.n, o); }).join("");
+    if (ktf.length) h += '<div class="group-h">' + pair("Kahoot — True / False (" + ktf.length + ")", "كاهوت — صح وخطأ (" + ktf.length + " سؤال)") + '</div>';
+    h += ktf.map(function (q) { return tfHTML(q, q.n, o); }).join("");
     return h;
   }
   bindQuestions($("#kList"), false);
@@ -429,7 +443,7 @@
     $("#printRoot").innerHTML = h;
   }
 
-  window.HS = { pair: pair, badge: badge, renderBank: renderBank, renderSummary: renderSummary };
+  window.HS = { pair: pair, badge: badge, renderBank: renderBank, renderSummary: renderSummary, renderKahoot: renderKahoot, setKahootPart: function (p) { kahootPart = p; renderKahoot(); } };
   /* ---------------- init ---------------- */
   var printKey = new URLSearchParams(location.search).get("print");
   if (printKey && (DOCS[printKey] || printKey === "all")) { renderPrint(printKey); return; }

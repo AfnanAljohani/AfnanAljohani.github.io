@@ -148,7 +148,7 @@ window.ENUMS = [
   { p: "final", t: ["Documentation table columns", "أعمدة جدول التوثيق"], i: [
     ["Date", "التاريخ"], ["Location", "الموقع"], ["Hazard", "الخطر"], ["Risk", "المخاطرة"], ["Required Action", "الإجراء المطلوب"], ["Responsible Person", "الشخص المسؤول"]] },
   { p: "final", ord: 1, t: ["Hierarchy of control (most → least effective)", "هرم التحكم (من الأكثر فعالية للأقل)"], i: [
-    ["Elimination — remove the hazard completely", "الإزالة — إزالة الخطر بالكامل"], ["Substitution — replace with something less hazardous", "الاستبدال — بشيء أقل خطورة"],
+    ["Elimination — remove the hazard completely (e.g. lighting maintained from ground level)", "الإزالة — إزالة الخطر بالكامل (مثل إضاءة تنصان من مستوى الأرض)"], ["Substitution — replace with something less hazardous", "الاستبدال — بشيء أقل خطورة"],
     ["Engineering controls — guards, barriers, ventilation, LOTO", "الضوابط الهندسية — واقيات، حواجز، تهوية، LOTO"], ["Administrative controls — procedures, training, signs, job rotation", "الضوابط الإدارية — إجراءات، تدريب، لافتات، تدوير وظائف"],
     ["PPE — last line of defense", "معدات الوقاية الشخصية — آخر خط دفاع"]] },
   { p: "final", t: ["Engineering controls (examples)", "الضوابط الهندسية (أمثلة)"], i: [
@@ -210,5 +210,6 @@ window.DEFS = [
   { p: "final", t: ["Engineering controls", "الضوابط الهندسية"], d: ["Physical changes that isolate people from the hazard: machine guarding, barriers, enclosures, ventilation, LOTO, automatic shut-off.", "تغييرات مادية تعزل الناس عن الخطر: واقيات الآلات، حواجز، أغلفة، تهوية، LOTO، إطفاء تلقائي."] },
   { p: "final", t: ["Administrative controls", "الضوابط الإدارية"], d: ["Changing the way people work to reduce the number of people exposed: procedures, training, warning signs, job rotation, limiting exposure time, restricted access.", "تغيير طريقة العمل لتقليل عدد المعرضين: إجراءات، تدريب، لافتات تحذيرية، تدوير الوظائف، تقليل مدة التعرض، تقييد الدخول."] },
   { p: "final", t: ["LOTO (Lock-Out Tag-Out)", "القفل والوسم (LOTO)"], d: ["An engineering control: isolating and locking a machine's energy source and tagging it before maintenance.", "ضابط هندسي: عزل مصدر طاقة الآلة وقفله ووضع بطاقة عليه قبل الصيانة."] },
+  { p: "final", t: ["Risk register", "سجل المخاطر"], d: ["A record used to record and track workplace risks: the hazards, risk level, actions and responsible persons.", "سجل نستخدمه لتسجيل مخاطر مكان العمل ومتابعتها: المخاطر، مستوى المخاطرة، الإجراءات، والأشخاص المسؤولين."] },
   { p: "final", t: ["PPE", "معدات الوقاية الشخصية"], d: ["Personal Protective Equipment — the LAST line of defense; it does not eliminate the hazard and must be selected according to the hazard and exposure assessment.", "معدات الوقاية الشخصية — آخر خط دفاع؛ ما تزيل الخطر ولازم تُختار حسب الخطر وتقييم التعرض."] }
 ];

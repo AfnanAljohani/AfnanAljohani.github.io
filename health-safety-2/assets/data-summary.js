@@ -407,7 +407,7 @@ window.SUMMARY = [
     en: "Hierarchy of Control (most → least effective)", ar: "هرم التحكم (من الأكثر فعالية للأقل)",
     after: "hierarchy",
     sub: [
-      { en: "1. Elimination", ar: "1. الإزالة", points: [["The best method: remove the hazard completely (e.g. remove the noise source).", "أفضل طريقة: إزالة الخطر بالكامل (مثل إزالة مصدر الضوضاء)."]] },
+      { en: "1. Elimination", ar: "1. الإزالة", points: [["The best method: remove the hazard completely (e.g. remove the noise source).", "أفضل طريقة: إزالة الخطر بالكامل (مثل إزالة مصدر الضوضاء)."], ["🆕 Slide 56 example: Hazard = working at height to replace a light bulb → Elimination = use a lighting system that can be maintained from ground level.", "🆕 مثال سلايد 56: الخطر = العمل على ارتفاع لتبديل لمبة ← الإزالة = نظام إضاءة يمكن صيانته من مستوى الأرض."]] },
       { en: "2. Substitution", ar: "2. الاستبدال", points: [["Replace a dangerous process or substance with a less hazardous one.", "استبدال عملية أو مادة خطرة بأخرى أقل خطورة."]] },
       { en: "3. Engineering controls", ar: "3. الضوابط الهندسية", points: [["Machine guarding, safety barriers, enclosures, ventilation, LOTO (Lock-Out Tag-Out), automatic shut-off systems.", "واقيات الآلات، حواجز السلامة، الأغلفة، التهوية، القفل والوسم (LOTO)، أنظمة الإطفاء التلقائي."]] },
       { en: "4. Administrative controls", ar: "4. الضوابط الإدارية", points: [["Reduce the number of people exposed: safety procedures, training, warning signs, job rotation, limiting exposure time, restricted access.", "تقليل عدد الأشخاص المعرضين: إجراءات السلامة، التدريب، اللافتات التحذيرية، تدوير الوظائف، تقليل مدة التعرض، تقييد الدخول."]] },
@@ -436,5 +436,16 @@ window.SUMMARY = [
       ["Task: identify 3 hazards · who could be harmed · consequence of each · risk level (H/M/L) · one control each · control type (Elimination/Substitution/Engineering/Administrative/PPE) · highest-priority hazard.", "المطلوب: 3 مخاطر · مين ممكن يتأذى · العاقبة · مستوى المخاطرة (عالي/متوسط/منخفض) · إجراء تحكم لكل خطر · نوع التحكم · الخطر الأعلى أولوية."],
       ["Recap — you should be able to: identify hazards, differentiate hazard vs risk, recognize unsafe acts & conditions, conduct inspections, complete a simple JHA, select appropriate controls.", "الخلاصة — لازم تقدر: تحدد المخاطر، تفرّق بين الخطر والمخاطرة، تعرف التصرفات والظروف غير الآمنة، تسوي تفتيش، تكمل تحليل مخاطر وظيفة بسيط، تختار الضوابط المناسبة."]
     ]
+    },
+  {
+    part: "final", id: "f13",
+    en: "🆕 Check Your Understanding (updated slides 23–24)", ar: "🆕 تحقق من فهمك (السلايد المحدّث 23–24)",
+    steps: [
+      ["Highest level of risk reduction → Elimination.", "أعلى مستوى من تقليل المخاطر ← الإزالة."],
+      ["Main purpose of a risk register → record and track workplace risks (hazards, risk level, actions, responsible persons).", "الغرض الرئيسي من سجل المخاطر ← تسجيل مخاطر مكان العمل ومتابعتها (المخاطر، مستواها، الإجراءات، المسؤولين)."],
+      ["Who participates in hazard identification → employees and relevant personnel (team-based).", "مين يشارك في تحديد المخاطر ← الموظفين والأشخاص المعنيين (عمل جماعي)."],
+      ["After identifying a serious hazard → record it and implement suitable controls.", "بعد تحديد خطر جسيم ← نسجله ونطبق إجراءات تحكم مناسبة."]
+    ],
+    note: ["The Knowledge Review (slides 63–69) questions are in the Test Bank under ⭐ Final Review — study them well.", "أسئلة مراجعة المعرفة (سلايد 63–69) موجودة في بنك الأسئلة تحت ⭐ مراجعة الفاينل — ذاكريها زين."]
   }
 ];
