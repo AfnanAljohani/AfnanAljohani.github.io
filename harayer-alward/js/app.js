@@ -16,6 +16,16 @@ const niceDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').
 let toastT;
 window.toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); };
 
+/* ───── السلة (تنحفظ في المتصفح) ───── */
+const CART_KEY = 'harayer-cart';
+let cart = []; try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]').filter(i => byId(K.bouquets, i.id)); } catch (e) { cart = []; }
+const cartCount = () => cart.reduce((a, i) => a + i.qty, 0);
+function updBadge() { $$('[data-cart-count]').forEach(e => { const n = cartCount(); e.textContent = n.toLocaleString('ar-SA'); e.hidden = !n; }); }
+function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { } updBadge(); }
+function addToCart(id, qty) { const it = cart.find(i => i.id === id); if (it) it.qty = Math.min(20, it.qty + qty); else cart.push({ id, qty }); saveCart(); toast('انضافت للسلة 🌷'); }
+const qtyCtl = (id, q) => `<div class="qty" role="group" aria-label="الكمية"><button type="button" data-q="-1" ${id ? `data-id="${id}"` : ''} aria-label="أنقصي الكمية">−</button><output aria-live="polite">${q.toLocaleString('ar-SA')}</output><button type="button" data-q="1" ${id ? `data-id="${id}"` : ''} aria-label="زيدي الكمية">+</button></div>`;
+const lineTotal = (b, q) => b.price == null ? 'اطلبي السعر' : money(b.price * q);
+
 function photo(b, cls = 'ph') { // صورة الباقة: حقيقية لو موجودة، وإلا رسم
   const img = (b.images && b.images[0]) || b.image || {};
   const inner = img.src ? `<img class="real" src="${esc(img.src)}" alt="باقة ${esc(b.name)}" loading="lazy">`
@@ -52,7 +62,7 @@ function applyConfig() {
 }
 
 /* ───── التنقل ───── */
-const VIEWS = ['home', 'sections', 'shop', 'bouquet', 'custom', 'dabsh'];
+const VIEWS = ['home', 'sections', 'shop', 'search', 'cart', 'bouquet', 'custom', 'dabsh'];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   let view = h, scrollTo = null;
@@ -64,8 +74,11 @@ function route() {
   document.body.dataset.view = view;
   $$('.nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + h || (h === 'home' && a.getAttribute('href') === '#home')));
   $$('.nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
+  $$('.tabbar a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + view));
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (view === 'custom') renderBuilder();
+  if (view === 'cart') renderCart();
+  if (view === 'search') requestAnimationFrame(() => $('#q').focus());
   requestAnimationFrame(() => scrollTo ? $(scrollTo).scrollIntoView() : window.scrollTo(0, 0));
 }
 
@@ -184,7 +197,7 @@ let orderState = {};
 function renderBouquet(id) {
   const b = byId(K.bouquets, id), el = $('#bouquetPage');
   if (!b) { el.innerHTML = `<div class="empty"><p>ما لقينا هالباقة.</p><a class="btn" href="#shop">رجوع للباقات</a></div>`; return; }
-  if (orderState.id !== id) orderState = { id };
+  if (orderState.id !== id) orderState = { id, qty: 1 };
   el.innerHTML = `<a class="back" href="#shop">→ كل الباقات</a>
   <div class="split" style="margin-top:8px">
    <div>${gallery(b)}</div>
@@ -195,7 +208,16 @@ function renderBouquet(id) {
     <p class="small muted">الألوان: ${esc(pal(b.palette).label)} · الحجم: ${esc(byId(K.sizes, b.size)?.label)} · ${b.wrap === 'vase' ? '' : 'التغليف: '}${esc(wrapOf(b.wrap).label)}</p>
     <p class="small">المقاس (الطول × العرض): <b>${b.dims ? esc(b.dims) : 'بيتحدد قريبًا'}</b></p>
     ${K.demo && !b.real ? '<p class="demo">سعر وصورة تجريبية للعرض</p>' : ''}
-    <h2 style="font-size:24px;margin-top:18px">تفاصيل الاستلام</h2>
+    <div class="buybox">
+     <div class="buy-top"><span class="price" id="bbPrice">${lineTotal(b, orderState.qty)}</span>${qtyCtl('', orderState.qty)}</div>
+     <div class="buy-btns">
+      <button type="button" class="btn" id="bbAdd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>أضيفي للسلة</button>
+      <button type="button" class="btn ghost" id="bbNow">اطلبي الآن</button>
+      ${b.buyUrl ? `<a class="btn pay" href="${esc(b.buyUrl)}" target="_blank" rel="noopener">ادفعي الآن</a>` : ''}
+     </div>
+     <p class="hint" style="margin:8px 0 0">${b.buyUrl || C.SALLA_STORE_URL ? 'الدفع عبر سلة: Apple Pay ومدى والبطاقات' : 'الدفع الإلكتروني (Apple Pay ومدى) بيتفعّل مع متجر سلة، وحاليًا نأكد الطلب والدفع معك بالواتساب.'}</p>
+    </div>
+    <h2 style="font-size:24px;margin-top:18px" id="orderHead">تفاصيل الاستلام</h2>
     <form id="orderForm" novalidate>
      ${deliveryFields('o', orderState)}
      ${addonsFields('o', orderState)}
@@ -214,6 +236,13 @@ function renderBouquet(id) {
     $('img', big).src = im.src; const k = $('.kind', big); if (k) k.textContent = kindLabel(im.kind);
     $$('.th', el).forEach(x => x.setAttribute('aria-pressed', x === t));
   }));
+  $('.buybox', el).addEventListener('click', e => {
+    const q = e.target.closest('[data-q]'); if (!q) return;
+    orderState.qty = Math.max(1, Math.min(20, (orderState.qty || 1) + +q.dataset.q));
+    $('.buybox output', el).textContent = orderState.qty.toLocaleString('ar-SA'); $('#bbPrice').textContent = lineTotal(b, orderState.qty);
+  });
+  $('#bbAdd').addEventListener('click', () => addToCart(b.id, orderState.qty || 1));
+  $('#bbNow').addEventListener('click', () => { $('#orderHead').scrollIntoView({ behavior: 'smooth' }); $('#oName').focus({ preventScroll: true }); });
   const f = $('#orderForm'), ta = $('#oCard');
   const upd = () => { $('#oCardN').textContent = ta.value.length; const p = $('#oCardPrev'); p.hidden = !ta.value.trim(); p.textContent = ta.value; };
   ta.addEventListener('input', upd); upd();
@@ -227,7 +256,7 @@ function renderBouquet(id) {
 }
 function bouquetMessage(b, s) {
   return [`*طلب باقة — ${C.STORE_NAME}* 🌷`, '',
-  `الباقة: ${b.name}`, `السعر المعروض: ${money(b.price)}`,
+  `الباقة: ${b.name}`, `الكمية: ${s.qty || 1}`, `السعر المعروض: ${lineTotal(b, s.qty || 1)}`,
   `الاسم: ${s.name}`, s.to ? `المستلم: ${s.to}` : null,
   `المدينة والحي: ${s.city} — ${s.district}`,
   `موعد الاستلام: ${whenTxt(s)}`, `اسم المهدي: ${fromTxt(s)}`,
@@ -253,8 +282,58 @@ function summaryBox(target, rows, cardText, msg, editFn, label) {
 function showOrderSummary(b) {
   const s = orderState, f = $('#orderForm');
   f.hidden = true;
-  summaryBox($('#orderSummary'), [['الباقة', b.name], ['السعر', money(b.price)], ['الاسم', s.name], ['المستلم', s.to], ['المدينة والحي', s.city + ' — ' + s.district], ['موعد الاستلام', whenTxt(s)], ['اسم المهدي', fromTxt(s)], ['الإضافات', addonsList(s).join(' · ')], ['ملاحظات', s.notes]],
+  summaryBox($('#orderSummary'), [['الباقة', b.name], ['الكمية', String(s.qty || 1)], ['السعر', lineTotal(b, s.qty || 1)], ['الاسم', s.name], ['المستلم', s.to], ['المدينة والحي', s.city + ' — ' + s.district], ['موعد الاستلام', whenTxt(s)], ['اسم المهدي', fromTxt(s)], ['الإضافات', addonsList(s).join(' · ')], ['ملاحظات', s.notes]],
     s.card, bouquetMessage(b, s), () => { $('#orderSummary').innerHTML = ''; f.hidden = false; $('#oName').focus(); });
+}
+
+/* ───── صفحة السلة ───── */
+const cartState = {};
+function renderCart() {
+  const el = $('#cartBox');
+  if (!cart.length) { el.innerHTML = `<div class="empty"><p>سلتك فاضية.</p><a class="btn" href="#shop">تصفحي الباقات</a></div>`; return; }
+  const priced = cart.every(i => byId(K.bouquets, i.id).price != null);
+  const total = cart.reduce((a, i) => a + (byId(K.bouquets, i.id).price || 0) * i.qty, 0);
+  el.innerHTML = `<ul class="cart-list">${cart.map(i => { const b = byId(K.bouquets, i.id); return `<li>
+    <a class="cl-ph" href="#bouquet-${esc(b.id)}">${photo(b, 'ph')}</a>
+    <div class="cl-bd"><b>${esc(b.name)}</b><span class="price">${lineTotal(b, i.qty)}</span>${qtyCtl(b.id, i.qty)}</div>
+    <button type="button" class="cl-x" data-rm="${esc(b.id)}" aria-label="شيلي ${esc(b.name)} من السلة">×</button></li>`; }).join('')}</ul>
+   <p class="cart-total">المجموع: <b>${priced ? money(total) : 'يتأكد معك بالواتساب'}</b></p>
+   <h2 style="font-size:24px">تفاصيل الاستلام</h2>
+   <form id="cartForm" novalidate>${deliveryFields('k', cartState)}${addonsFields('k', cartState)}
+    <div class="f"><label for="kCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="kCard" name="card" maxlength="250">${esc(cartState.card)}</textarea></div>
+    <div class="f"><label for="kNotes">ملاحظات <span class="hint">(اختياري)</span></label><input id="kNotes" name="notes" value="${esc(cartState.notes)}"></div>
+    <button class="btn" style="width:100%">راجعي الطلب</button></form><div id="cartSummary"></div>`;
+  const f = $('#cartForm');
+  f.addEventListener('input', () => Object.assign(cartState, readForm(f)));
+  f.addEventListener('submit', e => {
+    e.preventDefault(); Object.assign(cartState, readForm(f));
+    if (!validate(f, [['name', 'اكتبي اسمك'], ['district', 'اكتبي الحي'], ['date', 'اختاري التاريخ'], ['time', 'اختاري الساعة']])) return;
+    const s = cartState, items = cart.map(i => { const b = byId(K.bouquets, i.id); return `${b.name} × ${i.qty} — ${lineTotal(b, i.qty)}`; });
+    const msg = [`*طلب من السلة — ${C.STORE_NAME}* 🌷`, '', ...items.map(x => '• ' + x), `المجموع: ${priced ? money(total) : 'أرجو تأكيد السعر'}`, '',
+      `الاسم: ${s.name}`, s.to ? `المستلم: ${s.to}` : null, `المدينة والحي: ${s.city} — ${s.district}`, `موعد الاستلام: ${whenTxt(s)}`, `اسم المهدي: ${fromTxt(s)}`,
+      ...(addonsList(s).length ? ['الإضافات: ' + addonsList(s).join(' · ')] : []), s.card ? `\nنص البطاقة:\n«${s.card}»` : null, s.notes ? `ملاحظات: ${s.notes}` : null, '',
+      'أرجو تأكيد التوفر والموعد وطريقة الدفع.'].filter(x => x !== null).join('\n');
+    f.hidden = true;
+    summaryBox($('#cartSummary'), [['الباقات', items.join(' ، ')], ['المجموع', priced ? money(total) : 'يتأكد بالواتساب'], ['الاسم', s.name], ['المستلم', s.to], ['المدينة والحي', s.city + ' — ' + s.district],
+      ['موعد الاستلام', whenTxt(s)], ['اسم المهدي', fromTxt(s)], ['الإضافات', addonsList(s).join(' · ')], ['ملاحظات', s.notes]], s.card, msg, () => { $('#cartSummary').innerHTML = ''; f.hidden = false; $('#kName').focus(); });
+  });
+}
+document.addEventListener('click', e => {
+  const q = e.target.closest('.cart-list [data-q]'), rm = e.target.closest('[data-rm]');
+  if (q) { const it = cart.find(i => i.id === q.dataset.id); it.qty = Math.max(1, Math.min(20, it.qty + +q.dataset.q)); saveCart(); renderCart(); }
+  if (rm) { cart = cart.filter(i => i.id !== rm.dataset.rm); saveCart(); renderCart(); toast('انشالت من السلة'); }
+});
+
+/* ───── البحث ───── */
+const norm = t => String(t || '').replace(/[ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+function doSearch() {
+  const q = norm($('#q').value.trim()), out = $('#qResults');
+  if (!q) { out.innerHTML = `<p class="muted">اكتبي اسم باقة أو مناسبة أو لون، مثل: تخرج، فوشي، سلامة، دبش</p>`; return; }
+  const bs2 = K.bouquets.filter(b => norm([b.name, b.desc, pal(b.palette).label, ...b.occasions.map(o => byId(K.occasions, o)?.label)].join(' ')).includes(q));
+  const ss = K.sections.filter(x => norm(x.name + ' ' + x.note).includes(q));
+  out.innerHTML = (bs2.length ? `<h2 style="font-size:22px">الباقات</h2><div class="grid">${bs2.map(card).join('')}</div>` : '')
+    + (ss.length ? `<h2 style="font-size:22px;margin-top:20px">الأقسام</h2><div class="secs">${ss.map(secCard).join('')}</div>` : '')
+    || `<div class="empty"><p>ما لقينا شي بهالكلمة.</p><a class="btn" href="#custom">صمّمي هديتك</a></div>`;
 }
 
 /* ───── نسّقي باقتك ───── */
@@ -367,7 +446,8 @@ function renderDabsh() {
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
-applyConfig(); renderHome(); renderSections(); renderShop(); renderDabsh();
+applyConfig(); renderHome(); renderSections(); renderShop(); renderDabsh(); updBadge();
+$('#q').addEventListener('input', doSearch); doSearch();
 window.addEventListener('hashchange', route); route();
 window.APP = { esc, byId, pal, money, card };
 }

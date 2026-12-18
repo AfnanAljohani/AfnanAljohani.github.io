@@ -63,7 +63,8 @@ window.CATALOG = {
     // images: أول صورة هي اللي تظهر بالكرت. kind: "shop" صورة حقيقية | "ai" صورة توضيحية بالذكاء الاصطناعي
     // dims: المقاس بالسنتيمتر — اكتبيه مثل "٣٥ × ٣٠ سم" أو خليه null لين ينقاس
     // price: null لين تعتمد لائحة الأسعار (يظهر «اطلبي السعر»)
-    { id: "mudhila", name: "مذهلة", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null,
+    // buyUrl: رابط المنتج في سلة — لما ينحط يطلع زر «ادفعي الآن» (Apple Pay ومدى عبر سلة)
+    { id: "mudhila", name: "مذهلة", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "birthday", "friend", "anniversary"],
       desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
       images: [
@@ -71,7 +72,7 @@ window.CATALOG = {
         { src: "assets/photos/mudhila-2.jpg", kind: "shop" },
         { src: "assets/photos/mudhila-ai.jpg", kind: "ai" }
       ] },
-    { id: "nihayat", name: "النهايات السعيدة", price: null, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null,
+    { id: "nihayat", name: "النهايات السعيدة", price: null, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["getwell", "success", "friend", "birthday"],
       desc: "جوري برتقالي وبيبي روز أصفر مع أغصان سوليداغو خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير. باقة مبهجة للسلامة والنجاح.",
       images: [
