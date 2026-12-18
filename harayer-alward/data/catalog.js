@@ -10,19 +10,24 @@ window.CATALOG = {
   // أسعار الدبش: لين ما تعتمد، زر الدبش يكون «اطلبي عرض سعر»
   dabshPricesApproved: false,
 
+  // المناسبات المعتمدة
   occasions: [
-    { id: "love", label: "حب وتقدير" },
+    { id: "love", label: "حب" },
+    { id: "engagement", label: "خطوبة" },
     { id: "birthday", label: "عيد ميلاد" },
-    { id: "graduation", label: "تخرج" },
-    { id: "newborn", label: "مولود" },
-    { id: "wedding", label: "زواج وملكة" },
-    { id: "thanks", label: "شكر" },
-    { id: "sorry", label: "اعتذار" },
-    { id: "getwell", label: "سلامتك" }
+    { id: "anniversary", label: "عيد زواج سعيد" },
+    { id: "newborn", label: "مواليد السعادة" },
+    { id: "friend", label: "صديقتي" },
+    { id: "newhome", label: "منزل مبارك" },
+    { id: "success", label: "مبروك النجاح" },
+    { id: "graduation", label: "مبروك التخرج" },
+    { id: "getwell", label: "الحمد لله على السلامة" }
   ],
 
   // ألوان الورد — تظهر كعينات مرئية في «نسّقي باقتك»
   palettes: [
+    { id: "fuchsia", label: "فوشي ووردي", colors: ["#C2185B", "#E8A0B4", "#D81B3C", "#F6C9D3"] },
+    { id: "sunny", label: "أصفر وبرتقالي", colors: ["#F2B705", "#F28C28", "#FFD54F", "#9CB548"] },
     { id: "burgundy", label: "عنابي فخم", colors: ["#7A2338", "#9B3550", "#B96F7E", "#E8CFC6"] },
     { id: "blush", label: "وردي ناعم", colors: ["#E8CFC6", "#C98B95", "#F3DFD8", "#B96F7E"] },
     { id: "white", label: "أبيض كريمي", colors: ["#F6F1E7", "#E9E1D1", "#FFFFFF", "#D9CFBC"] },
@@ -39,6 +44,7 @@ window.CATALOG = {
   ],
 
   wraps: [
+    { id: "vase", label: "فازة سيراميك بيضاء بشعار حراير", color: "#F4F0EA" },
     { id: "ivory", label: "ورق عاجي مطفي", color: "#F4E8DC" },
     { id: "blush", label: "ورق وردي باهت", color: "#EBCFC6" },
     { id: "kraft", label: "ورق كرافت طبيعي", color: "#C9A27E" },
@@ -53,16 +59,38 @@ window.CATALOG = {
   ],
 
   bouquets: [
+    // ───── باقات حقيقية من أعمال حراير ─────
+    // images: أول صورة هي اللي تظهر بالكرت. kind: "shop" صورة حقيقية | "ai" صورة توضيحية بالذكاء الاصطناعي
+    // dims: المقاس بالسنتيمتر — اكتبيه مثل "٣٥ × ٣٠ سم" أو خليه null لين ينقاس
+    // price: null لين تعتمد لائحة الأسعار (يظهر «اطلبي السعر»)
+    { id: "mudhila", name: "مذهلة", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null,
+      occasions: ["love", "birthday", "friend", "anniversary"],
+      desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
+      images: [
+        { src: "assets/photos/mudhila-1.jpg", kind: "shop" },
+        { src: "assets/photos/mudhila-2.jpg", kind: "shop" },
+        { src: "assets/photos/mudhila-ai.jpg", kind: "ai" }
+      ] },
+    { id: "nihayat", name: "النهايات السعيدة", price: null, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null,
+      occasions: ["getwell", "success", "friend", "birthday"],
+      desc: "جوري برتقالي وبيبي روز أصفر مع أغصان سوليداغو خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير. باقة مبهجة للسلامة والنجاح.",
+      images: [
+        { src: "assets/photos/nihayat-1.jpg", kind: "shop" },
+        { src: "assets/photos/nihayat-2.jpg", kind: "shop" },
+        { src: "assets/photos/nihayat-3.jpg", kind: "shop" }
+      ] },
+
+    // ───── باقات تجريبية (رسومات) — احذفيها لما تتصور الباقات الحقيقية ─────
     { id: "nada", name: "ندى الصباح", price: 165, palette: "blush", wrap: "ivory", size: "s",
-      occasions: ["birthday", "thanks", "newborn"],
+      occasions: ["birthday", "friend", "newborn"],
       desc: "ورد جوري وردي ناعم مع أغصان أوكالبتوس، ملفوف بورق عاجي وشريطة حرير.",
       image: { kind: "illustration" } },
     { id: "safwa", name: "صفوة العنابي", price: 320, palette: "burgundy", wrap: "black", size: "m",
-      occasions: ["love", "wedding", "sorry"],
+      occasions: ["love", "anniversary", "engagement"],
       desc: "جوري عنابي غامق بتنسيق دائري، ورق أسود مطفي وشريطة حرير عنابية.",
       image: { kind: "illustration" } },
     { id: "lulu", name: "لولو", price: 190, palette: "white", wrap: "blush", size: "s",
-      occasions: ["newborn", "getwell", "thanks"],
+      occasions: ["newborn", "getwell", "friend"],
       desc: "ورد أبيض كريمي مع جبسوفيلا، لطيف لاستقبال المواليد والزيارات.",
       image: { kind: "illustration" } },
     { id: "farha", name: "فرحة تخرج", price: 185, palette: "mixed", wrap: "kraft", size: "s",
@@ -70,19 +98,19 @@ window.CATALOG = {
       desc: "ألوان مبهجة مع شريطة تخرج، وبطاقة تهنئة باسم الخريجة.",
       image: { kind: "illustration" } },
     { id: "hams", name: "همس الليلك", price: 240, palette: "lilac", wrap: "ivory", size: "m",
-      occasions: ["birthday", "love", "thanks"],
+      occasions: ["birthday", "love", "friend"],
       desc: "ليسيانثس وورد ليلكي بدرجات هادئة، مناسب للهدايا الرقيقة.",
       image: { kind: "illustration" } },
     { id: "ghaima", name: "غيمة خوخ", price: 275, palette: "peach", wrap: "blush", size: "m",
-      occasions: ["birthday", "newborn", "thanks"],
+      occasions: ["birthday", "newborn", "friend"],
       desc: "ورد خوخي وكريمي بتنسيق منفوش يشبه الغيمة.",
       image: { kind: "illustration" } },
     { id: "malika", name: "ملكة الحرير", price: 480, palette: "burgundy", wrap: "ivory", size: "l",
-      occasions: ["love", "wedding"],
+      occasions: ["love", "anniversary"],
       desc: "باقة كبيرة من الجوري العنابي والوردي، بشريطة حرير طويلة وبطاقة مخصصة.",
       image: { kind: "illustration" } },
     { id: "salamtk", name: "سلامتك", price: 150, palette: "white", wrap: "kraft", size: "s",
-      occasions: ["getwell", "thanks"],
+      occasions: ["getwell", "friend"],
       desc: "باقة صغيرة هادئة بالأبيض والأخضر، رائحتها خفيفة ومناسبة للزيارات.",
       image: { kind: "illustration" } },
     { id: "fakhr", name: "فخر التخرج", price: 360, palette: "burgundy", wrap: "kraft", size: "l",
@@ -90,6 +118,32 @@ window.CATALOG = {
       desc: "باقة كبيرة بالعنابي والعاجي مع لمسة ذهبية للتخرج.",
       image: { kind: "illustration" } }
   ],
+
+  // ───── أقسام المتجر ─────
+  // go: رابط داخل الموقع (مثل "#shop") — أو اتركيه "" ويصير الطلب عبر واتساب برسالة جاهزة
+  sections: [
+    { id: "occasions", icon: "gift", name: "المناسبات", note: "حب، خطوبة، عيد ميلاد، عيد زواج، مواليد، صديقتي، منزل مبارك، نجاح، تخرج، الحمد لله على السلامة", go: "#shop" },
+    { id: "dabsh", icon: "dabsh", name: "حراير دبش العروسة", note: "تنسيق دبش العروسة ونقله من بيتها لبيت الزوجية", go: "#dabsh" },
+    { id: "bridal", icon: "bride", name: "مسكات العرائس", note: "مسكات عروس من الورد الطبيعي أو الصناعي", go: "" },
+    { id: "seasons", icon: "moon", name: "المواسم والتوزيعات", note: "توزيعات العيد (ورد صناعي بجودة عالية مع شوكلت)، شعبنة، رمضان، وعيد الأم", go: "" },
+    { id: "boxes", icon: "box", name: "بوكسات ورد وشوكلت", note: "ورد طبيعي أو صناعي مع شوكلت مثل باتشي وفيريرو وفرافلو — تبدأ من ١٠٠ ريال", go: "" },
+    { id: "cups", icon: "cup", name: "أكواب ورد مع قهوة", note: "كوب ورد مع قهوة، هدية صغيرة ولطيفة", go: "" },
+    { id: "songs", icon: "music", name: "باقات الأغاني", note: "باقات بأسماء أغاني، ونطبع لك الأغنية اللي تبينها — اطلبي قبلها بيومين", go: "" },
+    { id: "custom", icon: "vase", name: "صمّمي هديتك", note: "اختاري الفازة ونوع الورد وألوانه بنفسك", go: "#custom" },
+    { id: "vip", icon: "crown", name: "VIP", note: "تنسيقات فخمة وطلبات خاصة لمناسباتك الكبيرة", go: "" },
+    { id: "artificial", icon: "flower", name: "الورد الصناعي", note: "باقات وفازات ورد صناعي تعيش معك طويلًا", go: "" },
+    { id: "rare", icon: "gem", name: "النوادر", note: "قطع مميزة ما فيه زيها — كل قطعة وحدة بس", go: "" },
+    { id: "cars", icon: "car", name: "تزيين سيارات المناسبات", note: "مواليد • أعياد • أفراح • زواج • ملكة • تخرج", go: "" }
+  ],
+
+  // ───── إضافات الطلب ─────
+  addons: {
+    picks: ["أحبك", "مبروك الخطوبة", "كل عام وأنت بخير", "عيد زواج سعيد", "مبروك المولود", "لأجمل صديقة",
+      "منزل مبارك", "مبروك النجاح", "مبروك التخرج", "الحمد لله على السلامة", "كل عام وأنتِ أمي", "رمضان كريم",
+      "عيدكم مبارك", "شعبنة سعيدة", "مبروك يا عروس", "شكرًا", "يا هلا بالمولود"],
+    cards: ["حب", "خطوبة", "عيد ميلاد", "عيد زواج", "مواليد", "صديقتي", "منزل مبارك (مع الآية)", "مبروك النجاح",
+      "مبروك التخرج", "الحمد لله على السلامة", "عيد الأم", "رمضان", "العيد", "شعبنة", "مبروك يا عروس", "بطاقة إهداء عامة"]
+  },
 
   // صور إلهام الدبش — مرجع للأفكار وليست من أعمال المحل
   dabsh: [
