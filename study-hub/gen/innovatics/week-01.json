@@ -1,0 +1,106 @@
+{
+ "week": 1,
+ "title": {"en": "Linear Regression", "ar": "الانحدار الخطي"},
+ "bigIdea": {
+  "en": "Linear regression draws the best straight line through the data, and gradient descent finds that line by stepping downhill on the error.",
+  "ar": "يرسم الانحدار الخطي أفضل خط مستقيم عبر البيانات، ويصل إليه النزول بالتدرّج (Gradient Descent) بخطوات متتالية تقلّل الخطأ."
+ },
+ "concepts": [
+  {"id": "regression", "type": "definition", "slide": 2,
+   "name": {"en": "Regression", "ar": "الانحدار (Regression)"},
+   "text": {"en": "Predicts a continuous number (y) from input features (x). It is supervised learning: the model learns from examples with known answers.",
+            "ar": "يتنبأ بقيمة رقمية مستمرة (y) من خصائص المدخلات (x). وهو تعلّم موجَّه (Supervised Learning): يتعلم النموذج من أمثلة إجاباتها معروفة."}},
+  {"id": "linear-model", "type": "formula", "slide": 3, "formula": "ŷ = w·x + b",
+   "name": {"en": "The linear model", "ar": "النموذج الخطي"},
+   "text": {"en": "w (weight) is the slope: how much y changes when x grows by 1. b (bias) is the intercept: the prediction when x = 0. With many features: ŷ = w₁x₁ + w₂x₂ + … + b.",
+            "ar": "الوزن w (Weight) هو الميل: مقدار تغيّر y عندما تزيد x بمقدار 1. والانحياز b (Bias) هو نقطة التقاطع: قيمة التنبؤ عندما x = 0. ومع عدة خصائص: ŷ = w₁x₁ + w₂x₂ + … + b."}},
+  {"id": "loss-function", "type": "formula", "slide": 4, "formula": "MSE = (1/n) · Σ (y − ŷ)²",
+   "name": {"en": "Loss function: MSE", "ar": "دالة الخسارة: MSE"},
+   "text": {"en": "The average squared distance between the truth and the prediction. Squaring makes big errors count much more than small ones. Training means finding the w and b that make this as small as possible.",
+            "ar": "متوسط مربّع المسافة بين القيمة الحقيقية والتنبؤ. التربيع يجعل الأخطاء الكبيرة أثقل بكثير من الصغيرة. والتدريب يعني إيجاد w وb اللذين يجعلان هذه القيمة أصغر ما يمكن."}},
+  {"id": "gradient-descent", "type": "formula", "slide": 5, "formula": "w ← w − α · ∂L/∂w     b ← b − α · ∂L/∂b",
+   "name": {"en": "Gradient Descent", "ar": "النزول بالتدرّج (Gradient Descent)"},
+   "text": {"en": "Repeatedly moves w and b a small step in the direction that lowers the loss.",
+            "ar": "يحرّك w وb مرارًا بخطوة صغيرة في الاتجاه الذي يقلّل الخسارة."}},
+  {"id": "learning-rate", "type": "watch", "slide": 5,
+   "name": {"en": "Learning rate α", "ar": "معدّل التعلّم α (Learning Rate)"},
+   "text": {"en": "α is the size of each step. Too large: the loss jumps around or explodes (diverges). Too small: training is very slow.",
+            "ar": "α هو حجم كل خطوة. إذا كان كبيرًا جدًا تتذبذب الخسارة أو تنفجر (Diverge)، وإذا كان صغيرًا جدًا يصبح التدريب بطيئًا جدًا."}},
+  {"id": "train-test-split", "type": "definition", "slide": 6,
+   "name": {"en": "Train / test split & R²", "ar": "تقسيم التدريب والاختبار و R²"},
+   "text": {"en": "Learn on the train set, evaluate on the test set. R² = 1.0 is perfect; 0 means no better than predicting the mean.",
+            "ar": "يتعلم النموذج من مجموعة التدريب (Train) ويُقيَّم على مجموعة الاختبار (Test). قيمة R² = 1.0 تعني أداءً مثاليًا، و0 تعني أنه لا يتفوق على التنبؤ بالمتوسط."}},
+  {"id": "feature-scaling", "type": "tip", "slide": 6,
+   "name": {"en": "Scale your features", "ar": "وحّد مقياس الخصائص"},
+   "text": {"en": "Standardize features so gradient descent converges faster.",
+            "ar": "توحيد مقياس الخصائص (Standardization) يجعل النزول بالتدرّج يتقارب أسرع."}}
+ ],
+ "inCode": [
+  {"concept": "linear-model", "file": "linear_regression_scratch.py", "lines": [13, 13],
+   "text": {"en": "The model ŷ = w·x + b, written for every sample at once.", "ar": "النموذج ŷ = w·x + b مكتوبًا لكل العينات دفعة واحدة."}},
+  {"concept": "loss-function", "file": "linear_regression_scratch.py", "lines": [14, 15],
+   "text": {"en": "The error, then MSE as the mean of the squared error.", "ar": "حساب الخطأ، ثم MSE كمتوسط مربّع الخطأ."}},
+  {"concept": "gradient-descent", "file": "linear_regression_scratch.py", "lines": [16, 19],
+   "text": {"en": "The gradients dw and db, then one gradient-descent step scaled by alpha.", "ar": "التدرّجان dw وdb، ثم خطوة نزول بالتدرّج مضروبة في alpha."}},
+  {"concept": "train-test-split", "file": "linear_regression_sklearn.py", "lines": [11, 11],
+   "text": {"en": "20% of the data is held out as the test set.", "ar": "تُحجز 20% من البيانات كمجموعة اختبار."}},
+  {"concept": "train-test-split", "file": "linear_regression_sklearn.py", "lines": [16, 19],
+   "text": {"en": "Predictions and scores (MSE, R²) use the test set only.", "ar": "التنبؤ وحساب المقاييس (MSE و R²) على مجموعة الاختبار فقط."}}
+ ],
+ "mistakes": [
+  {"slide": 6, "text": {"en": "Evaluating on the same data you trained on. Always score on the test set.", "ar": "تقييم النموذج على نفس بيانات التدريب. قيّمه دائمًا على مجموعة الاختبار."}},
+  {"slide": 5, "text": {"en": "A learning rate that is too large: the loss explodes instead of going down.", "ar": "معدّل تعلّم كبير جدًا: تنفجر الخسارة بدل أن تنخفض."}},
+  {"slide": 6, "text": {"en": "Skipping feature scaling, so gradient descent converges slowly.", "ar": "إهمال توحيد مقياس الخصائص، فيتقارب النزول بالتدرّج ببطء."}},
+  {"slide": 3, "text": {"en": "Mixing up w and b: w is the slope, b is the prediction when x = 0.", "ar": "الخلط بين w وb: الوزن w هو الميل، والانحياز b هو التنبؤ عندما x = 0."}}
+ ],
+ "quiz": [
+  {"slide": 4, "q": {"en": "What does MSE measure?", "ar": "ماذا يقيس MSE؟"},
+   "a": {"en": "The average squared distance between the true values and the predictions.", "ar": "متوسط مربّع المسافة بين القيم الحقيقية والتنبؤات."}},
+  {"slide": 3, "q": {"en": "In ŷ = w·x + b, what does b represent?", "ar": "في ŷ = w·x + b، ماذا يمثّل b؟"},
+   "a": {"en": "The intercept: the prediction when x = 0.", "ar": "نقطة التقاطع: قيمة التنبؤ عندما x = 0."}},
+  {"slide": 5, "q": {"en": "What happens if the learning rate is too large?", "ar": "ماذا يحدث إذا كان معدّل التعلّم كبيرًا جدًا؟"},
+   "a": {"en": "The loss jumps around or explodes (diverges) instead of decreasing.", "ar": "تتذبذب الخسارة أو تنفجر (Diverge) بدل أن تنخفض."}},
+  {"slide": 6, "q": {"en": "Why split the data into train and test sets?", "ar": "لماذا نقسم البيانات إلى تدريب واختبار؟"},
+   "a": {"en": "So the model is evaluated on data it never trained on.", "ar": "لكي يُقيَّم النموذج على بيانات لم يتدرّب عليها."}},
+  {"slide": 4, "q": {"en": "Why are the errors squared in MSE?", "ar": "لماذا تُربَّع الأخطاء في MSE؟"},
+   "a": {"en": "Squaring makes big errors count much more than small ones.", "ar": "التربيع يجعل الأخطاء الكبيرة أثقل بكثير من الصغيرة."}}
+ ],
+ "map": {
+  "root": {"en": "Linear Regression", "ar": "الانحدار الخطي"},
+  "branches": [
+   {"id": "m-regression", "slide": 2, "label": {"en": "Regression", "ar": "الانحدار"}, "def": {"en": "Predicting a continuous number from features.", "ar": "التنبؤ بقيمة رقمية مستمرة من الخصائص."},
+    "children": [
+     {"id": "m-cont", "slide": 2, "label": {"en": "Continuous target y", "ar": "هدف مستمر y"}, "def": {"en": "The output is a number, not a class.", "ar": "المخرج رقم وليس فئة."}},
+     {"id": "m-sup", "slide": 2, "label": {"en": "Supervised learning", "ar": "تعلّم موجَّه"}, "def": {"en": "Trained on examples with known answers.", "ar": "يتدرّب على أمثلة إجاباتها معروفة."}},
+     {"id": "m-ex", "slide": 2, "label": {"en": "Examples", "ar": "أمثلة"}, "def": {"en": "House prices, monthly demand, delivery time.", "ar": "أسعار المنازل، الطلب الشهري، وقت التوصيل."}}
+    ]},
+   {"id": "m-model", "slide": 3, "label": {"en": "Model ŷ = w·x + b", "ar": "النموذج ŷ = w·x + b"}, "def": {"en": "A straight line through the data.", "ar": "خط مستقيم يمر عبر البيانات."},
+    "children": [
+     {"id": "m-w", "slide": 3, "label": {"en": "Weight w", "ar": "الوزن w"}, "def": {"en": "The slope: change in y when x grows by 1.", "ar": "الميل: تغيّر y عندما تزيد x بمقدار 1."}},
+     {"id": "m-b", "slide": 3, "label": {"en": "Bias b", "ar": "الانحياز b"}, "def": {"en": "The intercept: prediction when x = 0.", "ar": "نقطة التقاطع: التنبؤ عندما x = 0."}},
+     {"id": "m-multi", "slide": 3, "label": {"en": "Many features", "ar": "عدة خصائص"}, "def": {"en": "ŷ = w₁x₁ + w₂x₂ + … + b", "ar": "ŷ = w₁x₁ + w₂x₂ + … + b"}}
+    ]},
+   {"id": "m-loss", "slide": 4, "label": {"en": "Loss: MSE", "ar": "الخسارة: MSE"}, "def": {"en": "(1/n) · Σ (y − ŷ)²", "ar": "(1/n) · Σ (y − ŷ)²"},
+    "children": [
+     {"id": "m-sq", "slide": 4, "label": {"en": "Squared error", "ar": "مربّع الخطأ"}, "def": {"en": "Big errors count much more.", "ar": "الأخطاء الكبيرة أثقل بكثير."}},
+     {"id": "m-min", "slide": 4, "label": {"en": "Minimize it", "ar": "تقليلها لأدنى حد"}, "def": {"en": "Training finds w and b with the smallest loss.", "ar": "التدريب يجد w وb بأقل خسارة."}}
+    ]},
+   {"id": "m-gd", "slide": 5, "label": {"en": "Gradient Descent", "ar": "النزول بالتدرّج"}, "def": {"en": "w ← w − α · ∂L/∂w", "ar": "w ← w − α · ∂L/∂w"},
+    "children": [
+     {"id": "m-lr", "slide": 5, "label": {"en": "Learning rate α", "ar": "معدّل التعلّم α"}, "def": {"en": "The size of each step downhill.", "ar": "حجم كل خطوة نزول."}},
+     {"id": "m-div", "slide": 5, "label": {"en": "Too large → diverges", "ar": "كبير جدًا ← ينفجر"}, "def": {"en": "The loss jumps around or explodes.", "ar": "الخسارة تتذبذب أو تنفجر."}},
+     {"id": "m-slow", "slide": 5, "label": {"en": "Too small → slow", "ar": "صغير جدًا ← بطيء"}, "def": {"en": "Training takes very long.", "ar": "التدريب يأخذ وقتًا طويلًا جدًا."}}
+    ]},
+   {"id": "m-eval", "slide": 6, "label": {"en": "Evaluation", "ar": "التقييم"}, "def": {"en": "Judge the model on unseen data.", "ar": "قياس أداء النموذج على بيانات لم يرها."},
+    "children": [
+     {"id": "m-split", "slide": 6, "label": {"en": "Train / test split", "ar": "تقسيم تدريب / اختبار"}, "def": {"en": "Learn on train, evaluate on test.", "ar": "التعلّم من التدريب والتقييم على الاختبار."}},
+     {"id": "m-r2", "slide": 6, "label": {"en": "R² score", "ar": "مقياس R²"}, "def": {"en": "1.0 is perfect, 0 is no better than the mean.", "ar": "1.0 مثالي، و0 لا يتفوق على المتوسط."}},
+     {"id": "m-scale", "slide": 6, "label": {"en": "Feature scaling", "ar": "توحيد المقياس"}, "def": {"en": "Helps gradient descent converge faster.", "ar": "يساعد النزول بالتدرّج على التقارب أسرع."}}
+    ]}
+  ]
+ },
+ "starters": {
+  "en": ["What does the learning rate do?", "Explain linear_regression_scratch.py line by line", "What is the difference between w and b?"],
+  "ar": ["وش يسوي معدّل التعلّم؟", "اشرح لي كود linear_regression_scratch.py سطر سطر", "وش الفرق بين w و b؟"]
+ }
+}

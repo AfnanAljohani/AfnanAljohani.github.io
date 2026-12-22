@@ -1,0 +1,104 @@
+{
+ "week": 2,
+ "title": {"en": "Logistic Regression", "ar": "الانحدار اللوجستي"},
+ "bigIdea": {
+  "en": "Logistic regression turns the same linear score into a probability with the sigmoid, then a threshold picks the class.",
+  "ar": "يحوّل الانحدار اللوجستي النتيجة الخطية نفسها إلى احتمال عبر دالة السيغمويد (Sigmoid)، ثم تختار عتبة القرار (Threshold) الفئة."
+ },
+ "concepts": [
+  {"id": "classification", "type": "definition", "slide": 2,
+   "name": {"en": "Classification", "ar": "التصنيف (Classification)"},
+   "text": {"en": "Predicts a category instead of a number. Binary classification has two classes, 0 or 1 (e.g. churn / no churn). The model outputs a probability, then a threshold picks the class.",
+            "ar": "يتنبأ بفئة بدل الرقم. التصنيف الثنائي (Binary) له فئتان: 0 أو 1 (مثل: يغادر العميل أو لا يغادر). يُخرج النموذج احتمالًا، ثم تختار العتبة الفئة."}},
+  {"id": "sigmoid", "type": "formula", "slide": 3, "formula": "σ(z) = 1 / (1 + e⁻ᶻ),   z = w·x + b",
+   "name": {"en": "The sigmoid function", "ar": "دالة السيغمويد (Sigmoid)"},
+   "text": {"en": "z is the same linear part as week 1. The sigmoid squeezes any z into (0, 1). If σ(z) ≥ 0.5 predict 1, otherwise 0.",
+            "ar": "z هو نفس الجزء الخطي من الأسبوع الأول. تضغط السيغمويد أي قيمة z إلى المجال (0, 1). إذا كانت σ(z) ≥ 0.5 نتنبأ بـ 1، وإلا فبـ 0."}},
+  {"id": "loss-function", "type": "formula", "slide": 4, "formula": "BCE = −mean( y·log p + (1−y)·log(1−p) )",
+   "name": {"en": "Loss: Binary Cross-Entropy", "ar": "الخسارة: الإنتروبيا التقاطعية الثنائية (BCE)"},
+   "text": {"en": "Confident wrong answers get a very large penalty. MSE with the sigmoid gives a bumpy loss surface, so we use BCE instead.",
+            "ar": "الإجابات الخاطئة الواثقة تُعاقَب بشدة. استخدام MSE مع السيغمويد يعطي سطح خسارة متعرّجًا، لذلك نستخدم BCE بدلًا منه."}},
+  {"id": "gradient-descent", "type": "formula", "slide": 5, "formula": "gradient = (p − y) · x",
+   "name": {"en": "Training with Gradient Descent", "ar": "التدريب بالنزول بالتدرّج"},
+   "text": {"en": "We still use Gradient Descent with a learning rate α, and the gradient has a simple form. Scale features and use the same train/test split as week 1.",
+            "ar": "ما زلنا نستخدم النزول بالتدرّج مع معدّل تعلّم α، وللتدرّج صيغة بسيطة. وحّد مقياس الخصائص واستخدم نفس تقسيم التدريب والاختبار من الأسبوع الأول."}},
+  {"id": "confusion-matrix", "type": "definition", "slide": 6,
+   "name": {"en": "Confusion matrix", "ar": "مصفوفة الالتباس (Confusion Matrix)"},
+   "text": {"en": "Counts the four outcomes: TP, FP, TN, FN.",
+            "ar": "تعدّ النتائج الأربع: TP وFP وTN وFN."}},
+  {"id": "precision-recall", "type": "formula", "slide": 6, "formula": "Precision = TP / (TP + FP)     Recall = TP / (TP + FN)",
+   "name": {"en": "Precision & Recall", "ar": "الدقة والاستدعاء (Precision & Recall)"},
+   "text": {"en": "Precision looks at the predicted positives; recall looks at the real positives.",
+            "ar": "الدقة (Precision) تنظر إلى ما تنبأنا بأنه إيجابي، والاستدعاء (Recall) ينظر إلى الإيجابيات الحقيقية."}},
+  {"id": "accuracy-trap", "type": "watch", "slide": 6,
+   "name": {"en": "Accuracy can mislead", "ar": "الدقة الكلية قد تخدع"},
+   "text": {"en": "Accuracy = correct / total, but it can mislead on imbalanced data.",
+            "ar": "Accuracy = الصحيح ÷ الكل، لكنها قد تكون مضلّلة عندما تكون البيانات غير متوازنة."}},
+  {"id": "threshold", "type": "tip", "slide": 6,
+   "name": {"en": "Choose the threshold", "ar": "اختر عتبة القرار"},
+   "text": {"en": "Pick the threshold based on which mistake costs more.",
+            "ar": "اختر العتبة بناءً على أي الخطأين أكثر تكلفة."}}
+ ],
+ "tags": ["learning-rate", "feature-scaling", "train-test-split", "linear-model"],
+ "inCode": [
+  {"concept": "sigmoid", "file": "logistic_regression.ipynb", "cell": 2,
+   "text": {"en": "sigmoid(z) = 1 / (1 + np.exp(-z)); sigmoid(0) prints 0.5.", "ar": "الدالة sigmoid(z) = 1 / (1 + np.exp(-z))، وsigmoid(0) تطبع 0.5."}},
+  {"concept": "precision-recall", "file": "logistic_regression.ipynb", "cell": 4,
+   "text": {"en": "Train on the split, then report accuracy, precision and recall on the test set.", "ar": "التدريب على التقسيم، ثم حساب accuracy وprecision وrecall على مجموعة الاختبار."}}
+ ],
+ "mistakes": [
+  {"slide": 6, "text": {"en": "Trusting accuracy on imbalanced data. Report precision and recall too.", "ar": "الاعتماد على Accuracy مع بيانات غير متوازنة. احسب Precision وRecall أيضًا."}},
+  {"slide": 4, "text": {"en": "Using MSE with the sigmoid: the loss surface is bumpy. Use BCE.", "ar": "استخدام MSE مع السيغمويد: سطح الخسارة يصبح متعرّجًا. استخدم BCE."}},
+  {"slide": 6, "text": {"en": "Keeping 0.5 as the threshold without thinking about which mistake costs more.", "ar": "الإبقاء على العتبة 0.5 دون التفكير في أي الخطأين أكثر تكلفة."}},
+  {"slide": 5, "text": {"en": "Skipping feature scaling before gradient descent.", "ar": "إهمال توحيد مقياس الخصائص قبل النزول بالتدرّج."}}
+ ],
+ "quiz": [
+  {"slide": 3, "q": {"en": "What does the sigmoid output?", "ar": "ماذا تُخرج دالة السيغمويد؟"},
+   "a": {"en": "A value between 0 and 1, read as a probability.", "ar": "قيمة بين 0 و1 تُقرأ كاحتمال."}},
+  {"slide": 3, "q": {"en": "σ(z) = 0.7 and the threshold is 0.5. Which class?", "ar": "إذا كانت σ(z) = 0.7 والعتبة 0.5، ما الفئة؟"},
+   "a": {"en": "Class 1, because 0.7 ≥ 0.5.", "ar": "الفئة 1، لأن 0.7 ≥ 0.5."}},
+  {"slide": 4, "q": {"en": "Why use Binary Cross-Entropy instead of MSE?", "ar": "لماذا نستخدم BCE بدل MSE؟"},
+   "a": {"en": "MSE with the sigmoid gives a bumpy loss surface; BCE also heavily penalizes confident wrong answers.", "ar": "MSE مع السيغمويد يعطي سطح خسارة متعرّجًا، كما أن BCE يعاقب الإجابات الخاطئة الواثقة بشدة."}},
+  {"slide": 6, "q": {"en": "Write the formula for recall.", "ar": "اكتب صيغة الاستدعاء (Recall)."},
+   "a": {"en": "Recall = TP / (TP + FN)", "ar": "Recall = TP / (TP + FN)"}},
+  {"slide": 6, "q": {"en": "When can accuracy mislead?", "ar": "متى تكون Accuracy مضلّلة؟"},
+   "a": {"en": "On imbalanced data.", "ar": "عندما تكون البيانات غير متوازنة."}}
+ ],
+ "map": {
+  "root": {"en": "Logistic Regression", "ar": "الانحدار اللوجستي"},
+  "branches": [
+   {"id": "n-class", "slide": 2, "label": {"en": "Classification", "ar": "التصنيف"}, "def": {"en": "Predict a category instead of a number.", "ar": "التنبؤ بفئة بدل الرقم."},
+    "children": [
+     {"id": "n-bin", "slide": 2, "label": {"en": "Binary: 0 or 1", "ar": "ثنائي: 0 أو 1"}, "def": {"en": "Two classes, e.g. churn / no churn.", "ar": "فئتان، مثل: يغادر أو لا يغادر."}},
+     {"id": "n-prob", "slide": 2, "label": {"en": "Probability + threshold", "ar": "احتمال + عتبة"}, "def": {"en": "Output a probability, then pick the class.", "ar": "يُخرج احتمالًا ثم يختار الفئة."}}
+    ]},
+   {"id": "n-sig", "slide": 3, "label": {"en": "Sigmoid", "ar": "السيغمويد"}, "def": {"en": "σ(z) = 1 / (1 + e⁻ᶻ)", "ar": "σ(z) = 1 / (1 + e⁻ᶻ)"},
+    "children": [
+     {"id": "n-z", "slide": 3, "label": {"en": "z = w·x + b", "ar": "z = w·x + b"}, "def": {"en": "The same linear part as week 1.", "ar": "نفس الجزء الخطي من الأسبوع الأول."}},
+     {"id": "n-01", "slide": 3, "label": {"en": "Squeezes into (0, 1)", "ar": "يضغط إلى (0, 1)"}, "def": {"en": "Any z becomes a probability.", "ar": "أي z تصبح احتمالًا."}},
+     {"id": "n-05", "slide": 3, "label": {"en": "≥ 0.5 → class 1", "ar": "≥ 0.5 ← الفئة 1"}, "def": {"en": "Otherwise predict 0.", "ar": "وإلا نتنبأ بـ 0."}}
+    ]},
+   {"id": "n-bce", "slide": 4, "label": {"en": "Loss: BCE", "ar": "الخسارة: BCE"}, "def": {"en": "−mean( y·log p + (1−y)·log(1−p) )", "ar": "−mean( y·log p + (1−y)·log(1−p) )"},
+    "children": [
+     {"id": "n-conf", "slide": 4, "label": {"en": "Punishes confident mistakes", "ar": "يعاقب الخطأ الواثق"}, "def": {"en": "Confident wrong answers get a very large penalty.", "ar": "الإجابات الخاطئة الواثقة تُعاقَب بشدة."}},
+     {"id": "n-notmse", "slide": 4, "label": {"en": "Why not MSE", "ar": "لماذا ليس MSE"}, "def": {"en": "MSE + sigmoid gives a bumpy loss surface.", "ar": "MSE مع السيغمويد يعطي سطحًا متعرّجًا."}}
+    ]},
+   {"id": "n-train", "slide": 5, "label": {"en": "Training", "ar": "التدريب"}, "def": {"en": "Gradient Descent with learning rate α.", "ar": "النزول بالتدرّج مع معدّل التعلّم α."},
+    "children": [
+     {"id": "n-grad", "slide": 5, "label": {"en": "(p − y) · x", "ar": "(p − y) · x"}, "def": {"en": "The simple form of the gradient.", "ar": "الصيغة البسيطة للتدرّج."}},
+     {"id": "n-scale", "slide": 5, "label": {"en": "Scale + split", "ar": "توحيد المقياس + التقسيم"}, "def": {"en": "Same habits as week 1.", "ar": "نفس عادات الأسبوع الأول."}}
+    ]},
+   {"id": "n-eval", "slide": 6, "label": {"en": "Evaluation", "ar": "التقييم"}, "def": {"en": "Look beyond accuracy.", "ar": "انظر أبعد من Accuracy."},
+    "children": [
+     {"id": "n-cm", "slide": 6, "label": {"en": "Confusion matrix", "ar": "مصفوفة الالتباس"}, "def": {"en": "TP, FP, TN, FN.", "ar": "TP وFP وTN وFN."}},
+     {"id": "n-pr", "slide": 6, "label": {"en": "Precision / Recall", "ar": "Precision / Recall"}, "def": {"en": "TP/(TP+FP) and TP/(TP+FN).", "ar": "TP/(TP+FP) و TP/(TP+FN)."}},
+     {"id": "n-acc", "slide": 6, "label": {"en": "Accuracy trap", "ar": "فخ Accuracy"}, "def": {"en": "Misleading on imbalanced data.", "ar": "مضلّلة مع البيانات غير المتوازنة."}},
+     {"id": "n-thr", "slide": 6, "label": {"en": "Threshold choice", "ar": "اختيار العتبة"}, "def": {"en": "Based on which mistake costs more.", "ar": "حسب أي الخطأين أكثر تكلفة."}}
+    ]}
+  ]
+ },
+ "starters": {
+  "en": ["Why use cross-entropy instead of MSE?", "Explain the sigmoid cell in the notebook", "What is the difference between precision and recall?"],
+  "ar": ["ليش نستخدم BCE بدل MSE؟", "اشرح لي خلية السيغمويد في النوتبوك", "وش الفرق بين Precision و Recall؟"]
+ }
+}

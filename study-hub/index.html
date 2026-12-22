@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Study Hub · منصة أفنان للمذاكرة</title>
+<meta name="description" content="Afnan Aljohani's bilingual AI study hub: AI KAUST and AI InnovatiCS tracks with weekly summaries, slides, Python code, mind maps, practice questions with translation, a one-minute drill, an exam simulator, a library and a study chatbot.">
+<meta name="author" content="Afnan Aljohani">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><i></i><span class="ar">منصة أفنان للمذاكرة</span><span class="en">Afnan's AI Study Hub</span></a>
+  <nav id="topnav" aria-label="Main">
+    <a href="#home" data-v="home"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+    <a href="#kaust" data-v="kaust">AI KAUST</a>
+    <a href="#innovatics" data-v="innovatics">AI InnovatiCS</a>
+    <a href="#innovatics-ihsan" data-v="ihsan">Dr. Ihsan</a>
+    <a href="#ask" data-v="ask"><span class="ar">اسأل</span><span class="en">Ask</span></a>
+  </nav>
+  <div class="tb-r"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="ar" aria-pressed="true">عربي</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div>
+</header>
+
+<main id="app"><p class="loading"><span class="ar">جاري التحميل…</span><span class="en">Loading…</span></p></main>
+
+<footer class="band">
+  <div class="qr">
+    <a class="qrc" href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" target="_blank" rel="noopener"><svg role="img" aria-label="LinkedIn QR" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#070b14" d="M2 2.5h7m5 0h2m2 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h6m6 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m3 0h3m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m1 0h2m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h11m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h1m4 0h3m1 0h1m-25 1h1m1 0h5m3 0h6m1 0h1m4 0h1m1 0h1m1 0h5m-28 1h1m4 0h1m1 0h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h1m2 0h1m2 0h1m5 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h1m2 0h1m6 0h1m1 0h1m1 0h6m4 0h3m1 0h1m-32 1h4m1 0h1m1 0h1m1 0h2m6 0h3m1 0h2m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h1m1 0h1m5 0h2m1 0h7m3 0h2m1 0h1m2 0h1m1 0h2m-32 1h3m2 0h1m1 0h1m4 0h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h4m-30 1h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m3 0h2m1 0h3m-27 1h3m1 0h5m1 0h1m2 0h1m4 0h4m1 0h2m3 0h1m-33 1h1m2 0h1m1 0h1m2 0h3m1 0h2m3 0h5m1 0h5m1 0h2m1 0h1m-31 1h5m2 0h1m1 0h3m1 0h1m1 0h1m2 0h2m5 0h2m1 0h2m-32 1h2m2 0h1m6 0h2m3 0h3m2 0h3m1 0h1m1 0h5m-32 1h3m1 0h3m1 0h5m3 0h1m2 0h2m3 0h2m1 0h3m-30 1h1m2 0h1m1 0h1m2 0h1m5 0h2m1 0h3m2 0h3m1 0h1m3 0h1m1 0h1m-33 1h1m2 0h1m2 0h4m1 0h1m2 0h3m3 0h1m4 0h1m1 0h5m-32 1h1m3 0h1m3 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h8m-32 1h1m2 0h2m1 0h1m2 0h1m5 0h1m1 0h2m3 0h7m2 0h1m-24 1h1m3 0h3m1 0h1m1 0h4m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m4 0h2m2 0h2m1 0h1m3 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m1 0h2m2 0h1m4 0h5m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m4 0h1m1 0h1m3 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h4m1 0h1m1 0h3m1 0h1m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h6m3 0h1m3 0h7m2 0h1m-31 1h1m5 0h1m4 0h4m1 0h1m4 0h2m2 0h2m1 0h3m-31 1h7m1 0h1m2 0h4m2 0h1m4 0h3m1 0h2m3 0h1"/></svg></a>
+    <div>
+      <p class="sig">Design by Afnan Aljohani — AI &amp; Data Science Engineer</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/AfnanAljohani" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://afnan-aljohani.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+      </div>
+      <p class="small"><span class="ar">امسح الكود للتواصل على لينكدإن</span><span class="en">Scan to connect on LinkedIn</span></p>
+    </div>
+  </div>
+  <p><span class="ar">مبادرة شخصية للمذاكرة، وغير تابعة لكاوست أو InnovatiCS.</span><span class="en">A personal study initiative. Not affiliated with KAUST or InnovatiCS.</span></p>
+</footer>
+
+<a class="made" href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315/" target="_blank" rel="noopener"><i></i>Made by Afnan</a>
+<button class="fab" type="button" id="fab" aria-controls="chat"><span aria-hidden="true">✦</span><span class="ar">اسأل الملفات</span><span class="en">Ask my files</span></button>
+<section class="chat" id="chat" aria-label="Study chatbot"></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
