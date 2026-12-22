@@ -751,7 +751,7 @@ function renderCalendar() {
   return `<section class="band calv">
     <nav class="crumbs"><a href="#home">${L('الرئيسية', 'Home')}</a> › <span>${L('التقويم الذكي', 'Smart calendar')}</span></nav>
     <div class="secHead"><div><span class="lbl">smart calendar · program plan</span><h1 id="caltitle"></h1>
-      <p class="lead">${L('خطة برنامج الذكاء الاصطناعي يوم بيوم: الجلسات، المدرّبين، الإجازات والاختبارات. أي يوم من الأسابيع ١–٩ يوديك لملخص جلسته.', 'The AI program plan day by day: sessions, instructors, holidays and exams. Any day in weeks 1–9 links to its session summary.')}</p></div>
+      <p class="lead">${L('خطة برنامج الذكاء الاصطناعي يوم بيوم: الجلسات، المدرّبين، الإجازات والاختبارات. أي يوم من الأسابيع اللي لها ملخص يوديك لملخص جلسته.', 'The AI program plan day by day: sessions, instructors, holidays and exams. Any day in a week that has notes links to its session summary.')}</p></div>
       <div class="calnav"><button class="btn" data-cm="-1" aria-label="Previous month">${L('→', '←')}</button><button class="btn" data-cm="0">${L('اليوم', 'Today')}</button><button class="btn" data-cm="1" aria-label="Next month">${L('←', '→')}</button><a class="btn" href="${esc(CALD.source)}" target="_blank" rel="noopener">${L('شاشة التقويم الكاملة ↗', 'Full calendar screen ↗')}</a></div></div>
     <div class="cmonths" id="cmonths"></div>
     <div class="legend"><span><i style="background:#ffc65c"></i>${L('اختبار', 'Exam')}</span><span><i style="background:#5cf0b4"></i>${L('مشروع', 'Project')}</span><span><i style="background:#ff6b81"></i>${L('إجازة', 'Holiday')}</span><span><i style="background:#3fe0ff"></i>${L('له ملخص بالموقع', 'Has a summary here')}</span></div>

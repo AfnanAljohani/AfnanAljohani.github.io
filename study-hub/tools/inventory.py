@@ -32,12 +32,14 @@ for wdir in sorted(Path(a.raw).iterdir(), key=lambda p: int(re.sub(r'\D', '', p.
         ext = p.suffix.lower(); kind = KIND.get(ext, 'slides' if 'Understanding Bias' in p.name else 'other')
         f = {'name': p.name, 'session': sess, 'sessionTitle': re.sub(r'\s+', ' ', m.group(2)).strip() if m else '', 'kind': kind,
              'ext': ext.lstrip('.') or 'pdf', 'size': p.stat().st_size, 'folder': str(rel.parent) if str(rel.parent) != '.' else ''}
+        # student team decks: "Group ..." files, or anything inside a "Team Presentations" folder (listed, never summarized)
+        student = p.name.lower().startswith('group') or any('team presentation' in part.lower() for part in rel.parts[:-1])
+        if f['kind'] == 'slides' and student: f['student'] = True
         if f['kind'] == 'slides' and ext in ('.pdf', ''):
             try:
                 import pymupdf
                 with pymupdf.open(p) as d:
                     f['pages'] = len(d)
-                    student = p.name.lower().startswith('group')
                     f['student'] = student
                     if a.text_out and not student:
                         txt.append(f'\n## DECK: {p.name}  (session {sess}, {len(d)} pages)\n')

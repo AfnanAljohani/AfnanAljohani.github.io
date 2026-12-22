@@ -9,7 +9,7 @@ that answers only from the course files.
 
 Plain HTML/CSS/JS, no build step: `index.html`, `style.css`, `app.js`, data in `data/*.json`.
 
-## AI InnovatiCS (Build AI) — weeks 1–9
+## AI InnovatiCS (Build AI) — weeks 1–10
 
 The course files are **not published** (they belong to InnovatiCS). The site shows study notes written
 from them: each week has a summary, its sessions (date + instructor from the program plan), key concepts,
@@ -28,7 +28,7 @@ Dr. Ihsan's sessions are found from the program plan (instructor "Prof. Ihsan Ha
 ## Smart calendar
 
 `#calendar` shows the program plan day by day (sessions, instructors, holidays, exams), and days in
-weeks 1–9 link to their session notes. The data comes from the AI Club smart screen
+weeks 1–10 link to their session notes. The data comes from the AI Club smart screen
 (`AfnanAljohani/Afnan`, branch `gh-pages`, `ai-club-screen/index.html`):
 `python3 tools/import_calendar.py path/to/ai-club-screen/index.html` → `data/calendar.json`.
 
