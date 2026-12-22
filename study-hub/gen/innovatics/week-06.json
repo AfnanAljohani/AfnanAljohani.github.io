@@ -1,0 +1,1167 @@
+{
+ "week": 6,
+ "title": {
+  "en": "Data Science Foundations – Visual Data Sensemaking",
+  "ar": "أساسيات علم البيانات – الفهم البصري للبيانات (Visual Data Sensemaking)"
+ },
+ "bigIdea": {
+  "en": "Before you can present data you must make sense of it: pick charts that match how our eyes and memory work, separate real signals from noise, and turn what you see into better decisions.",
+  "ar": "قبل أن تعرض البيانات على غيرك عليك أن تفهمها أنت: اختر رسومًا تناسب طريقة عمل العين والذاكرة، وافصل الإشارة الحقيقية عن الضجيج، ثم حوّل ما تراه إلى قرارات أفضل."
+ },
+ "sessions": [
+  {
+   "id": "6.1",
+   "title": {
+    "en": "Building a Framework for Visual Data Sensemaking",
+    "ar": "بناء إطار للفهم البصري للبيانات"
+   },
+   "summary": {
+    "en": "The week starts from Stephen Few's book Now You See It: tools are of little use without the human skills of seeing and thinking. You learn what data sensemaking is, how to tell a signal from noise, what makes data useful, and how perception and memory decide which charts work.",
+    "ar": "ينطلق الأسبوع من كتاب ستيفن فيو (Stephen Few) «Now You See It»: الأدوات وحدها لا تكفي دون مهارات الرؤية والتفكير. تتعرّف على معنى فهم البيانات (Data Sensemaking)، وكيف تميّز الإشارة (Signal) من الضجيج (Noise)، وما الذي يجعل البيانات مفيدة، وكيف يحدد الإدراك البصري والذاكرة نوع الرسم المناسب."
+   },
+   "points": [
+    {
+     "en": "Data sensemaking means understanding data in its context, finding patterns and relationships, and reaching conclusions you can act on. The real goal is better decisions, not just understanding.",
+     "ar": "فهم البيانات يعني قراءتها في سياقها، واكتشاف الأنماط والعلاقات، والوصول إلى استنتاجات قابلة للتنفيذ؛ والهدف النهائي قرارات أفضل لا مجرد الفهم."
+    },
+    {
+     "en": "Most data is noise (the deck's example: 80% noise, 20% gold). A signal is a fact that is both true and useful: it must inform, matter, and deserve a response.",
+     "ar": "معظم البيانات ضجيج (مثال العرض: 80% ضجيج مقابل 20% ذهب). والإشارة حقيقة صحيحة ومفيدة معًا: يجب أن تُعلِم، وأن تكون مهمة، وأن تستحق استجابة."
+    },
+    {
+     "en": "Statistical Process Control (SPC) uses XmR control charts: a center line at the mean and limits 3 standard deviations away. Reacting to normal noise as if it were a signal wastes resources.",
+     "ar": "يستخدم ضبط العمليات الإحصائي (SPC) مخططات التحكم XmR: خط مركزي عند المتوسط وحدود تبعد 3 انحرافات معيارية، والتعامل مع الضجيج العادي كأنه إشارة يهدر الموارد."
+    },
+    {
+     "en": "Useful data is dimensionally structured, high volume, historical, consistent, multivariate, atomic (lowest level of detail), and clean.",
+     "ar": "البيانات المفيدة: منظّمة بأبعاد (Dimensionally Structured)، وكبيرة الحجم، وتاريخية، ومتّسقة، ومتعددة المتغيرات (Multivariate)، وذرّية (Atomic) أي بأدق مستوى تفصيل، ونظيفة."
+    },
+    {
+     "en": "Quantitative data answers 'how many' or 'how much' (discrete or continuous); categorical data answers 'what' (nominal or ordinal). The two always come as a pair.",
+     "ar": "البيانات الكمية (Quantitative) تجيب عن «كم عددًا» أو «كم مقدارًا» وتكون منفصلة (Discrete) أو متصلة (Continuous)، والبيانات الفئوية (Categorical) تجيب عن «ماذا» وتكون اسمية (Nominal) أو ترتيبية (Ordinal)، ولا قيمة لأحدهما دون الآخر."
+    },
+    {
+     "en": "Perception drives chart choice: position and length beat area, color and shape; bars beat pies; working memory holds only 4 to 7 items, so a good chart does the remembering for you (external cognition).",
+     "ar": "الإدراك يحكم اختيار الرسم: الموضع والطول أدق من المساحة واللون والشكل، والأعمدة أفضل من الرسم الدائري، والذاكرة العاملة تتسع لـ 4 إلى 7 عناصر فقط، لذا يتولى الرسم الجيد مهمة التذكّر عنك (External Cognition)."
+    }
+   ],
+   "deck": "Day 1 - InnovatiCS Data Visualization Foundation.pdf"
+  },
+  {
+   "id": "6.2",
+   "title": {
+    "en": "Data Fitness, Variation & Relationships (Categorical Variables)",
+    "ar": "ملاءمة البيانات والتباين والعلاقات (المتغيرات الفئوية)"
+   },
+   "summary": {
+    "en": "This session is about how we interact with data and move through it: eight ways to interact with a display, two navigation strategies, and the rule of getting an overview before details. The companion deck on effective chart design adds comparative charts, scatterplots, maps, treemaps, dashboard cognitive load, and interactive Tableau analysis.",
+    "ar": "تركّز الجلسة على طريقة التفاعل مع البيانات والتنقّل فيها: ثماني طرق للتفاعل مع العرض، واستراتيجيتان للتنقّل، وقاعدة أخذ نظرة عامة قبل التفاصيل. ويضيف عرض مبادئ تصميم الرسوم الفعّالة الرسومَ المقارنة، ومخططات التشتت (Scatterplots)، والخرائط، والخرائط الشجرية (Treemaps)، والعبء المعرفي (Cognitive Load) في لوحات المعلومات، والتحليل التفاعلي في Tableau."
+   },
+   "points": [
+    {
+     "en": "Comparing magnitudes is the most basic interaction. Five common comparisons: nominal (no order), ranking, part-to-whole, deviation, and time series.",
+     "ar": "مقارنة المقادير أبسط تفاعل وأهمه، وأشهر أنواعها خمسة: اسمية بلا ترتيب (Nominal)، وترتيب (Ranking)، وجزء من كل (Part-to-Whole)، وانحراف (Deviation)، وسلسلة زمنية (Time Series)."
+    },
+    {
+     "en": "Sorting from highest to lowest costs nothing and instantly shows the ranking that alphabetical order hides.",
+     "ar": "الفرز من الأعلى إلى الأدنى لا يكلّف شيئًا ويكشف فورًا الترتيب الذي يخفيه الترتيب الأبجدي."
+    },
+    {
+     "en": "Filtering removes data from view; highlighting (brushing) makes selected items stand out while keeping the rest as context.",
+     "ar": "التصفية (Filtering) تُخفي البيانات من العرض، أما التمييز (Highlighting أو Brushing) فيُبرز العناصر المختارة ويُبقي الباقي كسياق."
+    },
+    {
+     "en": "Re-expressing (raw vs percent, absolute vs percent change, log scale, per-capita) and re-visualizing (switching the chart type) can make the same numbers tell a different story.",
+     "ar": "إعادة التعبير (Re-expressing) مثل القيم الخام مقابل النسب، أو التغير المطلق مقابل النسبي، أو المقياس اللوغاريتمي، أو نصيب الفرد، وإعادة التصوير (Re-visualizing) بتغيير نوع الرسم، تجعل الأرقام نفسها تروي قصة مختلفة."
+    },
+    {
+     "en": "Small multiples (trellis displays) split the data into many graphs of the same type, size and scale, arranged in a meaningful order.",
+     "ar": "المضاعفات الصغيرة (Small Multiples) أو عرض التعريشة (Trellis) تقسم البيانات إلى رسوم كثيرة من النوع والحجم والمقياس نفسه، مرتبة ترتيبًا ذا معنى."
+    },
+    {
+     "en": "Navigation is directed (start with a question) or exploratory (look first, then ask). Shneiderman's mantra: overview first, zoom and filter, then details on demand. Always get the lay of the land before drilling down.",
+     "ar": "التنقّل إما موجَّه (Directed) يبدأ بسؤال، أو استكشافي (Exploratory) يبدأ بالنظر ثم السؤال. وشعار شنايدرمان (Shneiderman): نظرة عامة أولًا، ثم التكبير والتصفية، ثم التفاصيل عند الطلب؛ أي اعرف «تضاريس» البيانات قبل الغوص في التفاصيل."
+    }
+   ],
+   "deck": "Day 2 -  InnovatiCS Data Visualization Foundation.pdf"
+  },
+  {
+   "id": "6.3",
+   "title": {
+    "en": "Data Fitness, Variation & Relationships (Quantitative Variables)",
+    "ar": "ملاءمة البيانات والتباين والعلاقات (المتغيرات الكمية)"
+   },
+   "summary": {
+    "en": "This session looks at variation inside a single variable: ranking and part-to-whole for categories, and distributions for numbers, with the graphs that suit each. The companion deck on storytelling with data covers audience and context, analytical and infographic dashboards, visual narratives, and persuasion for decision support.",
+    "ar": "تتناول الجلسة التباين داخل المتغير الواحد: الترتيب والجزء من الكل في المتغيرات الفئوية، والتوزيعات في المتغيرات الكمية، مع الرسوم المناسبة لكل منهما. ويغطي عرض سرد القصص بالبيانات (Storytelling with Data) فهمَ الجمهور والسياق، ولوحات المعلومات التحليلية والإنفوجرافيكية، والسرد البصري، والإقناع لدعم القرار."
+   },
+   "points": [
+    {
+     "en": "A list of categories means little until it is tied to a quantity such as revenue; ranking it from highest to lowest makes the relationships clear.",
+     "ar": "قائمة الفئات وحدها قليلة المعنى حتى نربطها بقيمة كمية مثل الإيرادات، وترتيبها من الأعلى إلى الأدنى يوضّح العلاقات."
+    },
+    {
+     "en": "A treemap shows each item as a rectangle whose area is its value. It suits hundreds of items and part-to-whole views, but similar sizes are hard to compare, so a sorted bar chart wins when precision matters.",
+     "ar": "الخريطة الشجرية (Treemap) تمثّل كل عنصر بمستطيل تعادل مساحته قيمته، وتناسب مئات العناصر وعلاقة الجزء بالكل، لكن مقارنة الأحجام المتقاربة صعبة، فالأعمدة المرتبة أفضل عند الحاجة إلى الدقة."
+    },
+    {
+     "en": "Slope graphs (two points in time) and line graphs show how parts of a whole change over time; a Pareto chart shows ranked parts, from most to least, adding up to the whole.",
+     "ar": "رسم الميل (Slope Graph) بين نقطتين زمنيتين والرسوم الخطية تُظهر تغيّر أجزاء الكل عبر الزمن، أما مخطط باريتو (Pareto Chart) فيعرض الأجزاء مرتبة من الأكبر إلى الأصغر ومساهمة كل منها في الكل."
+    },
+    {
+     "en": "A normal distribution is described by its mean and standard deviation (68%, 95%, 99.7% ranges). Skewed data is non-normal but not abnormal, and its center should be described by the median, not the mean.",
+     "ar": "التوزيع الطبيعي (Normal Distribution) يوصف بالمتوسط والانحراف المعياري (نطاقات 68% و95% و99.7%)، والبيانات الملتوية (Skewed) غير طبيعية لكنها ليست شاذة، ومركزها يوصف بالوسيط (Median) لا بالمتوسط."
+    },
+    {
+     "en": "For one distribution: quantile plot, histogram (equal intervals, usually no gaps), frequency polygon (a line instead of bars), and strip plot.",
+     "ar": "لتوزيع واحد: مخطط الكمّيات (Quantile Plot)، والمدرّج التكراري (Histogram) بفترات متساوية وغالبًا بلا فراغات، والمضلع التكراري (Frequency Polygon) بخط بدل الأعمدة، ومخطط الشريط (Strip Plot)."
+    },
+    {
+     "en": "To compare several distributions: box plots, multiple quantile plots on a shared scale, Q-Q plots, distribution deviation graphs, and frequency polygons (up to about 5 or 6 lines).",
+     "ar": "لمقارنة عدة توزيعات: مخطط الصندوق (Box Plot)، ومخططات الكمّيات المتعددة على مقياس مشترك، ومخطط Q-Q، ورسوم انحراف التوزيع، والمضلعات التكرارية (حتى 5 أو 6 خطوط تقريبًا)."
+    }
+   ],
+   "deck": "Day 3 - InnovatiCS Data Visualization Foundation.pdf"
+  },
+  {
+   "id": "6.4",
+   "title": {
+    "en": "Data Fitness, Variation & Relationships (Multiple Variables)",
+    "ar": "ملاءمة البيانات والتباين والعلاقات (متغيرات متعددة)"
+   },
+   "summary": {
+    "en": "This session moves from one variable to the relationships between variables: correlation, best-fit lines and residuals for numbers, and crosstabs for categories. The companion deck on ethical data visualization covers advanced Tableau interactivity, dashboard layout, visual hierarchy and user experience, and storyboarding a dashboard.",
+    "ar": "تنتقل الجلسة من المتغير الواحد إلى العلاقات بين المتغيرات: الارتباط (Correlation)، وخطوط أفضل ملاءمة والبواقي (Residuals) للمتغيرات الكمية، والجداول المتقاطعة (Crosstabs) للمتغيرات الفئوية. ويغطي عرض التصوير الأخلاقي للبيانات (Ethical Data Visualization) ميزات Tableau التفاعلية المتقدمة، وتخطيط لوحات المعلومات، والتسلسل البصري (Visual Hierarchy) وتجربة المستخدم، والتخطيط المسبق للوحة (Storyboarding)."
+   },
+   "points": [
+    {
+     "en": "A relationship between quantitative variables is a correlation. It can be linear (a straight line) or non-linear, such as exponential.",
+     "ar": "العلاقة بين متغيرين كميين تُسمّى ارتباطًا، وقد تكون خطية (Linear) أو غير خطية مثل العلاقة الأُسّية (Exponential)."
+    },
+    {
+     "en": "Correlation does not imply causation: another variable may drive both, or the direction may run the other way. Still, a correlation is a valuable first step toward finding causes.",
+     "ar": "الارتباط لا يعني السببية: قد يقف متغير آخر خلف الاثنين، أو يكون الاتجاه معكوسًا، ومع ذلك فالارتباط خطوة أولى قيّمة نحو فهم الأسباب."
+    },
+    {
+     "en": "The correlation coefficient r runs from −1 to +1: the sign gives the direction and the size gives the strength (r = +0.983 is strong, r = +0.06 is almost random).",
+     "ar": "معامل الارتباط r يتراوح بين −1 و+1: الإشارة تحدد الاتجاه والمقدار يحدد القوة (r = +0.983 قوي، وr = +0.06 شبه عشوائي)."
+    },
+    {
+     "en": "A best-fit model splits data into smooth and rough: data = fit + residuals. The least squares line is described by its slope and intercept.",
+     "ar": "نموذج أفضل ملاءمة يقسم البيانات إلى جزء أملس وجزء خشن: البيانات = النموذج + البواقي، ويوصف خط المربعات الصغرى (Least Squares) بميله ونقطة تقاطعه."
+    },
+    {
+     "en": "A line that passes through every point overfits (it is mostly noise); a line that misses the essential shape underfits. Curved models include exponential and logarithmic curves.",
+     "ar": "الخط الذي يمر بكل نقطة يقع في فرط الملاءمة (Overfitting) لأنه يلتقط الضجيج، والخط الذي يفوّت شكل العلاقة الأساسي يقع في نقص الملاءمة (Underfitting). ومن النماذج المنحنية: المنحنيات الأُسّية واللوغاريتمية."
+    },
+    {
+     "en": "For categorical relationships, a pivot table (crosstab) puts quantities at the intersections of categories. It is good for looking up values; a visual crosstab lets you compare many values at a glance.",
+     "ar": "للعلاقات بين المتغيرات الفئوية يضع الجدول المحوري (Pivot Table أو Crosstab) القيم الكمية عند تقاطع الفئات، وهو جيد للبحث عن قيمة محددة، بينما يتيح الجدول المتقاطع المرئي (Visual Crosstab) مقارنة قيم كثيرة بنظرة واحدة."
+    }
+   ],
+   "deck": "Day 4  - InnovatiCS Data Visualization Foundation.pdf"
+  },
+  {
+   "id": "6.5",
+   "title": {
+    "en": "Interactive Dashboards",
+    "ar": "لوحات المعلومات التفاعلية (Interactive Dashboards)"
+   },
+   "summary": {
+    "en": "The last session covers variation through time and across space: time-series patterns, fair ways to compare growth, and good use of maps and color. The companion deck on communicating insights covers executive presentations, dashboard demos and storytelling, stakeholder feedback, and delivering business value, and a Tableau challenge puts it into practice.",
+    "ar": "تغطي الجلسة الأخيرة التباين عبر الزمن وعبر المكان: أنماط السلاسل الزمنية، وطرقًا عادلة لمقارنة النمو، وحسن استخدام الخرائط والألوان. ويتناول عرض توصيل الرؤى وعرضها العروضَ التنفيذية، وعرض لوحات المعلومات بأسلوب قصصي، وملاحظات أصحاب المصلحة (Stakeholders)، وتقديم القيمة للأعمال، ثم يأتي تحدٍّ عملي في Tableau لتطبيق ذلك."
+   },
+   "points": [
+    {
+     "en": "A time series is a set of measurements taken at regular intervals. Its five patterns: trend of change, variability, covariation, rate of change, and cycles.",
+     "ar": "السلسلة الزمنية قياسات على فترات منتظمة، وأنماطها خمسة: اتجاه التغير (Trend)، والتذبذب (Variability)، والتغاير المشترك (Covariation)، ومعدل التغير (Rate of Change)، والدورات (Cycles)."
+    },
+    {
+     "en": "To compare the growth of series with very different sizes, re-express both as percentage change from a shared baseline, or use a log scale, where a constant growth rate is a straight line.",
+     "ar": "لمقارنة نمو سلاسل مختلفة الحجم بعدالة، عبّر عنها كنسبة تغيّر من خط أساس مشترك، أو استخدم المقياس اللوغاريتمي حيث يظهر معدل النمو الثابت خطًا مستقيمًا."
+    },
+    {
+     "en": "Time-series tips: show a long enough window, use lines by default and bars for discrete periods, avoid dual Y-axes, add reference lines (targets, averages, control limits), and draw each year as its own line to reveal seasonality.",
+     "ar": "نصائح للسلاسل الزمنية: اعرض فترة كافية، واستخدم الخطوط افتراضيًا والأعمدة للفترات المنفصلة، وتجنّب المحورين الرأسيين (Dual Y-axes)، وأضف خطوطًا مرجعية (أهداف، متوسطات، حدود تحكم)، وارسم كل سنة بخط مستقل لإظهار الموسمية."
+    },
+    {
+     "en": "Use maps for geocoded data (postal codes, states, countries, latitude and longitude). A map can also act as a filter for other charts, and bubbles layered on it show concentration.",
+     "ar": "استخدم الخرائط للبيانات المرتبطة بالموقع (رموز بريدية، ولايات، دول، خطوط الطول والعرض)، ويمكن أن تعمل الخريطة كأداة تصفية لبقية الرسوم، وتُظهر الفقاعات المضافة فوقها مواضع التركّز."
+    },
+    {
+     "en": "In a choropleth map, the map is the frame and the statistic is the story: distinct hues for categories, one hue from light to dark for quantities, and no rainbow scales.",
+     "ar": "في الخريطة الملوّنة (Choropleth) الخريطة إطار والإحصاء هو القصة: ألوان مختلفة متكافئة للفئات، ولون واحد يتدرّج من الفاتح إلى الداكن للكميات، دون مقاييس قوس قزح."
+    },
+    {
+     "en": "Challenge: build a single Tableau sheet on New York State salaries, with average annual salary by county on a map, plus the top 5 industries and a salary time series shown as pop-up charts while the map is explored.",
+     "ar": "التحدي: بناء ورقة واحدة في Tableau لرواتب ولاية نيويورك، تعرض متوسط الراتب السنوي لكل مقاطعة على خريطة، مع أعلى 5 صناعات وسلسلة زمنية للرواتب تظهر في رسوم منبثقة أثناء استكشاف الخريطة."
+    }
+   ],
+   "deck": "Day 5 -  InnovatiCS Data Visualization Foundation.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "signal-vs-noise",
+   "type": "definition",
+   "session": "6.1",
+   "slide": 15,
+   "name": {
+    "en": "Signal vs noise",
+    "ar": "الإشارة مقابل الضجيج (Signal vs Noise)"
+   },
+   "text": {
+    "en": "A signal is a useful message in data: a fact that is both true and useful. To count as a signal it must inform, matter, and deserve a response. Data that is inaccurate or not useful is noise, and most data is noise.",
+    "ar": "الإشارة رسالة مفيدة داخل البيانات، أي حقيقة صحيحة ومفيدة في آن واحد، ولكي تُعدّ إشارة يجب أن تُعلِم، وأن تكون مهمة، وأن تستحق استجابة. أما البيانات غير الدقيقة أو غير المفيدة فهي ضجيج، ومعظم البيانات كذلك."
+   }
+  },
+  {
+   "id": "xmr-control-limits",
+   "type": "formula",
+   "session": "6.1",
+   "slide": 13,
+   "name": {
+    "en": "XmR control limits",
+    "ar": "حدود التحكم في مخطط XmR"
+   },
+   "text": {
+    "en": "An XmR (individuals and moving range) chart plots each value around a center line at the process mean, with control limits 3 standard deviations above and below. A signal is confirmed when a point falls outside the limits, or when 8 or more points in a row sit on the same side of the center line.",
+    "ar": "مخطط XmR (القيم الفردية والمدى المتحرك) يرسم كل قيمة حول خط مركزي عند متوسط العملية، مع حدود تحكم تبعد 3 انحرافات معيارية فوقه وتحته. وتتأكد الإشارة إذا خرجت نقطة عن الحدود، أو إذا وقعت 8 نقاط متتالية أو أكثر في الجهة نفسها من الخط المركزي."
+   },
+   "formula": "UCL = mean + 3σ ; LCL = mean − 3σ"
+  },
+  {
+   "id": "encoding-accuracy",
+   "type": "tip",
+   "session": "6.1",
+   "slide": 22,
+   "name": {
+    "en": "Ranking of visual encodings",
+    "ar": "ترتيب دقة الترميز البصري (Visual Encoding)"
+   },
+   "text": {
+    "en": "From most to least accurate for showing quantities: 2D position, length, area, color saturation, color hue, shape. Angle and slope are weaker and volume is the worst, so a sorted bar chart usually beats a pie chart. Always use the most accurate encoding the task allows.",
+    "ar": "من الأدق إلى الأقل دقة في تمثيل الكميات: الموضع ثنائي الأبعاد، ثم الطول، ثم المساحة، ثم تشبّع اللون، ثم تدرّج اللون (Hue)، ثم الشكل. الزاوية والميل أضعف والحجم أسوأها، ولهذا يتفوّق الرسم بالأعمدة المرتبة غالبًا على الرسم الدائري. استخدم دائمًا أدق ترميز تسمح به المهمة."
+   }
+  },
+  {
+   "id": "shneiderman-mantra",
+   "type": "tip",
+   "session": "6.2",
+   "slide": 20,
+   "name": {
+    "en": "Shneiderman's mantra",
+    "ar": "شعار شنايدرمان (Shneiderman's Mantra)"
+   },
+   "text": {
+    "en": "There is no single right path through data, but a reliable one is: overview first, then zoom and filter, then details on demand. It matches Few's advice to get the lay of the land before drilling into specifics.",
+    "ar": "لا يوجد مسار واحد صحيح للتنقّل في البيانات، لكن هناك مسارًا موثوقًا: نظرة عامة أولًا، ثم التكبير والتصفية، ثم التفاصيل عند الطلب. وهذا يتوافق مع نصيحة فيو بمعرفة «تضاريس» البيانات قبل الغوص في التفاصيل."
+   }
+  },
+  {
+   "id": "filter-vs-highlight",
+   "type": "watch",
+   "session": "6.2",
+   "slide": 13,
+   "name": {
+    "en": "Filtering vs highlighting",
+    "ar": "التصفية مقابل التمييز (Filtering vs Highlighting)"
+   },
+   "text": {
+    "en": "Filtering removes data from view entirely; highlighting (brushing) makes the selected items stand out while the rest stays visible. Filter only when the excluded data is truly irrelevant; highlight when you still need the context of the whole.",
+    "ar": "التصفية تُزيل البيانات من العرض تمامًا، أما التمييز (Brushing) فيُبرز العناصر المختارة ويُبقي الباقي ظاهرًا. صفِّ البيانات فقط عندما يكون المستبعد غير مهم فعلًا، وميّز عندما تحتاج إلى سياق الصورة الكاملة."
+   }
+  },
+  {
+   "id": "small-multiples",
+   "type": "definition",
+   "session": "6.2",
+   "slide": 15,
+   "name": {
+    "en": "Small multiples (trellis display)",
+    "ar": "المضاعفات الصغيرة (Small Multiples)"
+   },
+   "text": {
+    "en": "A set of small graphs, each showing one subset of the data, all of the same type, shape, size and quantitative scale, arranged in a meaningful order. Because the axes match, differences jump out without flipping between separate charts.",
+    "ar": "مجموعة رسوم صغيرة يعرض كل منها جزءًا من البيانات، وكلها من النوع والشكل والحجم والمقياس الكمي نفسه، ومرتبة ترتيبًا ذا معنى. ولأن المحاور متطابقة تظهر الفروق فورًا دون التنقّل بين رسوم منفصلة."
+   }
+  },
+  {
+   "id": "treemap",
+   "type": "definition",
+   "session": "6.3",
+   "slide": 10,
+   "name": {
+    "en": "Treemap",
+    "ar": "الخريطة الشجرية (Treemap)"
+   },
+   "text": {
+    "en": "Each category is a rectangle whose area encodes a value, and color can add a second variable such as profit margin. Good for a high-level, part-to-whole view of many items; weak for comparing items of similar size, where a sorted bar chart is better.",
+    "ar": "تُمثَّل كل فئة بمستطيل تعبّر مساحته عن قيمتها، ويمكن أن يضيف اللون متغيرًا ثانيًا مثل هامش الربح. مناسبة لنظرة عامة على عناصر كثيرة ولعلاقة الجزء بالكل، وضعيفة في مقارنة العناصر المتقاربة في الحجم، وهنا تكون الأعمدة المرتبة أفضل."
+   }
+  },
+  {
+   "id": "normal-68-95-997",
+   "type": "formula",
+   "session": "6.3",
+   "slide": 15,
+   "name": {
+    "en": "Normal distribution ranges",
+    "ar": "نطاقات التوزيع الطبيعي (68-95-99.7)"
+   },
+   "text": {
+    "en": "A normal (bell-shaped) distribution is defined by its mean and standard deviation: about 68%, 95% and 99.7% of values fall within 1, 2 and 3 standard deviations of the mean. Skewed data is non-normal (not abnormal) and is better summarized by the median.",
+    "ar": "التوزيع الطبيعي (الجرسي) يُحدَّد بالمتوسط والانحراف المعياري، وتقع نحو 68% و95% و99.7% من القيم ضمن انحراف معياري واحد واثنين وثلاثة حول المتوسط. أما البيانات الملتوية فغير طبيعية (لكنها ليست شاذة)، والوسيط أفضل لتلخيص مركزها."
+   },
+   "formula": "mean ± 1σ ≈ 68% ; mean ± 2σ ≈ 95% ; mean ± 3σ ≈ 99.7%"
+  },
+  {
+   "id": "correlation-coefficient",
+   "type": "formula",
+   "session": "6.4",
+   "slide": 9,
+   "name": {
+    "en": "Correlation coefficient (r)",
+    "ar": "معامل الارتباط (Correlation Coefficient)"
+   },
+   "text": {
+    "en": "The most common measure of the strength of a linear correlation. The sign shows direction (positive or negative) and the size shows strength: r = +1.0 means every point sits on a straight line, r = +0.983 is strong, and r = +0.06 means X tells you almost nothing about Y.",
+    "ar": "أشهر مقياس لقوة الارتباط الخطي؛ إشارته تبيّن الاتجاه (موجب أو سالب) ومقداره يبيّن القوة: r = +1.0 يعني أن كل النقاط على خط مستقيم، وr = +0.983 ارتباط قوي، وr = +0.06 يعني أن X لا يخبرك تقريبًا بشيء عن Y."
+   },
+   "formula": "−1 ≤ r ≤ +1"
+  },
+  {
+   "id": "fit-plus-residuals",
+   "type": "formula",
+   "session": "6.4",
+   "slide": 11,
+   "name": {
+    "en": "Data = fit + residuals",
+    "ar": "البيانات = النموذج + البواقي (Residuals)"
+   },
+   "text": {
+    "en": "A best-fit model is the smooth part of the data; what is left over is the rough, also called residuals, and it should show no remaining shape. A straight best-fit line (the least squares regression line) is fully described by two numbers: its slope and intercept.",
+    "ar": "نموذج أفضل ملاءمة هو الجزء الأملس من البيانات، وما يتبقى هو الجزء الخشن ويُسمّى البواقي، ويجب ألا يبقى فيه أي شكل واضح. ويوصف خط أفضل ملاءمة المستقيم (خط انحدار المربعات الصغرى) بالكامل برقمين: الميل ونقطة التقاطع."
+   },
+   "formula": "Data = smooth + rough = fit + residuals"
+  },
+  {
+   "id": "dual-axis-trap",
+   "type": "watch",
+   "session": "6.5",
+   "slide": 14,
+   "name": {
+    "en": "Dual Y-axes trap",
+    "ar": "فخ المحورين الرأسيين (Dual Y-axes)"
+   },
+   "text": {
+    "en": "Two independent Y scales can be adjusted to make any two unrelated series look correlated. Use separate panels instead, or re-express both series as percentage change from a shared baseline.",
+    "ar": "يمكن ضبط مقياسين رأسيين مستقلين بحيث تبدو أي سلسلتين غير مرتبطتين وكأنهما مرتبطتان. استخدم بدلًا من ذلك لوحات منفصلة، أو عبّر عن السلسلتين كنسبة تغيّر من خط أساس مشترك."
+   }
+  },
+  {
+   "id": "map-color-rules",
+   "type": "tip",
+   "session": "6.5",
+   "slide": 17,
+   "name": {
+    "en": "Color rules for maps",
+    "ar": "قواعد الألوان في الخرائط"
+   },
+   "text": {
+    "en": "For categories, use distinct hues of equal visual weight; a sequential scale would suggest a ranking that does not exist. For quantities, use a single hue that goes from light (low) to dark (high), and avoid rainbow scales.",
+    "ar": "للفئات استخدم ألوانًا مختلفة متكافئة في الوزن البصري، لأن التدرّج اللوني يوحي بترتيب غير موجود. وللكميات استخدم لونًا واحدًا يتدرّج من الفاتح (منخفض) إلى الداكن (مرتفع)، وتجنّب مقاييس ألوان قوس قزح."
+   }
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "small-multiples",
+   "file": "W6 Python Group Lab 5 Questions.ipynb",
+   "session": "labs",
+   "text": {
+    "en": "Exercise 4 uses plt.subplots(nrows=1, ncols=2) to place two charts side by side, and the figsize argument to resize them. Sharing the Y scale turns the pair into small multiples: same chart type and same scale, so y = 2x and z = x² are compared fairly.",
+    "ar": "يستخدم التمرين 4 الدالة plt.subplots(nrows=1, ncols=2) لوضع رسمين جنبًا إلى جنب، والوسيط figsize لتغيير حجمهما. وعند توحيد المقياس الرأسي يصبح الرسمان «مضاعفات صغيرة»: النوع نفسه والمقياس نفسه، فتصبح مقارنة y = 2x مع z = x² عادلة."
+   },
+   "snippet": "import numpy as np\nimport matplotlib.pyplot as plt\nx = np.arange(0, 100)\nfig, axes = plt.subplots(nrows=1, ncols=2, figsize=(10, 3), sharey=True)\naxes[0].plot(x, x * 2, linewidth=2)\naxes[0].set_title('y = 2x')\naxes[1].plot(x, x ** 2, linestyle='--')\naxes[1].set_title('z = x**2')"
+  },
+  {
+   "concept": "shneiderman-mantra",
+   "file": "W6 Python Group Lab 5 Questions.ipynb",
+   "session": "labs",
+   "text": {
+    "en": "Exercises 2 and 3 add a second, smaller axes inside the figure with fig.add_axes([left, bottom, width, height]). Given its own x and y limits, the inset works as a zoom: the overview sits on the big axes and the detail on the small one.",
+    "ar": "يضيف التمرينان 2 و3 محاور ثانية أصغر داخل الشكل عبر fig.add_axes([left, bottom, width, height]). وعند إعطائها حدودًا خاصة للمحورين x وy تعمل كعدسة تكبير: النظرة العامة على المحاور الكبيرة والتفاصيل على الصغيرة."
+   },
+   "snippet": "fig = plt.figure()\nax1 = fig.add_axes([0, 0, 1, 1])          # overview\nax2 = fig.add_axes([0.2, 0.5, 0.4, 0.4])  # zoomed inset\nax1.plot(x, x ** 2)\nax1.set(xlabel='x', ylabel='z', title='Overview')\nax2.plot(x, x * 2)\nax2.set(xlim=(20, 22), ylim=(30, 50), title='Zoom')"
+  },
+  {
+   "concept": "correlation-coefficient",
+   "file": "W6 Python Group Lab 5 Questions.ipynb",
+   "session": "labs",
+   "text": {
+    "en": "The lab's first cell builds x, y = x*2 and z = x**2. Because y is an exact straight-line function of x, its correlation with x is a perfect r = +1.0, while z bends upward: a non-linear relationship that a straight line cannot fully describe.",
+    "ar": "تبني الخلية الأولى في المعمل x وy = x*2 وz = x**2. ولأن y دالة خطية تامة في x فارتباطها بـ x تام r = +1.0، بينما ينحني z إلى الأعلى، وهي علاقة غير خطية لا يصفها خط مستقيم وصفًا كاملًا."
+   },
+   "snippet": "import numpy as np\nimport matplotlib.pyplot as plt\nx = np.arange(0, 100)\ny, z = x * 2, x ** 2\nprint(round(np.corrcoef(x, y)[0, 1], 2))  # 1.0: every point on a straight line\nfig, ax = plt.subplots(figsize=(6, 4))\nax.plot(x, y, label='y = 2x (linear)')\nax.plot(x, z, label='z = x**2 (curved)'); ax.legend()"
+  }
+ ],
+ "mistakes": [
+  {
+   "session": "6.1",
+   "slide": 26,
+   "text": {
+    "en": "Using a pie chart to compare values. People judge angles and areas poorly; a bar chart on a common scale is much easier to read.",
+    "ar": "استخدام الرسم الدائري لمقارنة القيم؛ فالعين ضعيفة في تقدير الزوايا والمساحات، والرسم بالأعمدة على مقياس مشترك أسهل قراءة بكثير."
+   }
+  },
+  {
+   "session": "6.1",
+   "slide": 25,
+   "text": {
+    "en": "Starting a bar chart's axis above zero, or connecting discrete categories with a line. Bar length encodes the value, so zero must be the baseline, and a line implies a connection that only exists in continuous data such as time.",
+    "ar": "بدء محور الرسم بالأعمدة من قيمة أكبر من الصفر، أو وصل فئات منفصلة بخط؛ فطول العمود هو القيمة لذا يجب أن يبدأ من الصفر، والخط يوحي باتصال لا يوجد إلا في البيانات المتصلة مثل الزمن."
+   }
+  },
+  {
+   "session": "6.2",
+   "slide": 23,
+   "text": {
+    "en": "Jumping into details before getting an overview. Without the big picture (a data vista) you get lost, and truncated axes or cherry-picked ranges can give a false map of the data.",
+    "ar": "الغوص في التفاصيل قبل أخذ نظرة عامة؛ فبدون الصورة الكبيرة (Data Vista) تضيع، والمحاور المقطوعة أو النطاقات المنتقاة بعناية قد ترسم صورة مضللة عن البيانات."
+   }
+  },
+  {
+   "session": "6.3",
+   "slide": 16,
+   "text": {
+    "en": "Describing skewed data, such as salaries, with the mean. A few extreme values pull the mean away from the typical value; use the median instead.",
+    "ar": "وصف البيانات الملتوية مثل الرواتب بالمتوسط؛ فبضع قيم متطرفة تسحب المتوسط بعيدًا عن القيمة المعتادة، والأصح استخدام الوسيط."
+   }
+  },
+  {
+   "session": "6.4",
+   "slide": 8,
+   "text": {
+    "en": "Reading a correlation as proof of cause. X and Y may both be driven by another variable, or the cause may run the other way, as in the poverty and corruption example.",
+    "ar": "اعتبار الارتباط دليلًا على السببية؛ فقد يكون متغير آخر هو المحرك لكل من X وY، أو يكون السبب في الاتجاه المعاكس كما في مثال الفقر والفساد."
+   }
+  },
+  {
+   "session": "6.5",
+   "slide": 17,
+   "text": {
+    "en": "Putting data on a map just because it has locations. If spatial location does not matter to the question, a bar chart may be clearer.",
+    "ar": "وضع البيانات على خريطة لمجرد أنها تحتوي على مواقع؛ فإذا لم يكن للموقع أهمية في السؤال فقد يكون الرسم بالأعمدة أوضح."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "session": "6.1",
+   "slide": 15,
+   "q": {
+    "en": "What three conditions must a piece of data meet to count as a signal?",
+    "ar": "ما الشروط الثلاثة التي يجب أن تحققها المعلومة لتُعدّ إشارة (Signal)؟"
+   },
+   "a": {
+    "en": "It must inform, it must matter, and it must deserve a response; in short, it is both true and useful.",
+    "ar": "يجب أن تُعلِم، وأن تكون مهمة، وأن تستحق استجابة؛ أي أن تكون صحيحة ومفيدة في آن واحد."
+   }
+  },
+  {
+   "session": "6.2",
+   "slide": 19,
+   "q": {
+    "en": "What is the difference between directed and exploratory navigation?",
+    "ar": "ما الفرق بين التنقّل الموجَّه (Directed) والتنقّل الاستكشافي (Exploratory)؟"
+   },
+   "a": {
+    "en": "Directed navigation starts with a specific question and looks for its answer. Exploratory navigation starts by simply looking at the data, notices something, asks a question, and then continues with directed navigation.",
+    "ar": "التنقّل الموجَّه يبدأ بسؤال محدد ويبحث عن إجابته، أما الاستكشافي فيبدأ بالنظر إلى البيانات دون سؤال مسبق، ثم يلاحظ شيئًا فيطرح سؤالًا ويكمل بالتنقّل الموجَّه."
+   }
+  },
+  {
+   "session": "6.3",
+   "slide": 19,
+   "q": {
+    "en": "In a box plot, what do the box and the whiskers show?",
+    "ar": "في مخطط الصندوق (Box Plot)، ماذا يمثّل الصندوق وماذا تمثّل الشعيرات (Whiskers)؟"
+   },
+   "a": {
+    "en": "The box, the rectangle in the middle, shows the midrange of the values; the whiskers are the lines that show the top and bottom ranges.",
+    "ar": "الصندوق، أي المستطيل في الوسط، يمثّل المدى الأوسط للقيم، والشعيرات هي الخطوط التي تمثّل النطاقين الأعلى والأدنى."
+   }
+  },
+  {
+   "session": "6.4",
+   "slide": 12,
+   "q": {
+    "en": "Which two numbers fully describe a least squares regression line, and what does the line try to do?",
+    "ar": "ما الرقمان اللذان يصفان خط انحدار المربعات الصغرى بالكامل، وما الذي يحاول الخط تحقيقه؟"
+   },
+   "a": {
+    "en": "Its slope and its intercept. The line is placed so that the residuals, the distances between the points and the line, are as small as possible overall.",
+    "ar": "الميل ونقطة التقاطع، ويُوضع الخط بحيث تكون البواقي، أي المسافات بين النقاط والخط، أصغر ما يمكن إجمالًا."
+   }
+  },
+  {
+   "session": "6.5",
+   "slide": 8,
+   "q": {
+    "en": "Name the five patterns you look for in a time series.",
+    "ar": "اذكر الأنماط الخمسة التي تبحث عنها في السلسلة الزمنية."
+   },
+   "a": {
+    "en": "Trend of change, variability, covariation, rate of change, and cycles.",
+    "ar": "اتجاه التغير، والتذبذب، والتغاير المشترك، ومعدل التغير، والدورات."
+   }
+  }
+ ],
+ "map": {
+  "root": {
+   "en": "Visual Data Sensemaking",
+   "ar": "الفهم البصري للبيانات"
+  },
+  "branches": [
+   {
+    "id": "b1",
+    "session": "6.1",
+    "label": {
+     "en": "Core skills & perception",
+     "ar": "المهارات الأساسية والإدراك"
+    },
+    "def": {
+     "en": "Why human seeing and thinking matter more than tools.",
+     "ar": "لماذا تهم مهارات الرؤية والتفكير أكثر من الأدوات."
+    },
+    "children": [
+     {
+      "id": "b1-1",
+      "session": "6.1",
+      "slide": 15,
+      "label": {
+       "en": "Signal vs noise",
+       "ar": "الإشارة والضجيج"
+      },
+      "def": {
+       "en": "A signal is true and useful: it informs, matters, and deserves a response.",
+       "ar": "الإشارة صحيحة ومفيدة: تُعلِم، ومهمة، وتستحق استجابة."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "6.1",
+      "slide": 13,
+      "label": {
+       "en": "XmR control chart",
+       "ar": "مخطط التحكم XmR"
+      },
+      "def": {
+       "en": "Limits at mean ± 3σ flag real signals.",
+       "ar": "حدود عند المتوسط ± 3σ تكشف الإشارات الحقيقية."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "6.1",
+      "slide": 22,
+      "label": {
+       "en": "Encoding ranking",
+       "ar": "ترتيب الترميز البصري"
+      },
+      "def": {
+       "en": "Position, then length, area, color, and shape.",
+       "ar": "الموضع، ثم الطول، فالمساحة، فاللون، فالشكل."
+      }
+     },
+     {
+      "id": "b1-4",
+      "session": "6.1",
+      "slide": 29,
+      "label": {
+       "en": "Working memory",
+       "ar": "الذاكرة العاملة"
+      },
+      "def": {
+       "en": "Holds only 4 to 7 items; charts act as external memory.",
+       "ar": "تتسع لـ 4 إلى 7 عناصر فقط، والرسوم تعمل كذاكرة خارجية."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "6.2",
+    "label": {
+     "en": "Interaction & navigation",
+     "ar": "التفاعل والتنقّل"
+    },
+    "def": {
+     "en": "How we act on a display and move through the data.",
+     "ar": "كيف نتفاعل مع العرض ونتنقّل داخل البيانات."
+    },
+    "children": [
+     {
+      "id": "b2-1",
+      "session": "6.2",
+      "slide": 9,
+      "label": {
+       "en": "Comparing magnitudes",
+       "ar": "مقارنة المقادير"
+      },
+      "def": {
+       "en": "Nominal, ranking, part-to-whole, deviation, time series.",
+       "ar": "اسمية، وترتيب، وجزء من كل، وانحراف، وسلسلة زمنية."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "6.2",
+      "slide": 13,
+      "label": {
+       "en": "Filter vs highlight",
+       "ar": "التصفية والتمييز"
+      },
+      "def": {
+       "en": "Remove data from view, or make it stand out in context.",
+       "ar": "إزالة البيانات من العرض، أو إبرازها مع بقاء السياق."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "6.2",
+      "slide": 17,
+      "label": {
+       "en": "Re-expressing",
+       "ar": "إعادة التعبير"
+      },
+      "def": {
+       "en": "Percent, percent change, log scale, per-capita.",
+       "ar": "نسب مئوية، ونسبة التغير، ومقياس لوغاريتمي، ونصيب الفرد."
+      }
+     },
+     {
+      "id": "b2-4",
+      "session": "6.2",
+      "slide": 20,
+      "label": {
+       "en": "Shneiderman's mantra",
+       "ar": "شعار شنايدرمان"
+      },
+      "def": {
+       "en": "Overview first, zoom and filter, details on demand.",
+       "ar": "نظرة عامة أولًا، ثم التكبير والتصفية، ثم التفاصيل عند الطلب."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "6.3",
+    "label": {
+     "en": "Variation within a variable",
+     "ar": "التباين داخل المتغير"
+    },
+    "def": {
+     "en": "Ranking and part-to-whole for categories; distributions for numbers.",
+     "ar": "الترتيب والجزء من الكل للفئات، والتوزيعات للأرقام."
+    },
+    "children": [
+     {
+      "id": "b3-1",
+      "session": "6.3",
+      "slide": 10,
+      "label": {
+       "en": "Treemap",
+       "ar": "الخريطة الشجرية"
+      },
+      "def": {
+       "en": "Rectangle area encodes value; good for many items.",
+       "ar": "مساحة المستطيل تمثّل القيمة، ومناسبة للعناصر الكثيرة."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "6.3",
+      "slide": 12,
+      "label": {
+       "en": "Pareto chart",
+       "ar": "مخطط باريتو"
+      },
+      "def": {
+       "en": "Ranked parts, most to least, adding up to the whole.",
+       "ar": "أجزاء مرتبة من الأكبر إلى الأصغر تكوّن الكل."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "6.3",
+      "slide": 16,
+      "label": {
+       "en": "Skewed data",
+       "ar": "البيانات الملتوية"
+      },
+      "def": {
+       "en": "Describe the center with the median, not the mean.",
+       "ar": "يوصف مركزها بالوسيط لا بالمتوسط."
+      }
+     },
+     {
+      "id": "b3-4",
+      "session": "6.3",
+      "slide": 19,
+      "label": {
+       "en": "Box plot",
+       "ar": "مخطط الصندوق"
+      },
+      "def": {
+       "en": "Box for the midrange, whiskers for the top and bottom ranges.",
+       "ar": "الصندوق للمدى الأوسط، والشعيرات للنطاقين الأعلى والأدنى."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "6.4",
+    "label": {
+     "en": "Relationships among variables",
+     "ar": "العلاقات بين المتغيرات"
+    },
+    "def": {
+     "en": "Correlation for numbers, crosstabs for categories.",
+     "ar": "الارتباط للمتغيرات الكمية، والجداول المتقاطعة للفئوية."
+    },
+    "children": [
+     {
+      "id": "b4-1",
+      "session": "6.4",
+      "slide": 9,
+      "label": {
+       "en": "Correlation r",
+       "ar": "معامل الارتباط r"
+      },
+      "def": {
+       "en": "From −1 to +1; the sign is direction, the size is strength.",
+       "ar": "من −1 إلى +1؛ الإشارة للاتجاه والمقدار للقوة."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "6.4",
+      "slide": 11,
+      "label": {
+       "en": "Fit + residuals",
+       "ar": "النموذج + البواقي"
+      },
+      "def": {
+       "en": "Data = smooth model + rough leftovers.",
+       "ar": "البيانات = نموذج أملس + بواقٍ خشنة."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "6.4",
+      "slide": 13,
+      "label": {
+       "en": "Over/underfitting",
+       "ar": "فرط الملاءمة ونقصها"
+      },
+      "def": {
+       "en": "Chasing every point vs missing the shape.",
+       "ar": "ملاحقة كل نقطة مقابل تفويت الشكل الأساسي."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "6.4",
+      "slide": 16,
+      "label": {
+       "en": "Pivot table (crosstab)",
+       "ar": "الجدول المحوري (Crosstab)"
+      },
+      "def": {
+       "en": "Quantities at the intersections of categories.",
+       "ar": "قيم كمية عند تقاطعات الفئات."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "6.5",
+    "label": {
+     "en": "Time & space",
+     "ar": "الزمن والمكان"
+    },
+    "def": {
+     "en": "Patterns through time and across geography.",
+     "ar": "الأنماط عبر الزمن وعبر الجغرافيا."
+    },
+    "children": [
+     {
+      "id": "b5-1",
+      "session": "6.5",
+      "slide": 8,
+      "label": {
+       "en": "Time-series patterns",
+       "ar": "أنماط السلاسل الزمنية"
+      },
+      "def": {
+       "en": "Trend, variability, covariation, rate of change, cycles.",
+       "ar": "الاتجاه، والتذبذب، والتغاير، ومعدل التغير، والدورات."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "6.5",
+      "slide": 12,
+      "label": {
+       "en": "Percent or log scale",
+       "ar": "النسبة المئوية أو المقياس اللوغاريتمي"
+      },
+      "def": {
+       "en": "A fair way to compare growth of different-sized series.",
+       "ar": "طريقة عادلة لمقارنة نمو سلاسل مختلفة الحجم."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "6.5",
+      "slide": 17,
+      "label": {
+       "en": "Choropleth map",
+       "ar": "الخريطة الملوّنة (Choropleth)"
+      },
+      "def": {
+       "en": "Regions filled with color; one hue from light to dark for quantities.",
+       "ar": "مناطق ملوّنة؛ لون واحد من الفاتح إلى الداكن للكميات."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "starters": {
+  "en": [
+   "How do I know if a spike in my data is a real signal or just noise?",
+   "When should I use a treemap instead of a sorted bar chart?",
+   "Why are dual Y-axes considered misleading in time-series charts?"
+  ],
+  "ar": [
+   "كيف أعرف إذا الارتفاع اللي في البيانات إشارة حقيقية مو مجرد ضجيج؟",
+   "متى أستخدم الـ Treemap بدال الأعمدة المرتبة؟",
+   "ليش يقولون إن المحورين الرأسيين (Dual Y-axes) يضلّلون في الرسوم الزمنية؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "6.1",
+   "slide": 12,
+   "q": "Which type of categorical data has categories with an implied order?",
+   "tq": "أي نوع من البيانات الفئوية تكون فئاته ذات ترتيب ضمني؟",
+   "o": [
+    "Nominal",
+    "Ordinal",
+    "Discrete",
+    "Continuous"
+   ],
+   "to": [
+    "اسمية (Nominal)",
+    "ترتيبية (Ordinal)",
+    "منفصلة (Discrete)",
+    "متصلة (Continuous)"
+   ],
+   "a": 1,
+   "e": {
+    "en": "Ordinal data has categories with an implied order. Nominal categories are just names, and discrete and continuous are types of quantitative data.",
+    "ar": "البيانات الترتيبية فئات لها ترتيب ضمني، أما الاسمية فمجرد أسماء، والمنفصلة والمتصلة نوعان من البيانات الكمية."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "6.2",
+   "slide": 20,
+   "q": "According to Shneiderman's mantra, what comes first when navigating data?",
+   "tq": "وفقًا لشعار شنايدرمان، ما الخطوة الأولى عند التنقّل في البيانات؟",
+   "o": [
+    "Details on demand",
+    "Filter",
+    "Overview",
+    "Zoom"
+   ],
+   "to": [
+    "التفاصيل عند الطلب",
+    "التصفية",
+    "النظرة العامة",
+    "التكبير"
+   ],
+   "a": 2,
+   "e": {
+    "en": "The mantra is: overview first, then zoom and filter, then details on demand.",
+    "ar": "الشعار هو: نظرة عامة أولًا، ثم التكبير والتصفية، ثم التفاصيل عند الطلب."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "6.3",
+   "slide": 16,
+   "q": "A salary dataset is strongly skewed by a few very high earners. Which measure best describes its central tendency?",
+   "tq": "بيانات رواتب ملتوية بشدة بسبب عدد قليل من الرواتب المرتفعة جدًا. أي مقياس يصف نزعتها المركزية بشكل أفضل؟",
+   "o": [
+    "Mean",
+    "Range",
+    "Standard deviation",
+    "Median"
+   ],
+   "to": [
+    "المتوسط (Mean)",
+    "المدى (Range)",
+    "الانحراف المعياري (Standard Deviation)",
+    "الوسيط (Median)"
+   ],
+   "a": 3,
+   "e": {
+    "en": "The mean cannot describe the center of skewed data; the median does a better job, as the salary example in the deck shows.",
+    "ar": "المتوسط لا يصلح لوصف مركز البيانات الملتوية، والوسيط أفضل كما يوضح مثال الرواتب في العرض."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "6.1",
+   "slide": 22,
+   "q": "Which visual attribute encodes quantities most accurately?",
+   "tq": "أي سمة بصرية تمثّل الكميات بأعلى دقة؟",
+   "o": [
+    "Color hue",
+    "Area",
+    "Shape",
+    "2D position"
+   ],
+   "to": [
+    "تدرّج اللون (Hue)",
+    "المساحة",
+    "الشكل",
+    "الموضع ثنائي الأبعاد"
+   ],
+   "a": 3,
+   "e": {
+    "en": "The ranking is 2D position, then length, area, color saturation, color hue and shape. Position along a common scale is the most accurate.",
+    "ar": "الترتيب: الموضع ثنائي الأبعاد، ثم الطول، فالمساحة، فتشبّع اللون، فتدرّج اللون، فالشكل؛ والموضع على مقياس مشترك هو الأدق."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "6.2",
+   "slide": 14,
+   "q": "You want selected customers to stand out while still seeing where they sit in the whole distribution. Which interaction fits best?",
+   "tq": "تريد إبراز عملاء محددين مع الاستمرار في رؤية موقعهم ضمن التوزيع الكامل. أي تفاعل هو الأنسب؟",
+   "o": [
+    "Highlighting (brushing)",
+    "Filtering",
+    "Sorting",
+    "Re-visualizing"
+   ],
+   "to": [
+    "التمييز (Brushing)",
+    "التصفية (Filtering)",
+    "الفرز (Sorting)",
+    "إعادة التصوير (Re-visualizing)"
+   ],
+   "a": 0,
+   "e": {
+    "en": "Highlighting keeps the rest of the data visible as context, while filtering removes it from view.",
+    "ar": "التمييز يُبقي باقي البيانات ظاهرة كسياق، أما التصفية فتُزيلها من العرض."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "6.3",
+   "slide": 10,
+   "q": "When is a treemap a better choice than a bar chart?",
+   "tq": "متى تكون الخريطة الشجرية (Treemap) خيارًا أفضل من الرسم بالأعمدة؟",
+   "o": [
+    "When there are too many categories for a readable bar chart and part-to-whole is the priority",
+    "When you need to compare items of very similar size precisely",
+    "When you want to show a trend through time",
+    "When you compare two distributions percentile by percentile"
+   ],
+   "to": [
+    "عندما تكون الفئات أكثر من أن يستوعبها رسم أعمدة مقروء وتكون علاقة الجزء بالكل هي الأولوية",
+    "عندما تحتاج إلى مقارنة دقيقة بين عناصر متقاربة جدًا في الحجم",
+    "عندما تريد عرض اتجاه عبر الزمن",
+    "عندما تقارن توزيعين مئينًا بمئين"
+   ],
+   "a": 0,
+   "e": {
+    "en": "Treemaps give a high-level view of many items and show part-to-whole well, but people judge rectangle areas less accurately than bar lengths.",
+    "ar": "الخريطة الشجرية تعطي نظرة عامة على عناصر كثيرة وتُظهر علاقة الجزء بالكل جيدًا، لكن العين تقدّر مساحات المستطيلات بدقة أقل من أطوال الأعمدة."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "6.4",
+   "slide": 9,
+   "q": "A scatter plot of two variables gives r = +0.06. What does this tell you?",
+   "tq": "مخطط تشتت لمتغيرين يعطي r = +0.06. ماذا يعني ذلك؟",
+   "o": [
+    "There is a strong positive linear relationship",
+    "All points fall exactly on a straight line",
+    "Knowing X tells you almost nothing about Y",
+    "There is a strong negative relationship"
+   ],
+   "to": [
+    "توجد علاقة خطية موجبة قوية",
+    "كل النقاط تقع تمامًا على خط مستقيم",
+    "معرفة X لا تخبرك تقريبًا بشيء عن Y",
+    "توجد علاقة سالبة قوية"
+   ],
+   "a": 2,
+   "e": {
+    "en": "An r close to 0 means a near-zero correlation: the relationship is essentially random. Strength is read from the size of r and direction from its sign.",
+    "ar": "قيمة r القريبة من الصفر تعني ارتباطًا شبه معدوم، أي أن العلاقة عشوائية تقريبًا؛ فالقوة تُقرأ من مقدار r والاتجاه من إشارتها."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "6.5",
+   "slide": 14,
+   "q": "Why does the deck advise against dual Y-axes in time-series charts?",
+   "tq": "لماذا ينصح العرض بتجنّب المحورين الرأسيين (Dual Y-axes) في رسوم السلاسل الزمنية؟",
+   "o": [
+    "They hide seasonality",
+    "The scales can be adjusted to make unrelated series look correlated",
+    "They cannot show more than two years",
+    "They force bars instead of lines"
+   ],
+   "to": [
+    "لأنهما يخفيان الموسمية",
+    "لأنه يمكن ضبط المقياسين لتبدو سلاسل غير مرتبطة وكأنها مرتبطة",
+    "لأنهما لا يعرضان أكثر من سنتين",
+    "لأنهما يفرضان الأعمدة بدل الخطوط"
+   ],
+   "a": 1,
+   "e": {
+    "en": "Each axis can be scaled on its own, so any two series can be made to look related. Use separate panels, or percentage change from a shared baseline.",
+    "ar": "كل محور يمكن تحجيمه بشكل مستقل، فيمكن إظهار أي سلسلتين كأنهما مرتبطتان؛ والبديل لوحات منفصلة أو نسبة التغير من خط أساس مشترك."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "6.1",
+   "slide": 13,
+   "q": "An XmR chart has a center line (mean) of 50 and a standard deviation of 4. Which single point is a confirmed signal on its own?",
+   "tq": "مخطط XmR خطه المركزي (المتوسط) 50 وانحرافه المعياري 4. أي نقطة منفردة تُعدّ إشارة مؤكدة بذاتها؟",
+   "o": [
+    "58",
+    "61",
+    "63",
+    "40"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "The limits are mean ± 3σ = 50 ± 12, so from 38 to 62. Only 63 falls outside them; the other points are inside and, on their own, look like normal noise.",
+    "ar": "الحدود = المتوسط ± 3σ = 50 ± 12، أي من 38 إلى 62. وحدها 63 تقع خارجها، أما بقية النقاط فداخل الحدود وتبدو منفردةً ضجيجًا عاديًا."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "6.5",
+   "slide": 12,
+   "q": "US sales grow from 1,000 to 1,100 while Canadian sales grow from 100 to 130 in the same period. Using a fair rate-of-change comparison, which statement is correct?",
+   "tq": "نمت مبيعات الولايات المتحدة من 1,000 إلى 1,100 ومبيعات كندا من 100 إلى 130 في الفترة نفسها. باستخدام مقارنة عادلة لمعدل التغير، أي العبارات صحيحة؟",
+   "o": [
+    "The US grows faster because it gained 100 units versus 30",
+    "Canada grows faster: +30% versus +10%",
+    "Both grow at the same rate",
+    "They can only be compared on dual Y-axes"
+   ],
+   "to": [
+    "الولايات المتحدة تنمو أسرع لأنها زادت 100 وحدة مقابل 30",
+    "كندا تنمو أسرع: 30% مقابل 10%",
+    "كلاهما ينمو بالمعدل نفسه",
+    "لا يمكن مقارنتهما إلا على محورين رأسيين"
+   ],
+   "a": 1,
+   "e": {
+    "en": "Percentage change from a shared baseline equalizes scale: (1,100 − 1,000) / 1,000 = 10% and (130 − 100) / 100 = 30%, so the smaller series is growing faster.",
+    "ar": "نسبة التغير من خط أساس مشترك توحّد المقياس: (1,100 − 1,000) / 1,000 = 10% و(130 − 100) / 100 = 30%، إذن السلسلة الأصغر تنمو أسرع."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "6.1",
+   "q": "An XmR chart has a mean of 120 and a standard deviation of 5. What is the upper control limit?",
+   "tq": "مخطط XmR متوسطه 120 وانحرافه المعياري 5. ما حد التحكم الأعلى؟",
+   "o": [
+    "125",
+    "130",
+    "135",
+    "115"
+   ],
+   "a": 2,
+   "f": {
+    "en": "UCL = mean + 3σ = 120 + 3 × 5 = 135.",
+    "ar": "الحد الأعلى = المتوسط + 3σ = 120 + 3 × 5 = 135."
+   }
+  },
+  {
+   "session": "6.3",
+   "q": "Scores follow a normal distribution with mean 70 and standard deviation 10. About what share of scores fall between 60 and 80?",
+   "tq": "درجات تتبع التوزيع الطبيعي بمتوسط 70 وانحراف معياري 10. ما النسبة التقريبية للدرجات بين 60 و80؟",
+   "o": [
+    "50%",
+    "68%",
+    "95%",
+    "99.7%"
+   ],
+   "a": 1,
+   "f": {
+    "en": "60 to 80 is mean ± 1σ, which holds about 68% of values.",
+    "ar": "من 60 إلى 80 يساوي المتوسط ± انحرافًا معياريًا واحدًا، ويضم نحو 68% من القيم."
+   }
+  },
+  {
+   "session": "6.4",
+   "q": "What does this code print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "import numpy as np\nx = np.arange(0, 100)\ny = x * 2\nprint(round(np.corrcoef(x, y)[0, 1], 2))",
+   "o": [
+    "0.5",
+    "2.0",
+    "0.0",
+    "1.0"
+   ],
+   "a": 3,
+   "f": {
+    "en": "y = 2x is an exact straight line with a positive slope, so r = +1.0, a perfect positive correlation. The slope (2) is not r.",
+    "ar": "y = 2x خط مستقيم تمامًا بميل موجب، إذن r = +1.0 أي ارتباط موجب تام، والميل (2) ليس هو r."
+   }
+  },
+  {
+   "session": "6.5",
+   "q": "Monthly sales go from 200 to 250. What is the rate of change?",
+   "tq": "ارتفعت المبيعات الشهرية من 200 إلى 250. ما معدل التغير؟",
+   "o": [
+    "25%",
+    "50%",
+    "20%",
+    "125%"
+   ],
+   "a": 0,
+   "f": {
+    "en": "(250 − 200) / 200 = 50 / 200 = 25%. Divide by the starting value, not the ending one (50 / 250 = 20% is the trap).",
+    "ar": "(250 − 200) / 200 = 50 / 200 = 25%. اقسم على القيمة الابتدائية لا النهائية (50 / 250 = 20% هو الفخ)."
+   }
+  }
+ ]
+}

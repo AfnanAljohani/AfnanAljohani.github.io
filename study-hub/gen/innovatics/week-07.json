@@ -1,0 +1,410 @@
+{
+ "week": 7,
+ "title": {"en": "Data Preparation & Preprocessing", "ar": "تجهيز البيانات ومعالجتها المسبقة (Data Preprocessing)"},
+ "bigIdea": {
+  "en": "Raw data is dirty, so before any model you encode categories, transform numbers, treat missing values, outliers and skew, then build and select features you can explain.",
+  "ar": "البيانات الخام ليست جاهزة أبدًا، لذلك قبل أي نموذج نحوّل الفئات إلى أرقام، ونعالج الأرقام والقيم المفقودة والشاذة والالتواء، ثم نبني الخصائص ونختار منها ما يمكن تفسيره."
+ },
+ "sessions": [
+  {
+   "id": "7.1",
+   "title": {"en": "Categorical Data & Data Transformation", "ar": "البيانات الفئوية وتحويل البيانات (Categorical Data)"},
+   "summary": {
+    "en": "The session starts from the auto-insurance fraud problem and the CRISP-DM path, then reviews EDA, simple imputation and class imbalance. Its core is encoding: turning categories into numbers with label, one-hot, binary, target and other encoders, plus a first look at feature scaling and train/test splitting.",
+    "ar": "تنطلق الجلسة من مشكلة الاحتيال في مطالبات تأمين السيارات ومن مسار CRISP-DM، ثم تراجع التحليل الاستكشافي (EDA) وطرق التعويض البسيطة وعدم توازن الفئات. ومحورها الأساسي هو الترميز (Encoding): تحويل الفئات إلى أرقام بطرق مثل Label وOne-Hot وBinary وTarget، مع مقدمة عن توحيد المقاييس (Feature Scaling) وتقسيم البيانات إلى تدريب واختبار."
+   },
+   "points": [
+    {"en": "Business problem: the insurer investigates up to 30% of all claims and still loses too much money to fraudulent claims.", "ar": "مشكلة العمل: شركة التأمين تحقق في ما يصل إلى 30% من المطالبات، ومع ذلك ما زالت تخسر أموالًا كثيرة بسبب المطالبات الاحتيالية."},
+    {"en": "Simple imputation fills a gap with the column mean, the median (less affected by outliers) or the mode (most common value); bivariate and multivariate imputation estimate it from related columns.", "ar": "التعويض البسيط يملأ الفراغ بمتوسط العمود، أو الوسيط (أقل تأثرًا بالقيم الشاذة)، أو المنوال (القيمة الأكثر تكرارًا)؛ أما التعويض الثنائي والمتعدد (Bivariate / Multivariate) فيقدّر القيمة من أعمدة مرتبطة بها."},
+    {"en": "Class imbalance biases predictions: oversampling (for example SMOTE) adds minority samples, while undersampling removes majority samples but risks losing information.", "ar": "عدم توازن الفئات (Class Imbalance) يجعل التنبؤات منحازة: زيادة العينات (Oversampling) مثل SMOTE تضيف عينات للفئة الأقل، وتقليل العينات (Undersampling) يحذف من الفئة الأكبر مع خطر فقدان معلومات."},
+    {"en": "Most algorithms need numbers: label encoding gives each category a number from 0 to n−1, one-hot makes one 0/1 column per category, binary encoding uses fewer columns, and target encoding uses the mean target per category.", "ar": "معظم الخوارزميات تحتاج أرقامًا: ترميز Label يعطي كل فئة رقمًا من 0 إلى n−1، وOne-Hot ينشئ عمودًا ثنائيًا 0/1 لكل فئة، وBinary يستخدم أعمدة أقل، وTarget يستبدل الفئة بمتوسط المتغير الهدف لها."},
+    {"en": "Ordinal features (low, medium, high) have a natural order; high-cardinality features such as cities or URLs have many levels that each appear only a few times.", "ar": "الخصائص الترتيبية (Ordinal) مثل منخفض ومتوسط ومرتفع لها ترتيب طبيعي، أما الخصائص عالية التنوع (High Cardinality) مثل المدن والروابط فلها مستويات كثيرة يظهر كل منها مرات قليلة."},
+    {"en": "Normalization squeezes values into a fixed range such as [0,1] and is affected by outliers; standardization gives mean 0 and variance 1 and is less sensitive to them.", "ar": "التطبيع (Normalization) يحصر القيم في مدى ثابت مثل [0,1] ويتأثر بالقيم الشاذة، أما التقييس (Standardization) فيجعل المتوسط 0 والتباين 1 وهو أقل حساسية لها."}
+   ],
+   "deck": "1 - InnovatiCS - Categorical Data & Data Transformation.pdf"
+  },
+  {
+   "id": "7.2",
+   "title": {"en": "Numerical Data & Data Transformation", "ar": "البيانات الرقمية وتحويلها (Numerical Data)"},
+   "summary": {
+    "en": "This session walks through the main preprocessing tasks for numeric data: aggregation, sampling, dimensionality reduction, feature subset selection, feature creation, discretization, binarization and attribute transformation. It explains why many dimensions hurt distance-based methods and how PCA keeps the most variation.",
+    "ar": "تستعرض الجلسة المهام الرئيسية لمعالجة البيانات الرقمية: التجميع (Aggregation) وأخذ العينات (Sampling) وتقليل الأبعاد واختيار مجموعة الخصائص وإنشاء خصائص جديدة والتقطيع (Discretization) والتحويل الثنائي (Binarization) وتحويل السمات. وتشرح لماذا تضعف كثرة الأبعاد الطرق المعتمدة على المسافة، وكيف يحتفظ PCA بأكبر قدر من التباين."
+   },
+   "points": [
+    {"en": "Data quality is multidimensional: accuracy, completeness, consistency, timeliness, believability and interpretability.", "ar": "جودة البيانات لها أبعاد متعددة: الدقة والاكتمال والاتساق والحداثة والموثوقية وسهولة الفهم."},
+    {"en": "Aggregation combines attributes or objects (for example cities into regions or countries) to reduce data, change scale and get more stable values with less variability.", "ar": "التجميع (Aggregation) يدمج سمات أو سجلات، كتجميع المدن في مناطق أو دول، لتقليل حجم البيانات وتغيير مستواها والحصول على قيم أكثر استقرارًا وأقل تذبذبًا."},
+    {"en": "A sample works almost as well as the full data if it is representative; stratified sampling splits the data into partitions and draws random samples from each.", "ar": "العينة تؤدي تقريبًا مثل البيانات كاملة إذا كانت ممثِّلة لها؛ والعينة الطبقية (Stratified Sampling) تقسم البيانات إلى أجزاء ثم تسحب عينات عشوائية من كل جزء."},
+    {"en": "Curse of dimensionality: as dimensions grow, data becomes sparse and distances look alike, so clustering, nearest-neighbor methods and outlier detection weaken.", "ar": "لعنة الأبعاد (Curse of Dimensionality): كلما زادت الأبعاد تصبح البيانات متناثرة وتتشابه المسافات، فيضعف التجميع العنقودي وطرق أقرب الجيران واكتشاف القيم الشاذة."},
+    {"en": "PCA finds the direction of largest variance (the first principal component) and projects the data onto it, cutting dimensions with little information loss.", "ar": "يبحث PCA عن الاتجاه ذي التباين الأكبر (المكوّن الرئيسي الأول) ويُسقط البيانات عليه، فيقلل الأبعاد مع أقل فقد ممكن للمعلومات."},
+    {"en": "Discretization turns a continuous attribute into a few ordered categories; binarization maps a continuous or categorical attribute into one or more 0/1 variables.", "ar": "التقطيع (Discretization) يحوّل السمة المتصلة إلى عدد قليل من الفئات المرتبة، والتحويل الثنائي (Binarization) يحوّل السمة المتصلة أو الفئوية إلى متغير ثنائي 0/1 أو أكثر."}
+   ],
+   "deck": "2 - InnovatiCS - Numerical Data & Data Transformation.pdf"
+  },
+  {
+   "id": "7.3",
+   "title": {"en": "Missing Values, Outliers & Duplicates", "ar": "القيم المفقودة والقيم الشاذة والبيانات المكررة"},
+   "summary": {
+    "en": "This session explains why data quality matters (garbage in, garbage out), where noise comes from, and the three missing-data mechanisms MCAR, MAR and MNAR. It then covers ways to handle missing values, how to detect outliers with plots, z-scores and the IQR, how to choose what to do with them, and how duplicates appear.",
+    "ar": "توضح الجلسة أهمية جودة البيانات (المدخلات الرديئة تعطي مخرجات رديئة GIGO)، ومصادر الضوضاء، وآليات الفقد الثلاث MCAR وMAR وMNAR. ثم تعرض طرق معالجة القيم المفقودة، واكتشاف القيم الشاذة بالرسوم وقيمة Z والمدى الربيعي (IQR)، وكيف نقرر التعامل معها، وكيف تظهر السجلات المكررة."
+   },
+   "points": [
+    {"en": "Poor data quality is costly: the deck cites an estimate of at least 10% of a typical company's revenue, and leads to bad decisions such as denying loans to credit-worthy people.", "ar": "رداءة البيانات مكلفة: يذكر العرض تقديرًا بأنها تكلّف الشركة النموذجية 10% على الأقل من إيراداتها، وتقود إلى قرارات خاطئة مثل رفض قروض لأشخاص جديرين بها."},
+    {"en": "Noise is random error from faulty instruments, data entry or transmission problems; it can be smoothed with binning, regression or clustering, plus human checks of suspicious values.", "ar": "الضوضاء (Noise) خطأ عشوائي سببه أجهزة معطلة أو أخطاء إدخال أو نقل، ويمكن تنعيمها بالتقسيم إلى فئات (Binning) أو الانحدار أو التجميع العنقودي، مع مراجعة بشرية للقيم المشكوك فيها."},
+    {"en": "MCAR: missingness is unrelated to anything; MAR: it depends on other observed variables; MNAR: it depends on the missing value itself.", "ar": "MCAR: الفقد لا علاقة له بأي متغير؛ MAR: يعتمد على متغيرات أخرى مرصودة؛ MNAR: يعتمد على القيمة المفقودة نفسها."},
+    {"en": "Options for missing values: listwise deletion, a constant such as U or 0, the mean or median, random draws from a known distribution, a prediction model, or a 0/1 flag that marks the value as missing.", "ar": "خيارات معالجة القيم المفقودة: حذف السجل كاملًا (Listwise Deletion)، أو قيمة ثابتة مثل U أو 0، أو المتوسط أو الوسيط، أو قيم عشوائية من توزيع معروف، أو نموذج تنبؤي، أو متغير ثنائي 0/1 يشير إلى أن القيمة كانت مفقودة."},
+    {"en": "Outliers can be noise that harms the analysis or the very goal of it, as in credit card fraud or intrusion detection; detect them with boxplots, histograms, scatterplots, z-scores or the IQR.", "ar": "القيم الشاذة (Outliers) قد تكون ضوضاء تضر بالتحليل، وقد تكون هي الهدف نفسه كما في كشف احتيال البطاقات الائتمانية أو الاختراق؛ ونكتشفها بالمخطط الصندوقي والمدرج التكراري ومخطط الانتشار وقيمة Z والمدى الربيعي."},
+    {"en": "Duplicate or near-duplicate records are a major issue when merging data from different sources, for example the same person with several email addresses.", "ar": "السجلات المكررة أو شبه المكررة مشكلة كبيرة عند دمج بيانات من مصادر مختلفة، مثل الشخص نفسه المسجَّل بأكثر من بريد إلكتروني."}
+   ],
+   "deck": "3 - InnovatiCS -  Data Preparation  - Missing Values - Outliers.pdf"
+  },
+  {
+   "id": "7.4",
+   "title": {"en": "Skewness, Discretization & Feature Engineering", "ar": "الالتواء والتقطيع وهندسة الخصائص (Feature Engineering)"},
+   "summary": {
+    "en": "This session shows how skewed variables bias models and how to correct them with log, square-root, inverse or power transforms, or by binning. It then defines feature engineering, the normalization formulas, binning and concept hierarchies, a data-audit checklist, and how to design an ABT for motor-insurance fraud.",
+    "ar": "تبيّن الجلسة كيف تجعل المتغيرات الملتوية النماذج منحازة، وكيف نصححها بتحويل اللوغاريتم أو الجذر التربيعي أو المقلوب أو الأُس، أو بالتقسيم إلى فئات. ثم تعرّف هندسة الخصائص، ومعادلات التطبيع، والتقسيم إلى فئات وهرمية المفاهيم، وقائمة تدقيق البيانات، وكيفية تصميم جدول ABT لكشف احتيال تأمين السيارات."
+   },
+   "points": [
+    {"en": "Positive skew is corrected with the log, square-root or multiplicative-inverse transform; log base 10 pulls the tail in more than the natural log.", "ar": "يُصحَّح الالتواء الموجب بتحويل اللوغاريتم أو الجذر التربيعي أو المقلوب الضربي، واللوغاريتم للأساس 10 يضغط الذيل أكثر من اللوغاريتم الطبيعي."},
+    {"en": "Negative skew cannot use the log; use a power transform (square, cube or higher) and scale the variable first to avoid numeric overflow.", "ar": "الالتواء السالب لا يناسبه اللوغاريتم؛ نستخدم تحويل الأُس (تربيع أو تكعيب أو أعلى) مع تحجيم المتغير أولًا لتجنب تجاوز السعة الرقمية (Overflow)."},
+    {"en": "Feature engineering covers feature creation, transformation, extraction and selection, and it improves accuracy and interpretability while reducing overfitting.", "ar": "تشمل هندسة الخصائص إنشاء الخصائص وتحويلها واستخلاصها واختيارها، وهي ترفع الدقة وتسهّل التفسير وتقلل فرط التخصيص (Overfitting)."},
+    {"en": "Normalization methods include min-max, z-score and decimal scaling; equal-width bins have width (B − A)/N, while equal-frequency bins hold about the same number of values.", "ar": "من طرق التطبيع: Min-Max وZ-Score والتحجيم العشري (Decimal Scaling)؛ وفي التقسيم متساوي العرض يكون عرض الفئة (B − A)/N، أما التقسيم متساوي التكرار فتحوي كل فئة تقريبًا العدد نفسه من القيم."},
+    {"en": "Concept hierarchies replace low-level values with higher-level ones, such as age into youth, adult or senior, or street < city < state < country.", "ar": "هرمية المفاهيم (Concept Hierarchy) تستبدل القيم التفصيلية بمستويات أعلى، مثل تحويل العمر إلى شاب وبالغ وكبير سن، أو الشارع < المدينة < الولاية < الدولة."},
+    {"en": "An ABT has one row per prediction subject (each claim), with features such as number of claims in the last 3 months or the claim-to-premium ratio.", "ar": "جدول التحليل الأساسي (ABT) فيه صف واحد لكل موضوع تنبؤ (كل مطالبة)، مع خصائص مثل عدد المطالبات في آخر 3 أشهر أو نسبة المطالبة إلى القسط المدفوع."}
+   ],
+   "deck": "4 - InnovatiCS -  Data Preparation  - Skewness & Feature Engineering.pdf"
+  },
+  {
+   "id": "7.5",
+   "title": {"en": "Feature Selection, Transformation & Multicollinearity", "ar": "اختيار الخصائص وتحويلها والتعددية الخطية (Multicollinearity)"},
+   "summary": {
+    "en": "This session focuses on choosing and shaping features: filter, wrapper and embedded selection methods, log and binning transforms, interaction features, and dimensionality reduction with PCA and t-SNE. It detects multicollinearity with VIF and the correlation matrix; the week plan also lists stratified splitting, scaling, scikit-learn pipelines and leakage prevention for this session.",
+    "ar": "تركّز الجلسة على اختيار الخصائص وتشكيلها: طرق الاختيار Filter وWrapper وEmbedded، وتحويلات اللوغاريتم والتقسيم إلى فئات، وخصائص التفاعل، وتقليل الأبعاد بـ PCA وt-SNE. وتكشف التعددية الخطية بمعامل VIF ومصفوفة الارتباط، كما تذكر خطة الأسبوع لهذه الجلسة التقسيم الطبقي وتوحيد المقاييس وخطوط معالجة scikit-learn (Pipelines) ومنع تسرّب البيانات (Data Leakage)."
+   },
+   "points": [
+    {"en": "Feature selection keeps the most relevant variables and drops redundant or irrelevant ones, which reduces overfitting and improves interpretability and speed.", "ar": "اختيار الخصائص (Feature Selection) يُبقي المتغيرات الأهم ويحذف المكرر أو غير المفيد منها، فيقل فرط التخصيص ويسهل التفسير وتزيد سرعة الحساب."},
+    {"en": "Filter methods use statistics (correlation, chi-square, variance threshold); wrapper methods train models on feature subsets (forward selection, backward elimination, RFE); embedded methods select during training (LASSO, tree importance, Elastic Net).", "ar": "طرق Filter تعتمد على مقاييس إحصائية (الارتباط ومربع كاي وحد التباين)، وطرق Wrapper تدرّب نموذجًا على مجموعات من الخصائص (الاختيار الأمامي والحذف الخلفي وRFE)، وطرق Embedded تختار أثناء التدريب (LASSO وأهمية الأشجار وElastic Net)."},
+    {"en": "VIF detects multicollinearity: 1 means no correlation, between 1 and 5 is moderate, and above 5 is high.", "ar": "معامل تضخم التباين (VIF) يكشف التعددية الخطية: القيمة 1 تعني لا ارتباط، وبين 1 و5 ارتباط متوسط، وأكبر من 5 ارتباط عالٍ."},
+    {"en": "Interaction features combine existing columns to reveal hidden relationships, for example CTR = clicks / impressions × 100.", "ar": "خصائص التفاعل (Interaction Features) تجمع أعمدة موجودة لتكشف علاقات خفية، مثل نسبة النقر CTR = النقرات ÷ مرات الظهور × 100."},
+    {"en": "PCA is linear and turns correlated features into uncorrelated components ordered by variance; t-SNE is non-linear and is mainly used to visualize high-dimensional data.", "ar": "PCA طريقة خطية تحوّل الخصائص المترابطة إلى مكونات غير مترابطة مرتبة حسب التباين، أما t-SNE فطريقة غير خطية تُستخدم أساسًا لتصوير البيانات عالية الأبعاد."},
+    {"en": "The notebook notes that standardization matters for distance-based and gradient-based models, while tree-based models may not need it.", "ar": "يوضح دفتر الأكواد أن التقييس (Standardization) مهم للنماذج المعتمدة على المسافة أو على التدرج، بينما قد لا تحتاجه النماذج الشجرية."}
+   ],
+   "deck": "5 - InnovatiCS - Feature Engineering & Transformation.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "one-hot-encoding", "type": "definition", "session": "7.1", "slide": 34,
+   "name": {"en": "One-Hot vs Label Encoding", "ar": "ترميز One-Hot مقابل ترميز Label"},
+   "text": {
+    "en": "One-hot encoding creates a new 0/1 column for every category (N categories give N columns), so no category gets a false weight. Label encoding gives each category one number from 0 to n−1, which suits ordinal data where the order matters.",
+    "ar": "ترميز One-Hot ينشئ عمودًا جديدًا بقيم 0/1 لكل فئة (N فئات تعطي N أعمدة)، فلا تأخذ أي فئة وزنًا غير حقيقي. أما ترميز Label فيعطي كل فئة رقمًا واحدًا من 0 إلى n−1، ويناسب البيانات الترتيبية التي يهم فيها الترتيب."
+   }
+  },
+  {
+   "id": "target-encoding", "type": "watch", "session": "7.1", "slide": 30,
+   "name": {"en": "Target Encoding (Train Only)", "ar": "ترميز الهدف (Target Encoding) على بيانات التدريب فقط"},
+   "text": {
+    "en": "Target encoding replaces each category with the mean of the target for that category (for a categorical target, its posterior probability). Compute it on the training data only and apply those values to the test data. Leave-one-out encoding excludes the current row's target to reduce the effect of outliers.",
+    "ar": "ترميز الهدف يستبدل كل فئة بمتوسط المتغير الهدف لتلك الفئة (وإذا كان الهدف فئويًا فبالاحتمال اللاحق له). يُحسب على بيانات التدريب فقط ثم تُطبَّق قيمه على بيانات الاختبار. وطريقة Leave-One-Out تستبعد هدف الصف الحالي عند الحساب لتقليل أثر القيم الشاذة."
+   }
+  },
+  {
+   "id": "normalization-vs-standardization", "type": "tip", "session": "7.1", "slide": 35,
+   "name": {"en": "Normalization vs Standardization", "ar": "التطبيع (Normalization) مقابل التقييس (Standardization)"},
+   "text": {
+    "en": "Normalization rescales values to a fixed range such as [0,1]; it is affected by outliers and is typical for neural networks and KNN. Standardization centers values to mean 0 and variance 1; it is less sensitive to outliers and is typical for PCA and regression models.",
+    "ar": "التطبيع يعيد تحجيم القيم إلى مدى ثابت مثل [0,1]، ويتأثر بالقيم الشاذة، ويُستخدم عادة مع الشبكات العصبية وKNN. أما التقييس فيجعل المتوسط 0 والتباين 1، وهو أقل حساسية للقيم الشاذة، ويُستخدم عادة مع PCA ونماذج الانحدار."
+   }
+  },
+  {
+   "id": "curse-of-dimensionality", "type": "definition", "session": "7.2", "slide": 25,
+   "name": {"en": "Curse of Dimensionality", "ar": "لعنة الأبعاد (Curse of Dimensionality)"},
+   "text": {
+    "en": "As the number of dimensions grows, data becomes sparse and the gap between the nearest and farthest points shrinks, so almost all points look equally far apart. Distance-based methods such as clustering, nearest neighbors and outlier detection lose power; dimensionality reduction (PCA, SVD) helps.",
+    "ar": "كلما زاد عدد الأبعاد تتناثر البيانات ويقل الفرق بين أقرب نقطة وأبعد نقطة، حتى تبدو كل النقاط على المسافة نفسها تقريبًا. فتفقد الطرق المعتمدة على المسافة قوتها، مثل التجميع العنقودي وأقرب الجيران واكتشاف القيم الشاذة، ويساعد تقليل الأبعاد (PCA وSVD) على حل ذلك."
+   }
+  },
+  {
+   "id": "missingness-types", "type": "definition", "session": "7.3", "slide": 36,
+   "name": {"en": "MCAR, MAR and MNAR", "ar": "أنواع الفقد: MCAR وMAR وMNAR"},
+   "text": {
+    "en": "MCAR: the value is missing for no reason, like a system glitch deleting random records. MAR: missingness depends on another observed variable, like younger employees hiding their salary. MNAR: missingness depends on the value itself, like very high earners not reporting income; it is non-ignorable and standard imputation can give biased results.",
+    "ar": "MCAR: القيمة مفقودة بلا سبب، كخلل في النظام يحذف سجلات عشوائية. MAR: الفقد يعتمد على متغير آخر مرصود، كأن يخفي الموظفون الأصغر سنًا رواتبهم. MNAR: الفقد يعتمد على القيمة نفسها، كأن يمتنع أصحاب الدخل المرتفع جدًا عن ذكر دخلهم، وهذا النوع لا يمكن تجاهله وقد تعطي طرق التعويض المعتادة نتائج منحازة."
+   }
+  },
+  {
+   "id": "z-score", "type": "formula", "session": "7.3", "slide": 47,
+   "name": {"en": "Z-Score (Standard Score)", "ar": "الدرجة المعيارية (Z-Score)"},
+   "text": {
+    "en": "The z-score tells how many standard deviations a point lies from the mean. Points with a large absolute z-score are candidates for outliers.",
+    "ar": "تبيّن الدرجة المعيارية كم انحرافًا معياريًا تبعد النقطة عن المتوسط، والنقاط ذات القيمة المطلقة الكبيرة لـ Z مرشحة لأن تكون قيمًا شاذة."
+   },
+   "formula": "z = (x − μ) / σ"
+  },
+  {
+   "id": "iqr", "type": "formula", "session": "7.3", "slide": 47,
+   "name": {"en": "Interquartile Range (IQR)", "ar": "المدى الربيعي (IQR)"},
+   "text": {
+    "en": "The IQR is the spread of the middle 50% of the data, from the first quartile Q1 (25th percentile) to the third quartile Q3 (75th percentile). It is one of the standard tools for detecting outliers, alongside boxplots and z-scores.",
+    "ar": "المدى الربيعي هو انتشار الـ 50% الوسطى من البيانات، من الربيع الأول Q1 (المئين 25) إلى الربيع الثالث Q3 (المئين 75)، وهو من الأدوات الأساسية لاكتشاف القيم الشاذة مع المخطط الصندوقي وقيمة Z."
+   },
+   "formula": "IQR = Q3 − Q1"
+  },
+  {
+   "id": "outlier-handling", "type": "tip", "session": "7.3", "slide": 46,
+   "name": {"en": "Choosing How to Handle Outliers", "ar": "اختيار طريقة معالجة القيم الشاذة"},
+   "text": {
+    "en": "Match the fix to the situation: data-entry errors → remove; right-skewed data → log transform; informative outliers → winsorization or clipping; small dataset → replace with the median. Other options are building separate models for the outliers, binning, or leaving them as they are.",
+    "ar": "اختر العلاج حسب الحالة: أخطاء الإدخال ← الحذف؛ البيانات الملتوية لليمين ← تحويل اللوغاريتم؛ القيم الشاذة المفيدة ← Winsorization أو القص (Clipping)؛ البيانات الصغيرة ← الاستبدال بالوسيط. ومن الخيارات الأخرى بناء نماذج منفصلة للقيم الشاذة، أو التقسيم إلى فئات، أو تركها كما هي."
+   }
+  },
+  {
+   "id": "skew-correction", "type": "definition", "session": "7.4", "slide": 14,
+   "name": {"en": "Correcting Skewness", "ar": "تصحيح الالتواء (Skewness)"},
+   "text": {
+    "en": "Skewed variables make models more sensitive to the tail. For positive skew use the log, square-root or multiplicative-inverse transform; they shrink large values more than small ones. For negative skew use a power transform (square, cube), scaling first to avoid overflow. If the distribution is odd (multi-modal, spikes, long tails), a binned version may be better.",
+    "ar": "المتغيرات الملتوية تجعل النموذج أكثر حساسية للذيل. للالتواء الموجب نستخدم اللوغاريتم أو الجذر التربيعي أو المقلوب الضربي، وكلها تقلّص القيم الكبيرة أكثر من الصغيرة. وللالتواء السالب نستخدم تحويل الأُس (تربيع أو تكعيب) بعد التحجيم لتجنب تجاوز السعة. وإذا كان التوزيع غريبًا (متعدد القمم أو فيه قفزات أو ذيول طويلة) فقد تكون نسخة مقسّمة إلى فئات أفضل."
+   }
+  },
+  {
+   "id": "min-max-normalization", "type": "formula", "session": "7.4", "slide": 27,
+   "name": {"en": "Min-Max Normalization", "ar": "تطبيع Min-Max"},
+   "text": {
+    "en": "Maps values linearly into a new range. Example from the deck: income from 12,000 to 98,000 mapped to [0, 1] turns 73,600 into about 0.716. Related: decimal scaling divides by 10^j, where j is the smallest integer that makes every |v'| < 1.",
+    "ar": "يحوّل القيم خطيًا إلى مدى جديد. مثال العرض: دخل يتراوح بين 12,000 و98,000 عند تحويله إلى [0, 1] تصبح القيمة 73,600 نحو 0.716. ومن الطرق القريبة التحجيم العشري، حيث نقسم على 10^j، وj أصغر عدد صحيح يجعل كل |v'| أقل من 1."
+   },
+   "formula": "v' = (v − min) / (max − min) × (new_max − new_min) + new_min"
+  },
+  {
+   "id": "feature-selection-methods", "type": "definition", "session": "7.5", "slide": 7,
+   "name": {"en": "Filter, Wrapper and Embedded Selection", "ar": "طرق اختيار الخصائص: Filter وWrapper وEmbedded"},
+   "text": {
+    "en": "Filter methods score features with statistics, independent of any model (correlation coefficient, chi-square test, variance threshold). Wrapper methods train a model on feature subsets and compare performance (forward selection, backward elimination, recursive feature elimination). Embedded methods pick features during training (LASSO, tree-based importance, Elastic Net).",
+    "ar": "طرق Filter تقيّم الخصائص بمقاييس إحصائية دون أي نموذج (معامل الارتباط واختبار مربع كاي وحد التباين). وطرق Wrapper تدرّب نموذجًا على مجموعات مختلفة من الخصائص وتقارن الأداء (الاختيار الأمامي والحذف الخلفي والحذف التكراري RFE). أما طرق Embedded فتختار الخصائص أثناء التدريب نفسه (LASSO وأهمية الخصائص في الأشجار وElastic Net)."
+   }
+  },
+  {
+   "id": "vif", "type": "definition", "session": "7.5", "slide": 10,
+   "name": {"en": "Variance Inflation Factor (VIF)", "ar": "معامل تضخم التباين (VIF)"},
+   "text": {
+    "en": "VIF detects multicollinearity, meaning predictors that are correlated with each other. It compares the variance of a feature's coefficient in the full model with its variance when the feature is fit alone, and it is computed from R². VIF = 1: not correlated; between 1 and 5: moderately correlated; above 5: highly correlated.",
+    "ar": "يكشف VIF التعددية الخطية، أي ارتباط المتغيرات المستقلة ببعضها. وهو يقارن تباين معامل الخاصية في النموذج الكامل بتباينه عندما تُستخدم الخاصية وحدها، ويُحسب من قيمة R². إذا كان VIF = 1 فلا يوجد ارتباط، وبين 1 و5 ارتباط متوسط، وأكبر من 5 ارتباط عالٍ."
+   }
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "one-hot-encoding", "file": "7.1 Auto Insurance Data Preparation.ipynb", "session": "7.1",
+   "text": {
+    "en": "The notebook prepares the insurance claims table and advises mapping categories to numbers by hand only when they have a real business order (Low=1, Medium=2, High=3); unordered categories should not get a fake ranking.",
+    "ar": "يجهّز الدفتر جدول مطالبات التأمين، وينصح بتحويل الفئات إلى أرقام يدويًا فقط عندما يكون لها ترتيب حقيقي في العمل (منخفض=1، متوسط=2، مرتفع=3)، أما الفئات التي لا ترتيب لها فلا نعطيها ترتيبًا مصطنعًا."
+   },
+   "snippet": "import pandas as pd\ndf = pd.DataFrame({'risk': ['Low', 'High', 'Medium'], 'city': ['A', 'B', 'A']})\n# ordinal: real order -> manual map\ndf['risk'] = df['risk'].map({'Low': 1, 'Medium': 2, 'High': 3})\n# nominal: no order -> one-hot columns\ndf = pd.get_dummies(df, columns=['city'])\nprint(df.columns.tolist())  # ['risk', 'city_A', 'city_B']"
+  },
+  {
+   "concept": "missingness-types", "file": "7.3 Auto Insurance Data Preparation.ipynb", "session": "7.3",
+   "text": {
+    "en": "The notebook counts nulls per column with isna().sum() and draws missingno charts: a matrix showing where values are missing, a bar chart of completeness, and a heatmap of which columns go missing together. This helps you judge why data is missing before deleting anything.",
+    "ar": "يحسب الدفتر عدد القيم الفارغة في كل عمود بـ isna().sum()، ثم يرسم مخططات مكتبة missingno: مصفوفة توضح أماكن الفقد، ومخطط أعمدة لنسبة الاكتمال، وخريطة حرارية تبيّن الأعمدة التي تُفقد معًا. وهذا يساعدك على فهم سبب الفقد قبل حذف أي شيء."
+   },
+   "snippet": "import pandas as pd\nimport missingno as msno\ndf = pd.read_csv('insurance_claimsV3.csv')\nprint(df.isna().sum())   # nulls per column\nmsno.matrix(df)          # where the gaps are\nmsno.bar(df)             # completeness per column\nmsno.heatmap(df)         # do columns go missing together?"
+  },
+  {
+   "concept": "feature-selection-methods", "file": "7.5 Auto Insurance Data Preparation.ipynb", "session": "7.5",
+   "text": {
+    "en": "The notebook ranks features with an ExtraTreesClassifier: fit it on X and the target fraud_reported, then sort feature_importances_ from high to low. This is a tree-based, embedded way to choose features.",
+    "ar": "يرتّب الدفتر الخصائص باستخدام ExtraTreesClassifier: يدرّبه على X وعلى الهدف fraud_reported، ثم يرتّب feature_importances_ من الأعلى إلى الأقل. وهذه طريقة مدمجة (Embedded) مبنية على الأشجار لاختيار الخصائص."
+   },
+   "snippet": "import pandas as pd\nfrom sklearn.ensemble import ExtraTreesClassifier\nX = df.drop('fraud_reported', axis=1)\ny = df['fraud_reported']\nmodel = ExtraTreesClassifier().fit(X, y)\nimp = pd.Series(model.feature_importances_, index=X.columns)\nprint(imp.sort_values(ascending=False).head(10))"
+  },
+  {
+   "concept": "normalization-vs-standardization", "file": "7.5 Auto Insurance Data Preparation.ipynb", "session": "7.5",
+   "text": {
+    "en": "The notebook's scaling note: standardize to mean 0 and standard deviation 1 for distance-based and gradient-based models. Tree models may not need it, but keeping scaling in the workflow keeps the pipeline consistent.",
+    "ar": "ملاحظة التحجيم في الدفتر: نقيّس البيانات إلى متوسط 0 وانحراف معياري 1 للنماذج المعتمدة على المسافة أو التدرج. وقد لا تحتاجه النماذج الشجرية، لكن إبقاءه ضمن خطوات العمل يحافظ على اتساق خط المعالجة (Pipeline)."
+   },
+   "snippet": "from sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, stratify=y)\nscaler = StandardScaler().fit(X_train)   # learn mean and std on train only\nX_train_s = scaler.transform(X_train)\nX_test_s = scaler.transform(X_test)"
+  }
+ ],
+ "mistakes": [
+  {"session": "7.1", "slide": 30, "text": {
+   "en": "Computing target encoding on the whole dataset. The category means must come from the training data only and then be applied to the test data; otherwise test information leaks into training.",
+   "ar": "حساب ترميز الهدف (Target Encoding) على البيانات كاملة. يجب أن تُحسب متوسطات الفئات من بيانات التدريب فقط ثم تُطبَّق على بيانات الاختبار، وإلا تسرّبت معلومات الاختبار إلى التدريب."}},
+  {"session": "7.1", "slide": 42, "text": {
+   "en": "Giving unordered categories (like city or airline carrier) numbers as if they had a ranking. Use manual mapping or label codes only when a real order exists (Low=1, Medium=2, High=3); use one-hot for nominal categories.",
+   "ar": "إعطاء فئات لا ترتيب لها (مثل المدينة أو شركة الطيران) أرقامًا وكأن بينها ترتيبًا. استخدم التحويل اليدوي أو ترميز Label فقط عند وجود ترتيب حقيقي (منخفض=1، متوسط=2، مرتفع=3)، واستخدم One-Hot للفئات الاسمية (Nominal)."}},
+  {"session": "7.3", "slide": 40, "text": {
+   "en": "Dropping every row with a missing value by reflex. First ask why the value is missing; when data is MAR or MNAR, the fact that it is missing can itself be a useful signal, captured with a 0/1 dummy variable.",
+   "ar": "حذف كل صف فيه قيمة مفقودة بشكل تلقائي. اسأل أولًا لماذا فُقدت القيمة؛ فعندما يكون الفقد من نوع MAR أو MNAR قد يكون مجرد الفقد إشارة مفيدة، نلتقطها بمتغير وهمي (Dummy) قيمته 0/1."}},
+  {"session": "7.3", "slide": 44, "text": {
+   "en": "Deleting all outliers as if they were noise. In credit card fraud or intrusion detection, the outliers can be exactly what you are trying to find.",
+   "ar": "حذف كل القيم الشاذة على أنها ضوضاء. ففي كشف احتيال البطاقات الائتمانية أو كشف الاختراق قد تكون القيم الشاذة هي بالضبط ما نبحث عنه."}},
+  {"session": "7.4", "slide": 15, "text": {
+   "en": "Using the log on negatively skewed data, or raising large values to a high power without scaling first, which can cause numeric overflow. For negative skew, scale the variable and then apply a power transform.",
+   "ar": "استخدام اللوغاريتم مع بيانات ملتوية التواءً سالبًا، أو رفع قيم كبيرة لأُس عالٍ دون تحجيمها أولًا مما قد يسبب تجاوز السعة الرقمية. مع الالتواء السالب حجّم المتغير أولًا ثم طبّق تحويل الأُس."}},
+  {"session": "7.1", "slide": 35, "text": {
+   "en": "Choosing min-max normalization for a column with extreme outliers without thinking. Normalization is affected by outliers, while standardization is less sensitive to them.",
+   "ar": "اختيار تطبيع Min-Max لعمود فيه قيم شاذة متطرفة دون انتباه، فالتطبيع يتأثر بالقيم الشاذة بينما التقييس (Standardization) أقل حساسية لها."}}
+ ],
+ "quiz": [
+  {"session": "7.1", "slide": 42,
+   "q": {"en": "Why do categorical variables have to be encoded before modeling?", "ar": "لماذا يجب ترميز المتغيرات الفئوية قبل بناء النموذج؟"},
+   "a": {"en": "Because many models, such as regression or SVM, are algebraic and only accept numbers, so categories must be turned into numbers first; better encoding also leads to a better model.", "ar": "لأن كثيرًا من النماذج مثل الانحدار وSVM جبرية ولا تقبل إلا الأرقام، فيجب تحويل الفئات إلى أرقام أولًا، كما أن الترميز الأفضل يعطي نموذجًا أفضل."}},
+  {"session": "7.2", "slide": 21,
+   "q": {"en": "When can a sample be used instead of the full dataset?", "ar": "متى يمكن استخدام عينة بدل البيانات كاملة؟"},
+   "a": {"en": "When the sample is representative, meaning it has about the same properties of interest as the original data.", "ar": "عندما تكون العينة ممثِّلة، أي لها تقريبًا الخصائص نفسها التي تهمنا في البيانات الأصلية."}},
+  {"session": "7.3", "slide": 36,
+   "q": {"en": "What is MNAR? Give an example.", "ar": "ما المقصود بـ MNAR؟ اذكر مثالًا."},
+   "a": {"en": "Missing Not At Random: the missingness depends on the value itself, for example people with very high incomes choosing not to report their income.", "ar": "الفقد غير العشوائي: يعتمد الفقد على القيمة نفسها، مثل امتناع أصحاب الدخل المرتفع جدًا عن ذكر دخلهم."}},
+  {"session": "7.4", "slide": 44,
+   "q": {"en": "What does one-row-per-subject mean when designing an ABT?", "ar": "ماذا تعني قاعدة «صف واحد لكل موضوع» عند تصميم جدول ABT؟"},
+   "a": {"en": "Each row represents one instance of the prediction subject; in the motor-insurance fraud case, one row per claim.", "ar": "كل صف يمثل حالة واحدة من موضوع التنبؤ؛ ففي حالة احتيال تأمين السيارات يكون لكل مطالبة صف واحد."}},
+  {"session": "7.5", "slide": 8,
+   "q": {"en": "How do wrapper methods differ from filter methods in feature selection?", "ar": "ما الفرق بين طرق Wrapper وطرق Filter في اختيار الخصائص؟"},
+   "a": {"en": "Filter methods score features with statistics, independent of any model; wrapper methods train a model on different feature subsets and compare its performance, as in forward selection or RFE.", "ar": "طرق Filter تقيّم الخصائص بمقاييس إحصائية دون نموذج، أما Wrapper فتدرّب نموذجًا على مجموعات مختلفة من الخصائص وتقارن أداءه، مثل الاختيار الأمامي أو RFE."}}
+ ],
+ "map": {
+  "root": {"en": "Data Preparation & Preprocessing", "ar": "تجهيز البيانات ومعالجتها"},
+  "branches": [
+   {"id": "b1", "session": "7.1", "label": {"en": "Categorical Encoding", "ar": "ترميز البيانات الفئوية"},
+    "def": {"en": "Turning categories into numbers that models can use.", "ar": "تحويل الفئات إلى أرقام يستطيع النموذج التعامل معها."},
+    "children": [
+     {"id": "b1-1", "session": "7.1", "slide": 34, "label": {"en": "One-Hot", "ar": "One-Hot"}, "def": {"en": "One 0/1 column per category, no false order.", "ar": "عمود 0/1 لكل فئة دون ترتيب مصطنع."}},
+     {"id": "b1-2", "session": "7.1", "slide": 45, "label": {"en": "Label Encoding", "ar": "ترميز Label"}, "def": {"en": "Each category becomes a number from 0 to n−1; best for ordinal data.", "ar": "كل فئة تصبح رقمًا من 0 إلى n−1، والأنسب للبيانات الترتيبية."}},
+     {"id": "b1-3", "session": "7.1", "slide": 48, "label": {"en": "Binary Encoding", "ar": "الترميز الثنائي (Binary)"}, "def": {"en": "Ordinal codes written in binary and split into columns; fewer columns than one-hot.", "ar": "أرقام الفئات تُكتب بالنظام الثنائي وتُقسَّم إلى أعمدة، بعدد أقل من One-Hot."}},
+     {"id": "b1-4", "session": "7.1", "slide": 30, "label": {"en": "Target Encoding", "ar": "ترميز الهدف (Target)"}, "def": {"en": "Category replaced by its mean target, learned on train data only.", "ar": "استبدال الفئة بمتوسط الهدف لها، ويُحسب من بيانات التدريب فقط."}}
+    ]},
+   {"id": "b2", "session": "7.2", "label": {"en": "Data Reduction & Transformation", "ar": "تقليل البيانات وتحويلها"},
+    "def": {"en": "Making numeric data smaller, simpler and better shaped.", "ar": "جعل البيانات الرقمية أصغر وأبسط وأنسب شكلًا للنمذجة."},
+    "children": [
+     {"id": "b2-1", "session": "7.2", "slide": 22, "label": {"en": "Sampling", "ar": "أخذ العينات"}, "def": {"en": "Simple random, with or without replacement, or stratified; must be representative.", "ar": "عشوائية بسيطة، أو مع الإرجاع أو دونه، أو طبقية، ويجب أن تكون ممثِّلة."}},
+     {"id": "b2-2", "session": "7.2", "slide": 25, "label": {"en": "Curse of Dimensionality", "ar": "لعنة الأبعاد"}, "def": {"en": "Many dimensions make data sparse and distances look alike.", "ar": "كثرة الأبعاد تجعل البيانات متناثرة والمسافات متشابهة."}},
+     {"id": "b2-3", "session": "7.2", "slide": 27, "label": {"en": "PCA", "ar": "تحليل المكونات الرئيسية (PCA)"}, "def": {"en": "Projects data onto the direction of largest variance.", "ar": "يُسقط البيانات على اتجاه التباين الأكبر."}},
+     {"id": "b2-4", "session": "7.2", "slide": 32, "label": {"en": "Discretization & Binarization", "ar": "التقطيع والتحويل الثنائي"}, "def": {"en": "Continuous values to ordered categories, or to 0/1 variables.", "ar": "تحويل القيم المتصلة إلى فئات مرتبة أو إلى متغيرات 0/1."}}
+    ]},
+   {"id": "b3", "session": "7.3", "label": {"en": "Missing Values", "ar": "القيم المفقودة"},
+    "def": {"en": "Find out why data is missing, then delete, impute or flag it.", "ar": "نعرف سبب الفقد أولًا، ثم نحذف أو نعوّض أو نضع علامة."},
+    "children": [
+     {"id": "b3-1", "session": "7.3", "slide": 36, "label": {"en": "MCAR / MAR / MNAR", "ar": "MCAR / MAR / MNAR"}, "def": {"en": "Random, depends on other variables, or depends on the value itself.", "ar": "عشوائي تمامًا، أو مرتبط بمتغيرات أخرى، أو مرتبط بالقيمة نفسها."}},
+     {"id": "b3-2", "session": "7.3", "slide": 39, "label": {"en": "Deletion & Imputation", "ar": "الحذف والتعويض"}, "def": {"en": "Listwise deletion, a constant, mean or median, random draws from a distribution, or a model.", "ar": "حذف السجل، أو قيمة ثابتة، أو المتوسط أو الوسيط، أو قيم عشوائية من توزيع، أو نموذج."}},
+     {"id": "b3-3", "session": "7.3", "slide": 40, "label": {"en": "Missing Flag", "ar": "مؤشر الفقد"}, "def": {"en": "A 0/1 dummy variable that marks a value as missing.", "ar": "متغير وهمي 0/1 يشير إلى أن القيمة مفقودة."}}
+    ]},
+   {"id": "b4", "session": "7.3", "label": {"en": "Outliers & Duplicates", "ar": "القيم الشاذة والمكررة"},
+    "def": {"en": "Values far from the rest, and records repeated more than once.", "ar": "قيم بعيدة عن بقية البيانات، وسجلات متكررة أكثر من مرة."},
+    "children": [
+     {"id": "b4-1", "session": "7.3", "slide": 47, "label": {"en": "Detection", "ar": "الاكتشاف"}, "def": {"en": "Boxplot, histogram, scatterplot, z-score, IQR.", "ar": "المخطط الصندوقي والمدرج التكراري ومخطط الانتشار وقيمة Z والمدى الربيعي."}},
+     {"id": "b4-2", "session": "7.3", "slide": 46, "label": {"en": "Handling", "ar": "المعالجة"}, "def": {"en": "Remove errors, log for skew, clip informative ones, median for small data.", "ar": "حذف الأخطاء، واللوغاريتم للالتواء، والقص للقيم المفيدة، والوسيط للبيانات الصغيرة."}},
+     {"id": "b4-3", "session": "7.3", "slide": 49, "label": {"en": "Duplicates", "ar": "التكرار"}, "def": {"en": "Same entity recorded more than once, common after merging sources.", "ar": "الكيان نفسه مسجَّل أكثر من مرة، ويكثر بعد دمج المصادر."}}
+    ]},
+   {"id": "b5", "session": "7.4", "label": {"en": "Skewness & Feature Engineering", "ar": "الالتواء وهندسة الخصائص"},
+    "def": {"en": "Fix distributions and build more useful features.", "ar": "تصحيح التوزيعات وبناء خصائص أكثر فائدة."},
+    "children": [
+     {"id": "b5-1", "session": "7.4", "slide": 14, "label": {"en": "Skew Correction", "ar": "تصحيح الالتواء"}, "def": {"en": "Log, square root or inverse for positive skew; power for negative skew.", "ar": "اللوغاريتم أو الجذر أو المقلوب للالتواء الموجب، والأُس للسالب."}},
+     {"id": "b5-2", "session": "7.4", "slide": 27, "label": {"en": "Normalization", "ar": "التطبيع"}, "def": {"en": "Min-max, z-score and decimal scaling.", "ar": "Min-Max وZ-Score والتحجيم العشري."}},
+     {"id": "b5-3", "session": "7.4", "slide": 30, "label": {"en": "Binning", "ar": "التقسيم إلى فئات (Binning)"}, "def": {"en": "Equal-width bins of size (B − A)/N, or equal-frequency bins.", "ar": "فئات متساوية العرض بطول (B − A)/N، أو فئات متساوية التكرار."}},
+     {"id": "b5-4", "session": "7.4", "slide": 44, "label": {"en": "ABT Design", "ar": "تصميم جدول ABT"}, "def": {"en": "One row per prediction subject, such as one row per claim.", "ar": "صف واحد لكل موضوع تنبؤ، مثل صف لكل مطالبة."}}
+    ]},
+   {"id": "b6", "session": "7.5", "label": {"en": "Feature Selection & Multicollinearity", "ar": "اختيار الخصائص والتعددية الخطية"},
+    "def": {"en": "Keep the useful features and drop redundant ones.", "ar": "الإبقاء على الخصائص المفيدة وحذف المكرر منها."},
+    "children": [
+     {"id": "b6-1", "session": "7.5", "slide": 7, "label": {"en": "Filter / Wrapper / Embedded", "ar": "Filter / Wrapper / Embedded"}, "def": {"en": "Statistics, model-tested subsets, or selection during training.", "ar": "مقاييس إحصائية، أو مجموعات تُختبر بنموذج، أو اختيار أثناء التدريب."}},
+     {"id": "b6-2", "session": "7.5", "slide": 10, "label": {"en": "VIF", "ar": "معامل VIF"}, "def": {"en": "Above 5 means high multicollinearity.", "ar": "القيمة الأكبر من 5 تعني تعددية خطية عالية."}},
+     {"id": "b6-3", "session": "7.5", "slide": 13, "label": {"en": "Interaction Features", "ar": "خصائص التفاعل"}, "def": {"en": "Combine columns, e.g. CTR = clicks / impressions × 100.", "ar": "دمج الأعمدة، مثل CTR = النقرات ÷ مرات الظهور × 100."}}
+    ]}
+  ]
+ },
+ "starters": {
+  "en": [
+   "When should I use one-hot encoding instead of label encoding?",
+   "How can I tell whether missing values are MCAR, MAR or MNAR?",
+   "Should I always remove outliers before training a model?"
+  ],
+  "ar": [
+   "متى أستخدم One-Hot بدل Label Encoding؟",
+   "كيف أعرف إذا القيم المفقودة MCAR ولا MAR ولا MNAR؟",
+   "لازم أشيل القيم الشاذة (Outliers) دايم قبل ما أدرّب المودل؟"
+  ]
+ },
+ "practice": [
+  {"lvl": "e", "session": "7.1", "slide": 28,
+   "q": "A categorical column has 4 categories. How many binary columns does one-hot encoding create?",
+   "tq": "عمود فئوي فيه 4 فئات. كم عمودًا ثنائيًا ينشئ ترميز One-Hot؟",
+   "o": ["1", "2", "3", "4"], "to": [null, null, null, null], "a": 3,
+   "e": {"en": "One-hot encoding uses one 0/1 column per category, so N categories give N binary columns.", "ar": "ترميز One-Hot يستخدم عمود 0/1 لكل فئة، لذلك N فئات تعطي N أعمدة ثنائية."}},
+  {"lvl": "e", "session": "7.3", "slide": 47,
+   "q": "How is the interquartile range (IQR) calculated?",
+   "tq": "كيف يُحسب المدى الربيعي (IQR)؟",
+   "o": ["Q3 − Q1", "Max − Min", "Mean − Median", "Q2 − Q1"], "to": [null, "القيمة العظمى − القيمة الصغرى", "المتوسط − الوسيط", null], "a": 0,
+   "e": {"en": "IQR = Q3 − Q1: the spread of the middle 50% of the data, between the 25th and 75th percentiles.", "ar": "IQR = Q3 − Q1، وهو انتشار الـ 50% الوسطى من البيانات بين المئين 25 والمئين 75."}},
+  {"lvl": "e", "session": "7.5", "slide": 18,
+   "q": "In a correlation matrix, what does a value of −1 mean?",
+   "tq": "في مصفوفة الارتباط، ماذا تعني القيمة −1؟",
+   "o": ["No correlation", "Strong positive correlation", "Strong negative correlation: as one goes up, the other goes down", "The column has missing values"],
+   "to": ["لا يوجد ارتباط", "ارتباط موجب قوي", "ارتباط سالب قوي: عندما يزيد أحدهما ينقص الآخر", "العمود فيه قيم مفقودة"], "a": 2,
+   "e": {"en": "Correlation values range from −1 to 1; −1 is a strong negative relationship, +1 a strong positive one, and 0 no correlation.", "ar": "قيم الارتباط بين −1 و1؛ القيمة −1 علاقة سالبة قوية، و+1 علاقة موجبة قوية، و0 لا ارتباط."}},
+  {"lvl": "m", "session": "7.1", "slide": 30,
+   "q": "What is the correct way to apply target encoding?",
+   "tq": "ما الطريقة الصحيحة لتطبيق ترميز الهدف (Target Encoding)؟",
+   "o": ["Compute the category means on the full dataset, then split it", "Compute the category means on the training data and use them to encode the test data", "Compute separate category means on the test data", "Replace each category with its row count instead of the target"],
+   "to": ["حساب متوسطات الفئات على البيانات كاملة ثم تقسيمها", "حساب متوسطات الفئات على بيانات التدريب واستخدامها لترميز بيانات الاختبار", "حساب متوسطات مستقلة للفئات على بيانات الاختبار", "استبدال كل فئة بعدد صفوفها بدل الهدف"], "a": 1,
+   "e": {"en": "Target encoding is done on the training data only, and the test data is coded with the values learned from training; using all the data leaks test information.", "ar": "يُطبَّق ترميز الهدف على بيانات التدريب فقط، وتُرمَّز بيانات الاختبار بالقيم المتعلَّمة من التدريب، أما استخدام البيانات كلها فيسرّب معلومات الاختبار."}},
+  {"lvl": "m", "session": "7.3", "slide": 36,
+   "q": "In an employee survey, younger employees are less likely to report their salary. Which missing-data type is this?",
+   "tq": "في استبيان للموظفين، يقل احتمال أن يذكر الموظفون الأصغر سنًا رواتبهم. ما نوع الفقد هنا؟",
+   "o": ["MCAR", "MNAR", "Disguised missing data", "MAR"], "to": [null, null, "بيانات مفقودة مُقنَّعة", null], "a": 3,
+   "e": {"en": "The missingness depends on another observed variable (age), not on the salary value itself, so it is MAR.", "ar": "الفقد يعتمد على متغير آخر مرصود (العمر) وليس على قيمة الراتب نفسها، لذلك هو MAR."}},
+  {"lvl": "m", "session": "7.3", "slide": 46,
+   "q": "According to the outlier-handling table, which method fits outliers in right-skewed data?",
+   "tq": "حسب جدول معالجة القيم الشاذة، ما الطريقة المناسبة للقيم الشاذة في بيانات ملتوية لليمين؟",
+   "o": ["Remove them", "Replace them with the mode", "Log transformation", "One-hot encode them"],
+   "to": ["حذفها", "استبدالها بالمنوال", "تحويل اللوغاريتم", "ترميزها بـ One-Hot"], "a": 2,
+   "e": {"en": "The table maps right-skewed data to a log transformation; removal is for data-entry errors and the median is for small datasets.", "ar": "الجدول يربط البيانات الملتوية لليمين بتحويل اللوغاريتم، أما الحذف فلأخطاء الإدخال والوسيط للبيانات الصغيرة."}},
+  {"lvl": "m", "session": "7.4", "slide": 14,
+   "q": "Which transform is NOT one of the common corrections for positive skew?",
+   "tq": "أي تحويل مما يلي ليس من التصحيحات الشائعة للالتواء الموجب؟",
+   "o": ["Squaring (power 2)", "Log transform", "Square root", "Multiplicative inverse (1/x)"],
+   "to": ["التربيع (الأُس 2)", "تحويل اللوغاريتم", "الجذر التربيعي", "المقلوب الضربي (1/x)"], "a": 0,
+   "e": {"en": "Log, square root and inverse shrink large values and fix positive skew; power transforms such as squaring are used for negative skew.", "ar": "اللوغاريتم والجذر والمقلوب تقلّص القيم الكبيرة وتصحح الالتواء الموجب، أما تحويلات الأُس كالتربيع فتُستخدم للالتواء السالب."}},
+  {"lvl": "m", "session": "7.2", "slide": 25,
+   "q": "What happens to distances between points as the number of dimensions keeps growing?",
+   "tq": "ماذا يحدث للمسافات بين النقاط كلما زاد عدد الأبعاد؟",
+   "o": ["They become more varied, so neighbors are easier to find", "The gap between the nearest and farthest points shrinks, so points look about equally far apart", "They can no longer be computed for numeric data", "They only change for categorical features"],
+   "to": ["تصبح أكثر تنوعًا فيسهل إيجاد الجيران", "يقل الفرق بين أقرب نقطة وأبعد نقطة فتبدو النقاط على المسافة نفسها تقريبًا", "لا يمكن حسابها للبيانات الرقمية", "تتغير فقط للخصائص الفئوية"], "a": 1,
+   "e": {"en": "This is the curse of dimensionality: data gets sparse and distances become similar, so distance-based methods lose their power.", "ar": "هذه لعنة الأبعاد: تتناثر البيانات وتتشابه المسافات، فتفقد الطرق المعتمدة على المسافة قدرتها على التمييز."}},
+  {"lvl": "h", "session": "7.4", "slide": 27,
+   "q": "Income ranges from 12,000 to 98,000. Using min-max normalization to [0, 1], what does 73,600 become?",
+   "tq": "يتراوح الدخل بين 12,000 و98,000. باستخدام تطبيع Min-Max إلى [0, 1]، ما قيمة 73,600 بعد التحويل؟",
+   "o": ["0.616", "0.684", "0.751", "0.716"], "to": [null, null, null, null], "a": 3,
+   "e": {"en": "(73,600 − 12,000) / (98,000 − 12,000) = 61,600 / 86,000 ≈ 0.716.", "ar": "(73,600 − 12,000) ÷ (98,000 − 12,000) = 61,600 ÷ 86,000 ≈ 0.716."}},
+  {"lvl": "h", "session": "7.5", "slide": 10,
+   "q": "A predictor has a VIF of 7. What does this suggest?",
+   "tq": "متغير مستقل قيمة VIF له تساوي 7. ماذا يعني ذلك؟",
+   "o": ["It is not correlated with the other predictors, so keep it as is", "It is highly correlated with other predictors (multicollinearity), so it may be redundant", "It is moderately correlated, which is the ideal VIF range", "VIF only applies to categorical features, so ignore it"],
+   "to": ["لا يرتبط بالمتغيرات الأخرى فنبقيه كما هو", "يرتبط ارتباطًا عاليًا بمتغيرات أخرى (تعددية خطية) فقد يكون مكررًا", "ارتباطه متوسط وهذا هو المدى المثالي لـ VIF", "معامل VIF خاص بالخصائص الفئوية فنتجاهله"], "a": 1,
+   "e": {"en": "VIF = 1 means no correlation, 1 to 5 moderate, and above 5 high; a VIF of 7 signals strong multicollinearity, and redundant features duplicate information held by others.", "ar": "VIF = 1 يعني لا ارتباط، ومن 1 إلى 5 متوسط، وأكبر من 5 عالٍ؛ فالقيمة 7 تدل على تعددية خطية قوية، والخصائص المكررة تحمل معلومات موجودة أصلًا في غيرها."}}
+ ],
+ "drill": [
+  {"session": "7.1",
+   "q": "What does this code print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "import pandas as pd\ndf = pd.DataFrame({'carrier': ['AA', 'DL', 'AA', 'UA']})\nprint(pd.get_dummies(df, columns=['carrier']).shape)",
+   "o": ["(4, 1)", "(4, 3)", "(3, 4)", "(4, 4)"], "a": 1,
+   "f": {"en": "One new column per unique category (AA, DL, UA) = 3 columns replacing the original; the 4 rows stay.", "ar": "عمود جديد لكل فئة فريدة (AA وDL وUA) أي 3 أعمدة تحل محل العمود الأصلي، ويبقى عدد الصفوف 4."}},
+  {"session": "7.3",
+   "q": "Age has mean 61.6 and standard deviation 16.6. What is the z-score of an age of 78.2?",
+   "tq": "متوسط العمر 61.6 وانحرافه المعياري 16.6. ما الدرجة المعيارية (Z) لعمر 78.2؟",
+   "o": ["0.5", "1.5", "1", "16.6"], "a": 2,
+   "f": {"en": "78.2 − 61.6 = 16.6, which is exactly one σ, so z = 1.", "ar": "78.2 − 61.6 = 16.6، وهذا يساوي انحرافًا معياريًا واحدًا بالضبط، إذن z = 1."}},
+  {"session": "7.4",
+   "q": "Values range from 10 to 90. With equal-width binning into N = 4 bins, how wide is each bin?",
+   "tq": "القيم تتراوح بين 10 و90. عند التقسيم متساوي العرض إلى N = 4 فئات، كم عرض كل فئة؟",
+   "o": ["20", "22.5", "25", "80"], "a": 0,
+   "f": {"en": "W = (B − A) / N = (90 − 10) / 4 = 20.", "ar": "W = (B − A) ÷ N = (90 − 10) ÷ 4 = 20."}},
+  {"session": "7.5",
+   "q": "An ad got 200 clicks from 5,000 impressions. What is its CTR?",
+   "tq": "إعلان حصل على 200 نقرة من 5,000 مرة ظهور. كم نسبة النقر CTR؟",
+   "o": ["2.5%", "40%", "25%", "4%"], "a": 3,
+   "f": {"en": "CTR = clicks / impressions × 100 = 200 / 5,000 × 100 = 4%.", "ar": "CTR = النقرات ÷ مرات الظهور × 100 = 200 ÷ 5,000 × 100 = 4%."}}
+ ]
+}

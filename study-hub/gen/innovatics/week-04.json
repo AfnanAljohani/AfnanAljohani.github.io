@@ -1,0 +1,1191 @@
+{
+ "week": 4,
+ "title": {
+  "en": "Statistics & Probability for Data Science",
+  "ar": "الإحصاء والاحتمالات لعلوم البيانات"
+ },
+ "bigIdea": {
+  "en": "Statistics lets us learn about a whole population from one sample: describe it, measure uncertainty with probability, test ideas, and build models that work on new data.",
+  "ar": "يتيح لنا الإحصاء أن نتعلّم عن مجتمع كامل من عينة واحدة: نصفها، ونقيس عدم اليقين بالاحتمالات، ونختبر الأفكار، ونبني نماذج تعمل على بيانات جديدة."
+ },
+ "sessions": [
+  {
+   "id": "4.1",
+   "title": {
+    "en": "Descriptive Statistics & Probability",
+    "ar": "الإحصاء الوصفي والاحتمالات"
+   },
+   "summary": {
+    "en": "Starts from what statistics is and how to sample a population without bias, then describes data by its type, center, spread and relationships. It ends with the basic rules of probability, including conditional probability and the Law of Large Numbers.",
+    "ar": "تبدأ الجلسة بتعريف الإحصاء وكيف نسحب عينة من المجتمع دون تحيّز (Bias)، ثم تصف البيانات من حيث نوعها ومركزها وتشتتها والعلاقات بين متغيراتها. وتختم بقواعد الاحتمالات الأساسية، ومنها الاحتمال الشرطي (Conditional Probability) وقانون الأعداد الكبيرة (Law of Large Numbers)."
+   },
+   "points": [
+    {
+     "en": "A population (size N) gives parameters; a sample (size n) gives statistics. Probability sampling (simple random, systematic, stratified, cluster) gives every member a chance, while convenience, quota, judgmental and snowball samples are prone to bias.",
+     "ar": "المجتمع (Population) بحجم N نحسب منه معالم (Parameters)، والعينة (Sample) بحجم n نحسب منها إحصاءات (Statistics). أساليب المعاينة الاحتمالية (العشوائية البسيطة، والمنتظمة، والطبقية، والعنقودية) تمنح كل فرد فرصة للاختيار، أما العينة الملائمة (Convenience) والحصصية (Quota) والتقديرية (Judgmental) وكرة الثلج (Snowball) فمعرّضة للتحيّز."
+    },
+    {
+     "en": "Data is categorical (nominal or ordinal) or numerical (discrete or continuous). Interval and ratio are both numeric, but only ratio has a true zero (Kelvin, weight, income).",
+     "ar": "البيانات إما فئوية (Categorical) اسمية أو ترتيبية، وإما عددية (Numerical) منفصلة أو متصلة. المستويان الفتري (Interval) والنسبي (Ratio) كلاهما عددي، لكن النسبي وحده يملك صفرًا حقيقيًا مثل الكلفن والوزن والدخل."
+    },
+    {
+     "en": "Center: the mean is easily pulled by outliers, the median is not, and the mode is the most frequent value (there can be zero, one or several). In right-skewed data the long tail and the outliers sit on the right.",
+     "ar": "النزعة المركزية: المتوسط (Mean) يتأثر بسهولة بالقيم الشاذة (Outliers)، والوسيط (Median) لا يتأثر بها، والمنوال (Mode) هو القيمة الأكثر تكرارًا وقد لا يوجد أو يتعدد. وفي الالتواء الموجب (Right Skew) يمتد الذيل الطويل وتقع القيم الشاذة إلى اليمين."
+    },
+    {
+     "en": "Spread: range, IQR = Q3 − Q1, variance and standard deviation. The IQR stays stable when an outlier appears, while the range can explode.",
+     "ar": "التشتت: المدى (Range) والمدى الربيعي IQR = Q3 − Q1 والتباين (Variance) والانحراف المعياري (Standard Deviation). يبقى IQR مستقرًا عند ظهور قيمة شاذة، بينما قد يتضخم المدى كثيرًا."
+    },
+    {
+     "en": "Covariance shows the direction in which two variables move together but has no fixed scale; correlation is standardized between −1 and 1. Correlation does not mean causation.",
+     "ar": "التغاير (Covariance) يبيّن اتجاه تحرّك متغيرين معًا لكنه بلا مقياس ثابت، أما الارتباط (Correlation) فمعياري بين −1 و1. والارتباط لا يعني السببية (Causation)."
+    },
+    {
+     "en": "Probability rules: P(S) = 1, 0 ≤ P(A) ≤ 1, the complement, addition and multiplication rules, and P(A|B) = P(A∩B) / P(B). Disjoint events cannot happen together; independent events do not change each other's probability.",
+     "ar": "قواعد الاحتمال: P(S) = 1 و0 ≤ P(A) ≤ 1، وقواعد المتمّمة (Complement) والجمع والضرب، وP(A|B) = P(A∩B) / P(B). الأحداث المتنافية (Disjoint) لا تقع معًا، والأحداث المستقلة (Independent) لا يغيّر أحدها احتمال الآخر."
+    }
+   ],
+   "deck": "1.1 - InnovatiCS - Descriptive Statistics & Probability.pdf"
+  },
+  {
+   "id": "4.2",
+   "title": {
+    "en": "Distributions, Correlation & Inferential Statistics",
+    "ar": "التوزيعات والارتباط والإحصاء الاستدلالي"
+   },
+   "summary": {
+    "en": "Models randomness with discrete and continuous distributions, then uses the Central Limit Theorem to move from one sample to the population. It builds confidence intervals, runs hypothesis tests with p-values, and compares groups with t-tests and ANOVA.",
+    "ar": "تنمذج الجلسة العشوائية بالتوزيعات المنفصلة والمتصلة، ثم تستخدم نظرية النهاية المركزية (Central Limit Theorem) للانتقال من عينة واحدة إلى المجتمع. وتبني فترات الثقة (Confidence Intervals)، وتُجري اختبارات الفرضيات بالقيمة الاحتمالية (p-value)، وتقارن المجموعات باختبار t وتحليل التباين (ANOVA)."
+   },
+   "points": [
+    {
+     "en": "Discrete random variables use a PMF (uniform, binomial with n and p, Poisson with rate λ); continuous ones use a PDF, where a probability is an area under the curve (uniform, exponential, normal).",
+     "ar": "المتغير العشوائي المنفصل يُوصف بدالة الكتلة الاحتمالية (PMF) مثل المنتظم وذي الحدين (Binomial) بمعلمتي n وp وبواسون (Poisson) بمعدل λ، أما المتصل فيُوصف بدالة الكثافة (PDF) ويكون الاحتمال فيه مساحة تحت المنحنى، مثل المنتظم والأسي (Exponential) والطبيعي (Normal)."
+    },
+    {
+     "en": "Any normal variable can be standardized with z = (x − μ) / σ. About 68% of values lie within 1 SD of the mean and about 95% within 2 SDs.",
+     "ar": "يمكن تحويل أي متغير طبيعي إلى الصورة المعيارية بالعلاقة z = (x − μ) / σ. ويقع نحو 68% من القيم ضمن انحراف معياري واحد من المتوسط، ونحو 95% ضمن انحرافين."
+    },
+    {
+     "en": "Central Limit Theorem: sample means are roughly normal whatever the population's shape, centered at μ with variance σ²/n. For proportions it needs n·p and n·(1 − p) to both be at least 10.",
+     "ar": "نظرية النهاية المركزية: متوسطات العينات تتبع تقريبًا التوزيع الطبيعي مهما كان شكل المجتمع، ومركزها μ وتباينها σ²/n. وفي النِّسب يلزم أن يكون n·p وn·(1 − p) كلاهما 10 على الأقل."
+    },
+    {
+     "en": "Confidence interval = point estimate ± critical value × standard error. Use z for one proportion and t with n − 1 degrees of freedom for one mean.",
+     "ar": "فترة الثقة = التقدير النقطي ± القيمة الحرجة (Critical Value) × الخطأ المعياري (Standard Error). نستخدم z لنسبة واحدة، وt بدرجات حرية n − 1 لمتوسط واحد."
+    },
+    {
+     "en": "A hypothesis test starts from H0 (the status quo) and Ha, computes a test statistic and a p-value, and rejects H0 when p < α. Rejecting a true H0 is a Type I error (α), missing a false H0 is a Type II error (β), and power = 1 − β.",
+     "ar": "يبدأ اختبار الفرضيات بفرضية العدم H0 (الوضع القائم) والفرضية البديلة Ha، ثم نحسب إحصاءة الاختبار والقيمة الاحتمالية، ونرفض H0 إذا كانت p < α. رفض H0 وهي صحيحة خطأ من النوع الأول (α)، وعدم رفضها وهي خاطئة خطأ من النوع الثاني (β)، والقوة (Power) = 1 − β."
+    },
+    {
+     "en": "t-tests come in three kinds: one-sample, paired and independent two-sample. For more than two groups, ANOVA (based on the F distribution) tests whether at least one mean differs.",
+     "ar": "لاختبار t ثلاثة أنواع: عينة واحدة، وعينتان مزدوجتان (Paired)، وعينتان مستقلتان. ولأكثر من مجموعتين يختبر تحليل التباين ANOVA (المبني على توزيع F) ما إذا كان متوسط واحد على الأقل مختلفًا."
+    }
+   ],
+   "deck": "2 - InnovatiCS - Distributions, Correlation & Inferential Statistics.pdf"
+  },
+  {
+   "id": "4.3",
+   "title": {
+    "en": "Resampling & Nonparametric Methods",
+    "ar": "إعادة المعاينة والطرق اللامعلمية"
+   },
+   "summary": {
+    "en": "Uses the single sample we have to see how results could vary: cross-validation estimates how a model will do on new data, and bootstrapping builds a statistic's distribution without normality assumptions. It then introduces rank-based tests for when parametric assumptions fail.",
+    "ar": "تستثمر الجلسة العينة الوحيدة المتاحة لمعرفة مدى تغيّر النتائج: فالتحقق المتقاطع (Cross-Validation) يقدّر أداء النموذج على بيانات جديدة، والـ Bootstrapping يبني توزيع الإحصاءة دون افتراض الطبيعية. ثم تقدّم اختبارات مبنية على الرتب (Ranks) نلجأ إليها عندما تختل افتراضات الاختبارات المعلمية."
+   },
+   "points": [
+    {
+     "en": "A simple linear regression predicts tips from the total bill (tip = 0.9203 + 0.105 × total bill, about 46% explanatory power). Adding higher powers of the bill raised the in-sample fit from 45.7% to 52.8%, which may only be fitting this particular sample.",
+     "ar": "الانحدار الخطي البسيط يتنبأ بالبقشيش من إجمالي الفاتورة (tip = 0.9203 + 0.105 × total bill بقدرة تفسيرية نحو 46%). وعند إضافة قوى أعلى للفاتورة ارتفع التوافق داخل العينة من 45.7% إلى 52.8%، وقد يكون ذلك مجرد مطابقة لهذه العينة بعينها."
+    },
+    {
+     "en": "Generalization error is how well a model predicts unseen data. Keep a hold-out test set, use k-fold cross-validation on the training data to pick the model, then sanity-check it on the hold-out set; here the linear model was enough.",
+     "ar": "خطأ التعميم (Generalization Error) يقيس جودة تنبؤ النموذج ببيانات لم يرها. نحتفظ بجزء اختبار محجوز (Hold-out)، ونستخدم التحقق المتقاطع بطيّات k (k-fold) على بيانات التدريب لاختيار النموذج، ثم نتحقق منه على الجزء المحجوز؛ وفي هذا المثال كان النموذج الخطي كافيًا."
+    },
+    {
+     "en": "Bootstrapping resamples the data with replacement many times and recomputes a statistic, showing its spread directly (for example the median, or a 94% interval for the mean tip). It assumes the original sample is independent and representative.",
+     "ar": "الـ Bootstrapping يعيد سحب البيانات مع الإرجاع (With Replacement) مرات كثيرة ويعيد حساب الإحصاءة، فيُظهر تشتتها مباشرة (مثل الوسيط، أو فترة 94% لمتوسط البقشيش). ويفترض أن العينة الأصلية مستقلة وممثِّلة للمجتمع."
+    },
+    {
+     "en": "Rank tests: Mann–Whitney U for two independent groups, Kruskal–Wallis for three or more, Wilcoxon signed-rank for paired data. They resist skew and outliers but have lower power when parametric assumptions actually hold.",
+     "ar": "اختبارات الرتب: Mann–Whitney U لمجموعتين مستقلتين، وKruskal–Wallis لثلاث مجموعات فأكثر، وWilcoxon Signed-Rank للبيانات المزدوجة. تقاوم الالتواء والقيم الشاذة، لكن قوتها أقل إذا كانت الافتراضات المعلمية متحققة فعلًا."
+    },
+    {
+     "en": "Check normality with a histogram, then a QQ plot, then goodness-of-fit tests. With skewed delivery times, ANOVA was significant (p = 0.035) but Kruskal–Wallis was not (p = 0.077); the disagreement pointed to a few extreme values and unequal spreads.",
+     "ar": "نفحص الطبيعية بالمدرّج التكراري (Histogram) ثم مخطط QQ ثم اختبارات حسن المطابقة (Goodness-of-fit). وفي مثال أوقات التوصيل الملتوية كان ANOVA دالًا (p = 0.035) بينما لم يكن Kruskal–Wallis كذلك (p = 0.077)، وكشف هذا الاختلاف أن السبب قيم متطرفة قليلة وتفاوت في التشتت."
+    }
+   ],
+   "deck": "3 - InnovatiCS - Resampling & Nonparametric Methods.pdf"
+  },
+  {
+   "id": "4.4",
+   "title": {
+    "en": "Bayesian Statistics & Multivariate Analysis",
+    "ar": "الإحصاء البايزي والتحليل متعدد المتغيرات"
+   },
+   "summary": {
+    "en": "Turns classification into a probability question: estimate the chance of a label, then apply a threshold. Bayes' Theorem flips P(features | class) into P(class | features), which powers the Naive Bayes classifier. The second half treats data as a matrix, reads covariance and correlation matrices, and reduces dimensions with PCA.",
+    "ar": "تحوّل الجلسة مسألة التصنيف (Classification) إلى سؤال احتمالي: نقدّر احتمال انتماء الحالة إلى فئة ثم نطبّق عتبة قرار (Threshold). وتقلب مبرهنة بايز (Bayes' Theorem) الاحتمال P(features | class) إلى P(class | features)، وعليها يقوم مصنّف Naive Bayes. وفي النصف الثاني ننظر إلى البيانات كمصفوفة، ونقرأ مصفوفتي التغاير والارتباط، ونخفّض الأبعاد بتحليل المكونات الرئيسية (PCA)."
+   },
+   "points": [
+    {
+     "en": "A classifier predicts a probability, then a label (often with 0.5 as the cut-off). The naive model always predicts the majority class, so a useful model must beat it, and accuracy alone can hide weak performance on one class.",
+     "ar": "المصنّف يتنبأ باحتمال ثم بفئة (غالبًا بعتبة 0.5). والنموذج الساذج (Naive Model) يتنبأ دائمًا بالفئة الأكثر شيوعًا، فأي نموذج مفيد يجب أن يتفوق عليه، والدقة (Accuracy) وحدها قد تخفي ضعف الأداء في إحدى الفئتين."
+    },
+    {
+     "en": "Watch what you condition on: in the smoker table P(Smoker | Disease) = 66.67% but P(Disease | Smoker) = 40%.",
+     "ar": "انتبه لما تشترط عليه: في جدول المدخنين P(Smoker | Disease) = 66.67% بينما P(Disease | Smoker) = 40%."
+    },
+    {
+     "en": "Bayes' Theorem: P(Ai|B) = P(B|Ai)·P(Ai) / Σ P(B|Aj)·P(Aj). For a disease with a prior of 1 in a million, even a very accurate test leaves only about a 1% chance of disease after a positive result.",
+     "ar": "مبرهنة بايز: P(Ai|B) = P(B|Ai)·P(Ai) / Σ P(B|Aj)·P(Aj). ففي مرض احتماله المسبق (Prior) واحد في المليون، يبقى احتمال الإصابة بعد نتيجة إيجابية نحو 1% فقط حتى مع اختبار شديد الدقة."
+    },
+    {
+     "en": "Naive Bayes assumes the predictors act independently, so word likelihoods multiply (spam example: 0.4 × 0.21 beats 0.6 × 0.0001). The decision threshold can be lowered when false negatives are costly: threshold = Cost(FP) / (Cost(FP) + Cost(FN)).",
+     "ar": "يفترض Naive Bayes أن المتنبئات تؤثر باستقلال، فتُضرب احتمالات الكلمات معًا (في مثال الرسائل المزعجة: 0.4 × 0.21 أكبر من 0.6 × 0.0001). ويمكن خفض عتبة القرار عندما تكون السلبيات الكاذبة (False Negatives) مكلفة: العتبة = Cost(FP) / (Cost(FP) + Cost(FN))."
+    },
+    {
+     "en": "After centering and scaling, (1/n)XᵀX gives the covariance matrix; heatmaps and pair plots show the relationships. Encoding categorical columns as numbers just to compute correlation is misleading.",
+     "ar": "بعد توسيط البيانات وتوحيد مقياسها (Centering & Scaling) نحصل على مصفوفة التغاير من (1/n)XᵀX، وتعرض الخرائط الحرارية (Heatmaps) ومخططات الأزواج (Pair Plots) العلاقات بين المتغيرات. أما ترميز الأعمدة الفئوية كأرقام لحساب الارتباط فهو مضلِّل."
+    },
+    {
+     "en": "Many variables make data sparse (curse of dimensionality) and can carry overlapping information (multicollinearity). PCA finds orthogonal directions of greatest variance (eigenvectors of the covariance matrix); on iris, 2 components capture most of the variation and the petal variables dominate PC1.",
+     "ar": "كثرة المتغيرات تجعل البيانات متناثرة (لعنة الأبعاد Curse of Dimensionality) وقد تحمل معلومات متداخلة (التعدد الخطي Multicollinearity). ويجد PCA اتجاهات متعامدة ذات أكبر تباين (المتجهات الذاتية Eigenvectors لمصفوفة التغاير)؛ وفي بيانات iris يلتقط مكوّنان معظم التباين، وتهيمن متغيرات البتلات (Petal) على PC1."
+    }
+   ],
+   "deck": "4 - InnovatiCS - Bayesian Statistics & Multivariate Analysis.pdf"
+  },
+  {
+   "id": "4.5",
+   "title": {
+    "en": "Generalized Linear Models (GLMs)",
+    "ar": "النماذج الخطية المعمّمة (GLMs)"
+   },
+   "summary": {
+    "en": "Reviews how to read linear regression output and check its assumptions, then extends it with GLMs: logistic regression for probabilities and Poisson or negative binomial regression for counts. It closes with choosing models using AIC, BIC, generalization error and classification metrics.",
+    "ar": "تراجع الجلسة قراءة مخرجات الانحدار الخطي وفحص افتراضاته، ثم توسّعه بالنماذج الخطية المعمّمة: الانحدار اللوجستي (Logistic Regression) للاحتمالات، وانحدار بواسون أو ذي الحدين السالب (Negative Binomial) للأعداد (Counts). وتختم باختيار النماذج عبر AIC وBIC وخطأ التعميم ومقاييس أداء التصنيف."
+   },
+   "points": [
+    {
+     "en": "In tip = 0.92 + 0.105 × bill, 0.92 is the predicted tip for a zero bill and each extra dollar adds about 11 cents. R² = 0.457 means 45.7% of the variation in tips is associated with the bill; adjusted R² adds a penalty for extra predictors.",
+     "ar": "في المعادلة tip = 0.92 + 0.105 × bill يمثل 0.92 البقشيش المتوقع عند فاتورة صفرية، وكل دولار إضافي يزيده نحو 11 سنتًا. وR² = 0.457 يعني أن 45.7% من التباين في البقشيش مرتبط بالفاتورة، أما R² المعدّل (Adjusted R²) فيضيف عقوبة على المتنبئات الزائدة."
+    },
+    {
+     "en": "In multiple regression a coefficient is read while holding the other predictors fixed: the bill's slope drops from 0.105 to 0.0927 once party size is added. Adding many weak predictors lowered adjusted R², so the simpler bill + size model was kept.",
+     "ar": "في الانحدار المتعدد يُفسَّر المعامل مع تثبيت بقية المتنبئات: انخفض ميل الفاتورة من 0.105 إلى 0.0927 بعد إضافة عدد الأشخاص. وإضافة متنبئات ضعيفة كثيرة خفّضت R² المعدّل، لذلك اعتُمد النموذج الأبسط (الفاتورة + العدد)."
+    },
+    {
+     "en": "Linear regression assumes linearity, equal residual variance (homoscedasticity) and normal residuals; check them with a residual plot and a QQ plot. Its line also runs past valid ranges, which is a problem for probabilities and counts.",
+     "ar": "يفترض الانحدار الخطي الخطية، وتساوي تباين البواقي (Homoscedasticity)، وطبيعية البواقي (Residuals)، ونفحصها بمخطط البواقي ومخطط QQ. كما أن خطه يتجاوز النطاق المسموح، وهذه مشكلة مع الاحتمالات والأعداد."
+    },
+    {
+     "en": "GLMs keep the linear form β0 + β1X1 + … + βkXk but connect it to the mean through a link function: identity for linear, logit log(μ/(1 − μ)) for logistic, and log μ for Poisson and negative binomial.",
+     "ar": "تحافظ GLMs على الصيغة الخطية β0 + β1X1 + … + βkXk لكنها تربطها بالمتوسط عبر دالة ربط (Link Function): الدالة المحايدة للخطي، وlogit أي log(μ/(1 − μ)) للوجستي، وlog μ لبواسون وذي الحدين السالب."
+    },
+    {
+     "en": "Logistic regression predicted large tips (over 15%) with 65.98% accuracy vs 55.33% for the naive model, but classified only 44.95% of small tips correctly. Poisson assumes mean = variance; negative binomial allows Var(Y) = μ + αμ² for overdispersed counts.",
+     "ar": "تنبأ الانحدار اللوجستي بالبقشيش الكبير (أكثر من 15%) بدقة 65.98% مقابل 55.33% للنموذج الساذج، لكنه لم يصنّف صحيحًا إلا 44.95% من البقشيش الصغير. ويفترض بواسون تساوي المتوسط والتباين، بينما يسمح ذو الحدين السالب بأن يكون Var(Y) = μ + αμ² للأعداد ذات التشتت الزائد (Overdispersion)."
+    },
+    {
+     "en": "Model choice: AIC = 2k − 2·log L and BIC = k·log n − 2·log L (lower is better; BIC penalizes complexity more). Predictive models are judged by generalization error and by precision, recall, specificity, F1 and ROC AUC, not by accuracy alone when classes are imbalanced.",
+     "ar": "اختيار النموذج: AIC = 2k − 2·log L وBIC = k·log n − 2·log L (الأقل أفضل، وBIC يعاقب التعقيد أكثر). وتُقيَّم النماذج التنبؤية بخطأ التعميم وبمقاييس Precision وRecall وSpecificity وF1 وROC AUC، لا بالدقة وحدها حين تكون الفئات غير متوازنة."
+    }
+   ],
+   "deck": "5 - InnovatiCS - Generalized Linear Models (GLMs) - Experimental Design & Statistical Modeling.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "iqr",
+   "type": "formula",
+   "session": "4.1",
+   "slide": 51,
+   "name": {
+    "en": "Interquartile Range (IQR)",
+    "ar": "المدى الربيعي (IQR)"
+   },
+   "text": {
+    "en": "The spread of the middle 50% of the data. For [2, 5, 6, 8, 11, 15, 19, 21, 25, 28, 31] the hand method gives Q1 = 6 and Q3 = 25, so IQR = 19. If 31 is replaced by 500, the range jumps to 498 but the IQR stays 19, which is why the IQR is preferred when there are outliers.",
+    "ar": "يقيس تشتت النصف الأوسط (50%) من البيانات. في القائمة [2, 5, 6, 8, 11, 15, 19, 21, 25, 28, 31] تعطي الطريقة اليدوية Q1 = 6 وQ3 = 25، أي IQR = 19. ولو استُبدل 31 بـ 500 لقفز المدى إلى 498 بينما يبقى IQR مساويًا 19، ولهذا نفضّله عند وجود قيم شاذة."
+   },
+   "formula": "IQR = Q3 − Q1"
+  },
+  {
+   "id": "sample-variance-n-1",
+   "type": "watch",
+   "session": "4.1",
+   "slide": 60,
+   "name": {
+    "en": "Sample variance divides by n − 1",
+    "ar": "تباين العينة يُقسم على n − 1"
+   },
+   "text": {
+    "en": "Variance is the average squared distance from the mean, and the SD is its square root. With a sample we only know x̄, and squared distances around x̄ are the smallest possible, so dividing by n underestimates the true variance. Dividing by n − 1 corrects this (in NumPy, use ddof=1).",
+    "ar": "التباين هو متوسط مربعات البعد عن المتوسط، والانحراف المعياري جذره التربيعي. وفي العينة لا نعرف إلا x̄، ومجموع مربعات البعد حول x̄ هو أصغر قيمة ممكنة، فالقسمة على n تقلّل تقدير التباين الحقيقي. والقسمة على n − 1 تصحّح ذلك (وفي NumPy نستخدم ddof=1)."
+   },
+   "formula": "s² = Σ(xi − x̄)² / (n − 1);  σ² = Σ(xi − μ)² / N"
+  },
+  {
+   "id": "complement-rule",
+   "type": "tip",
+   "session": "4.1",
+   "slide": 72,
+   "name": {
+    "en": "Use the complement for 'at least one'",
+    "ar": "استخدم المتمّمة مع «واحد على الأقل»"
+   },
+   "text": {
+    "en": "'At least one' hides many cases (exactly 1, exactly 2, …). Its complement, 'none', is a single simple case. Example: each client signs with probability 0.2, so for 5 independent clients P(at least one) = 1 − 0.8⁵ = 0.67232.",
+    "ar": "عبارة «واحد على الأقل» تخفي حالات كثيرة (واحد بالضبط، اثنان بالضبط، …)، أما متمّمتها «لا أحد» فحالة واحدة بسيطة. مثال: احتمال توقيع كل عميل 0.2، فلخمسة عملاء مستقلين P(واحد على الأقل) = 1 − 0.8⁵ = 0.67232."
+   },
+   "formula": "P(A) = 1 − P(not A)"
+  },
+  {
+   "id": "z-score",
+   "type": "formula",
+   "session": "4.2",
+   "slide": 27,
+   "name": {
+    "en": "Standardization (z-score)",
+    "ar": "التحويل المعياري (z-score)"
+   },
+   "text": {
+    "en": "Subtract the mean and divide by the SD to turn any normal variable into the standard normal N(0, 1). This lets us compare datasets, detect outliers, and build confidence intervals and tests. Note that the second parameter in N(μ, σ²) is the variance, not the SD.",
+    "ar": "نطرح المتوسط ونقسم على الانحراف المعياري فيتحوّل أي متغير طبيعي إلى التوزيع الطبيعي المعياري N(0, 1). وهذا يتيح مقارنة مجموعات البيانات، واكتشاف القيم الشاذة، وبناء فترات الثقة والاختبارات. ولاحظ أن المعلمة الثانية في N(μ, σ²) هي التباين لا الانحراف المعياري."
+   },
+   "formula": "z = (x − μ) / σ"
+  },
+  {
+   "id": "confidence-interval",
+   "type": "formula",
+   "session": "4.2",
+   "slide": 53,
+   "name": {
+    "en": "Confidence interval",
+    "ar": "فترة الثقة (Confidence Interval)"
+   },
+   "text": {
+    "en": "A range of plausible values for a parameter: estimate ± margin of error, where margin = critical value × standard error. Example: 157 of 244 tippers are male, so p̂ = 0.6434 and SE = 0.0307; at 96% confidence z = 2.054, giving roughly 58.04% to 70.64%.",
+    "ar": "مجموعة من القيم المعقولة للمعلمة: التقدير ± هامش الخطأ (Margin of Error)، والهامش = القيمة الحرجة × الخطأ المعياري. مثال: 157 من أصل 244 من مقدّمي البقشيش ذكور، فـ p̂ = 0.6434 وSE = 0.0307، وعند ثقة 96% تكون z = 2.054، فتمتد الفترة تقريبًا من 58.04% إلى 70.64%."
+   },
+   "formula": "CI = estimate ± critical value × SE;  SE(p̂) = √(p̂(1 − p̂)/n);  SE(ȳ) = s/√n"
+  },
+  {
+   "id": "p-value",
+   "type": "definition",
+   "session": "4.2",
+   "slide": 68,
+   "name": {
+    "en": "p-value",
+    "ar": "القيمة الاحتمالية (p-value)"
+   },
+   "text": {
+    "en": "The probability of results at least as extreme as the observed ones if H0 were true; it is also the smallest significance level at which H0 can still be rejected. Reject H0 when p < α (0.05 is the usual cut-off). Example: the dinner-tip test gave p = 0.0098 < 0.05, so H0: p = 0.65 was rejected.",
+    "ar": "احتمال الحصول على نتائج متطرفة بقدر النتائج المرصودة أو أكثر لو كانت H0 صحيحة، وهي أيضًا أصغر مستوى دلالة يمكن عنده رفض H0. نرفض H0 إذا كانت p < α (والحد المعتاد 0.05). مثال: اختبار نسبة البقشيش وقت العشاء أعطى p = 0.0098 < 0.05 فرُفضت H0: p = 0.65."
+   }
+  },
+  {
+   "id": "bootstrap",
+   "type": "definition",
+   "session": "4.3",
+   "slide": 20,
+   "name": {
+    "en": "Bootstrapping",
+    "ar": "إعادة المعاينة بالـ Bootstrap"
+   },
+   "text": {
+    "en": "Treat the sample as if it were the population: give each of the n points probability 1/n, draw a new sample of size n with replacement, and recompute the statistic. Repeating this many times shows the statistic's center and variation without assuming a distribution. A biased original sample stays biased in every resample.",
+    "ar": "نعامل العينة كأنها المجتمع: نعطي كل نقطة من النقاط n احتمال 1/n، ونسحب عينة جديدة بالحجم نفسه مع الإرجاع، ثم نعيد حساب الإحصاءة. وتكرار ذلك مرات كثيرة يُظهر مركز الإحصاءة وتشتتها دون افتراض توزيع معيّن. لكن العينة الأصلية المتحيزة يبقى تحيّزها في كل عينة مُعاد سحبها."
+   }
+  },
+  {
+   "id": "mann-whitney-u",
+   "type": "formula",
+   "session": "4.3",
+   "slide": 30,
+   "name": {
+    "en": "Mann–Whitney U statistic",
+    "ar": "إحصاءة Mann–Whitney U"
+   },
+   "text": {
+    "en": "A rank-based alternative to the two-sample t-test. Pool and rank all values, sum each group's ranks, then subtract the smallest possible rank sum. U counts how many pairwise comparisons a group wins; with two groups of 3 it ranges from 0 to 9. H0: both groups have the same distribution.",
+    "ar": "بديل لاختبار t لعينتين يعتمد على الرتب. ندمج القيم كلها ونرتّبها، ونجمع رتب كل مجموعة، ثم نطرح أصغر مجموع رتب ممكن. وتعدّ U المقارنات الثنائية التي تفوز بها المجموعة؛ ففي مجموعتين من 3 قيم تتراوح بين 0 و9. وفرضية العدم أن للمجموعتين التوزيع نفسه."
+   },
+   "formula": "U = R − n(n + 1) / 2"
+  },
+  {
+   "id": "bayes-theorem",
+   "type": "formula",
+   "session": "4.4",
+   "slide": 22,
+   "name": {
+    "en": "Bayes' Theorem",
+    "ar": "مبرهنة بايز (Bayes' Theorem)"
+   },
+   "text": {
+    "en": "Lets us switch what we condition on: from P(evidence | class), which we can learn from data, to P(class | evidence), which is what we want. The prior matters a lot: for a very rare disease, P(D | positive test) can stay low even when the test is highly accurate.",
+    "ar": "تتيح لنا قلب ما نشترط عليه: من P(الدليل | الفئة) الذي نتعلمه من البيانات إلى P(الفئة | الدليل) الذي نريده. وللاحتمال المسبق (Prior) أثر كبير: ففي مرض نادر جدًا قد يبقى P(D | نتيجة إيجابية) منخفضًا حتى مع اختبار عالي الدقة."
+   },
+   "formula": "P(Ai|B) = P(B|Ai)·P(Ai) / Σj P(B|Aj)·P(Aj)"
+  },
+  {
+   "id": "pca",
+   "type": "definition",
+   "session": "4.4",
+   "slide": 41,
+   "name": {
+    "en": "Principal Component Analysis (PCA)",
+    "ar": "تحليل المكونات الرئيسية (PCA)"
+   },
+   "text": {
+    "en": "Reduces the number of columns while keeping as much of the structure as possible. PC1 is the direction of greatest variance (the eigenvector of the largest eigenvalue of the covariance matrix); PC2 is orthogonal to it and captures the most remaining variance. Standardize first; the loadings show how much each original variable contributes.",
+    "ar": "يقلّل عدد الأعمدة مع الحفاظ على أكبر قدر من بنية البيانات. PC1 هو اتجاه أكبر تباين (المتجه الذاتي لأكبر قيمة ذاتية Eigenvalue في مصفوفة التغاير)، وPC2 متعامد عليه ويلتقط أكبر قدر من التباين المتبقي. نوحّد المقياس أولًا، وتبيّن الأوزان (Loadings) مقدار مساهمة كل متغير أصلي."
+   }
+  },
+  {
+   "id": "link-function",
+   "type": "definition",
+   "session": "4.5",
+   "slide": 13,
+   "name": {
+    "en": "Link function in GLMs",
+    "ar": "دالة الربط (Link Function) في GLMs"
+   },
+   "text": {
+    "en": "Every GLM combines the predictors linearly, and a link function g connects that linear form to the expected value μ. Linear regression uses g(μ) = μ, logistic regression uses the log-odds log(μ/(1 − μ)) so predictions stay between 0 and 1, and Poisson/NB use log μ so predicted counts stay positive.",
+    "ar": "يجمع كل GLM المتنبئات بصيغة خطية، ثم تربط دالة الربط g هذه الصيغة بالقيمة المتوقعة μ. يستخدم الانحدار الخطي g(μ) = μ، ويستخدم اللوجستي لوغاريتم الأرجحية log(μ/(1 − μ)) فتبقى التنبؤات بين 0 و1، ويستخدم بواسون وNB الدالة log μ فتبقى الأعداد المتوقعة موجبة."
+   },
+   "formula": "g(μ) = β0 + β1X1 + … + βkXk"
+  },
+  {
+   "id": "aic-bic",
+   "type": "formula",
+   "session": "4.5",
+   "slide": 27,
+   "name": {
+    "en": "AIC and BIC",
+    "ar": "معيارا AIC وBIC"
+   },
+   "text": {
+    "en": "Both balance fit (the maximum likelihood L) against complexity (k estimated parameters); lower is better. BIC usually penalizes extra parameters more than AIC. Compare them only across models fit on the same data, and for small samples (n/k < 40) use AICc.",
+    "ar": "يوازن كلاهما بين جودة المطابقة (الأرجحية العظمى L) والتعقيد (عدد المعلمات المقدّرة k)، والقيمة الأقل أفضل. وعادةً يعاقب BIC على المعلمات الإضافية أكثر من AIC. ولا نقارن بهما إلا نماذج مبنية على البيانات نفسها، ومع العينات الصغيرة (n/k < 40) نستخدم AICc."
+   },
+   "formula": "AIC = 2k − 2·log L;  BIC = k·log n − 2·log L;  AICc = AIC + 2k(k + 1)/(n − k − 1)"
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "iqr",
+   "file": "1 - InnovatiCS - Descriptive Statistics & Probability.ipynb",
+   "session": "4.1",
+   "text": {
+    "en": "np.percentile finds quartiles with Python's 'including the median' approach, so for this list it returns Q1 = 7 and Q3 = 23 (IQR 16), not the hand-method values 6 and 25 (IQR 19).",
+    "ar": "تحسب np.percentile الربيعيات بطريقة Python التي «تُدخل الوسيط»، فتعطي لهذه القائمة Q1 = 7 وQ3 = 23 (أي IQR = 16)، لا القيمتين 6 و25 (IQR = 19) من الطريقة اليدوية."
+   },
+   "snippet": "import numpy as np\n\ny = [2, 5, 6, 8, 11, 15, 19, 21, 25, 28, 31]\nq1, q3 = np.percentile(y, [25, 75])\nprint(q1, q3, q3 - q1)     # 7.0 23.0 16.0\nprint(max(y) - min(y))     # range = 29"
+  },
+  {
+   "concept": "bootstrap",
+   "file": "3 - InnovatiCS - Resampling & Nonparametric Methods.ipynb",
+   "session": "4.3",
+   "text": {
+    "en": "Draw 1,000 resamples of the data with replacement, record each median, and summarize the medians to see how much the median could vary; the middle 94% of them gives a bootstrap interval.",
+    "ar": "نسحب 1000 عينة من البيانات مع الإرجاع، ونسجّل وسيط كل عينة، ثم نلخّص هذه الوسطاء لنعرف مقدار تغيّر الوسيط المحتمل؛ ويعطينا أوسط 94% منها فترة Bootstrap."
+   },
+   "snippet": "import numpy as np\n\ndata = np.arange(1, 11)\nmedians = [np.median(np.random.choice(data, size=len(data), replace=True))\n           for _ in range(1000)]\nprint(np.mean(medians), np.std(medians, ddof=1))\nprint(np.percentile(medians, [3, 97]))   # middle 94%"
+  },
+  {
+   "concept": "pca",
+   "file": "4 - InnovatiCS - Bayesian Statistics & Multivariate Analysis.ipynb",
+   "session": "4.4",
+   "text": {
+    "en": "Standardize the four iris measurements, project them onto two principal components, and check how much of the variance each component explains.",
+    "ar": "نوحّد مقياس قياسات iris الأربعة، ثم نُسقطها على مكوّنين رئيسيين، ونتحقق من نسبة التباين التي يفسّرها كل مكوّن."
+   },
+   "snippet": "from sklearn.datasets import load_iris\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX = StandardScaler().fit_transform(load_iris().data)\npca = PCA(n_components=2)\nX2 = pca.fit_transform(X)            # 4 columns -> 2\nprint(pca.explained_variance_ratio_)"
+  },
+  {
+   "concept": "link-function",
+   "file": "5 - InnovatiCS - Generalized Linear Models (GLMs) - Experimental Design & Statistical Modeling.ipynb",
+   "session": "4.5",
+   "text": {
+    "en": "Fit a logistic regression (logit link) for 'large tip' (tip above 15% of the bill), turn the predicted probabilities into labels with a 0.5 threshold, and read the AIC and accuracy.",
+    "ar": "نبني انحدارًا لوجستيًا (بدالة ربط logit) للتنبؤ بالبقشيش الكبير (أكثر من 15% من الفاتورة)، ونحوّل الاحتمالات المتوقعة إلى فئات بعتبة 0.5، ثم نقرأ قيمة AIC والدقة."
+   },
+   "snippet": "import seaborn as sns\nimport statsmodels.formula.api as smf\n\ntips = sns.load_dataset(\"tips\")\ntips[\"large_tip\"] = (tips[\"tip\"] / tips[\"total_bill\"] > 0.15).astype(int)\nmodel = smf.logit(\"large_tip ~ total_bill\", data=tips).fit()\npred = (model.predict(tips) > 0.5).astype(int)\nprint(model.params, model.aic, (pred == tips[\"large_tip\"]).mean())"
+  }
+ ],
+ "mistakes": [
+  {
+   "session": "4.1",
+   "slide": 65,
+   "text": {
+    "en": "Reading a strong correlation as proof of cause and effect. Correlation only measures how two variables move together, and spurious correlations are common.",
+    "ar": "اعتبار الارتباط القوي دليلًا على السببية. فالارتباط يقيس فقط كيف يتحرك متغيران معًا، والارتباطات الزائفة (Spurious Correlations) شائعة."
+   }
+  },
+  {
+   "session": "4.2",
+   "slide": 66,
+   "text": {
+    "en": "Saying 'we accept H0' or 'H0 is proven'. A large p-value only means there is not enough evidence to reject H0.",
+    "ar": "قول «نقبل H0» أو «ثبتت صحة H0». فالقيمة الاحتمالية الكبيرة تعني فقط عدم وجود أدلة كافية لرفض H0."
+   }
+  },
+  {
+   "session": "4.2",
+   "slide": 85,
+   "text": {
+    "en": "Using scipy's ttest_ind p-value directly for a one-sided alternative. It returns a two-sided p-value by default, so the course divides it by two for the one-sided test.",
+    "ar": "استخدام القيمة الاحتمالية من ttest_ind في scipy مباشرةً مع فرضية بديلة أحادية الاتجاه. فهي تعيد قيمة ثنائية الاتجاه افتراضيًا، لذلك قسمناها على اثنين في الاختبار الأحادي."
+   }
+  },
+  {
+   "session": "4.3",
+   "slide": 27,
+   "text": {
+    "en": "Thinking 'nonparametric' means 'no assumptions'. Rank tests and the bootstrap still need independent, representative data, and they lose power when the parametric assumptions actually hold.",
+    "ar": "الظن بأن «لامعلمي» يعني «بلا افتراضات». فاختبارات الرتب والـ Bootstrap ما زالت تحتاج بيانات مستقلة وممثِّلة، وتفقد بعض القوة إذا كانت الافتراضات المعلمية متحققة فعلًا."
+   }
+  },
+  {
+   "session": "4.4",
+   "slide": 36,
+   "text": {
+    "en": "Encoding categories such as sex, smoker or time as 0/1 just to put them in a correlation matrix. Correlation is meant for two numerical variables, so the result is almost always misleading.",
+    "ar": "ترميز الفئات مثل الجنس أو التدخين أو وقت الوجبة بالأرقام 0/1 لمجرد إدخالها في مصفوفة الارتباط. فالارتباط مخصص لمتغيرين عدديين، والنتيجة غالبًا مضلِّلة."
+   }
+  },
+  {
+   "session": "4.5",
+   "slide": 10,
+   "text": {
+    "en": "Using plain linear regression for probabilities or counts. The line keeps going in both directions, so it can predict probabilities below 0 or above 1 and negative counts; use logistic or Poisson/NB regression instead.",
+    "ar": "استخدام الانحدار الخطي العادي للاحتمالات أو الأعداد. فخطه يمتد في الاتجاهين، وقد يتنبأ باحتمالات أقل من 0 أو أكبر من 1 وبأعداد سالبة؛ والأصح استخدام الانحدار اللوجستي أو بواسون/NB."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "session": "4.1",
+   "slide": 78,
+   "q": {
+    "en": "What is the difference between disjoint and independent events?",
+    "ar": "ما الفرق بين الأحداث المتنافية والأحداث المستقلة؟"
+   },
+   "a": {
+    "en": "Disjoint events cannot happen together, so P(A and B) = 0. Independent events do not affect each other, so P(A|B) = P(A). Being disjoint is actually a strong form of dependence.",
+    "ar": "الأحداث المتنافية (Disjoint) لا يمكن أن تقع معًا، أي P(A and B) = 0. أما المستقلة (Independent) فلا يؤثر أحدها في الآخر، أي P(A|B) = P(A). والتنافي في الحقيقة صورة قوية من صور الاعتماد."
+   }
+  },
+  {
+   "session": "4.2",
+   "slide": 28,
+   "q": {
+    "en": "What does the Central Limit Theorem say, and why is it useful?",
+    "ar": "ماذا تنص نظرية النهاية المركزية، ولماذا هي مفيدة؟"
+   },
+   "a": {
+    "en": "Whatever the population's shape, the distribution of sample means is approximately normal, centered at the population mean, with a variance n times smaller. This lets us build confidence intervals and tests from a single sample.",
+    "ar": "مهما كان شكل المجتمع، يكون توزيع متوسطات العينات طبيعيًا تقريبًا، ومركزه متوسط المجتمع، وتباينه أصغر بـ n مرة. وهذا يمكّننا من بناء فترات الثقة والاختبارات من عينة واحدة."
+   }
+  },
+  {
+   "session": "4.3",
+   "slide": 13,
+   "q": {
+    "en": "Why can a more complex regression look better but actually be worse, and how do we check?",
+    "ar": "لماذا قد يبدو نموذج الانحدار الأعقد أفضل وهو في الحقيقة أسوأ، وكيف نتحقق؟"
+   },
+   "a": {
+    "en": "Higher-degree models fit the training sample more closely (R² rose from 45.7% to 52.8%) but may be overfitting it. We estimate generalization error with k-fold cross-validation and check a hold-out set; the simple linear model was enough.",
+    "ar": "النماذج ذات الدرجات الأعلى تطابق عينة التدريب أكثر (ارتفع R² من 45.7% إلى 52.8%)، لكنها قد تقع في فرط المطابقة (Overfitting). فنقدّر خطأ التعميم بالتحقق المتقاطع k-fold ونراجع الجزء المحجوز، وقد كان النموذج الخطي البسيط كافيًا."
+   }
+  },
+  {
+   "session": "4.4",
+   "slide": 25,
+   "q": {
+    "en": "Why would we lower the decision threshold from 0.5 to 0.005 for a very contagious disease?",
+    "ar": "لماذا نخفض عتبة القرار من 0.5 إلى 0.005 في حالة مرض شديد العدوى؟"
+   },
+   "a": {
+    "en": "Missing a real case (a false negative) is very costly. The optimal threshold is Cost(FP) / (Cost(FP) + Cost(FN)), so when FN costs more the threshold drops and fewer positives are missed.",
+    "ar": "لأن تفويت حالة حقيقية (سلبي كاذب False Negative) مكلف جدًا. والعتبة المثلى = Cost(FP) / (Cost(FP) + Cost(FN))، فكلما زادت تكلفة FN انخفضت العتبة وقلّ عدد الحالات الإيجابية التي تفوتنا."
+   }
+  },
+  {
+   "session": "4.5",
+   "slide": 24,
+   "q": {
+    "en": "When should you use negative binomial regression instead of Poisson regression?",
+    "ar": "متى نستخدم انحدار ذي الحدين السالب بدلًا من انحدار بواسون؟"
+   },
+   "a": {
+    "en": "When the counts are overdispersed, meaning the variance is much larger than the mean. Poisson assumes mean = variance, while NB allows Var(Y) = μ + αμ².",
+    "ar": "عندما تكون الأعداد ذات تشتت زائد، أي أن التباين أكبر بكثير من المتوسط. فبواسون يفترض تساوي المتوسط والتباين، بينما يسمح NB بأن يكون Var(Y) = μ + αμ²."
+   }
+  }
+ ],
+ "map": {
+  "root": {
+   "en": "Statistics & Probability for Data Science",
+   "ar": "الإحصاء والاحتمالات لعلوم البيانات"
+  },
+  "branches": [
+   {
+    "id": "b1",
+    "session": "4.1",
+    "label": {
+     "en": "Describing data",
+     "ar": "وصف البيانات"
+    },
+    "def": {
+     "en": "Summarize a sample by type, center, spread and relationships, plus the rules of probability.",
+     "ar": "تلخيص العينة بنوع البيانات ومركزها وتشتتها والعلاقات بينها، مع قواعد الاحتمال."
+    },
+    "children": [
+     {
+      "id": "b1-1",
+      "session": "4.1",
+      "slide": 20,
+      "label": {
+       "en": "Mean, median, mode",
+       "ar": "المتوسط والوسيط والمنوال"
+      },
+      "def": {
+       "en": "Three ways to point to the center; the median resists outliers.",
+       "ar": "ثلاث طرق لتحديد المركز، والوسيط يقاوم القيم الشاذة."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "4.1",
+      "slide": 51,
+      "label": {
+       "en": "Range, IQR, SD",
+       "ar": "المدى وIQR والانحراف المعياري"
+      },
+      "def": {
+       "en": "How spread out the data is; the IQR stays stable with outliers.",
+       "ar": "مدى انتشار البيانات، ويبقى IQR مستقرًا مع القيم الشاذة."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "4.1",
+      "slide": 63,
+      "label": {
+       "en": "Covariance & correlation",
+       "ar": "التغاير والارتباط"
+      },
+      "def": {
+       "en": "Joint movement of two variables; correlation is scaled from −1 to 1.",
+       "ar": "حركة متغيرين معًا، والارتباط مقيَّس بين −1 و1."
+      }
+     },
+     {
+      "id": "b1-4",
+      "session": "4.1",
+      "slide": 79,
+      "label": {
+       "en": "Probability rules",
+       "ar": "قواعد الاحتمال"
+      },
+      "def": {
+       "en": "Complement, addition, multiplication and conditional probability.",
+       "ar": "المتمّمة والجمع والضرب والاحتمال الشرطي."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "4.2",
+    "label": {
+     "en": "Distributions & inference",
+     "ar": "التوزيعات والاستدلال"
+    },
+    "def": {
+     "en": "Model randomness, then infer population values from one sample.",
+     "ar": "نمذجة العشوائية ثم استنتاج قيم المجتمع من عينة واحدة."
+    },
+    "children": [
+     {
+      "id": "b2-1",
+      "session": "4.2",
+      "slide": 11,
+      "label": {
+       "en": "Binomial & Poisson",
+       "ar": "ذو الحدين وبواسون"
+      },
+      "def": {
+       "en": "Successes in n trials vs number of events in a fixed interval.",
+       "ar": "عدد النجاحات في n محاولة مقابل عدد الأحداث في فترة ثابتة."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "4.2",
+      "slide": 28,
+      "label": {
+       "en": "Normal & CLT",
+       "ar": "الطبيعي ونظرية النهاية المركزية"
+      },
+      "def": {
+       "en": "Sample means become roughly normal with variance σ²/n.",
+       "ar": "متوسطات العينات تصبح طبيعية تقريبًا بتباين σ²/n."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "4.2",
+      "slide": 43,
+      "label": {
+       "en": "Confidence intervals",
+       "ar": "فترات الثقة"
+      },
+      "def": {
+       "en": "Estimate ± critical value × standard error.",
+       "ar": "التقدير ± القيمة الحرجة × الخطأ المعياري."
+      }
+     },
+     {
+      "id": "b2-4",
+      "session": "4.2",
+      "slide": 80,
+      "label": {
+       "en": "Tests & errors",
+       "ar": "الاختبارات والأخطاء"
+      },
+      "def": {
+       "en": "H0 vs Ha, p-value vs α, Type I and Type II errors.",
+       "ar": "H0 مقابل Ha، والقيمة الاحتمالية مقابل α، وخطأ النوع الأول والثاني."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "4.3",
+    "label": {
+     "en": "Resampling & rank tests",
+     "ar": "إعادة المعاينة واختبارات الرتب"
+    },
+    "def": {
+     "en": "Learn from one sample by resampling, and test without assuming normality.",
+     "ar": "التعلّم من عينة واحدة بإعادة المعاينة، والاختبار دون افتراض الطبيعية."
+    },
+    "children": [
+     {
+      "id": "b3-1",
+      "session": "4.3",
+      "slide": 15,
+      "label": {
+       "en": "Cross-validation",
+       "ar": "التحقق المتقاطع"
+      },
+      "def": {
+       "en": "k-fold splits estimate generalization error to choose a model.",
+       "ar": "تقسيمات k-fold تقدّر خطأ التعميم لاختيار النموذج."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "4.3",
+      "slide": 20,
+      "label": {
+       "en": "Bootstrapping",
+       "ar": "الـ Bootstrapping"
+      },
+      "def": {
+       "en": "Resample with replacement to see how a statistic varies.",
+       "ar": "إعادة السحب مع الإرجاع لرؤية تغيّر الإحصاءة."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "4.3",
+      "slide": 26,
+      "label": {
+       "en": "Rank tests",
+       "ar": "اختبارات الرتب"
+      },
+      "def": {
+       "en": "Mann–Whitney (2 groups), Kruskal–Wallis (3+), Wilcoxon (paired).",
+       "ar": "Mann–Whitney لمجموعتين، وKruskal–Wallis لثلاث فأكثر، وWilcoxon للبيانات المزدوجة."
+      }
+     },
+     {
+      "id": "b3-4",
+      "session": "4.3",
+      "slide": 47,
+      "label": {
+       "en": "Parametric vs nonparametric",
+       "ar": "المعلمي مقابل اللامعلمي"
+      },
+      "def": {
+       "en": "Assume a shape and estimate its parameters, or let the data define the shape.",
+       "ar": "إما أن نفترض شكلًا ونقدّر معالمه، وإما أن نترك البيانات تحدد الشكل."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "4.4",
+    "label": {
+     "en": "Bayes & many variables",
+     "ar": "بايز وتعدد المتغيرات"
+    },
+    "def": {
+     "en": "Classify with conditional probability and simplify wide data with PCA.",
+     "ar": "التصنيف بالاحتمال الشرطي وتبسيط البيانات كثيرة الأعمدة بـ PCA."
+    },
+    "children": [
+     {
+      "id": "b4-1",
+      "session": "4.4",
+      "slide": 19,
+      "label": {
+       "en": "Bayes' Theorem",
+       "ar": "مبرهنة بايز"
+      },
+      "def": {
+       "en": "Flip P(evidence | class) into P(class | evidence).",
+       "ar": "قلب P(الدليل | الفئة) إلى P(الفئة | الدليل)."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "4.4",
+      "slide": 23,
+      "label": {
+       "en": "Naive Bayes & thresholds",
+       "ar": "Naive Bayes وعتبات القرار"
+      },
+      "def": {
+       "en": "Assume independent predictors; set the threshold from error costs.",
+       "ar": "افتراض استقلال المتنبئات، وتحديد العتبة حسب تكلفة الأخطاء."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "4.4",
+      "slide": 31,
+      "label": {
+       "en": "Covariance matrix",
+       "ar": "مصفوفة التغاير"
+      },
+      "def": {
+       "en": "(1/n)XᵀX on centered, scaled data shows joint variability.",
+       "ar": "الصيغة (1/n)XᵀX على البيانات الموسّطة والموحّدة تُظهر التغاير المشترك."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "4.4",
+      "slide": 41,
+      "label": {
+       "en": "PCA",
+       "ar": "تحليل المكونات الرئيسية PCA"
+      },
+      "def": {
+       "en": "Orthogonal directions of greatest variance; iris goes from 4D to 2D.",
+       "ar": "اتجاهات متعامدة بأكبر تباين، فتنتقل بيانات iris من 4 أبعاد إلى بُعدين."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "4.5",
+    "label": {
+     "en": "GLMs & model choice",
+     "ar": "GLMs واختيار النموذج"
+    },
+    "def": {
+     "en": "Extend regression to probabilities and counts, then compare models.",
+     "ar": "توسيع الانحدار ليشمل الاحتمالات والأعداد، ثم المقارنة بين النماذج."
+    },
+    "children": [
+     {
+      "id": "b5-1",
+      "session": "4.5",
+      "slide": 8,
+      "label": {
+       "en": "Multiple regression",
+       "ar": "الانحدار المتعدد"
+      },
+      "def": {
+       "en": "Each coefficient is read while holding the other predictors fixed.",
+       "ar": "يُفسَّر كل معامل مع تثبيت بقية المتنبئات."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "4.5",
+      "slide": 13,
+      "label": {
+       "en": "Link functions",
+       "ar": "دوال الربط"
+      },
+      "def": {
+       "en": "Identity, logit and log connect the linear form to the mean.",
+       "ar": "الدالة المحايدة وlogit وlog تربط الصيغة الخطية بالمتوسط."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "4.5",
+      "slide": 24,
+      "label": {
+       "en": "Logistic, Poisson, NB",
+       "ar": "اللوجستي وبواسون وNB"
+      },
+      "def": {
+       "en": "For probabilities, counts, and overdispersed counts.",
+       "ar": "للاحتمالات، وللأعداد، وللأعداد ذات التشتت الزائد."
+      }
+     },
+     {
+      "id": "b5-4",
+      "session": "4.5",
+      "slide": 27,
+      "label": {
+       "en": "AIC, BIC & metrics",
+       "ar": "AIC وBIC والمقاييس"
+      },
+      "def": {
+       "en": "Balance fit against complexity; judge classifiers beyond accuracy.",
+       "ar": "الموازنة بين المطابقة والتعقيد، وتقييم المصنّفات بما يتجاوز الدقة."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "starters": {
+  "en": [
+   "Why do we divide by n − 1 when computing a sample's variance?",
+   "When should I pick Mann–Whitney or Kruskal–Wallis instead of a t-test or ANOVA?",
+   "How can a positive result from a very accurate test still mean only about a 1% chance of disease?"
+  ],
+  "ar": [
+   "ليش نقسم على n − 1 لما نحسب تباين العينة؟",
+   "متى أختار Mann–Whitney أو Kruskal–Wallis بدل t-test أو ANOVA؟",
+   "كيف التحليل يطلع إيجابي وهو دقيق مرة، واحتمال المرض بس 1% تقريبًا؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "4.1",
+   "slide": 5,
+   "q": "Which level of measurement has a true zero?",
+   "tq": "أيّ مستويات القياس يملك صفرًا حقيقيًا؟",
+   "o": [
+    "Nominal",
+    "Ordinal",
+    "Interval",
+    "Ratio"
+   ],
+   "to": [
+    "اسمي (Nominal)",
+    "ترتيبي (Ordinal)",
+    "فتري (Interval)",
+    "نسبي (Ratio)"
+   ],
+   "a": 3,
+   "e": {
+    "en": "Ratio data (Kelvin, length, weight, income) has a true zero; interval data such as degrees Celsius does not.",
+    "ar": "البيانات النسبية (الكلفن والطول والوزن والدخل) لها صفر حقيقي، أما الفترية مثل الدرجات المئوية فليس لها صفر حقيقي."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "4.1",
+   "slide": 28,
+   "q": "What is the median of [3, 4, 11, 56, 93, 100]?",
+   "tq": "ما وسيط القائمة [3, 4, 11, 56, 93, 100]؟",
+   "o": [
+    "11",
+    "33.5",
+    "44.5",
+    "56"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "There are 6 values (an even count), so the median is the average of the two middle values: (11 + 56) / 2 = 33.5.",
+    "ar": "عدد القيم 6 (عدد زوجي)، فالوسيط هو متوسط القيمتين الوسطيين: (11 + 56) / 2 = 33.5."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "4.5",
+   "slide": 12,
+   "q": "You want to predict whether a customer leaves a large tip (yes or no). Which model fits best?",
+   "tq": "تريد التنبؤ بما إذا كان العميل سيترك بقشيشًا كبيرًا (نعم أو لا). أيّ نموذج هو الأنسب؟",
+   "o": [
+    "Logistic regression",
+    "Linear regression",
+    "Poisson regression",
+    "Negative binomial regression"
+   ],
+   "to": [
+    "الانحدار اللوجستي",
+    "الانحدار الخطي",
+    "انحدار بواسون",
+    "انحدار ذي الحدين السالب"
+   ],
+   "a": 0,
+   "e": {
+    "en": "A yes/no outcome is a classification problem, and logistic regression predicts a probability between 0 and 1. Poisson and NB are for counts; linear regression is for numerical values.",
+    "ar": "النتيجة نعم/لا مسألة تصنيف، والانحدار اللوجستي يتنبأ باحتمال بين 0 و1. أما بواسون وNB فللأعداد، والانحدار الخطي للقيم العددية."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "4.1",
+   "slide": 80,
+   "q": "Each client you contact signs up with probability 0.2, independently of the others. If you contact 5 clients, what is the probability that at least one signs up?",
+   "tq": "كل عميل تتواصل معه يوقّع باحتمال 0.2 وباستقلال عن غيره. إذا تواصلت مع 5 عملاء، فما احتمال أن يوقّع واحد على الأقل؟",
+   "o": [
+    "0.20",
+    "0.33",
+    "0.67",
+    "1.00"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "Use the complement: P(at least one) = 1 − P(none) = 1 − 0.8⁵ = 0.67232.",
+    "ar": "نستخدم المتمّمة: P(واحد على الأقل) = 1 − P(لا أحد) = 1 − 0.8⁵ = 0.67232."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "4.2",
+   "slide": 73,
+   "q": "Testing H0: p = 0.65 vs Ha: p > 0.65 gives z = 2.3354 and a p-value of 0.0098. At α = 0.05, what do you conclude?",
+   "tq": "اختبار H0: p = 0.65 مقابل Ha: p > 0.65 أعطى z = 2.3354 وقيمة احتمالية 0.0098. ما الاستنتاج عند α = 0.05؟",
+   "o": [
+    "Fail to reject H0",
+    "Reject H0: there is enough evidence that p > 0.65",
+    "Accept H0 as proven true",
+    "The test is invalid because z > 2"
+   ],
+   "to": [
+    "عدم رفض H0",
+    "رفض H0: توجد أدلة كافية على أن p > 0.65",
+    "قبول H0 على أنها ثبتت صحتها",
+    "الاختبار غير صالح لأن z > 2"
+   ],
+   "a": 1,
+   "e": {
+    "en": "0.0098 < 0.05, so we reject H0: there is enough evidence that more than 65% of tips are given at dinner.",
+    "ar": "بما أن 0.0098 < 0.05 نرفض H0: توجد أدلة كافية على أن أكثر من 65% من البقشيش يُدفع وقت العشاء."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "4.3",
+   "slide": 26,
+   "q": "You measured the same people before and after a treatment and do not want to assume normality. Which test fits?",
+   "tq": "قِست الأشخاص أنفسهم قبل علاج وبعده، ولا تريد افتراض الطبيعية. أيّ اختبار يناسب؟",
+   "o": [
+    "Mann–Whitney U test",
+    "Kruskal–Wallis test",
+    "One-way ANOVA",
+    "Wilcoxon signed-rank test"
+   ],
+   "to": [
+    null,
+    null,
+    "تحليل التباين الأحادي (One-way ANOVA)",
+    null
+   ],
+   "a": 3,
+   "e": {
+    "en": "Before/after data is paired. The Wilcoxon signed-rank test is the nonparametric version of the paired t-test, while Mann–Whitney and Kruskal–Wallis are for independent groups.",
+    "ar": "بيانات قبل/بعد بيانات مزدوجة (Paired)، واختبار Wilcoxon Signed-Rank هو البديل اللامعلمي لاختبار t المزدوج، أما Mann–Whitney وKruskal–Wallis فللمجموعات المستقلة."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "4.4",
+   "slide": 14,
+   "q": "Of 200 people, 100 smoke. 40 smokers and 20 non-smokers have the disease. What is P(Disease | Smoker)?",
+   "tq": "من بين 200 شخص يدخّن 100، والمرض موجود لدى 40 مدخنًا و20 غير مدخن. ما قيمة P(Disease | Smoker)؟",
+   "o": [
+    "20%",
+    "30%",
+    "40%",
+    "66.67%"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "Condition on smokers: 40 of the 100 smokers have the disease, so 40%. 66.67% is the reverse, P(Smoker | Disease) = 40/60, and 30% is P(Disease) = 60/200.",
+    "ar": "نشترط على المدخنين: 40 من أصل 100 مدخن مصابون، أي 40%. أما 66.67% فهي الاحتمال المعكوس P(Smoker | Disease) = 40/60، و30% هي P(Disease) = 60/200."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "4.5",
+   "slide": 7,
+   "q": "In the model tip = 0.6689 + 0.0927·total_bill + 0.1926·size, what does 0.1926 mean?",
+   "tq": "في النموذج tip = 0.6689 + 0.0927·total_bill + 0.1926·size، ماذا يعني العدد 0.1926؟",
+   "o": [
+    "For two tables with the same bill, one extra person raises the predicted tip by about $0.19",
+    "Each extra $1 of bill raises the predicted tip by $0.1926",
+    "The predicted tip when the bill and the size are both zero",
+    "Party size explains 19.26% of the variation in tips"
+   ],
+   "to": [
+    "لطاولتين بالفاتورة نفسها، يرفع كل شخص إضافي البقشيش المتوقع بنحو 0.19 دولار",
+    "كل دولار إضافي في الفاتورة يرفع البقشيش المتوقع بمقدار 0.1926 دولار",
+    "البقشيش المتوقع عندما تكون الفاتورة وعدد الأشخاص صفرًا",
+    "عدد الأشخاص يفسّر 19.26% من التباين في البقشيش"
+   ],
+   "a": 0,
+   "e": {
+    "en": "In multiple regression each coefficient is the change in the prediction for one extra unit of that predictor while the other predictors stay the same.",
+    "ar": "في الانحدار المتعدد يمثل كل معامل التغيّر في التنبؤ عند زيادة المتنبئ وحدة واحدة مع بقاء المتنبئات الأخرى ثابتة."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "4.4",
+   "slide": 22,
+   "q": "A disease has P(D) = 0.000001. A test has P(positive | D) = 0.999 and P(negative | no D) = 0.9999. A patient tests positive. About how likely is it that they have the disease?",
+   "tq": "مرض احتماله P(D) = 0.000001، واختبار فيه P(positive | D) = 0.999 وP(negative | no D) = 0.9999. جاءت نتيجة مريض إيجابية، فما احتمال إصابته تقريبًا؟",
+   "o": [
+    "About 99.9%",
+    "About 99.99%",
+    "About 50%",
+    "About 1%"
+   ],
+   "to": [
+    "نحو 99.9%",
+    "نحو 99.99%",
+    "نحو 50%",
+    "نحو 1%"
+   ],
+   "a": 3,
+   "e": {
+    "en": "Bayes: P(D|T) = 0.999×0.000001 / (0.999×0.000001 + 0.0001×0.999999) ≈ 0.0099. False positives from the huge healthy group swamp the few true cases.",
+    "ar": "حسب بايز: P(D|T) = 0.999×0.000001 / (0.999×0.000001 + 0.0001×0.999999) ≈ 0.0099. فالإيجابيات الكاذبة القادمة من العدد الهائل من الأصحاء تطغى على الحالات الحقيقية القليلة."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "4.3",
+   "slide": 30,
+   "q": "Group A = {2, 4, 7} and Group B = {5, 8, 9}. After ranking all six values together, what is the Mann–Whitney statistic U_A?",
+   "tq": "المجموعة A = {2, 4, 7} والمجموعة B = {5, 8, 9}. بعد ترتيب القيم الست معًا، ما قيمة إحصاءة Mann–Whitney U_A؟",
+   "o": [
+    "1",
+    "6",
+    "7",
+    "8"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 0,
+   "e": {
+    "en": "A's ranks are 1, 2 and 4, so R_A = 7 and U_A = 7 − 3·4/2 = 1: A beats B in only one of the 9 pairs (7 > 5). U_B = 8.",
+    "ar": "رتب A هي 1 و2 و4، إذن R_A = 7 وU_A = 7 − 3·4/2 = 1: أي أن A تفوز في زوج واحد فقط من 9 أزواج (7 > 5)، بينما U_B = 8."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "4.2",
+   "q": "X ~ N(10, 49). What is the z-score of x = 20?",
+   "tq": "إذا كان X ~ N(10, 49)، فما قيمة z للقيمة x = 20؟",
+   "o": [
+    "0.20",
+    "1.43",
+    "2.00",
+    "10.00"
+   ],
+   "a": 1,
+   "f": {
+    "en": "The 49 is the variance, so σ = 7. z = (20 − 10) / 7 ≈ 1.43.",
+    "ar": "العدد 49 هو التباين، إذن σ = 7، وz = (20 − 10) / 7 ≈ 1.43."
+   }
+  },
+  {
+   "session": "4.1",
+   "q": "What does this code print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "import numpy as np\nages = [20, 25, 32, 40, 40, 23, 33, 50, 21, 40, 29, 37, 40]\nprint(np.median(ages))",
+   "o": [
+    "33.0",
+    "33.08",
+    "40.0",
+    "29.0"
+   ],
+   "a": 0,
+   "f": {
+    "en": "13 values: sort them and take the 7th one, which is 33. (33.08 is the mean and 40 is the mode.)",
+    "ar": "عدد القيم 13: نرتّبها ونأخذ السابعة وهي 33. (أما 33.08 فهو المتوسط و40 هو المنوال.)"
+   }
+  },
+  {
+   "session": "4.5",
+   "q": "Using tip = 0.6689 + 0.0927·bill + 0.1926·size, what is the predicted tip for a $50 bill and 4 people?",
+   "tq": "باستخدام tip = 0.6689 + 0.0927·bill + 0.1926·size، ما البقشيش المتوقع لفاتورة 50 دولارًا و4 أشخاص؟",
+   "o": [
+    "4.64",
+    "5.30",
+    "6.07",
+    "7.10"
+   ],
+   "a": 2,
+   "f": {
+    "en": "0.0927 × 50 ≈ 4.64 and 0.1926 × 4 ≈ 0.77; add 0.67 to get ≈ 6.07.",
+    "ar": "0.0927 × 50 ≈ 4.64 و0.1926 × 4 ≈ 0.77، ومع إضافة 0.67 يصبح الناتج ≈ 6.07."
+   }
+  },
+  {
+   "session": "4.4",
+   "q": "A rain model: 95 rainy days predicted rain, 7 rainy days predicted dry, 31 dry days predicted rain, 232 dry days predicted dry. What is the accuracy?",
+   "tq": "نموذج للتنبؤ بالمطر: 95 يومًا ماطرًا تنبأ بمطرها، و7 أيام ماطرة تنبأ بجفافها، و31 يومًا جافًا تنبأ بمطره، و232 يومًا جافًا تنبأ بجفافه. ما الدقة (Accuracy)؟",
+   "o": [
+    "72.1%",
+    "88.2%",
+    "93.1%",
+    "89.6%"
+   ],
+   "a": 3,
+   "f": {
+    "en": "Add the correct predictions and divide by all days: (95 + 232) / 365 = 327 / 365 ≈ 89.6%.",
+    "ar": "نجمع التنبؤات الصحيحة ونقسم على عدد الأيام كلها: (95 + 232) / 365 = 327 / 365 ≈ 89.6%."
+   }
+  }
+ ]
+}

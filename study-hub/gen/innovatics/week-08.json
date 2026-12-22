@@ -1,0 +1,501 @@
+{
+ "week": 8,
+ "title": {"en": "Factor Analysis & Dimensionality Reduction", "ar": "التحليل العاملي وتقليل الأبعاد"},
+ "bigIdea": {
+  "en": "More features are not always better: dimensionality reduction keeps the most informative structure of the data in fewer dimensions, either with linear methods (PCA, LDA, SVD) or by following the curved shape of the data (ISOMAP, LLE, t-SNE).",
+  "ar": "كثرة الخصائص لا تعني دائمًا نموذجًا أفضل؛ فتقليل الأبعاد (Dimensionality Reduction) يحتفظ بأهم ما في البيانات بعدد أقل من الأبعاد، إمّا بطرق خطية مثل PCA وLDA وSVD، أو بتتبّع الشكل المنحني للبيانات مثل ISOMAP وLLE وt-SNE."
+ },
+ "sessions": [
+  {
+   "id": "8.1",
+   "title": {"en": "Feature Selection, Engineering & the Curse of Dimensionality", "ar": "اختيار الخصائص وهندستها ولعنة الأبعاد"},
+   "summary": {
+    "en": "Using the auto-insurance fraud case, this session shows why adding features can hurt a model. It covers how to pick useful features (filter, wrapper, embedded), how to build new ones, and how the curse of dimensionality makes data sparse and distances unreliable.",
+    "ar": "من خلال حالة الاحتيال في تأمين السيارات، توضّح الجلسة لماذا قد تضرّ زيادةُ الخصائص بالنموذج. وتشرح طرق اختيار الخصائص المفيدة (Filter وWrapper وEmbedded)، وكيفية بناء خصائص جديدة، وكيف تجعل لعنة الأبعاد (Curse of Dimensionality) البيانات متناثرة والمسافات غير موثوقة."
+   },
+   "points": [
+    {"en": "Data preparation has three jobs: fix the structure (transformation), fix the values (feature engineering), and keep only significant columns (feature selection), for example by dropping PII, leaky or obviously correlated fields.",
+     "ar": "لتحضير البيانات ثلاث مهام: إصلاح البنية (Transformation)، ومعالجة القيم (Feature Engineering)، والإبقاء على الأعمدة المهمة فقط (Feature Selection)، مثل استبعاد البيانات الشخصية (PII) والأعمدة التي تسرّب الهدف (Leakage) أو المترابطة بشكل واضح."},
+    {"en": "A practical rule of thumb: keep the number of features d below about N/3, where N is the number of records.",
+     "ar": "قاعدة عملية: اجعل عدد الخصائص d أقل من N/3 تقريبًا، حيث N هو عدد السجلات."},
+    {"en": "Features can be relevant (they affect the output and nothing else can replace them), irrelevant (no effect on the output), or redundant (another feature can take their role).",
+     "ar": "تنقسم الخصائص إلى: ذات صلة (Relevant) تؤثر في الناتج ولا يعوّضها غيرها، وغير ذات صلة (Irrelevant) لا أثر لها في الناتج، ومكرّرة (Redundant) يمكن لخاصية أخرى أن تؤدي دورها."},
+    {"en": "Filter methods use statistical tests only and are fast; wrapper methods train a model on each feature subset and are accurate but slow; embedded methods select features during training.",
+     "ar": "تعتمد طرق Filter على الاختبارات الإحصائية فقط وهي سريعة، وتدرّب طرق Wrapper النموذج على كل مجموعة خصائص فهي دقيقة لكنها بطيئة، أما طرق Embedded فتختار الخصائص أثناء التدريب نفسه."},
+    {"en": "Feature engineering creates new features (attribute extraction, mapping to a new space, attribute construction) and is normally done before feature selection.",
+     "ar": "تُنشئ هندسة الخصائص خصائص جديدة (استخراج السمات، والتحويل إلى فضاء جديد، وبناء السمات)، وتأتي عادةً قبل اختيار الخصائص."},
+    {"en": "Curse of dimensionality: with 10 random points the average nearest-neighbor distance is just under 3 units with 2 inputs but more than 11 units with 5 inputs, so the data needed grows exponentially.",
+     "ar": "لعنة الأبعاد: مع 10 نقاط عشوائية يكون متوسط المسافة إلى أقرب جار أقل بقليل من 3 وحدات عند وجود مدخلين، لكنه يتجاوز 11 وحدة مع 5 مدخلات، لذا تنمو كمية البيانات المطلوبة بشكل أسّي."}
+   ],
+   "deck": "1 - InnovatiCS - Feature Selection - Engineering - Reduction.pdf"
+  },
+  {
+   "id": "8.2",
+   "title": {"en": "Principal Component Analysis (PCA) & Kernel PCA", "ar": "تحليل المكوّنات الرئيسية (PCA) وKernel PCA"},
+   "summary": {
+    "en": "PCA rotates the data onto new uncorrelated axes ordered by how much variance they capture, so a few components can replace many correlated features. The session builds PCA step by step (standardize, covariance, eigenvectors, select, project), shows how to choose the number of components, and notes that nonlinear data needs Kernel PCA.",
+    "ar": "يدير PCA البيانات نحو محاور جديدة غير مترابطة مرتّبة حسب مقدار التباين الذي تلتقطه، فتحلّ مكوّنات قليلة محلّ خصائص كثيرة مترابطة. تبني الجلسة PCA خطوة بخطوة (التوحيد القياسي، مصفوفة التغاير، المتجهات الذاتية، الاختيار، الإسقاط)، وتوضّح كيفية اختيار عدد المكوّنات، وتشير إلى أن البيانات غير الخطية تحتاج Kernel PCA."
+   },
+   "points": [
+    {"en": "PCA (Karl Pearson, 1901) turns possibly correlated variables into a smaller set of uncorrelated principal components. It ignores the target variable, so it is unsupervised.",
+     "ar": "يحوّل PCA (كارل بيرسون، 1901) متغيرات قد تكون مترابطة إلى عدد أقل من المكوّنات الرئيسية غير المترابطة، ولا يستخدم المتغير الهدف، لذا فهو أسلوب غير مُشرف (Unsupervised)."},
+    {"en": "PC1 is the direction of maximum variance; PC2 captures the next most variance and is orthogonal to PC1, so their correlation is 0. A point's coordinate on a component is its score.",
+     "ar": "يمثّل PC1 اتجاه أكبر تباين، ويلتقط PC2 ثاني أكبر تباين ويكون متعامدًا على PC1، أي أن الارتباط بينهما صفر. ويُسمّى إحداثي النقطة على المكوّن درجةً (Score)."},
+    {"en": "Five steps: standardize (mean 0, std 1), compute the covariance matrix, find eigenvectors and eigenvalues, rank components by eigenvalue (scree-plot elbow), and project the data onto the kept components.",
+     "ar": "خمس خطوات: التوحيد القياسي (متوسط 0 وانحراف معياري 1)، ثم حساب مصفوفة التغاير (Covariance Matrix)، ثم إيجاد المتجهات والقيم الذاتية، ثم ترتيب المكوّنات حسب القيم الذاتية (نقطة الانحناء في Scree Plot)، وأخيرًا إسقاط البيانات على المكوّنات المختارة."},
+    {"en": "Eigenvectors give the directions in which the data spreads the most; eigenvalues measure how much variance (information) lies along each direction.",
+     "ar": "تعطي المتجهات الذاتية الاتجاهات التي تنتشر فيها البيانات أكثر، وتقيس القيم الذاتية مقدار التباين (المعلومات) في كل اتجاه."},
+    {"en": "Read the results with a biplot (a long arrow means a high loading and a strong influence) and keep enough components to explain 80–95% of the total variance.",
+     "ar": "اقرأ النتائج عبر الرسم الثنائي (Biplot)، فالسهم الطويل يعني تحميلًا (Loading) عاليًا وتأثيرًا قويًا، واحتفظ بعدد من المكوّنات يفسّر 80–95% من التباين الكلي."},
+    {"en": "Classic PCA is a linear projection; for linearly inseparable data a nonlinear method is needed, such as Kernel PCA, which maps the data through a kernel function to a higher-dimensional space and runs PCA there.",
+     "ar": "PCA التقليدي إسقاط خطي، وللبيانات غير القابلة للفصل خطيًا نحتاج أسلوبًا غير خطي مثل Kernel PCA، الذي ينقل البيانات عبر دالة نواة (Kernel Function) إلى فضاء أعلى أبعادًا ثم يطبّق PCA هناك."}
+   ],
+   "deck": "2 - InnovatiCS -   Dimensionality Reduction PCA & KPCA.pdf"
+  },
+  {
+   "id": "8.3",
+   "title": {"en": "Linear Discriminant Analysis (LDA)", "ar": "تحليل التمايز الخطي (LDA)"},
+   "summary": {
+    "en": "LDA is a supervised reduction method: it uses the class labels to find the axes that push the classes apart, while PCA only looks at variance. The session walks through LDA's six steps with scatter matrices, its assumptions, and a full comparison of PCA, KPCA, LDA, SVD and other methods.",
+    "ar": "LDA أسلوب مُشرف (Supervised) لتقليل الأبعاد؛ يستخدم تسميات الفئات ليجد المحاور التي تُبعد الفئات عن بعضها، بينما لا ينظر PCA إلا إلى التباين. تستعرض الجلسة خطوات LDA الست باستخدام مصفوفات التشتت، وافتراضاته، ومقارنة شاملة بين PCA وKPCA وLDA وSVD وطرق أخرى."
+   },
+   "points": [
+    {"en": "LDA uses the dependent variable and projects n-dimensional data onto a subspace of k ≤ n−1 dimensions while keeping the class-discrimination information.",
+     "ar": "يستخدم LDA المتغير التابع، ويُسقط البيانات ذات n بُعدًا على فضاء جزئي من k ≤ n−1 بُعدًا مع الحفاظ على المعلومات التي تميّز الفئات."},
+    {"en": "With C classes LDA gives at most C−1 components, so a binary target like fraud_reported gives only one LDA component.",
+     "ar": "مع C من الفئات يعطي LDA على الأكثر C−1 مكوّنًا، لذا فإن هدفًا ثنائيًا مثل fraud_reported يعطي مكوّن LDA واحدًا فقط."},
+    {"en": "Six steps: class mean vectors, between-class scatter Sb, within-class scatter Sw, eigenvectors and eigenvalues, keep the k largest to form W, then project with y = Wᵀx.",
+     "ar": "ست خطوات: متجهات المتوسط لكل فئة، ثم مصفوفة التشتت بين الفئات Sb، ثم مصفوفة التشتت داخل الفئات Sw، ثم المتجهات والقيم الذاتية، ثم اختيار أكبر k منها لتكوين W، وأخيرًا الإسقاط بالعلاقة y = Wᵀx."},
+    {"en": "LDA assumes normally distributed data, identical class covariance and independent features. It needs labels and can overfit when there are few samples.",
+     "ar": "يفترض LDA أن البيانات موزّعة توزيعًا طبيعيًا، وأن تغاير الفئات متماثل، وأن الخصائص مستقلة. ويحتاج إلى تسميات، وقد يقع في فرط التخصيص (Overfitting) عند قلة العيّنات."},
+    {"en": "Choosing a method depends on whether the data is linear, whether labels exist, and whether you need global or local structure: KPCA is unsupervised and nonlinear, LDA is supervised and linear.",
+     "ar": "يعتمد اختيار الأسلوب على خطية البيانات، وتوفّر التسميات، والحاجة إلى البنية العامة أو المحلية: فـ KPCA غير مُشرف وغير خطي، بينما LDA مُشرف وخطي."},
+    {"en": "Attribute subset selection faces 2^d possible subsets of d attributes, so heuristics are used: best single attribute, step-wise selection, step-wise elimination, their combination, or branch and bound.",
+     "ar": "يواجه اختيار مجموعة السمات 2^d من التوليفات الممكنة لعدد d من السمات، لذا تُستخدم طرق تقريبية (Heuristics): أفضل سمة منفردة، والاختيار التدريجي، والحذف التدريجي، والجمع بينهما، أو التفرّع والتقييد (Branch and Bound)."}
+   ],
+   "deck": "3 - InnovatiCS -  Dimensionality Reduction LDA.pdf"
+  },
+  {
+   "id": "8.4",
+   "title": {"en": "Singular Value Decomposition (SVD)", "ar": "تحليل القيم المنفردة (SVD)"},
+   "summary": {
+    "en": "SVD factorizes any matrix, square or not, into A = UΣVᵀ, revealing hidden concepts and how strong each one is. The session explains its geometry, its key properties (rank, norms, condition number, pseudo-inverse), applications such as compression, recommendations and LSA, and why PCA is computed through SVD.",
+    "ar": "يفكّك SVD أي مصفوفة، مربعة أو غير مربعة، إلى A = UΣVᵀ، فيكشف المفاهيم الخفية وقوة كل منها. تشرح الجلسة معناه الهندسي، وخصائصه الأساسية (الرتبة، والمعايير، ورقم الحالة، والمعكوس الزائف)، وتطبيقاته مثل الضغط والتوصيات وLSA، ولماذا يُحسب PCA عبر SVD."
+   },
+   "points": [
+    {"en": "Eigendecomposition only works on square matrices; SVD works on any m×n matrix, such as users × movies, documents × words or samples × features.",
+     "ar": "لا يعمل التحليل إلى قيم ذاتية (Eigendecomposition) إلا على المصفوفات المربعة، بينما يعمل SVD على أي مصفوفة m×n، مثل المستخدمين × الأفلام أو المستندات × الكلمات أو العيّنات × الخصائص."},
+    {"en": "In A = UΣVᵀ, U holds the left singular vectors (for example users vs hidden concepts), Σ holds the singular values σ₁ ≥ σ₂ ≥ … ≥ 0 (concept strength), and Vᵀ holds the right singular vectors (concepts vs items).",
+     "ar": "في A = UΣVᵀ تحوي U المتجهات المنفردة اليسرى (مثل المستخدمين مقابل المفاهيم الخفية)، وتحوي Σ القيم المنفردة σ₁ ≥ σ₂ ≥ … ≥ 0 (قوة كل مفهوم)، وتحوي Vᵀ المتجهات المنفردة اليمنى (المفاهيم مقابل العناصر)."},
+    {"en": "Geometrically, every matrix does rotate (Vᵀ), scale (Σ), rotate (U): a unit circle becomes an ellipse whose semi-axes are the singular values.",
+     "ar": "هندسيًا، كل مصفوفة تقوم بتدوير (Vᵀ) ثم تمديد (Σ) ثم تدوير (U)؛ فتتحول دائرة الوحدة إلى قطع ناقص أنصاف محاوره هي القيم المنفردة."},
+    {"en": "Rank = number of nonzero singular values; spectral norm = σ₁; condition number κ = σ₁/σᵣ, where a large κ means the matrix is near-singular and numerically unstable.",
+     "ar": "الرتبة (Rank) = عدد القيم المنفردة غير الصفرية، والمعيار الطيفي = σ₁، ورقم الحالة κ = σ₁/σᵣ، وكلما كبر κ كانت المصفوفة أقرب إلى الشاذة وغير مستقرة عدديًا."},
+    {"en": "Truncated SVD keeps only the top k singular values: a rank-50 version of a 1000×1000 image needs about 90% less storage, and dropping small singular values removes noise.",
+     "ar": "يحتفظ Truncated SVD بأكبر k قيمة منفردة فقط: فنسخة من الرتبة 50 لصورة 1000×1000 تحتاج مساحة تخزين أقل بنحو 90%، وحذف القيم المنفردة الصغيرة يزيل الضوضاء."},
+    {"en": "PCA is normally computed via SVD (center X, compute X = UΣVᵀ, components = columns of V, projected data = UΣ). scikit-learn's PCA does this because it is more stable than forming XᵀX.",
+     "ar": "يُحسب PCA عادةً عبر SVD (نمركز X، ونحسب X = UΣVᵀ، فتكون المكوّنات أعمدة V والبيانات المُسقطة UΣ)، وهذا ما يفعله PCA في scikit-learn لأنه أكثر استقرارًا من حساب XᵀX."}
+   ],
+   "deck": "4 - InnovatiCS -  Dimensionality Reduction SVD.pdf"
+  },
+  {
+   "id": "8.5",
+   "title": {"en": "Manifold Learning: ISOMAP, LLE, MLLE & t-SNE", "ar": "تعلّم متعدد الطيّات (Manifold Learning): ISOMAP وLLE وMLLE وt-SNE"},
+   "summary": {
+    "en": "When data lies on a curved surface, straight-line methods like PCA squash its shape. This session covers nonlinear methods that follow the surface: ISOMAP with geodesic distances, LLE and Modified LLE with local neighborhoods, and t-SNE and UMAP for visualization.",
+    "ar": "عندما تقع البيانات على سطح منحنٍ، فإن الطرق الخطية مثل PCA تضغط شكلها وتشوّهه. تتناول الجلسة طرقًا غير خطية تتبع هذا السطح: ISOMAP بالمسافات الجيوديسية، وLLE وModified LLE بالجوار المحلي، وt-SNE وUMAP للتصوير البصري."
+   },
+   "points": [
+    {"en": "On the 1,500-point Swiss roll, PCA keeps about 71% of the variance but squashes the rolled shape, while ISOMAP unrolls it into a flat 2D sheet.",
+     "ar": "على بيانات Swiss Roll ذات 1,500 نقطة، يحتفظ PCA بنحو 71% من التباين لكنه يضغط الشكل الملفوف، بينما يفرده ISOMAP إلى صفحة مستوية ثنائية الأبعاد."},
+    {"en": "MDS preserves the pairwise distances between points; ISOMAP replaces straight-line Euclidean distance with geodesic distance, the length of the path along the data.",
+     "ar": "يحافظ MDS على المسافات بين كل زوج من النقاط، ويستبدل ISOMAP المسافة الإقليدية المستقيمة بالمسافة الجيوديسية، أي طول المسار على امتداد البيانات."},
+    {"en": "ISOMAP steps: build a KNN neighborhood graph, compute geodesic distances, form the dissimilarity matrix, square and double-center it, then eigendecompose and keep k eigenvectors.",
+     "ar": "خطوات ISOMAP: بناء رسم الجيران (KNN Graph)، ثم حساب المسافات الجيوديسية، ثم تكوين مصفوفة عدم التشابه، ثم تربيعها وتطبيق التمركز المزدوج، وأخيرًا التحليل إلى قيم ذاتية والاحتفاظ بعدد k من المتجهات الذاتية."},
+    {"en": "LLE keeps the local geometry using small neighborhoods; it assumes a continuous manifold and fails on noisy data. MLLE uses multiple weights in each neighborhood to reduce LLE's distortions.",
+     "ar": "يحافظ LLE على الهندسة المحلية عبر جوارات صغيرة، ويفترض أن السطح متصل ويفشل مع البيانات المشوّشة. أما MLLE فيستخدم أوزانًا متعددة في كل جوار ليقلّل تشوّهات LLE."},
+    {"en": "t-SNE preserves local clusters and is excellent for 2D/3D plots but is slow (O(n²)) and non-deterministic; UMAP is faster (O(n log n)) and keeps both local and global structure.",
+     "ar": "يحافظ t-SNE على العناقيد المحلية وهو ممتاز للرسوم ثنائية وثلاثية الأبعاد، لكنه بطيء (O(n²)) وغير حتمي، بينما UMAP أسرع (O(n log n)) ويحافظ على البنية المحلية والعامة معًا."},
+    {"en": "Nonlinear methods have no explained-variance ratio, so the notebooks compare them by reconstruction error (lower is better), for example by trying several n_neighbors values.",
+     "ar": "لا توجد نسبة تباين مفسَّر للطرق غير الخطية، لذا تقارنها الدفاتر بخطأ إعادة البناء (Reconstruction Error) وكلما قلّ كان أفضل، مثل تجربة عدة قيم لـ n_neighbors."}
+   ],
+   "deck": "5 - InnovatiCS -  Dimensionality Reduction ISOMAP.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "curse-of-dimensionality", "type": "definition", "session": "8.1", "slide": 27,
+   "name": {"en": "Curse of Dimensionality", "ar": "لعنة الأبعاد (Curse of Dimensionality)"},
+   "text": {
+    "en": "As the number of features grows, the amount of data needed to generalize well grows exponentially. Points become sparse and start to look like outliers, and distances lose their meaning, which hurts distance-based models such as KNN. Example: 3 bins in 1D become 3² = 9 bins in 2D and 3³ = 27 in 3D, so keeping the same density needs 9, then 27, then 81 examples.",
+    "ar": "كلما زاد عدد الخصائص زادت كمية البيانات اللازمة للتعميم الجيد بشكل أسّي. فتتباعد النقاط وتبدو كأنها قيم شاذة (Outliers)، وتفقد المسافات معناها، مما يضرّ النماذج المعتمدة على المسافة مثل KNN. مثال: 3 خانات في بُعد واحد تصبح 3² = 9 خانات في بُعدين و3³ = 27 في ثلاثة أبعاد، وللحفاظ على الكثافة نفسها نحتاج 9 ثم 27 ثم 81 مثالًا."
+   },
+   "formula": "number of bins = b^d (3 bins per feature: 3, 9, 27 for d = 1, 2, 3)"
+  },
+  {
+   "id": "feature-selection-schemas", "type": "definition", "session": "8.1", "slide": 20,
+   "name": {"en": "Filter vs Wrapper vs Embedded", "ar": "طرق اختيار الخصائص: Filter وWrapper وEmbedded"},
+   "text": {
+    "en": "Filter: judges features with statistical tests only (correlation, chi-square, ANOVA, mutual information) and is independent of the model, so it is fast but less accurate. Wrapper: uses the model's error to score feature subsets (forward selection, backward elimination, RFE), so it is accurate but slow. Embedded: selection happens inside training (LASSO, decision trees, random forest, XGBoost), balancing speed and accuracy.",
+    "ar": "Filter: يقيّم الخصائص بالاختبارات الإحصائية فقط (الارتباط، Chi-Square، ANOVA، المعلومات المتبادلة Mutual Information) دون الرجوع إلى النموذج، فهو سريع لكنه أقل دقة. Wrapper: يستخدم خطأ النموذج لتقييم مجموعات الخصائص (Forward Selection وBackward Elimination وRFE)، فهو دقيق لكنه بطيء. Embedded: يتم الاختيار أثناء التدريب نفسه (LASSO، أشجار القرار، Random Forest، XGBoost)، ويوازن بين السرعة والدقة."
+   }
+  },
+  {
+   "id": "principal-components", "type": "definition", "session": "8.2", "slide": 22,
+   "name": {"en": "Principal Components (PC1, PC2)", "ar": "المكوّنات الرئيسية (PC1 وPC2)"},
+   "text": {
+    "en": "A principal component is a new axis built as a linear combination of the original variables. PC1 points where the data varies most, so no other component explains more variance. PC2 captures the next largest variance and is orthogonal to PC1, so their correlation is 0. A point's coordinate on a component is its score; how much each original variable contributes is its loading.",
+    "ar": "المكوّن الرئيسي محور جديد مبنيّ كتركيبة خطية من المتغيرات الأصلية. يتجه PC1 نحو أكبر تباين في البيانات، فلا يفسّر أي مكوّن آخر تباينًا أكبر منه. ويلتقط PC2 ثاني أكبر تباين ويكون متعامدًا (Orthogonal) على PC1، أي أن الارتباط بينهما صفر. إحداثي النقطة على المكوّن هو درجتها (Score)، ومساهمة كل متغير أصلي هي تحميله (Loading)."
+   }
+  },
+  {
+   "id": "scale-before-pca", "type": "watch", "session": "8.2", "slide": 36,
+   "name": {"en": "Standardize Before PCA", "ar": "التوحيد القياسي قبل PCA"},
+   "text": {
+    "en": "PCA follows variance, so a feature with large raw numbers (height in cm vs shoe size) would dominate just because of its units. Standardize every column to mean 0 and standard deviation 1 first, and pass the scaled matrix, not the raw one, to PCA. StandardScaler uses the population std while pandas .std() uses the sample std; the numbers differ by a constant factor, but the PCA directions and variance ratios stay the same.",
+    "ar": "يتبع PCA التباين، لذا فإن خاصية ذات أرقام كبيرة (كالطول بالسنتيمتر مقابل مقاس الحذاء) ستطغى على غيرها بسبب وحدة القياس فقط. لذلك وحّد كل عمود أولًا ليصبح متوسطه 0 وانحرافه المعياري 1، ومرّر المصفوفة الموحّدة لا الأصلية إلى PCA. يستخدم StandardScaler الانحراف المعياري للمجتمع بينما تستخدم دالة std في pandas انحراف العيّنة؛ تختلف الأرقام بمعامل ثابت لكن اتجاهات PCA ونسب التباين تبقى كما هي."
+   },
+   "formula": "z = (x − μ) / σ"
+  },
+  {
+   "id": "eigen-equation", "type": "formula", "session": "8.2", "slide": 40,
+   "name": {"en": "Eigenvector & Eigenvalue", "ar": "المتجه الذاتي والقيمة الذاتية (Eigenvector & Eigenvalue)"},
+   "text": {
+    "en": "An eigenvector v of a square matrix A is a direction that A only stretches, compresses or reverses, never turns; the eigenvalue λ is that stretch factor. In PCA, the eigenvectors of the covariance matrix are the principal components and the eigenvalues tell how much variance each one holds. Example from the notebook: A = [[2,1],[1,2]] has eigenvalues 3 and 1.",
+    "ar": "المتجه الذاتي v لمصفوفة مربعة A هو اتجاه تقوم A بمطّه أو ضغطه أو عكسه فقط دون أن تديره، والقيمة الذاتية λ هي مقدار هذا المطّ. في PCA تمثّل المتجهات الذاتية لمصفوفة التغاير (Covariance Matrix) المكوّناتِ الرئيسية، وتدلّ القيم الذاتية على مقدار التباين في كل منها. مثال من الدفتر: المصفوفة [[2,1],[1,2]] قيمها الذاتية 3 و1."
+   },
+   "formula": "A·v = λ·v"
+  },
+  {
+   "id": "explained-variance", "type": "code", "session": "8.2", "slide": 44,
+   "name": {"en": "Choosing How Many Components", "ar": "اختيار عدد المكوّنات"},
+   "text": {
+    "en": "Each component's share of the variance is its eigenvalue divided by the sum of all eigenvalues. Plot the eigenvalues (scree plot) and look for the elbow, or keep enough components to reach 80–95% cumulative variance. In scikit-learn, PCA(n_components=0.95) picks the number of components that keeps 95% of the variance, and explained_variance_ratio_ shows each component's share.",
+    "ar": "نسبة التباين التي يفسّرها كل مكوّن تساوي قيمته الذاتية مقسومة على مجموع القيم الذاتية. ارسم القيم الذاتية (Scree Plot) وابحث عن نقطة الانحناء (Elbow)، أو احتفظ بعدد من المكوّنات يكفي لبلوغ 80–95% من التباين التراكمي. وفي scikit-learn يختار PCA(n_components=0.95) عدد المكوّنات الذي يحفظ 95% من التباين، وتعرض explained_variance_ratio_ نصيب كل مكوّن."
+   },
+   "formula": "explained_i = λi / Σλj"
+  },
+  {
+   "id": "lda-supervised", "type": "definition", "session": "8.3", "slide": 27,
+   "name": {"en": "Linear Discriminant Analysis (LDA)", "ar": "تحليل التمايز الخطي (LDA)"},
+   "text": {
+    "en": "LDA reduces dimensions like PCA but uses the class labels: it looks for the axes that best separate the classes, while PCA only looks for maximum variance. It projects n features onto k ≤ n−1 dimensions; with C classes there are at most C−1 discriminants, so a two-class fraud target gives one LDA component.",
+    "ar": "يقلّل LDA الأبعاد مثل PCA لكنه يستخدم تسميات الفئات (Class Labels)؛ فيبحث عن المحاور التي تفصل الفئات أفضل فصل، بينما يبحث PCA عن أكبر تباين فقط. يُسقط LDA عدد n من الخصائص على k ≤ n−1 من الأبعاد، ومع C من الفئات يعطي C−1 مكوّنًا على الأكثر، لذا فإن هدف الاحتيال ذا الفئتين يعطي مكوّن LDA واحدًا فقط."
+   },
+   "formula": "max components = C − 1"
+  },
+  {
+   "id": "lda-scatter-matrices", "type": "formula", "session": "8.3", "slide": 31,
+   "name": {"en": "LDA Scatter Matrices", "ar": "مصفوفات التشتت في LDA"},
+   "text": {
+    "en": "For two classes with means μ1 and μ2, the between-class scatter Sb measures how far apart the class means are, and the within-class scatter Sw adds up each class's own spread around its mean. LDA seeks directions with large between-class variance and small within-class variance: it takes the eigenvectors, sorts them by eigenvalue, keeps the top k to form W, and projects with y = Wᵀx.",
+    "ar": "لفئتين متوسطاهما μ1 وμ2، تقيس مصفوفة التشتت بين الفئات (Between-class Scatter) Sb مدى تباعد متوسطات الفئات، وتجمع مصفوفة التشتت داخل الفئات (Within-class Scatter) Sw انتشار كل فئة حول متوسطها. يبحث LDA عن اتجاهات يكون فيها التباين بين الفئات كبيرًا وداخلها صغيرًا؛ فيأخذ المتجهات الذاتية ويرتّبها حسب القيم الذاتية، ويحتفظ بأكبر k منها لتكوين W، ثم يُسقط البيانات بالعلاقة y = Wᵀx."
+   },
+   "formula": "Sb = (μ1 − μ2)(μ1 − μ2)ᵀ ; Sw = S1 + S2, where S1 = Σ (x − μ1)(x − μ1)ᵀ ; y = Wᵀx"
+  },
+  {
+   "id": "svd-decomposition", "type": "formula", "session": "8.4", "slide": 29,
+   "name": {"en": "Singular Value Decomposition", "ar": "تحليل القيم المنفردة (SVD)"},
+   "text": {
+    "en": "Any real m×n matrix can be written as A = UΣVᵀ. U (m×m) and V (n×n) are orthogonal, and Σ (m×n) is diagonal with singular values sorted σ1 ≥ σ2 ≥ … ≥ 0. Each singular value is the square root of an eigenvalue of AᵀA. In a users × movies matrix, U links users to hidden concepts, Σ gives each concept's strength, and Vᵀ links concepts to movies.",
+    "ar": "يمكن كتابة أي مصفوفة حقيقية m×n على الصورة A = UΣVᵀ. المصفوفتان U (m×m) وV (n×n) متعامدتان، وΣ (m×n) قطرية تحوي القيم المنفردة (Singular Values) مرتّبة σ1 ≥ σ2 ≥ … ≥ 0، وكل قيمة منفردة هي الجذر التربيعي لقيمة ذاتية من AᵀA. في مصفوفة المستخدمين × الأفلام تربط U المستخدمين بمفاهيم خفية، وتعطي Σ قوة كل مفهوم، وتربط Vᵀ المفاهيم بالأفلام."
+   },
+   "formula": "A = U Σ Vᵀ ; σi = √λi (λi = eigenvalues of AᵀA)"
+  },
+  {
+   "id": "pca-via-svd", "type": "tip", "session": "8.4", "slide": 35,
+   "name": {"en": "PCA Is Computed Through SVD", "ar": "حساب PCA عبر SVD"},
+   "text": {
+    "en": "In practice PCA is not done by eigendecomposing the covariance matrix: center X, compute X = UΣVᵀ, take the columns of V as the principal components and UΣ as the projected data. This avoids forming XᵀX, which can lose precision, and it is what scikit-learn's PCA does internally. Use SVD or Truncated SVD directly when you need matrix compression, as in text and LSA.",
+    "ar": "عمليًا لا يُحسب PCA بتحليل مصفوفة التغاير إلى قيم ذاتية، بل نمركز X ثم نحسب X = UΣVᵀ، فتكون أعمدة V هي المكوّنات الرئيسية وUΣ هي البيانات بعد الإسقاط. هذا يتجنّب حساب XᵀX الذي قد يُفقد الدقة، وهو ما يفعله PCA في scikit-learn داخليًا. واستخدم SVD أو Truncated SVD مباشرةً عند الحاجة إلى ضغط المصفوفات، كما في النصوص وLSA."
+   }
+  },
+  {
+   "id": "isomap-geodesic", "type": "definition", "session": "8.5", "slide": 34,
+   "name": {"en": "ISOMAP & Geodesic Distance", "ar": "ISOMAP والمسافة الجيوديسية (Geodesic Distance)"},
+   "text": {
+    "en": "Euclidean distance is a straight line that can cut through empty space outside the data's surface; geodesic distance follows the path available along the data. ISOMAP builds a KNN neighborhood graph, measures geodesic (shortest-path) distances on it, forms a dissimilarity matrix, squares and double-centers it (every row mean and column mean becomes 0), then eigendecomposes it and keeps k eigenvectors.",
+    "ar": "المسافة الإقليدية (Euclidean) خط مستقيم قد يقطع فراغًا خارج سطح البيانات، أما المسافة الجيوديسية فتسير على المسار المتاح عبر البيانات. يبني ISOMAP رسم الجيران (KNN Graph)، ويقيس عليه المسافات الجيوديسية (أقصر مسار)، ثم يكوّن مصفوفة عدم التشابه (Dissimilarity Matrix)، ويربّعها ويطبّق عليها التمركز المزدوج (Double Centering) بحيث يصبح متوسط كل صف وكل عمود صفرًا، ثم يحلّلها إلى قيم ومتجهات ذاتية ويحتفظ بعدد k منها."
+   }
+  },
+  {
+   "id": "tsne-for-visuals", "type": "watch", "session": "8.5", "slide": 47,
+   "name": {"en": "t-SNE Is Mainly for Visualization", "ar": "t-SNE للتصوير البصري أساسًا"},
+   "text": {
+    "en": "t-SNE turns distances into probabilities and minimizes the KL-divergence between the high- and low-dimensional spaces. It is excellent for 2D/3D plots of clusters, but it is slow (O(n²)), non-deterministic and not suited to large datasets. For large data, UMAP is faster (O(n log n)) and keeps both local and global structure.",
+    "ar": "يحوّل t-SNE المسافات إلى احتمالات ويقلّل تباعد KL (KL-divergence) بين الفضاء عالي الأبعاد والفضاء منخفض الأبعاد. وهو ممتاز لرسم العناقيد في بُعدين أو ثلاثة، لكنه بطيء (O(n²)) وغير حتمي (Non-deterministic) ولا يناسب البيانات الكبيرة. أما UMAP فأسرع (O(n log n)) ويحافظ على البنية المحلية والعامة معًا."
+   }
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "eigen-equation", "file": "PCA-Math-1.ipynb", "session": "8.2",
+   "text": {
+    "en": "Calls np.linalg.eig on the symmetric matrix [[2,1],[1,2]]. It returns the eigenvalues 3 and 1 and the eigenvectors as columns, each of unit length (0.707 = 1/√2), along the lines x = y and x = −y.",
+    "ar": "يستدعي np.linalg.eig على المصفوفة المتماثلة [[2,1],[1,2]]، فيعيد القيمتين الذاتيتين 3 و1، والمتجهات الذاتية على شكل أعمدة طول كل منها 1 (0.707 = 1/√2) على امتداد الخطين x = y وx = −y."
+   },
+   "snippet": "import numpy as np\nA = np.array([[2, 1], [1, 2]])\nvals, vecs = np.linalg.eig(A)\nprint(vals.real)            # stretch factors: 3 and 1\nprint(vecs.real)            # eigenvectors are the COLUMNS\nv = vecs[:, 0]\nprint(np.allclose(A @ v, vals[0] * v))   # checks A·v = λ·v"
+  },
+  {
+   "concept": "explained-variance", "file": "PCA-Math-2.ipynb", "session": "8.2",
+   "text": {
+    "en": "Runs PCA by hand on height, weight and shoe size: standardize, build the covariance matrix, eigen-decompose, sort with argsort()[::-1], then divide each eigenvalue by the total. PC1 explains about 99.8% of the variance, so the three columns collapse into one.",
+    "ar": "يطبّق PCA يدويًا على الطول والوزن ومقاس الحذاء: توحيد قياسي، ثم مصفوفة التغاير، ثم التحليل إلى قيم ذاتية، ثم الترتيب بـ argsort()[::-1]، ثم قسمة كل قيمة ذاتية على المجموع. يفسّر PC1 نحو 99.8% من التباين، فتُختصر الأعمدة الثلاثة في عمود واحد."
+   },
+   "snippet": "import numpy as np, pandas as pd\ndf = pd.DataFrame({'height': [150, 160, 170, 180, 190], 'weight': [50, 60, 72, 80, 92], 'shoe': [37, 39, 42, 44, 46]})\nstd = (df - df.mean()) / df.std()\nvals, vecs = np.linalg.eig(std.cov().values)\norder = np.argsort(vals)[::-1]          # largest eigenvalue first\nvals, vecs = vals[order].real, vecs[:, order].real\nprint(np.round(vals / vals.sum(), 3))   # PC1 share is about 0.998\npc1 = std.values @ vecs[:, [0]]         # 3 columns -> 1 column"
+  },
+  {
+   "concept": "svd-decomposition", "file": "8.4 - TrancatedSVD.ipynb", "session": "8.4",
+   "text": {
+    "en": "Applies TruncatedSVD to scaled features: it computes only the most important singular values, returns 2 new columns, and the reconstruction error after inverse_transform shows how much information was lost.",
+    "ar": "يطبّق TruncatedSVD على خصائص موحّدة القياس: يحسب أهم القيم المنفردة فقط، ويعيد عمودين جديدين، ويوضّح خطأ إعادة البناء بعد inverse_transform مقدار المعلومات المفقودة."
+   },
+   "snippet": "import numpy as np\nfrom sklearn.decomposition import TruncatedSVD\nX = np.random.RandomState(0).rand(100, 10)   # stand-in for scaled features\nsvd = TruncatedSVD(n_components=2, random_state=0)\nZ = svd.fit_transform(X)                     # 100 rows x 2 columns\nprint(svd.singular_values_)                  # strength of each kept direction\nX_back = svd.inverse_transform(Z)\nprint(np.mean((X - X_back) ** 2))            # reconstruction error"
+  },
+  {
+   "concept": "isomap-geodesic", "file": "Isomap-LLE_Final.ipynb", "session": "8.5",
+   "text": {
+    "en": "Generates a 1,500-point Swiss roll, unrolls it with Isomap and compares the reconstruction error for different n_neighbors values (lower means better shape preservation). Note that Isomap uses the method reconstruction_error() while LLE uses the attribute reconstruction_error_.",
+    "ar": "يولّد Swiss Roll من 1,500 نقطة، ويفرده باستخدام Isomap، ويقارن خطأ إعادة البناء لقيم مختلفة من n_neighbors (كلما قلّ كان الحفاظ على الشكل أفضل). لاحظ أن Isomap يستخدم الدالة reconstruction_error() بينما يستخدم LLE الخاصية reconstruction_error_."
+   },
+   "snippet": "from sklearn import datasets\nfrom sklearn.manifold import Isomap, LocallyLinearEmbedding\nX, color = datasets.make_swiss_roll(n_samples=1500, random_state=0)\nfor k in [5, 10, 20]:\n    iso = Isomap(n_components=2, n_neighbors=k).fit(X)\n    print(k, round(iso.reconstruction_error(), 4))   # a method call\nlle = LocallyLinearEmbedding(n_components=2).fit(X)\nprint(lle.reconstruction_error_)                     # an attribute"
+  }
+ ],
+ "mistakes": [
+  {"session": "8.2", "slide": 36, "text": {
+   "en": "Running PCA on raw, unscaled features. Columns with large units dominate the components. Standardize to mean 0 and std 1 first, and check that fit_transform receives the scaled matrix (X_scaled), not the raw X.",
+   "ar": "تطبيق PCA على خصائص خام غير موحّدة القياس، فتطغى الأعمدة ذات الوحدات الكبيرة على المكوّنات. وحّد البيانات أولًا (متوسط 0 وانحراف معياري 1)، وتأكد أن fit_transform تستقبل المصفوفة الموحّدة (X_scaled) لا X الأصلية."}},
+  {"session": "8.2", "slide": 25, "text": {
+   "en": "Using PCA when the real goal is class separation. PCA ignores the labels and is generally not the projection best suited for classification; LDA uses the labels to separate the classes.",
+   "ar": "استخدام PCA عندما يكون الهدف الحقيقي هو فصل الفئات. فـ PCA يتجاهل التسميات وليس عادةً أنسب إسقاط للتصنيف، بينما يستخدم LDA التسميات ليفصل بين الفئات."}},
+  {"session": "8.2", "slide": 43, "text": {
+   "en": "Forgetting to sort the eigenvalues. np.linalg.eig returns them in no particular order; sort them largest first (np.argsort(vals)[::-1]) and reorder the eigenvector columns the same way.",
+   "ar": "نسيان ترتيب القيم الذاتية. تعيدها np.linalg.eig بلا ترتيب محدد، فرتّبها من الأكبر إلى الأصغر (np.argsort(vals)[::-1]) وأعد ترتيب أعمدة المتجهات الذاتية بالطريقة نفسها."}},
+  {"session": "8.3", "slide": 27, "text": {
+   "en": "Asking LDA for too many components. LDA gives at most C−1 components, so with a binary target such as fraud_reported you can only get one.",
+   "ar": "طلب عدد كبير من المكوّنات من LDA. يعطي LDA على الأكثر C−1 مكوّنًا، لذا مع هدف ثنائي مثل fraud_reported لا تحصل إلا على مكوّن واحد."}},
+  {"session": "8.4", "slide": 38, "text": {
+   "en": "Thinking SVD reduces dimensions by itself. A full SVD only factorizes the matrix; you must truncate it (keep the top k singular values), for example with TruncatedSVD.",
+   "ar": "الظن بأن SVD يقلّل الأبعاد بمفرده. فـ SVD الكامل يفكّك المصفوفة فقط، ويجب اقتطاعه (الاحتفاظ بأكبر k قيمة منفردة)، مثلًا باستخدام TruncatedSVD."}},
+  {"session": "8.1", "slide": 36, "text": {
+   "en": "Adding more and more features and expecting better accuracy. For a given sample size there is a maximum number of features beyond which the classifier gets worse, not better.",
+   "ar": "إضافة المزيد والمزيد من الخصائص مع توقّع دقة أعلى. فلكل حجم عيّنة حدّ أقصى لعدد الخصائص، وبعده يسوء أداء المصنّف بدل أن يتحسّن."}}
+ ],
+ "quiz": [
+  {"session": "8.1", "slide": 35,
+   "q": {"en": "One feature split into 3 bins holds 9 examples (3 per bin). With 3 features, how many bins are there, and how many examples keep the same density?",
+         "ar": "خاصية واحدة مقسّمة إلى 3 خانات تحوي 9 أمثلة (3 في كل خانة). مع 3 خصائص، كم عدد الخانات؟ وكم مثالًا نحتاج للحفاظ على الكثافة نفسها؟"},
+   "a": {"en": "3³ = 27 bins, so 27 × 3 = 81 examples.",
+         "ar": "3³ = 27 خانة، إذن نحتاج 27 × 3 = 81 مثالًا."}},
+  {"session": "8.2", "slide": 35,
+   "q": {"en": "PCA decomposes the data matrix X into T and P. What do these two matrices hold?",
+         "ar": "يفكّك PCA مصفوفة البيانات X إلى T وP. ماذا تحوي كل منهما؟"},
+   "a": {"en": "T is the scores matrix (each observation's coordinates on the components); P is the loadings matrix (how each original variable contributes). Both are orthogonal.",
+         "ar": "T مصفوفة الدرجات (Scores) وتحوي إحداثيات كل مشاهدة على المكوّنات، وP مصفوفة التحميلات (Loadings) وتوضّح مساهمة كل متغير أصلي، وكلتاهما متعامدة."}},
+  {"session": "8.3", "slide": 28,
+   "q": {"en": "What does LDA extract that PCA does not?",
+         "ar": "ما الذي يستخرجه LDA ولا يستخرجه PCA؟"},
+   "a": {"en": "PCA extracts directions of maximum variance in the inputs and ignores the target; LDA uses the dependent variable to extract directions that best separate its classes.",
+         "ar": "يستخرج PCA اتجاهات أكبر تباين في المدخلات ويتجاهل الهدف، بينما يستخدم LDA المتغير التابع ليستخرج الاتجاهات التي تفصل فئاته أفضل فصل."}},
+  {"session": "8.4", "slide": 32,
+   "q": {"en": "What do the singular values tell you about a matrix's rank and numerical stability?",
+         "ar": "ماذا تخبرك القيم المنفردة عن رتبة المصفوفة واستقرارها العددي؟"},
+   "a": {"en": "The rank equals the number of nonzero singular values, and the condition number σ₁/σᵣ measures stability: a large ratio means a near-singular, unstable matrix.",
+         "ar": "الرتبة تساوي عدد القيم المنفردة غير الصفرية، ورقم الحالة σ₁/σᵣ يقيس الاستقرار: فالنسبة الكبيرة تعني مصفوفة قريبة من الشاذة وغير مستقرة."}},
+  {"session": "8.5", "slide": 34,
+   "q": {"en": "Why does ISOMAP use geodesic distance instead of Euclidean distance?",
+         "ar": "لماذا يستخدم ISOMAP المسافة الجيوديسية بدل المسافة الإقليدية؟"},
+   "a": {"en": "A Euclidean straight line can cut outside the curved data surface, while geodesic distance follows the path along the data, so a shape like the Swiss roll can be unrolled correctly.",
+         "ar": "لأن الخط الإقليدي المستقيم قد يخرج عن سطح البيانات المنحني، أما المسافة الجيوديسية فتسير على امتداد البيانات، فيُفرد شكل مثل Swiss Roll بشكل صحيح."}}
+ ],
+ "map": {
+  "root": {"en": "Factor Analysis & Dimensionality Reduction", "ar": "التحليل العاملي وتقليل الأبعاد"},
+  "branches": [
+   {"id": "b1", "session": "8.1", "label": {"en": "Why Reduce Dimensions?", "ar": "لماذا نقلّل الأبعاد؟"},
+    "def": {"en": "Too many features make data sparse and models slow and less accurate.", "ar": "كثرة الخصائص تجعل البيانات متناثرة والنماذج أبطأ وأقل دقة."},
+    "children": [
+     {"id": "b1-1", "session": "8.1", "slide": 27, "label": {"en": "Curse of Dimensionality", "ar": "لعنة الأبعاد"},
+      "def": {"en": "Data needed grows exponentially as features are added.", "ar": "تنمو البيانات المطلوبة أسّيًا مع إضافة الخصائص."}},
+     {"id": "b1-2", "session": "8.1", "slide": 40, "label": {"en": "Pros & Cons", "ar": "المزايا والعيوب"},
+      "def": {"en": "Faster models, better generality and visuals, but some information is lost.", "ar": "نماذج أسرع وتعميم وتصوير أفضل، مع فقدان بعض المعلومات."}},
+     {"id": "b1-3", "session": "8.1", "slide": 44, "label": {"en": "Data Reduction Families", "ar": "عائلات تقليل البيانات"},
+      "def": {"en": "Dimensionality, numerosity and cardinality reduction.", "ar": "تقليل الأبعاد، وتقليل العدد (Numerosity)، وتقليل التنوّع (Cardinality)."}}
+    ]},
+   {"id": "b2", "session": "8.1", "label": {"en": "Feature Selection & Engineering", "ar": "اختيار الخصائص وهندستها"},
+    "def": {"en": "Keep the useful original features or build better new ones.", "ar": "الإبقاء على الخصائص الأصلية المفيدة أو بناء خصائص جديدة أفضل."},
+    "children": [
+     {"id": "b2-1", "session": "8.1", "slide": 20, "label": {"en": "Filter / Wrapper / Embedded", "ar": "Filter وWrapper وEmbedded"},
+      "def": {"en": "Statistics only, model-scored subsets, or selection during training.", "ar": "إحصاءات فقط، أو تقييم بالنموذج، أو اختيار أثناء التدريب."}},
+     {"id": "b2-2", "session": "8.1", "slide": 23, "label": {"en": "Feature Engineering", "ar": "هندسة الخصائص"},
+      "def": {"en": "Attribute extraction, mapping to a new space, attribute construction.", "ar": "استخراج السمات، والتحويل إلى فضاء جديد، وبناء السمات."}},
+     {"id": "b2-3", "session": "8.1", "slide": 37, "label": {"en": "Selection vs Extraction", "ar": "الاختيار مقابل الاستخراج"},
+      "def": {"en": "Pick a subset of original features vs generate new ones from them.", "ar": "اختيار جزء من الخصائص الأصلية مقابل توليد خصائص جديدة منها."}}
+    ]},
+   {"id": "b3", "session": "8.2", "label": {"en": "PCA & Kernel PCA", "ar": "PCA وKernel PCA"},
+    "def": {"en": "Unsupervised projection onto directions of maximum variance.", "ar": "إسقاط غير مُشرف على اتجاهات أكبر تباين."},
+    "children": [
+     {"id": "b3-1", "session": "8.2", "slide": 22, "label": {"en": "PC1 & PC2", "ar": "PC1 وPC2"},
+      "def": {"en": "Most variance first; each next PC is orthogonal to the previous.", "ar": "الأكبر تباينًا أولًا، وكل مكوّن تالٍ متعامد على ما قبله."}},
+     {"id": "b3-2", "session": "8.2", "slide": 43, "label": {"en": "Five Steps", "ar": "الخطوات الخمس"},
+      "def": {"en": "Standardize, covariance, eigen, select, project.", "ar": "توحيد، تغاير، قيم ذاتية، اختيار، إسقاط."}},
+     {"id": "b3-3", "session": "8.2", "slide": 44, "label": {"en": "How Many PCs?", "ar": "كم مكوّنًا نحتفظ؟"},
+      "def": {"en": "Scree-plot elbow or 80–95% cumulative variance.", "ar": "نقطة الانحناء في Scree Plot أو 80–95% من التباين التراكمي."}},
+     {"id": "b3-4", "session": "8.2", "slide": 48, "label": {"en": "Kernel PCA", "ar": "Kernel PCA"},
+      "def": {"en": "For nonlinear data: a kernel maps data to a higher space, then PCA runs there.", "ar": "للبيانات غير الخطية: تنقل دالة النواة البيانات إلى فضاء أعلى ثم يُطبّق PCA هناك."}}
+    ]},
+   {"id": "b4", "session": "8.3", "label": {"en": "LDA & Factor Analysis", "ar": "LDA والتحليل العاملي"},
+    "def": {"en": "Label-driven separation and hidden-factor models.", "ar": "فصل قائم على التسميات ونماذج العوامل الخفية."},
+    "children": [
+     {"id": "b4-1", "session": "8.3", "slide": 27, "label": {"en": "LDA", "ar": "LDA"},
+      "def": {"en": "Supervised; maximizes class separation; at most C−1 components.", "ar": "مُشرف، يعظّم الفصل بين الفئات، وأقصى عدد مكوّنات C−1."}},
+     {"id": "b4-2", "session": "8.3", "slide": 31, "label": {"en": "Scatter Matrices", "ar": "مصفوفات التشتت"},
+      "def": {"en": "Sb between classes, Sw within classes.", "ar": "Sb بين الفئات وSw داخل الفئات."}},
+     {"id": "b4-3", "session": "8.3", "slide": 41, "label": {"en": "Factor Analysis", "ar": "التحليل العاملي (Factor Analysis)"},
+      "def": {"en": "Assumes hidden factors cause the correlations; common in psychology and social sciences.", "ar": "يفترض أن عوامل خفية تسبّب الارتباطات، وشائع في علم النفس والعلوم الاجتماعية."}},
+     {"id": "b4-4", "session": "8.3", "slide": 40, "label": {"en": "Choosing a Method", "ar": "اختيار الأسلوب"},
+      "def": {"en": "Depends on linearity, labels, and global vs local structure.", "ar": "يعتمد على الخطية، وتوفّر التسميات، والبنية العامة أو المحلية."}}
+    ]},
+   {"id": "b5", "session": "8.4", "label": {"en": "SVD", "ar": "SVD"},
+    "def": {"en": "Factorizes any matrix into hidden concepts and their strengths.", "ar": "يفكّك أي مصفوفة إلى مفاهيم خفية وقوة كل منها."},
+    "children": [
+     {"id": "b5-1", "session": "8.4", "slide": 29, "label": {"en": "A = UΣVᵀ", "ar": "A = UΣVᵀ"},
+      "def": {"en": "Orthogonal U and V, singular values on Σ's diagonal.", "ar": "U وV متعامدتان، والقيم المنفردة على قطر Σ."}},
+     {"id": "b5-2", "session": "8.4", "slide": 30, "label": {"en": "Rotate, Scale, Rotate", "ar": "تدوير، تمديد، تدوير"},
+      "def": {"en": "A unit circle becomes an ellipse with semi-axes σi.", "ar": "تتحول دائرة الوحدة إلى قطع ناقص أنصاف محاوره σi."}},
+     {"id": "b5-3", "session": "8.4", "slide": 33, "label": {"en": "Applications", "ar": "التطبيقات"},
+      "def": {"en": "Image compression, recommendations, LSA, noise reduction.", "ar": "ضغط الصور، والتوصيات، وLSA، وإزالة الضوضاء."}},
+     {"id": "b5-4", "session": "8.4", "slide": 35, "label": {"en": "PCA via SVD", "ar": "PCA عبر SVD"},
+      "def": {"en": "Components = columns of V; more stable than forming XᵀX.", "ar": "المكوّنات = أعمدة V، وهو أكثر استقرارًا من حساب XᵀX."}}
+    ]},
+   {"id": "b6", "session": "8.5", "label": {"en": "Manifold Learning", "ar": "تعلّم متعدد الطيّات"},
+    "def": {"en": "Nonlinear methods that follow the curved shape of the data.", "ar": "طرق غير خطية تتبع الشكل المنحني للبيانات."},
+    "children": [
+     {"id": "b6-1", "session": "8.5", "slide": 35, "label": {"en": "ISOMAP", "ar": "ISOMAP"},
+      "def": {"en": "KNN graph plus geodesic distances, then eigendecomposition.", "ar": "رسم جيران ومسافات جيوديسية ثم تحليل إلى قيم ذاتية."}},
+     {"id": "b6-2", "session": "8.5", "slide": 37, "label": {"en": "LLE & MLLE", "ar": "LLE وMLLE"},
+      "def": {"en": "Keep local geometry; MLLE uses multiple weights to cut distortion.", "ar": "تحافظان على الهندسة المحلية، وMLLE يستخدم أوزانًا متعددة لتقليل التشوّه."}},
+     {"id": "b6-3", "session": "8.5", "slide": 43, "label": {"en": "t-SNE & UMAP", "ar": "t-SNE وUMAP"},
+      "def": {"en": "Visualization tools; UMAP is faster and keeps global structure too.", "ar": "أدوات للتصوير البصري، وUMAP أسرع ويحفظ البنية العامة أيضًا."}},
+     {"id": "b6-4", "session": "8.5", "slide": 33, "label": {"en": "MDS", "ar": "MDS"},
+      "def": {"en": "Uses proximity and preserves distances between points.", "ar": "يعتمد على التقارب ويحافظ على المسافات بين النقاط."}}
+    ]}
+  ]
+ },
+ "starters": {
+  "en": ["What is the real difference between PCA and LDA?", "How do I decide how many principal components to keep?", "When should I use ISOMAP or t-SNE instead of PCA?"],
+  "ar": ["وش الفرق الحقيقي بين PCA و LDA؟", "كيف أعرف كم مكوّن (Component) أخلّي في PCA؟", "متى أستخدم ISOMAP أو t-SNE بدال PCA؟"]
+ },
+ "practice": [
+  {"lvl": "e", "session": "8.1", "slide": 17,
+   "q": "Which feature selection approach scores features with statistical tests only, without running the learning algorithm?",
+   "tq": "أيّ أساليب اختيار الخصائص يقيّم الخصائص بالاختبارات الإحصائية فقط دون تشغيل خوارزمية التعلّم؟",
+   "o": ["Wrapper method", "Filter method", "Embedded method", "Recursive Feature Elimination (RFE)"],
+   "to": ["طريقة Wrapper", "طريقة Filter", "طريقة Embedded", "الحذف التكراري للخصائص (RFE)"],
+   "a": 1,
+   "e": {"en": "Filter methods use the data alone (correlation, chi-square, ANOVA, mutual information) and ignore the model, which makes them fast but less accurate. Wrapper methods such as RFE train the model on each subset.",
+         "ar": "تعتمد طرق Filter على البيانات وحدها (الارتباط، Chi-Square، ANOVA، المعلومات المتبادلة) وتتجاهل النموذج، لذا فهي سريعة لكنها أقل دقة. أما طرق Wrapper مثل RFE فتدرّب النموذج على كل مجموعة خصائص."}},
+  {"lvl": "e", "session": "8.2", "slide": 27,
+   "q": "Why is PCA considered an unsupervised method?",
+   "tq": "لماذا يُعدّ PCA أسلوبًا غير مُشرف (Unsupervised)؟",
+   "o": ["It does not use the dependent (target) variable", "It needs labeled classes to work", "It only works with categorical data", "It trains a decision tree first"],
+   "to": ["لأنه لا يستخدم المتغير التابع (الهدف)", "لأنه يحتاج فئات مُسمّاة كي يعمل", "لأنه يعمل مع البيانات الفئوية فقط", "لأنه يدرّب شجرة قرار أولًا"],
+   "a": 0,
+   "e": {"en": "PCA extracts new variables that explain the most variance regardless of the dependent variable. Not using the target is exactly what makes it unsupervised.",
+         "ar": "يستخرج PCA متغيرات جديدة تفسّر أكبر قدر من التباين بغض النظر عن المتغير التابع، وعدم استخدام الهدف هو ما يجعله غير مُشرف."}},
+  {"lvl": "e", "session": "8.4", "slide": 27,
+   "q": "What is the main advantage of SVD over eigendecomposition?",
+   "tq": "ما الميزة الأساسية لـ SVD مقارنةً بالتحليل إلى قيم ذاتية (Eigendecomposition)؟",
+   "o": ["It only works on square matrices", "It requires class labels", "It works on any m×n matrix, square or not", "It never needs to be truncated"],
+   "to": ["يعمل على المصفوفات المربعة فقط", "يحتاج إلى تسميات الفئات", "يعمل على أي مصفوفة m×n مربعة كانت أو لا", "لا يحتاج إلى اقتطاع أبدًا"],
+   "a": 2,
+   "e": {"en": "Eigendecomposition works only on square matrices, but real data (users × movies, documents × words) is rarely square. SVD generalizes it to any shape.",
+         "ar": "لا يعمل التحليل إلى قيم ذاتية إلا على المصفوفات المربعة، بينما البيانات الحقيقية (المستخدمون × الأفلام، المستندات × الكلمات) نادرًا ما تكون مربعة، وSVD يعمّم ذلك على أي شكل."}},
+  {"lvl": "m", "session": "8.1", "slide": 35,
+   "q": "One feature is split into 3 bins with 3 examples per bin (9 examples). If you move to 3 features with 3 bins each and keep the same density, how many examples do you need?",
+   "tq": "خاصية واحدة مقسّمة إلى 3 خانات في كل خانة 3 أمثلة (9 أمثلة). إذا انتقلت إلى 3 خصائص لكل منها 3 خانات مع الحفاظ على الكثافة نفسها، فكم مثالًا تحتاج؟",
+   "o": ["9", "27", "54", "81"],
+   "to": [null, null, null, null],
+   "a": 3,
+   "e": {"en": "3 features give 3³ = 27 bins, and 27 bins × 3 examples per bin = 81 examples. 27 is only the number of bins.",
+         "ar": "3 خصائص تعطي 3³ = 27 خانة، و27 خانة × 3 أمثلة لكل خانة = 81 مثالًا. أما 27 فهو عدد الخانات فقط."}},
+  {"lvl": "m", "session": "8.2", "slide": 44,
+   "q": "A PCA gives eigenvalues 4, 3, 2 and 1. Using the rule 'keep enough components for at least 80% cumulative variance', how many components do you keep?",
+   "tq": "أعطى PCA القيم الذاتية 4 و3 و2 و1. وفق قاعدة «احتفظ بعدد مكوّنات يحقق 80% على الأقل من التباين التراكمي»، كم مكوّنًا تحتفظ به؟",
+   "o": ["1", "2", "3", "4"],
+   "to": [null, null, null, null],
+   "a": 2,
+   "e": {"en": "The total is 10, so the cumulative shares are 40%, 70% and then 90%. The third component is the first to pass 80%.",
+         "ar": "المجموع 10، فتكون النسب التراكمية 40% ثم 70% ثم 90%، والمكوّن الثالث هو أول من يتجاوز 80%."}},
+  {"lvl": "m", "session": "8.3", "slide": 27,
+   "q": "The insurance target fraud_reported has two classes. What is the maximum number of LDA components you can get?",
+   "tq": "المتغير الهدف fraud_reported في بيانات التأمين له فئتان. ما أقصى عدد من مكوّنات LDA يمكنك الحصول عليه؟",
+   "o": ["1", "2", "As many as the number of features", "0, because LDA needs more than two classes"],
+   "to": [null, null, "بعدد الخصائص", "صفر، لأن LDA يحتاج أكثر من فئتين"],
+   "a": 0,
+   "e": {"en": "LDA gives at most C−1 components. With C = 2 classes that is exactly 1 component.",
+         "ar": "يعطي LDA على الأكثر C−1 مكوّنًا، ومع C = 2 فئتين يكون الناتج مكوّنًا واحدًا بالضبط."}},
+  {"lvl": "m", "session": "8.3", "slide": 40,
+   "q": "Which statement about Kernel PCA (KPCA) and LDA is correct?",
+   "tq": "أيّ العبارات التالية عن Kernel PCA (KPCA) وLDA صحيحة؟",
+   "o": ["Both are supervised linear methods", "KPCA is supervised; LDA is unsupervised", "Both ignore class labels", "KPCA is unsupervised and nonlinear; LDA is supervised and linear"],
+   "to": ["كلاهما أسلوب خطي مُشرف", "KPCA مُشرف وLDA غير مُشرف", "كلاهما يتجاهل تسميات الفئات", "KPCA غير مُشرف وغير خطي، وLDA مُشرف وخطي"],
+   "a": 3,
+   "e": {"en": "KPCA uses a kernel to capture nonlinear relationships and never looks at labels; LDA is linear and needs the labels to separate classes. They work in different frameworks.",
+         "ar": "يستخدم KPCA دالة نواة لالتقاط العلاقات غير الخطية ولا ينظر إلى التسميات، أما LDA فخطي ويحتاج التسميات ليفصل الفئات، فهما يعملان في إطارين مختلفين."}},
+  {"lvl": "m", "session": "8.5", "slide": 34,
+   "q": "Which distance does ISOMAP use to respect the curved shape of the data?",
+   "tq": "أيّ مسافة يستخدمها ISOMAP ليحترم الشكل المنحني للبيانات؟",
+   "o": ["Straight-line Euclidean distance", "Geodesic distance along a neighborhood graph", "Cosine similarity between features", "Distance between class means"],
+   "to": ["المسافة الإقليدية المستقيمة", "المسافة الجيوديسية عبر رسم الجيران", "تشابه جيب التمام بين الخصائص", "المسافة بين متوسطات الفئات"],
+   "a": 1,
+   "e": {"en": "ISOMAP builds a KNN graph and measures geodesic (shortest-path) distances along it, so it follows the surface instead of cutting straight across it.",
+         "ar": "يبني ISOMAP رسم جيران (KNN Graph) ويقيس عليه المسافات الجيوديسية (أقصر مسار)، فيتبع سطح البيانات بدل أن يقطعه بخط مستقيم."}},
+  {"lvl": "h", "session": "8.4", "slide": 32,
+   "q": "The eigenvalues of AᵀA are 64 and 4. What is the condition number κ = σ₁/σᵣ of A?",
+   "tq": "القيم الذاتية لـ AᵀA هي 64 و4. ما رقم الحالة κ = σ₁/σᵣ للمصفوفة A؟",
+   "o": ["16", "4", "2", "60"],
+   "to": [null, null, null, null],
+   "a": 1,
+   "e": {"en": "Singular values are the square roots of the eigenvalues of AᵀA: σ₁ = √64 = 8 and σᵣ = √4 = 2, so κ = 8 / 2 = 4. The value 16 is the ratio of eigenvalues, not of singular values.",
+         "ar": "القيم المنفردة هي الجذور التربيعية للقيم الذاتية لـ AᵀA: σ₁ = √64 = 8 وσᵣ = √4 = 2، إذن κ = 8 / 2 = 4. أما 16 فهي نسبة القيم الذاتية لا القيم المنفردة."}},
+  {"lvl": "h", "session": "8.2", "slide": 43,
+   "q": "What does this code print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "import numpy as np\nvals = np.array([0.5, 2.0, 1.5])\norder = np.argsort(vals)[::-1]\nprint(order)",
+   "o": ["[0 2 1]", "[2 1 0]", "[1 2 0]", "[0 1 2]"],
+   "to": [null, null, null, null],
+   "a": 2,
+   "e": {"en": "argsort returns the indices that would sort the array ascending: 0.5 (index 0), 1.5 (index 2), 2.0 (index 1), giving [0 2 1]. Reversing with [::-1] gives [1 2 0], i.e. the largest eigenvalue first, which is the order PCA needs.",
+         "ar": "تعيد argsort الفهارس التي ترتّب المصفوفة تصاعديًا: 0.5 (الفهرس 0) ثم 1.5 (الفهرس 2) ثم 2.0 (الفهرس 1)، أي [0 2 1]. والعكس بـ [::-1] يعطي [1 2 0]، أي أكبر قيمة ذاتية أولًا، وهو الترتيب الذي يحتاجه PCA."}}
+ ],
+ "drill": [
+  {"session": "8.1",
+   "q": "A dataset has N = 900 records. Using the d < N/3 rule, the number of features should stay below about…",
+   "tq": "مجموعة بيانات فيها N = 900 سجل. وفق قاعدة d < N/3، يجب أن يبقى عدد الخصائص أقل من نحو…",
+   "o": ["30", "300", "900", "2700"],
+   "a": 1,
+   "f": {"en": "Just divide by 3: 900 / 3 = 300.", "ar": "اقسم على 3 فقط: 900 / 3 = 300."}},
+  {"session": "8.2",
+   "q": "What does this print, and what does it tell you about v?",
+   "tq": "ماذا يطبع هذا الكود؟ وماذا يخبرك عن المتجه v؟",
+   "c": "import numpy as np\nA = np.array([[2, 1], [1, 2]])\nv = np.array([1, 1])\nprint(A @ v)",
+   "o": ["[3 3], so v is an eigenvector with λ = 3", "[2 1], so v is not an eigenvector", "[1 1], so λ = 1", "[3 3], so λ = 6"],
+   "a": 0,
+   "f": {"en": "Row by row: 2 + 1 = 3 and 1 + 2 = 3, so the result is [3 3] = 3 × [1 1]. That is A·v = λ·v with λ = 3.",
+         "ar": "صفًا صفًا: 2 + 1 = 3 و1 + 2 = 3، فالناتج [3 3] = 3 × [1 1]، أي A·v = λ·v حيث λ = 3."}},
+  {"session": "8.2",
+   "q": "The eigenvalues are 6, 3 and 1. What share of the variance does PC1 explain?",
+   "tq": "القيم الذاتية هي 6 و3 و1. ما نسبة التباين التي يفسّرها PC1؟",
+   "o": ["6%", "30%", "60%", "90%"],
+   "a": 2,
+   "f": {"en": "Divide PC1's eigenvalue by the total: 6 / (6 + 3 + 1) = 6 / 10 = 60%.",
+         "ar": "اقسم القيمة الذاتية لـ PC1 على المجموع: 6 / (6 + 3 + 1) = 6 / 10 = 60%."}},
+  {"session": "8.4",
+   "q": "The diagonal of Σ holds 7, 2, 0 and 0. What is the rank of the matrix?",
+   "tq": "يحوي قطر Σ القيم 7 و2 و0 و0. ما رتبة المصفوفة؟",
+   "o": ["4", "1", "9", "2"],
+   "a": 3,
+   "f": {"en": "Count the nonzero singular values: 7 and 2, so the rank is 2.",
+         "ar": "عُدّ القيم المنفردة غير الصفرية: 7 و2، إذن الرتبة 2."}}
+ ]
+}

@@ -9,25 +9,28 @@ that answers only from the course files.
 
 Plain HTML/CSS/JS, no build step: `index.html`, `style.css`, `app.js`, data in `data/*.json`.
 
-## Add InnovatiCS files (or a new week)
+## AI InnovatiCS (Build AI) — weeks 1–9
 
-1. Export the course Telegram channel from Telegram Desktop → ⋮ → Export chat history → Files, format **JSON**.
-2. Put the files in a folder outside the repo:
-   ```
-   raw/innovatics/telegram/   result.json + files/
-   raw/innovatics/platform/   slides (.pdf/.pptx) + Python (.py/.ipynb), e.g. "Week 3/…"
-   ```
-3. From this folder:
-   ```bash
-   python3 tools/ingest.py ../../raw/innovatics . --track innovatics --start YYYY-MM-DD   # course start date
-   # write gen/innovatics/week-XX.json (summary + concept map) for each new week, then:
-   python3 tools/build_track.py innovatics --name "AI InnovatiCS"
-   ```
-   Check `tools/reports/innovatics-ingest-report.md` (files per week, Dr. Ihsan's items, duplicates, unsorted).
-   Remove `--demo` once real files replace the demo weeks.
-4. Dr. Ihsan's items are tagged automatically when the Telegram author/caption or file name has
-   "Ihsan" / "إحسان". To tag more files by name, add `data/instructors.json`:
-   `{"innovatics": {"ihsan": ["file name.pdf"]}}`.
+The course files are **not published** (they belong to InnovatiCS). The site shows study notes written
+from them: each week has a summary, its sessions (date + instructor from the program plan), key concepts,
+common mistakes, a concept map, MCQs with Arabic translation, a one-minute drill, and a list of the
+week's original files by session (names only).
+
+To add a new week:
+1. Unzip the week into `raw/innovatics/platform/Week N/` (outside the repo).
+2. `python3 tools/inventory.py ../../raw/innovatics/platform --track innovatics --text-out ../../work/text`
+   lists every file (→ `data/innovatics-files.json`) and extracts the slide text for writing notes.
+3. Write `gen/innovatics/week-NN.json` from that text (same shape as the other weeks).
+4. `python3 tools/build_innovatics.py` → `data/innovatics.json`.
+
+Dr. Ihsan's sessions are found from the program plan (instructor "Prof. Ihsan Hawke").
+
+## Smart calendar
+
+`#calendar` shows the program plan day by day (sessions, instructors, holidays, exams), and days in
+weeks 1–9 link to their session notes. The data comes from the AI Club smart screen
+(`AfnanAljohani/Afnan`, branch `gh-pages`, `ai-club-screen/index.html`):
+`python3 tools/import_calendar.py path/to/ai-club-screen/index.html` → `data/calendar.json`.
 
 ## AI KAUST
 
@@ -38,6 +41,6 @@ from `../kaust-exam/index.html`. Saved mistakes use the same key (`kq_mis`), so 
 
 The page searches the files in the browser, then asks `/api/study-chat` (Vercel, repo root `api/`).
 Set `ANTHROPIC_API_KEY` in the Vercel project's Environment Variables to turn on full AI answers.
-Without it, the chat still shows the matching passages with links to the source slide.
+Without it, the chat still shows the matching passages with links to their week and session.
 
 Design by Afnan Aljohani — AI & Data Science Engineer · A personal study initiative, not affiliated with KAUST or InnovatiCS.

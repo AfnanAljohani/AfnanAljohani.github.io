@@ -1,104 +1,1199 @@
 {
  "week": 2,
- "title": {"en": "Logistic Regression", "ar": "الانحدار اللوجستي"},
- "bigIdea": {
-  "en": "Logistic regression turns the same linear score into a probability with the sigmoid, then a threshold picks the class.",
-  "ar": "يحوّل الانحدار اللوجستي النتيجة الخطية نفسها إلى احتمال عبر دالة السيغمويد (Sigmoid)، ثم تختار عتبة القرار (Threshold) الفئة."
+ "title": {
+  "en": "Python for Data Science & AI",
+  "ar": "بايثون لعلم البيانات والذكاء الاصطناعي"
  },
- "concepts": [
-  {"id": "classification", "type": "definition", "slide": 2,
-   "name": {"en": "Classification", "ar": "التصنيف (Classification)"},
-   "text": {"en": "Predicts a category instead of a number. Binary classification has two classes, 0 or 1 (e.g. churn / no churn). The model outputs a probability, then a threshold picks the class.",
-            "ar": "يتنبأ بفئة بدل الرقم. التصنيف الثنائي (Binary) له فئتان: 0 أو 1 (مثل: يغادر العميل أو لا يغادر). يُخرج النموذج احتمالًا، ثم تختار العتبة الفئة."}},
-  {"id": "sigmoid", "type": "formula", "slide": 3, "formula": "σ(z) = 1 / (1 + e⁻ᶻ),   z = w·x + b",
-   "name": {"en": "The sigmoid function", "ar": "دالة السيغمويد (Sigmoid)"},
-   "text": {"en": "z is the same linear part as week 1. The sigmoid squeezes any z into (0, 1). If σ(z) ≥ 0.5 predict 1, otherwise 0.",
-            "ar": "z هو نفس الجزء الخطي من الأسبوع الأول. تضغط السيغمويد أي قيمة z إلى المجال (0, 1). إذا كانت σ(z) ≥ 0.5 نتنبأ بـ 1، وإلا فبـ 0."}},
-  {"id": "loss-function", "type": "formula", "slide": 4, "formula": "BCE = −mean( y·log p + (1−y)·log(1−p) )",
-   "name": {"en": "Loss: Binary Cross-Entropy", "ar": "الخسارة: الإنتروبيا التقاطعية الثنائية (BCE)"},
-   "text": {"en": "Confident wrong answers get a very large penalty. MSE with the sigmoid gives a bumpy loss surface, so we use BCE instead.",
-            "ar": "الإجابات الخاطئة الواثقة تُعاقَب بشدة. استخدام MSE مع السيغمويد يعطي سطح خسارة متعرّجًا، لذلك نستخدم BCE بدلًا منه."}},
-  {"id": "gradient-descent", "type": "formula", "slide": 5, "formula": "gradient = (p − y) · x",
-   "name": {"en": "Training with Gradient Descent", "ar": "التدريب بالنزول بالتدرّج"},
-   "text": {"en": "We still use Gradient Descent with a learning rate α, and the gradient has a simple form. Scale features and use the same train/test split as week 1.",
-            "ar": "ما زلنا نستخدم النزول بالتدرّج مع معدّل تعلّم α، وللتدرّج صيغة بسيطة. وحّد مقياس الخصائص واستخدم نفس تقسيم التدريب والاختبار من الأسبوع الأول."}},
-  {"id": "confusion-matrix", "type": "definition", "slide": 6,
-   "name": {"en": "Confusion matrix", "ar": "مصفوفة الالتباس (Confusion Matrix)"},
-   "text": {"en": "Counts the four outcomes: TP, FP, TN, FN.",
-            "ar": "تعدّ النتائج الأربع: TP وFP وTN وFN."}},
-  {"id": "precision-recall", "type": "formula", "slide": 6, "formula": "Precision = TP / (TP + FP)     Recall = TP / (TP + FN)",
-   "name": {"en": "Precision & Recall", "ar": "الدقة والاستدعاء (Precision & Recall)"},
-   "text": {"en": "Precision looks at the predicted positives; recall looks at the real positives.",
-            "ar": "الدقة (Precision) تنظر إلى ما تنبأنا بأنه إيجابي، والاستدعاء (Recall) ينظر إلى الإيجابيات الحقيقية."}},
-  {"id": "accuracy-trap", "type": "watch", "slide": 6,
-   "name": {"en": "Accuracy can mislead", "ar": "الدقة الكلية قد تخدع"},
-   "text": {"en": "Accuracy = correct / total, but it can mislead on imbalanced data.",
-            "ar": "Accuracy = الصحيح ÷ الكل، لكنها قد تكون مضلّلة عندما تكون البيانات غير متوازنة."}},
-  {"id": "threshold", "type": "tip", "slide": 6,
-   "name": {"en": "Choose the threshold", "ar": "اختر عتبة القرار"},
-   "text": {"en": "Pick the threshold based on which mistake costs more.",
-            "ar": "اختر العتبة بناءً على أي الخطأين أكثر تكلفة."}}
+ "bigIdea": {
+  "en": "Core Python plus four libraries (NumPy, Pandas, Matplotlib/Seaborn and re) take you from raw data to clean tables, fast math, clear charts and extracted text.",
+  "ar": "أساسيات بايثون مع أربع مكتبات (NumPy وPandas وMatplotlib/Seaborn وre) تنقلك من البيانات الخام إلى جداول منظّمة وحسابات سريعة ورسوم واضحة ونصوص مستخرجة."
+ },
+ "sessions": [
+  {
+   "id": "2.1",
+   "title": {
+    "en": "Basic Python Programming",
+    "ar": "أساسيات البرمجة بلغة بايثون"
+   },
+   "summary": {
+    "en": "Python is a high-level, interpreted, object-oriented language with dynamic typing, and Jupyter Notebook lets you run it cell by cell. The session builds the basics: data types, operators, strings, the four collections, conditions, loops, functions and error handling.",
+    "ar": "بايثون لغة عالية المستوى، مُفسَّرة (Interpreted)، كائنية التوجه، وتحدد نوع المتغير تلقائيًا (Dynamic Typing)، ويتيح Jupyter Notebook تشغيلها خلية بخلية. تبني الجلسة الأساسيات: أنواع البيانات والعوامل والنصوص والمجموعات الأربع والشروط والحلقات والدوال ومعالجة الأخطاء."
+   },
+   "points": [
+    {
+     "en": "In Jupyter, Shift+Enter runs a cell and opens a new one, while Ctrl+Enter runs it and stays there. Markdown cells hold notes, not code.",
+     "ar": "في Jupyter يشغّل Shift+Enter الخلية وينتقل إلى خلية جديدة، بينما يشغّلها Ctrl+Enter مع البقاء فيها. وخلايا Markdown مخصّصة للملاحظات لا للكود."
+    },
+    {
+     "en": "Scalar types hold one value (int, float, bool, complex). Aggregated types hold many (str, list, tuple, set, dict). Check any object's type with type().",
+     "ar": "الأنواع المفردة (Scalar) تحمل قيمة واحدة: int وfloat وbool وcomplex، والأنواع التجميعية (Aggregated) تحمل عدة قيم: str وlist وtuple وset وdict. وتعرف نوع أي كائن بالدالة type()."
+    },
+    {
+     "en": "Operators: / always gives a float in Python 3, // drops the decimal part, % gives the remainder and ** is the power. == compares values, while = assigns them.",
+     "ar": "العوامل: / يعطي دائمًا عددًا عشريًا (float) في Python 3، و// يحذف الجزء العشري، و% يعطي الباقي، و** للأُس. أما == فللمقارنة بينما = للإسناد."
+    },
+    {
+     "en": "Logical operators run in the order not, then and, then or. Values like 0, empty strings, empty lists or dictionaries, and None count as False.",
+     "ar": "تُنفَّذ العوامل المنطقية بالترتيب: not ثم and ثم or. والقيم مثل 0 والنص الفارغ والقائمة أو القاموس الفارغ وNone تُعامَل على أنها False."
+    },
+    {
+     "en": "if, then elif, then else are checked from top to bottom, and only the first true block runs. break exits a loop, continue skips to the next round, and a loop's else block is skipped if the loop ends with break.",
+     "ar": "تُفحص if ثم elif ثم else من الأعلى إلى الأسفل، ويُنفَّذ أول شرط صحيح فقط. وbreak تُنهي الحلقة، وcontinue تتخطى إلى الدورة التالية، ولا تُنفَّذ كتلة else الخاصة بالحلقة إذا انتهت بـ break."
+    },
+    {
+     "en": "A function starts with def and its header ends with a colon. return sends a value back, while print only shows it. try/except/finally blocks handle errors so the program does not stop abruptly.",
+     "ar": "تبدأ الدالة بالكلمة def وينتهي سطر تعريفها بنقطتين (:). وreturn تُرجع قيمة بينما print تعرضها فقط. وتعالج كتل try/except/finally الأخطاء حتى لا يتوقف البرنامج فجأة."
+    }
+   ],
+   "deck": "1.1 - InnovatiCS - Introduction to Python.pdf"
+  },
+  {
+   "id": "2.2",
+   "title": {
+    "en": "Python NumPy Library",
+    "ar": "مكتبة NumPy في بايثون"
+   },
+   "summary": {
+    "en": "NumPy (Numerical Python) is the foundation of numerical computing in Python. Its ndarray stores values of one type in a single block of memory, so math runs on whole arrays without loops. Pandas, SciPy, Matplotlib and scikit-learn all build on it.",
+    "ar": "مكتبة NumPy (Numerical Python) هي الأساس للحوسبة العددية في بايثون؛ إذ تخزّن مصفوفتها ndarray قيمًا من نوع واحد في كتلة متصلة من الذاكرة، فتُجرى الحسابات على المصفوفة كاملة دون حلقات. وتعتمد عليها مكتبات Pandas وSciPy وMatplotlib وscikit-learn."
+   },
+   "points": [
+    {
+     "en": "An ndarray is homogeneous: every element shares one dtype. You can set dtype when you create the array or convert it later with astype(). dtype='object' lets one array hold both text and numbers.",
+     "ar": "المصفوفة ndarray متجانسة: كل عناصرها من نوع بيانات (dtype) واحد. تحدده عند الإنشاء أو تحوّله لاحقًا بـ astype()، واستخدام dtype='object' يسمح بخلط النصوص والأرقام."
+    },
+    {
+     "en": "Create arrays with np.array (from a list), np.zeros, np.ones, np.arange, np.linspace or np.random.random. For a matrix, pass a shape tuple such as (2, 3).",
+     "ar": "تُنشأ المصفوفات بـ np.array من قائمة، أو بـ np.zeros وnp.ones وnp.arange وnp.linspace وnp.random.random، ولإنشاء مصفوفة ثنائية الأبعاد مرّر شكلًا على هيئة صف (Tuple) مثل (2, 3)."
+    },
+    {
+     "en": "Vectorization: one expression like a + 2 runs on every element. This is why NumPy algorithms are often 10 to 100 times faster than pure Python and use less memory.",
+     "ar": "التوجيه (Vectorization): تعبير واحد مثل a + 2 يُطبَّق على كل عنصر، ولهذا تكون خوارزميات NumPy غالبًا أسرع من 10 إلى 100 مرة من بايثون الخالص وتستهلك ذاكرة أقل."
+    },
+    {
+     "en": "Indexing takes one position per dimension, e.g. m[1, 2]. To filter, use a Boolean mask of the same shape, e.g. a[a > 6].",
+     "ar": "تقبل الفهرسة موضعًا لكل بُعد مثل m[1, 2]، وتتم التصفية بقناع منطقي (Boolean Mask) بالشكل نفسه مثل a[a > 6]."
+    },
+    {
+     "en": "Universal functions (ufuncs) such as np.exp, np.sqrt and np.sin work element-wise. Broadcasting lets arrays of different shapes be combined.",
+     "ar": "تعمل الدوال الشاملة (ufuncs) مثل np.exp وnp.sqrt وnp.sin عنصرًا بعنصر، ويسمح البث (Broadcasting) بدمج مصفوفات ذات أشكال مختلفة."
+    },
+    {
+     "en": "An array cannot grow after it is created, so you make a new one instead. A view shares memory with the original, but a copy does not.",
+     "ar": "لا يمكن تكبير المصفوفة بعد إنشائها بل تُنشأ مصفوفة جديدة، والعرض (View) يشارك الذاكرة مع الأصل بينما النسخة (Copy) مستقلة عنه."
+    }
+   ],
+   "deck": "2 - InnovatiCS - Python Libraries - NumPy.pdf"
+  },
+  {
+   "id": "2.3",
+   "title": {
+    "en": "Python Pandas Library",
+    "ar": "مكتبة Pandas في بايثون"
+   },
+   "summary": {
+    "en": "Pandas was created by Wes McKinney in 2008 and takes its name from the econometrics term 'panel data'. It is built on NumPy and works with labeled tables through two main structures: the Series (1D) and the DataFrame (2D). The deck also reviews Python lists, tuples and dictionaries.",
+    "ar": "أنشأ Wes McKinney مكتبة Pandas عام 2008، واسمها مشتق من مصطلح «البيانات اللوحية» (Panel Data) في الاقتصاد القياسي. وهي مبنية على NumPy وتتعامل مع الجداول ذات التسميات عبر بنيتين رئيسيتين: السلسلة (Series) أحادية البعد وإطار البيانات (DataFrame) ثنائي البعد، كما يراجع العرض القوائم والصفوف والقواميس في بايثون."
+   },
+   "points": [
+    {
+     "en": "A Series is a 1D labeled array. If you give no index, Pandas numbers the rows from 0 to n-1. A DataFrame is a 2D table where rows are records and columns are features.",
+     "ar": "السلسلة (Series) مصفوفة أحادية البعد ذات تسميات، وإذا لم تحدد فهرسًا (Index) ترقّم Pandas الصفوف من 0 إلى n-1. أما إطار البيانات (DataFrame) فجدول ثنائي البعد صفوفه سجلات وأعمدته خصائص (Features)."
+    },
+    {
+     "en": "Load data with pd.read_csv, pd.read_excel, pd.read_json, pd.read_sql or pd.read_html, and fetch API data with requests.get().json().",
+     "ar": "تُحمَّل البيانات بـ pd.read_csv أو pd.read_excel أو pd.read_json أو pd.read_sql أو pd.read_html، وتُجلب بيانات الواجهات البرمجية (API) بـ requests.get().json()."
+    },
+    {
+     "en": "Inspect before you analyze. head() and tail() show rows, shape gives the size, info() shows types and non-null counts, describe() summarizes the numeric columns and isnull().sum() counts missing values.",
+     "ar": "افحص البيانات قبل تحليلها: head() وtail() لعرض الصفوف، وshape للحجم، وinfo() لأنواع الأعمدة وعدد القيم غير الفارغة، وdescribe() لملخص الأعمدة الرقمية، وisnull().sum() لعدّ القيم المفقودة."
+    },
+    {
+     "en": "Filter rows with a condition such as df[df['Score'] < 60] and add a column by assigning to a new name. Summarize with groupby('team_id')['pts'].mean() and combine tables with merge(on=..., how='left').",
+     "ar": "صفِّ الصفوف بشرط مثل df[df['Score'] < 60]، وأضف عمودًا بالإسناد إلى اسم جديد، ولخّص البيانات بـ groupby('team_id')['pts'].mean()، وادمج الجداول بـ merge(on=..., how='left')."
+    },
+    {
+     "en": "Python collections: a list is ordered and changeable, a tuple is ordered and unchangeable, a set is unordered with no duplicates, and a dictionary stores key-value pairs with unique keys.",
+     "ar": "مجموعات بايثون: القائمة (List) مرتبة وقابلة للتعديل، والصف (Tuple) مرتب وغير قابل للتعديل، والمجموعة (Set) غير مرتبة ولا تقبل التكرار، والقاموس (Dictionary) يخزّن أزواج مفتاح وقيمة بمفاتيح فريدة."
+    },
+    {
+     "en": "Dictionary methods: read a value with d['key'] or d.get('key'). pop() removes a given key, popitem() removes the last inserted item and update() adds new items.",
+     "ar": "دوال القاموس: تقرأ القيمة بـ d['key'] أو d.get('key')، وتحذف pop() مفتاحًا محددًا، وتحذف popitem() آخر عنصر أُضيف، وتضيف update() عناصر جديدة."
+    }
+   ],
+   "deck": "3 - InnovatiCS - Python Libraries - Pandas.pdf"
+  },
+  {
+   "id": "2.4",
+   "title": {
+    "en": "Python Matplotlib & Seaborn",
+    "ar": "مكتبتا Matplotlib وSeaborn في بايثون"
+   },
+   "summary": {
+    "en": "Matplotlib is an open-source plotting library, used through its pyplot module as plt. It draws line, bar, scatter and histogram charts with fine control over labels, legends and layout. Seaborn adds statistical charts such as heatmaps, box plots and pair plots.",
+    "ar": "مكتبة Matplotlib مكتبة رسم مفتوحة المصدر تُستخدم عبر وحدة pyplot باسم plt، وترسم المخططات الخطية والأعمدة والانتشار والمدرجات التكرارية مع تحكم دقيق في التسميات ومفتاح الرسم (Legend) والتخطيط. وتضيف Seaborn رسومًا إحصائية مثل الخرائط الحرارية (Heatmap) والمخطط الصندوقي (Box Plot) ورسوم الأزواج (Pair Plot)."
+   },
+   "points": [
+    {
+     "en": "Basic flow: plt.plot(x, y) draws the chart, plt.xlabel, plt.ylabel and plt.title add text, and plt.show() displays the result.",
+     "ar": "الخطوات الأساسية: plt.plot(x, y) يرسم المخطط، وplt.xlabel وplt.ylabel وplt.title تضيف النصوص، ثم plt.show() يعرض النتيجة."
+    },
+    {
+     "en": "fig, ax = plt.subplots(rows, cols) makes a grid of Axes, which you index like ax[0, 1]. Call plt.tight_layout() so the subplots fit without overlaps or blank borders.",
+     "ar": "ينشئ fig, ax = plt.subplots(rows, cols) شبكة من المحاور (Axes) تصل إليها بفهرسة مثل ax[0, 1]، ثم استدعِ plt.tight_layout() لتتناسق الرسوم دون تداخل أو فراغات على الأطراف."
+    },
+    {
+     "en": "Choose the chart that answers your question: a line for trends, a bar chart to compare values across categories, a histogram for the spread of a numeric variable and a scatter plot for the relation between two numeric variables.",
+     "ar": "اختر الرسم حسب السؤال: الخطي للاتجاهات، والأعمدة لمقارنة قيمة بين فئات، والمدرج التكراري لتوزّع متغير رقمي، والانتشار للعلاقة بين متغيرين رقميين."
+    },
+    {
+     "en": "Customize with color, marker, linestyle and linewidth. In a scatter plot, s sets the point size and c sets the color. Give each line a label= and call legend() to show the labels.",
+     "ar": "خصّص الرسم بـ color وmarker وlinestyle وlinewidth، وفي مخطط الانتشار يحدد s حجم النقطة وc لونها، وأعطِ كل خط label= ثم استدعِ legend() لإظهار التسميات."
+    },
+    {
+     "en": "Seaborn: a heatmap shows 2D data as colors (imshow can also do this), a box plot shows the median, quartiles and outliers, and sns.pairplot(iris, hue='species') plots every pair of columns.",
+     "ar": "في Seaborn: الخريطة الحرارية تعرض البيانات ثنائية البعد بالألوان (ويمكن ذلك أيضًا بـ imshow)، والمخطط الصندوقي يُظهر الوسيط والربيعات والقيم الشاذة، وsns.pairplot(iris, hue='species') يرسم كل زوج من الأعمدة."
+    },
+    {
+     "en": "Matplotlib can export figures to PNG, JPG, PDF and SVG, and it lets you arrange several plots in one figure.",
+     "ar": "يمكن لـ Matplotlib تصدير الرسوم بصيغ PNG وJPG وPDF وSVG، وترتيب عدة رسوم داخل شكل (Figure) واحد."
+    }
+   ],
+   "deck": "4 - InnovatiCS -  Python Library - Matplotlib.pdf"
+  },
+  {
+   "id": "2.5",
+   "title": {
+    "en": "Regular Expressions (Regex) in Python",
+    "ar": "التعابير النمطية (Regex) في بايثون"
+   },
+   "summary": {
+    "en": "A regular expression is a sequence of characters that describes a pattern to search for in a string. Python supports regular expressions through its built-in re module, which you use to extract, clean and validate text such as emails, phone numbers and dates.",
+    "ar": "التعبير النمطي (Regular Expression) سلسلة من الرموز تصف نمطًا يُبحث عنه داخل نص، وتدعمه بايثون عبر الوحدة المدمجة re. ويُستخدم لاستخراج النصوص وتنظيفها والتحقق منها، مثل البريد الإلكتروني وأرقام الهواتف والتواريخ."
+   },
+   "points": [
+    {
+     "en": "Start with import re. The core functions are: match() checks the start of the string, search() finds the first match anywhere, findall() returns every match as a list, split() cuts the string at each match and sub() replaces matches.",
+     "ar": "ابدأ بـ import re. الدوال الأساسية: match() تفحص بداية النص، وsearch() تجد أول تطابق في أي مكان، وfindall() تُرجع كل التطابقات في قائمة، وsplit() تقسّم النص عند كل تطابق، وsub() تستبدل التطابقات."
+    },
+    {
+     "en": "Metacharacters: [] set, . any character except newline, ^ starts with, $ ends with, * zero or more, + one or more, {n} exactly n times, | either/or, () capture group.",
+     "ar": "الرموز الخاصة (Metacharacters): [] مجموعة، و. أي حرف عدا السطر الجديد، و^ يبدأ بـ، و$ ينتهي بـ، و* صفر مرة أو أكثر، و+ مرة أو أكثر، و{n} عدد مرات محدد تمامًا، و| إمّا أو، و() التقاط وتجميع."
+    },
+    {
+     "en": "Special sequences start with a backslash: \\d digit, \\D non-digit, \\b start or end of a word, \\A start of the string. Write patterns as raw strings such as r'\\d+'.",
+     "ar": "التسلسلات الخاصة تبدأ بشرطة مائلة عكسية: \\d رقم، و\\D غير رقم، و\\b بداية الكلمة أو نهايتها، و\\A بداية النص. واكتب الأنماط نصوصًا خامًا (Raw Strings) مثل r'\\d+'."
+    },
+    {
+     "en": "Sets: [arn] matches a, r or n; [a-n] is a range; [^arn] is anything except those letters; [0-5][0-9] is any two-digit number from 00 to 59. Inside a set, + * . | lose their special meaning.",
+     "ar": "المجموعات: [arn] تطابق a أو r أو n، و[a-n] نطاق من الحروف، و[^arn] أي حرف عدا هذه، و[0-5][0-9] أي عدد من خانتين من 00 إلى 59. وداخل المجموعة تفقد الرموز + * . | معناها الخاص."
+    },
+    {
+     "en": "search() returns a Match object, or None if nothing matches. Use .group() for the matched text, .span() for its start and end positions and .string for the original string.",
+     "ar": "تُرجع search() كائن تطابق (Match Object) أو None إذا لم يوجد تطابق؛ وتستخدم .group() للنص المطابق، و.span() لموضعَي البداية والنهاية، و.string للنص الأصلي."
+    },
+    {
+     "en": "split() accepts maxsplit and sub() accepts count to limit how many times they act. The notebook uses sub() to remove punctuation and normalize text to lowercase.",
+     "ar": "تقبل split() المعامل maxsplit وتقبل sub() المعامل count لتحديد عدد مرات التنفيذ، ويستخدم الدفتر sub() لحذف علامات الترقيم وتوحيد النص بحروف صغيرة."
+    }
+   ],
+   "deck": "5 - InnovatiCS - Regular Expression.pdf"
+  }
  ],
- "tags": ["learning-rate", "feature-scaling", "train-test-split", "linear-model"],
+ "concepts": [
+  {
+   "id": "floor-div-modulo",
+   "type": "formula",
+   "session": "2.1",
+   "slide": 137,
+   "name": {
+    "en": "Division, floor division and modulo",
+    "ar": "القسمة والقسمة الصحيحة وباقي القسمة (Modulo)"
+   },
+   "text": {
+    "en": "/ gives the exact result as a float, // keeps only the whole-number part, % gives what is left over and ** raises to a power. In Python 3, 16 / 3 gives 5.33, not 5.",
+    "ar": "العامل / يعطي الناتج الدقيق عددًا عشريًا (float)، و// يحتفظ بالجزء الصحيح فقط، و% يعطي باقي القسمة، و** للأُس. وفي Python 3 يكون ناتج 16 / 3 هو 5.33 وليس 5."
+   },
+   "formula": "50 / 4 = 12.5 · 50 // 4 = 12 · 50 % 4 = 2 · 5 ** 4 = 625"
+  },
+  {
+   "id": "list-vs-tuple",
+   "type": "definition",
+   "session": "2.1",
+   "slide": 105,
+   "name": {
+    "en": "List vs tuple",
+    "ar": "القائمة (List) مقابل الصف (Tuple)"
+   },
+   "text": {
+    "en": "Both are ordered sequences. A list uses square brackets and is mutable, so you can append, extend, change or delete items. A tuple uses parentheses and is immutable, so it cannot change once created. Writing a, b = 1, 2 is called tuple assignment.",
+    "ar": "كلاهما تسلسل مرتب. القائمة تُكتب بأقواس مربعة [] وقابلة للتعديل (Mutable)، فتضيف عناصرها وتغيّرها وتحذفها. أما الصف (Tuple) فيُكتب بأقواس عادية () وغير قابل للتعديل (Immutable) بعد إنشائه. وكتابة a, b = 1, 2 تُسمّى إسناد الصفوف (Tuple Assignment)."
+   }
+  },
+  {
+   "id": "print-vs-return",
+   "type": "watch",
+   "session": "2.1",
+   "slide": 96,
+   "name": {
+    "en": "print vs return",
+    "ar": "الفرق بين print وreturn"
+   },
+   "text": {
+    "en": "print only displays a value in the output cell and does not affect the calculation. return hands a value back to the code that called the function, so it can be stored or reused. If you need the result later, use return, not print.",
+    "ar": "الأمر print يعرض القيمة في خلية المخرجات فقط ولا يؤثر في الحساب، بينما تُرجع return القيمة إلى من استدعى الدالة ليخزّنها أو يعيد استخدامها. فإذا احتجت النتيجة لاحقًا فاستخدم return لا print."
+   }
+  },
+  {
+   "id": "ndarray",
+   "type": "definition",
+   "session": "2.2",
+   "slide": 16,
+   "name": {
+    "en": "NumPy ndarray",
+    "ar": "المصفوفة متعددة الأبعاد (ndarray)"
+   },
+   "text": {
+    "en": "This is NumPy's core structure: an N-dimensional array in which every element has the same data type, stored in one contiguous block of memory. It can be a vector (1D), a matrix (2D) or a tensor (3D or more). Its size cannot grow after it is created.",
+    "ar": "البنية الأساسية في NumPy: مصفوفة بعدد أبعاد N، كل عناصرها من نوع بيانات واحد، ومخزّنة في كتلة متصلة من الذاكرة. قد تكون متجهًا (1D) أو مصفوفة (2D) أو موترًا (Tensor) بثلاثة أبعاد أو أكثر، ولا يمكن تكبير حجمها بعد إنشائها."
+   }
+  },
+  {
+   "id": "broadcasting-rules",
+   "type": "formula",
+   "session": "2.2",
+   "slide": 36,
+   "name": {
+    "en": "Broadcasting rules",
+    "ar": "قواعد البث (Broadcasting)"
+   },
+   "text": {
+    "en": "When two arrays have different shapes, NumPy compares their dimensions from right to left. Two dimensions fit if they are equal or if one of them is 1, in which case the 1 is stretched to match. Missing dimensions are added on the left as size 1. Any other mismatch raises an error.",
+    "ar": "عند دمج مصفوفتين بشكلين (Shape) مختلفين تقارن NumPy الأبعاد من اليمين إلى اليسار؛ فيتوافق البعدان إذا تساويا أو كان أحدهما 1 فيُمدّ ليطابق الآخر، وتُضاف الأبعاد الناقصة على اليسار بحجم 1، وإلا ظهر خطأ."
+   },
+   "formula": "(2,3) + (3,) → (2,3) · (2,3) + (2,1) → (2,3) · (2,1) + (3,) → (2,3) · (2,3) + (2,) → error"
+  },
+  {
+   "id": "copy-vs-view",
+   "type": "watch",
+   "session": "2.2",
+   "slide": 38,
+   "name": {
+    "en": "Copy vs view",
+    "ar": "النسخة (Copy) مقابل العرض (View)"
+   },
+   "text": {
+    "en": "A view, such as the slice a[1:3], shares memory with the original array, so changing the view changes the original too. A copy made with .copy() or np.copy() has its own memory. Plain assignment (b = a) does not make a copy at all.",
+    "ar": "العرض (View)، مثل الشريحة a[1:3]، يشارك الذاكرة مع المصفوفة الأصلية، فأي تعديل فيه يغيّر الأصل. أما النسخة المأخوذة بـ .copy() أو np.copy() فلها ذاكرتها المستقلة. والإسناد العادي b = a لا ينسخ شيئًا أصلًا."
+   }
+  },
+  {
+   "id": "series-vs-dataframe",
+   "type": "definition",
+   "session": "2.3",
+   "slide": 7,
+   "name": {
+    "en": "Series vs DataFrame",
+    "ar": "السلسلة (Series) مقابل إطار البيانات (DataFrame)"
+   },
+   "text": {
+    "en": "A Series is a 1D labeled (indexed) array: one column with an index. A DataFrame is a 2D labeled table, like an Excel sheet. Selecting one column, df['Score'], gives a Series. Selecting a list of columns, df[['Name', 'Score']], gives a DataFrame.",
+    "ar": "السلسلة (Series) مصفوفة أحادية البعد ذات فهرس، أي عمود واحد مع تسمياته. وإطار البيانات (DataFrame) جدول ثنائي البعد ذو تسميات يشبه ورقة Excel. اختيار عمود واحد df['Score'] يُرجع Series، واختيار قائمة أعمدة df[['Name', 'Score']] يُرجع DataFrame."
+   }
+  },
+  {
+   "id": "dict-key-rules",
+   "type": "watch",
+   "session": "2.3",
+   "slide": 75,
+   "name": {
+    "en": "Dictionary key rules",
+    "ar": "قواعد مفاتيح القاموس (Dictionary)"
+   },
+   "text": {
+    "en": "Dictionary values can be anything, but keys have rules. Keys must be unique: if the same key is assigned twice, the last value wins. Keys must also be immutable, so strings, numbers and tuples work but a list does not. Keys are case-sensitive.",
+    "ar": "قيم القاموس بلا قيود، أما المفاتيح فلها شروط: يجب أن تكون فريدة، وإذا أُسند المفتاح نفسه مرتين تبقى القيمة الأخيرة، ويجب أن تكون غير قابلة للتعديل (Immutable)، فتصلح النصوص والأرقام والصفوف ولا تصلح القائمة. كما أن المفاتيح حساسة لحالة الأحرف."
+   }
+  },
+  {
+   "id": "subplots-grid",
+   "type": "code",
+   "session": "2.4",
+   "slide": 23,
+   "name": {
+    "en": "Grid of subplots",
+    "ar": "شبكة الرسوم الفرعية (Subplots)"
+   },
+   "text": {
+    "en": "plt.subplots(m, n) returns a figure and an array of Axes. With 1 row the array has shape (n,) and you use ax[0]. With m rows it has shape (m, n) and you use ax[row, col]. Each ax.plot() call adds a line to that Axes, and plt.tight_layout() fixes the spacing.",
+    "ar": "تُرجع plt.subplots(m, n) شكلًا (Figure) ومصفوفة من المحاور (Axes)؛ فإذا كان هناك صف واحد كان شكلها (n,) وتستخدم ax[0]، ومع m صفوف يصبح شكلها (m, n) وتستخدم ax[row, col]. وكل استدعاء لـ ax.plot() يضيف خطًا إلى ذلك المحور، وplt.tight_layout() يضبط المسافات."
+   },
+   "formula": "fig, ax = plt.subplots(2, 2) → ax[0, 0].plot(x, y) → plt.tight_layout() → plt.show()"
+  },
+  {
+   "id": "pick-the-right-chart",
+   "type": "tip",
+   "session": "2.4",
+   "slide": 16,
+   "name": {
+    "en": "Pick the chart from the question",
+    "ar": "اختر الرسم حسب السؤال"
+   },
+   "text": {
+    "en": "Use a line plot for a trend over time and a bar chart to compare one value across categories. Use a histogram to show how a continuous numeric variable is spread and a scatter plot for the relation between two numeric variables. Use a box plot to compare medians, quartiles and outliers across groups.",
+    "ar": "اتجاه عبر الزمن: مخطط خطي. مقارنة قيمة واحدة بين فئات: مخطط أعمدة. توزّع متغير رقمي متصل: مدرج تكراري (Histogram). العلاقة بين متغيرين رقميين: مخطط انتشار (Scatter). الوسيط والربيعات والقيم الشاذة بين المجموعات: مخطط صندوقي (Box Plot)."
+   }
+  },
+  {
+   "id": "regex-metacharacters",
+   "type": "formula",
+   "session": "2.5",
+   "slide": 8,
+   "name": {
+    "en": "Regex metacharacters",
+    "ar": "الرموز الخاصة في التعابير النمطية (Metacharacters)"
+   },
+   "text": {
+    "en": "Metacharacters have special meanings inside a pattern, and you combine them to describe text. For example, ^The.*Spain$ means 'starts with The, has anything in between and ends with Spain'.",
+    "ar": "للرموز الخاصة معانٍ محددة داخل النمط، وتُجمع معًا لوصف النص. فمثلًا ^The.*Spain$ يعني: يبدأ بـ The، ثم أي شيء، وينتهي بـ Spain."
+   },
+   "formula": "[] set · . any char (not newline) · ^ starts with · $ ends with · * 0 or more · + 1 or more · {n} exactly n · | or · () group · \\ special sequence / escape"
+  },
+  {
+   "id": "search-vs-findall",
+   "type": "tip",
+   "session": "2.5",
+   "slide": 17,
+   "name": {
+    "en": "search() vs findall()",
+    "ar": "الفرق بين search() وfindall()"
+   },
+   "text": {
+    "en": "Use findall() when you want every match. It returns a list, which is empty if nothing is found. Use search() when one match is enough. It returns a Match object for the first occurrence, or None, so check the result before you call .group().",
+    "ar": "استخدم findall() عندما تريد كل التطابقات؛ فهي تُرجع قائمة، وتكون فارغة إذا لم يوجد شيء. واستخدم search() عندما يكفيك تطابق واحد؛ فهي تُرجع كائن تطابق لأول ظهور أو None، لذا تحقق من النتيجة قبل استدعاء .group()."
+   }
+  }
+ ],
  "inCode": [
-  {"concept": "sigmoid", "file": "logistic_regression.ipynb", "cell": 2,
-   "text": {"en": "sigmoid(z) = 1 / (1 + np.exp(-z)); sigmoid(0) prints 0.5.", "ar": "الدالة sigmoid(z) = 1 / (1 + np.exp(-z))، وsigmoid(0) تطبع 0.5."}},
-  {"concept": "precision-recall", "file": "logistic_regression.ipynb", "cell": 4,
-   "text": {"en": "Train on the split, then report accuracy, precision and recall on the test set.", "ar": "التدريب على التقسيم، ثم حساب accuracy وprecision وrecall على مجموعة الاختبار."}}
+  {
+   "concept": "broadcasting-rules",
+   "file": "2.08_ArrayBroadCasting.ipynb",
+   "session": "2.2",
+   "text": {
+    "en": "The notebook adds a scalar, a row and a column to a 2×3 array. Each time, the smaller array is stretched to fit because its trailing dimensions either match or equal 1.",
+    "ar": "يضيف الدفتر عددًا مفردًا ثم صفًا ثم عمودًا إلى مصفوفة 2×3، وفي كل مرة تُمدّ المصفوفة الأصغر لتطابق الأكبر لأن أبعادها الأخيرة متساوية أو تساوي 1."
+   },
+   "snippet": "import numpy as np\na = np.arange(6).reshape(2, 3)   # shape (2, 3)\nrow = np.array([100, 200, 300])  # shape (3,)  -> repeated for each row\ncol = np.array([[10], [20]])     # shape (2, 1) -> repeated across columns\nprint(a + 2)\nprint(a + row)\nprint(a + col)"
+  },
+  {
+   "concept": "copy-vs-view",
+   "file": "2.13_Copy.ipynb",
+   "session": "2.2",
+   "text": {
+    "en": "Plain assignment only gives the same array a second name, so b changes along with a. np.copy() creates a separate array that keeps the old value.",
+    "ar": "الإسناد العادي يعطي المصفوفة نفسها اسمًا ثانيًا فتتغير b مع a، أما np.copy() فتصنع مصفوفة مستقلة تحتفظ بالقيمة القديمة."
+   },
+   "snippet": "import numpy as np\na = np.array([2, 4, 6, 8])\nb = a            # same array, no copy\nc = np.copy(a)   # independent copy\na[0] = 10\nprint(b[0], c[0])   # 10 2"
+  },
+  {
+   "concept": "series-vs-dataframe",
+   "file": "3 - InnovatiCS Pandas.ipynb",
+   "session": "2.3",
+   "text": {
+    "en": "The lab builds a small student table from a dictionary, selects one column and then several, filters low scores and adds a Pass/Fail column with np.where.",
+    "ar": "يبني المعمل جدول طلاب صغيرًا من قاموس، ثم يختار عمودًا واحدًا ثم عدة أعمدة، ويصفّي الدرجات المنخفضة، ويضيف عمود نجاح/رسوب باستخدام np.where."
+   },
+   "snippet": "import pandas as pd\nimport numpy as np\ndf = pd.DataFrame({\"Name\": [\"Ali\", \"Sara\", \"Omar\"], \"Score\": [78, 92, 45]})\ns = df[\"Score\"]                # one column -> Series\nsub = df[[\"Name\", \"Score\"]]    # list of columns -> DataFrame\nlow = df[df[\"Score\"] < 60]     # keep rows that meet the condition\ndf[\"Result\"] = np.where(df[\"Score\"] >= 50, \"Pass\", \"Fail\")"
+  },
+  {
+   "concept": "search-vs-findall",
+   "file": "5.0 - InnovatiCS Python_Regex.ipynb",
+   "session": "2.5",
+   "text": {
+    "en": "The notebook pulls an email and a phone number out of one line of text using search(), and it checks the result before calling .group() so a missing match does not crash the code.",
+    "ar": "يستخرج الدفتر بريدًا إلكترونيًا ورقم هاتف من سطر نصي باستخدام search()، ويتحقق من النتيجة قبل استدعاء .group() حتى لا يتعطل الكود عند غياب التطابق."
+   },
+   "snippet": "import re\ntext = \"User: John | Email: john@example.com | Phone: 123-456-7890\"\nphone = re.search(r\"\\d{3}-\\d{3}-\\d{4}\", text)\nprint(phone.group() if phone else \"Not found\")   # 123-456-7890\nprint(re.findall(r\"\\d+\", text))                  # ['123', '456', '7890']"
+  }
  ],
  "mistakes": [
-  {"slide": 6, "text": {"en": "Trusting accuracy on imbalanced data. Report precision and recall too.", "ar": "الاعتماد على Accuracy مع بيانات غير متوازنة. احسب Precision وRecall أيضًا."}},
-  {"slide": 4, "text": {"en": "Using MSE with the sigmoid: the loss surface is bumpy. Use BCE.", "ar": "استخدام MSE مع السيغمويد: سطح الخسارة يصبح متعرّجًا. استخدم BCE."}},
-  {"slide": 6, "text": {"en": "Keeping 0.5 as the threshold without thinking about which mistake costs more.", "ar": "الإبقاء على العتبة 0.5 دون التفكير في أي الخطأين أكثر تكلفة."}},
-  {"slide": 5, "text": {"en": "Skipping feature scaling before gradient descent.", "ar": "إهمال توحيد مقياس الخصائص قبل النزول بالتدرّج."}}
+  {
+   "session": "2.1",
+   "slide": 82,
+   "text": {
+    "en": "Counting positions from 1. Python counts from 0, so the 4th character is at index 3. The last item is at -1, because negative indexing does not start at 0.",
+    "ar": "العدّ من 1 بدل 0: تبدأ الفهرسة (Indexing) في بايثون من 0، فالحرف الرابع موضعه 3، وآخر عنصر موضعه -1 لأن الفهرسة السالبة لا تبدأ من 0."
+   }
+  },
+  {
+   "session": "2.1",
+   "slide": 77,
+   "text": {
+    "en": "Writing = when you mean ==. A single = assigns (binds) a value, while == checks equality and gives True or False.",
+    "ar": "كتابة = بدل ==: علامة = الواحدة تُسند القيمة إلى المتغير، أما == فتتحقق من التساوي وتُرجع True أو False."
+   }
+  },
+  {
+   "session": "2.2",
+   "slide": 38,
+   "text": {
+    "en": "Assuming a slice is a separate array. A NumPy slice is a view that shares memory, so editing it also changes the original. Call .copy() when you need an independent array.",
+    "ar": "افتراض أن الشريحة مصفوفة مستقلة: الشريحة في NumPy عرض (View) يشارك الذاكرة، فتعديلها يغيّر الأصل أيضًا. استدعِ .copy() عندما تحتاج مصفوفة منفصلة."
+   }
+  },
+  {
+   "session": "2.3",
+   "slide": 75,
+   "text": {
+    "en": "Reusing a dictionary key and expecting both values to stay. Keys are unique, so the last assignment wins. Keys must also be immutable, which means a list cannot be a key.",
+    "ar": "تكرار مفتاح في القاموس وتوقّع بقاء القيمتين: المفاتيح فريدة فتبقى القيمة الأخيرة فقط، ويجب أن تكون غير قابلة للتعديل، فلا يصح أن تكون القائمة مفتاحًا."
+   }
+  },
+  {
+   "session": "2.4",
+   "slide": 8,
+   "text": {
+    "en": "Expecting plt.plot() alone to show the chart in a script. plot() draws in the background and plt.show() displays the chart. In Jupyter, %matplotlib inline shows plots inside the notebook.",
+    "ar": "توقّع أن plt.plot() وحدها تعرض الرسم في السكربت: الدالة plot() ترسم في الخلفية، وplt.show() هي التي تعرض الرسم، وفي Jupyter يُظهر الأمر %matplotlib inline الرسوم داخل الدفتر."
+   }
+  },
+  {
+   "session": "2.5",
+   "slide": 24,
+   "text": {
+    "en": "Calling .group() straight after search() without checking the result. If nothing matches, search() returns None, and None has no .group(), so the code fails. Test the result first.",
+    "ar": "استدعاء .group() مباشرة بعد search() دون تحقق: إذا لم يوجد تطابق تُرجع search() القيمة None، وليس لـ None دالة .group()، فيتعطل الكود. تحقّق من النتيجة أولًا."
+   }
+  }
  ],
  "quiz": [
-  {"slide": 3, "q": {"en": "What does the sigmoid output?", "ar": "ماذا تُخرج دالة السيغمويد؟"},
-   "a": {"en": "A value between 0 and 1, read as a probability.", "ar": "قيمة بين 0 و1 تُقرأ كاحتمال."}},
-  {"slide": 3, "q": {"en": "σ(z) = 0.7 and the threshold is 0.5. Which class?", "ar": "إذا كانت σ(z) = 0.7 والعتبة 0.5، ما الفئة؟"},
-   "a": {"en": "Class 1, because 0.7 ≥ 0.5.", "ar": "الفئة 1، لأن 0.7 ≥ 0.5."}},
-  {"slide": 4, "q": {"en": "Why use Binary Cross-Entropy instead of MSE?", "ar": "لماذا نستخدم BCE بدل MSE؟"},
-   "a": {"en": "MSE with the sigmoid gives a bumpy loss surface; BCE also heavily penalizes confident wrong answers.", "ar": "MSE مع السيغمويد يعطي سطح خسارة متعرّجًا، كما أن BCE يعاقب الإجابات الخاطئة الواثقة بشدة."}},
-  {"slide": 6, "q": {"en": "Write the formula for recall.", "ar": "اكتب صيغة الاستدعاء (Recall)."},
-   "a": {"en": "Recall = TP / (TP + FN)", "ar": "Recall = TP / (TP + FN)"}},
-  {"slide": 6, "q": {"en": "When can accuracy mislead?", "ar": "متى تكون Accuracy مضلّلة؟"},
-   "a": {"en": "On imbalanced data.", "ar": "عندما تكون البيانات غير متوازنة."}}
+  {
+   "session": "2.1",
+   "slide": 175,
+   "q": {
+    "en": "Which kinds of values does Python treat as False in a condition?",
+    "ar": "ما القيم التي تعاملها بايثون على أنها False في الشرط؟"
+   },
+   "a": {
+    "en": "Numeric zero, the Boolean False, empty strings, empty lists, tuples and dictionaries, and None.",
+    "ar": "الصفر العددي، والقيمة المنطقية False، والنصوص الفارغة، والقوائم والصفوف والقواميس الفارغة، وNone."
+   }
+  },
+  {
+   "session": "2.2",
+   "slide": 4,
+   "q": {
+    "en": "What does vectorization mean in NumPy?",
+    "ar": "ما المقصود بالتوجيه (Vectorization) في NumPy؟"
+   },
+   "a": {
+    "en": "It means running batch operations on whole arrays without writing for loops. For example, a + 1 adds 1 to every element.",
+    "ar": "تنفيذ العمليات على المصفوفة كاملة دفعة واحدة دون كتابة حلقات for، فمثلًا a + 1 تضيف 1 إلى كل عنصر."
+   }
+  },
+  {
+   "session": "2.3",
+   "slide": 19,
+   "q": {
+    "en": "Name four Pandas functions for loading data and the source each one reads.",
+    "ar": "اذكر أربع دوال في Pandas لتحميل البيانات ومصدر كل منها."
+   },
+   "a": {
+    "en": "pd.read_csv() reads CSV files, pd.read_excel() reads Excel, pd.read_json() reads JSON and pd.read_sql() reads SQL databases. The deck also lists read_html, read_parquet, read_pickle and requests.get().json() for APIs.",
+    "ar": "pd.read_csv() لملفات CSV، وpd.read_excel() لملفات Excel، وpd.read_json() لبيانات JSON، وpd.read_sql() لقواعد بيانات SQL، وهناك أيضًا read_html وread_parquet وread_pickle وrequests.get().json() للواجهات البرمجية."
+   }
+  },
+  {
+   "session": "2.4",
+   "slide": 28,
+   "q": {
+    "en": "What does a box plot show, and when is it useful?",
+    "ar": "ماذا يعرض المخطط الصندوقي (Box Plot)، ومتى يفيد؟"
+   },
+   "a": {
+    "en": "It shows the median, the quartiles and the outliers. It is useful for comparing distributions across categories.",
+    "ar": "يعرض الوسيط والربيعات والقيم الشاذة، ويفيد في مقارنة التوزيعات بين الفئات."
+   }
+  },
+  {
+   "session": "2.5",
+   "slide": 23,
+   "q": {
+    "en": "What do .span(), .string and .group() return on a Match object?",
+    "ar": "ماذا تُرجع .span() و.string و.group() من كائن التطابق (Match Object)؟"
+   },
+   "a": {
+    "en": ".span() returns a tuple with the start and end positions of the match, .string returns the original string that was passed in and .group() returns the part of the text that matched.",
+    "ar": ".span() تُرجع صفًا فيه موضعا بداية التطابق ونهايته، و.string تُرجع النص الأصلي المُمرَّر، و.group() تُرجع الجزء المطابق من النص."
+   }
+  }
  ],
  "map": {
-  "root": {"en": "Logistic Regression", "ar": "الانحدار اللوجستي"},
+  "root": {
+   "en": "Python for Data Science & AI",
+   "ar": "بايثون لعلم البيانات والذكاء الاصطناعي"
+  },
   "branches": [
-   {"id": "n-class", "slide": 2, "label": {"en": "Classification", "ar": "التصنيف"}, "def": {"en": "Predict a category instead of a number.", "ar": "التنبؤ بفئة بدل الرقم."},
+   {
+    "id": "b1",
+    "session": "2.1",
+    "label": {
+     "en": "Basic Python",
+     "ar": "أساسيات بايثون"
+    },
+    "def": {
+     "en": "Syntax, data types, control flow and functions in Jupyter.",
+     "ar": "القواعد وأنواع البيانات والتحكم في التدفق والدوال داخل Jupyter."
+    },
     "children": [
-     {"id": "n-bin", "slide": 2, "label": {"en": "Binary: 0 or 1", "ar": "ثنائي: 0 أو 1"}, "def": {"en": "Two classes, e.g. churn / no churn.", "ar": "فئتان، مثل: يغادر أو لا يغادر."}},
-     {"id": "n-prob", "slide": 2, "label": {"en": "Probability + threshold", "ar": "احتمال + عتبة"}, "def": {"en": "Output a probability, then pick the class.", "ar": "يُخرج احتمالًا ثم يختار الفئة."}}
-    ]},
-   {"id": "n-sig", "slide": 3, "label": {"en": "Sigmoid", "ar": "السيغمويد"}, "def": {"en": "σ(z) = 1 / (1 + e⁻ᶻ)", "ar": "σ(z) = 1 / (1 + e⁻ᶻ)"},
+     {
+      "id": "b1-1",
+      "session": "2.1",
+      "slide": 127,
+      "label": {
+       "en": "Data types",
+       "ar": "أنواع البيانات"
+      },
+      "def": {
+       "en": "Scalar (int, float, bool, complex) vs aggregated (str, list, tuple, set, dict).",
+       "ar": "مفردة (int وfloat وbool وcomplex) مقابل تجميعية (str وlist وtuple وset وdict)."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "2.1",
+      "slide": 137,
+      "label": {
+       "en": "Operators",
+       "ar": "العوامل"
+      },
+      "def": {
+       "en": "Arithmetic (+ - * / // % **), comparison, logical, identity (is) and membership (in).",
+       "ar": "حسابية (+ - * / // % **) ومقارنة ومنطقية وهوية (is) وعضوية (in)."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "2.1",
+      "slide": 171,
+      "label": {
+       "en": "Conditions & loops",
+       "ar": "الشروط والحلقات"
+      },
+      "def": {
+       "en": "if/elif/else picks one block, for/while repeat code, and break/continue change the flow.",
+       "ar": "if/elif/else تختار كتلة واحدة، وfor/while تكرر الكود، وbreak/continue تغيّران مسار التنفيذ."
+      }
+     },
+     {
+      "id": "b1-4",
+      "session": "2.1",
+      "slide": 94,
+      "label": {
+       "en": "Functions",
+       "ar": "الدوال"
+      },
+      "def": {
+       "en": "def name(params): ... return value, for reusable, modular code.",
+       "ar": "def name(params): ... return value لكتابة كود قابل لإعادة الاستخدام ومقسّم إلى وحدات."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "2.2",
+    "label": {
+     "en": "NumPy",
+     "ar": "مكتبة NumPy"
+    },
+    "def": {
+     "en": "Fast numerical arrays for math and machine learning.",
+     "ar": "مصفوفات عددية سريعة للحسابات وتعلّم الآلة."
+    },
     "children": [
-     {"id": "n-z", "slide": 3, "label": {"en": "z = w·x + b", "ar": "z = w·x + b"}, "def": {"en": "The same linear part as week 1.", "ar": "نفس الجزء الخطي من الأسبوع الأول."}},
-     {"id": "n-01", "slide": 3, "label": {"en": "Squeezes into (0, 1)", "ar": "يضغط إلى (0, 1)"}, "def": {"en": "Any z becomes a probability.", "ar": "أي z تصبح احتمالًا."}},
-     {"id": "n-05", "slide": 3, "label": {"en": "≥ 0.5 → class 1", "ar": "≥ 0.5 ← الفئة 1"}, "def": {"en": "Otherwise predict 0.", "ar": "وإلا نتنبأ بـ 0."}}
-    ]},
-   {"id": "n-bce", "slide": 4, "label": {"en": "Loss: BCE", "ar": "الخسارة: BCE"}, "def": {"en": "−mean( y·log p + (1−y)·log(1−p) )", "ar": "−mean( y·log p + (1−y)·log(1−p) )"},
+     {
+      "id": "b2-1",
+      "session": "2.2",
+      "slide": 16,
+      "label": {
+       "en": "ndarray",
+       "ar": "المصفوفة ndarray"
+      },
+      "def": {
+       "en": "A homogeneous N-dimensional array stored in contiguous memory.",
+       "ar": "مصفوفة متجانسة بعدد أبعاد N مخزّنة في ذاكرة متصلة."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "2.2",
+      "slide": 4,
+      "label": {
+       "en": "Vectorization",
+       "ar": "التوجيه (Vectorization)"
+      },
+      "def": {
+       "en": "Operate on whole arrays with no explicit loops.",
+       "ar": "العمل على المصفوفة كاملة دون حلقات صريحة."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "2.2",
+      "slide": 36,
+      "label": {
+       "en": "Broadcasting",
+       "ar": "البث (Broadcasting)"
+      },
+      "def": {
+       "en": "Combine different shapes when the trailing dimensions match or equal 1.",
+       "ar": "دمج أشكال مختلفة عندما تتساوى الأبعاد الأخيرة أو تساوي 1."
+      }
+     },
+     {
+      "id": "b2-4",
+      "session": "2.2",
+      "slide": 38,
+      "label": {
+       "en": "Copies vs views",
+       "ar": "النسخ مقابل العروض"
+      },
+      "def": {
+       "en": "Views share memory with the original, but copies do not.",
+       "ar": "العرض يشارك الذاكرة مع الأصل، والنسخة لا تشاركها."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "2.3",
+    "label": {
+     "en": "Pandas",
+     "ar": "مكتبة Pandas"
+    },
+    "def": {
+     "en": "Labeled tables for loading, cleaning and analyzing data.",
+     "ar": "جداول ذات تسميات لتحميل البيانات وتنظيفها وتحليلها."
+    },
     "children": [
-     {"id": "n-conf", "slide": 4, "label": {"en": "Punishes confident mistakes", "ar": "يعاقب الخطأ الواثق"}, "def": {"en": "Confident wrong answers get a very large penalty.", "ar": "الإجابات الخاطئة الواثقة تُعاقَب بشدة."}},
-     {"id": "n-notmse", "slide": 4, "label": {"en": "Why not MSE", "ar": "لماذا ليس MSE"}, "def": {"en": "MSE + sigmoid gives a bumpy loss surface.", "ar": "MSE مع السيغمويد يعطي سطحًا متعرّجًا."}}
-    ]},
-   {"id": "n-train", "slide": 5, "label": {"en": "Training", "ar": "التدريب"}, "def": {"en": "Gradient Descent with learning rate α.", "ar": "النزول بالتدرّج مع معدّل التعلّم α."},
+     {
+      "id": "b3-1",
+      "session": "2.3",
+      "slide": 7,
+      "label": {
+       "en": "Series & DataFrame",
+       "ar": "Series وDataFrame"
+      },
+      "def": {
+       "en": "A 1D labeled array and a 2D labeled table.",
+       "ar": "مصفوفة أحادية البعد ذات تسميات، وجدول ثنائي البعد ذو تسميات."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "2.3",
+      "slide": 19,
+      "label": {
+       "en": "Loading data",
+       "ar": "تحميل البيانات"
+      },
+      "def": {
+       "en": "read_csv, read_excel, read_json, read_sql and API JSON.",
+       "ar": "read_csv وread_excel وread_json وread_sql وبيانات JSON من الواجهات البرمجية."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "2.3",
+      "slide": 26,
+      "label": {
+       "en": "Filtering rows",
+       "ar": "تصفية الصفوف"
+      },
+      "def": {
+       "en": "Keep the rows that meet a condition, e.g. df[df['Score'] < 60].",
+       "ar": "الإبقاء على الصفوف التي تحقق شرطًا، مثل df[df['Score'] < 60]."
+      }
+     },
+     {
+      "id": "b3-4",
+      "session": "2.3",
+      "slide": 31,
+      "label": {
+       "en": "Python collections",
+       "ar": "مجموعات بايثون"
+      },
+      "def": {
+       "en": "List, tuple, set and dictionary: ordered? changeable? duplicates allowed?",
+       "ar": "القائمة والصف والمجموعة والقاموس: هل هي مرتبة؟ قابلة للتعديل؟ تقبل التكرار؟"
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "2.4",
+    "label": {
+     "en": "Matplotlib & Seaborn",
+     "ar": "Matplotlib وSeaborn"
+    },
+    "def": {
+     "en": "Turn numbers into charts that tell a story.",
+     "ar": "تحويل الأرقام إلى رسوم تروي قصة."
+    },
     "children": [
-     {"id": "n-grad", "slide": 5, "label": {"en": "(p − y) · x", "ar": "(p − y) · x"}, "def": {"en": "The simple form of the gradient.", "ar": "الصيغة البسيطة للتدرّج."}},
-     {"id": "n-scale", "slide": 5, "label": {"en": "Scale + split", "ar": "توحيد المقياس + التقسيم"}, "def": {"en": "Same habits as week 1.", "ar": "نفس عادات الأسبوع الأول."}}
-    ]},
-   {"id": "n-eval", "slide": 6, "label": {"en": "Evaluation", "ar": "التقييم"}, "def": {"en": "Look beyond accuracy.", "ar": "انظر أبعد من Accuracy."},
+     {
+      "id": "b4-1",
+      "session": "2.4",
+      "slide": 9,
+      "label": {
+       "en": "pyplot basics",
+       "ar": "أساسيات pyplot"
+      },
+      "def": {
+       "en": "plot, xlabel, ylabel, title and show.",
+       "ar": "plot وxlabel وylabel وtitle وshow."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "2.4",
+      "slide": 20,
+      "label": {
+       "en": "Subplots",
+       "ar": "الرسوم الفرعية (Subplots)"
+      },
+      "def": {
+       "en": "A grid of Axes in one figure, tidied with tight_layout().",
+       "ar": "شبكة من المحاور في شكل واحد تُنسَّق بـ tight_layout()."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "2.4",
+      "slide": 15,
+      "label": {
+       "en": "Chart types",
+       "ar": "أنواع الرسوم"
+      },
+      "def": {
+       "en": "Bar, histogram, scatter and line, each chosen by the question.",
+       "ar": "الأعمدة والمدرج التكراري والانتشار والخطي، وكلٌّ حسب السؤال."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "2.4",
+      "slide": 28,
+      "label": {
+       "en": "Seaborn statistical plots",
+       "ar": "رسوم Seaborn الإحصائية"
+      },
+      "def": {
+       "en": "Heatmaps, box plots and pair plots.",
+       "ar": "الخرائط الحرارية والمخطط الصندوقي ورسوم الأزواج."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "2.5",
+    "label": {
+     "en": "Regex",
+     "ar": "التعابير النمطية (Regex)"
+    },
+    "def": {
+     "en": "Patterns for finding and cleaning text.",
+     "ar": "أنماط للبحث في النصوص وتنظيفها."
+    },
     "children": [
-     {"id": "n-cm", "slide": 6, "label": {"en": "Confusion matrix", "ar": "مصفوفة الالتباس"}, "def": {"en": "TP, FP, TN, FN.", "ar": "TP وFP وTN وFN."}},
-     {"id": "n-pr", "slide": 6, "label": {"en": "Precision / Recall", "ar": "Precision / Recall"}, "def": {"en": "TP/(TP+FP) and TP/(TP+FN).", "ar": "TP/(TP+FP) و TP/(TP+FN)."}},
-     {"id": "n-acc", "slide": 6, "label": {"en": "Accuracy trap", "ar": "فخ Accuracy"}, "def": {"en": "Misleading on imbalanced data.", "ar": "مضلّلة مع البيانات غير المتوازنة."}},
-     {"id": "n-thr", "slide": 6, "label": {"en": "Threshold choice", "ar": "اختيار العتبة"}, "def": {"en": "Based on which mistake costs more.", "ar": "حسب أي الخطأين أكثر تكلفة."}}
-    ]}
+     {
+      "id": "b5-1",
+      "session": "2.5",
+      "slide": 6,
+      "label": {
+       "en": "re functions",
+       "ar": "دوال الوحدة re"
+      },
+      "def": {
+       "en": "match, search, findall, split and sub.",
+       "ar": "match وsearch وfindall وsplit وsub."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "2.5",
+      "slide": 8,
+      "label": {
+       "en": "Metacharacters",
+       "ar": "الرموز الخاصة"
+      },
+      "def": {
+       "en": "[] . ^ $ * + {} | () each carry a special meaning.",
+       "ar": "[] . ^ $ * + {} | () ولكلٍّ منها معنى خاص."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "2.5",
+      "slide": 10,
+      "label": {
+       "en": "Special sequences",
+       "ar": "التسلسلات الخاصة"
+      },
+      "def": {
+       "en": "\\d digits, \\D non-digits, \\b word boundary, \\A start of string.",
+       "ar": "\\d أرقام، و\\D غير أرقام، و\\b حدود الكلمة، و\\A بداية النص."
+      }
+     },
+     {
+      "id": "b5-4",
+      "session": "2.5",
+      "slide": 23,
+      "label": {
+       "en": "Match object",
+       "ar": "كائن التطابق (Match Object)"
+      },
+      "def": {
+       "en": ".span(), .string and .group().",
+       "ar": ".span() و.string و.group()."
+      }
+     }
+    ]
+   }
   ]
  },
  "starters": {
-  "en": ["Why use cross-entropy instead of MSE?", "Explain the sigmoid cell in the notebook", "What is the difference between precision and recall?"],
-  "ar": ["ليش نستخدم BCE بدل MSE؟", "اشرح لي خلية السيغمويد في النوتبوك", "وش الفرق بين Precision و Recall؟"]
- }
+  "en": [
+   "What's the difference between a Python list and a NumPy array, and when should I use each one?",
+   "When do I use axis=0 and when do I use axis=1 in NumPy or Pandas?",
+   "How do I pull all the phone numbers out of messy text with regex?"
+  ],
+  "ar": [
+   "وش الفرق بين الـ list والـ NumPy array؟ ومتى أستخدم كل واحد؟",
+   "متى أحط axis=0 ومتى axis=1؟ دايم ألخبط بينهم",
+   "كيف أطلّع كل أرقام الجوالات من نص ملخبط باستخدام regex؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "2.1",
+   "slide": 137,
+   "q": "What does this code print?",
+   "tq": "ما ناتج تنفيذ هذا الكود؟",
+   "c": "x = 50\ny = 4\nprint(x // y, x % y)",
+   "o": [
+    "12 2",
+    "12.5 2",
+    "12 0.5",
+    "2 12"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 0,
+   "e": {
+    "en": "// is floor (integer) division, so 50 // 4 = 12. % gives the remainder, so 50 % 4 = 2.",
+    "ar": "العامل // قسمة صحيحة فيكون 50 // 4 = 12، والعامل % يعطي باقي القسمة فيكون 50 % 4 = 2."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "2.1",
+   "slide": 105,
+   "q": "Which data structure is immutable, so you cannot append or delete its elements after you create it?",
+   "tq": "أي بنية بيانات غير قابلة للتعديل، فلا يمكنك إضافة عناصر إليها أو حذفها بعد إنشائها؟",
+   "o": [
+    "List",
+    "Dictionary",
+    "Tuple",
+    "Set"
+   ],
+   "to": [
+    "القائمة (List)",
+    "القاموس (Dictionary)",
+    "الصف (Tuple)",
+    "المجموعة (Set)"
+   ],
+   "a": 2,
+   "e": {
+    "en": "A tuple is immutable and is written with parentheses. Lists, dictionaries and sets can all be changed after they are created.",
+    "ar": "الصف (Tuple) غير قابل للتعديل ويُكتب بأقواس عادية، بينما يمكن تعديل القوائم والقواميس والمجموعات بعد إنشائها."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "2.2",
+   "slide": 25,
+   "q": "What does this code print?",
+   "tq": "ما ناتج تنفيذ هذا الكود؟",
+   "c": "import numpy as np\na = np.array([10, 20, 30])\nprint(a + 5)",
+   "o": [
+    "[10 20 30 5]",
+    "[15 25 35]",
+    "65",
+    "Error: cannot add a number to an array"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    "خطأ: لا يمكن جمع عدد مع مصفوفة"
+   ],
+   "a": 1,
+   "e": {
+    "en": "NumPy applies + 5 to every element, so each value grows by 5. This works through vectorization and broadcasting. The same operation is not possible on a plain Python list.",
+    "ar": "تطبّق NumPy العملية + 5 على كل عنصر (التوجيه والبث)، فيزيد كل عنصر بمقدار 5، وهذا غير ممكن مع قائمة بايثون العادية."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "2.1",
+   "slide": 110,
+   "q": "What does this code print?",
+   "tq": "ما ناتج تنفيذ هذا الكود؟",
+   "c": "print(list(range(3, 7)))",
+   "o": [
+    "[3, 4, 5, 6, 7]",
+    "[4, 5, 6, 7]",
+    "[0, 1, 2, 3, 4, 5, 6]",
+    "[3, 4, 5, 6]"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 3,
+   "e": {
+    "en": "range(start, stop) begins at start and stops before stop, so you get the four numbers 3, 4, 5 and 6.",
+    "ar": "تبدأ range(start, stop) من start وتتوقف قبل stop، فيكون الناتج أربعة عناصر: 3 و4 و5 و6."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "2.1",
+   "slide": 85,
+   "q": "What does this code print?",
+   "tq": "ما ناتج تنفيذ هذا الكود؟",
+   "c": "print(True or True and False)",
+   "o": [
+    "True",
+    "False",
+    "None",
+    "SyntaxError"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 0,
+   "e": {
+    "en": "and runs before or. First, True and False gives False. Then True or False gives True. Reading strictly from left to right would wrongly give False.",
+    "ar": "يُنفَّذ and قبل or؛ فأولًا True and False = False، ثم True or False = True. ولو قرأتها من اليسار إلى اليمين لحصلت خطأً على False."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "2.2",
+   "slide": 38,
+   "q": "What does this code print?",
+   "tq": "ما ناتج تنفيذ هذا الكود؟",
+   "c": "import numpy as np\na = np.arange(5)\nv = a[1:3]\nv[0] = 99\nprint(a)",
+   "o": [
+    "[0 1 2 3 4]",
+    "[99 1 2 3 4]",
+    "[0 99 99 3 4]",
+    "[0 99 2 3 4]"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 3,
+   "e": {
+    "en": "a[1:3] is a view that shares memory with a, and v[0] is the same spot as a[1]. Changing v therefore changes the original array to [0 99 2 3 4].",
+    "ar": "الشريحة a[1:3] عرض (View) يشارك الذاكرة مع a، والعنصر v[0] هو نفسه a[1]، لذا تتغير المصفوفة الأصلية إلى [0 99 2 3 4]."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "2.3",
+   "slide": 7,
+   "q": "In Pandas, what do df['Score'] and df[['Name', 'Score']] return?",
+   "tq": "في Pandas، ماذا يُرجع كلٌّ من df['Score'] وdf[['Name', 'Score']]؟",
+   "o": [
+    "A DataFrame, then a Series",
+    "A Series, then a DataFrame",
+    "Both return a Series",
+    "Both return a Python list"
+   ],
+   "to": [
+    "إطار بيانات (DataFrame) ثم سلسلة (Series)",
+    "سلسلة (Series) ثم إطار بيانات (DataFrame)",
+    "كلاهما يُرجع سلسلة (Series)",
+    "كلاهما يُرجع قائمة بايثون (List)"
+   ],
+   "a": 1,
+   "e": {
+    "en": "A single column name gives a 1D Series. A list of column names, written with double brackets, gives a smaller 2D DataFrame.",
+    "ar": "اسم عمود واحد يُرجع سلسلة أحادية البعد (Series)، أما قائمة أسماء الأعمدة بأقواس مزدوجة فتُرجع إطار بيانات (DataFrame) ثنائي البعد أصغر."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "2.4",
+   "slide": 16,
+   "q": "You want to see how a continuous numeric variable, such as exam scores, is distributed. Which chart fits best?",
+   "tq": "تريد أن ترى كيف يتوزع متغير رقمي متصل مثل درجات الاختبار. ما الرسم الأنسب؟",
+   "o": [
+    "Scatter plot",
+    "Line plot",
+    "Histogram",
+    "Heatmap"
+   ],
+   "to": [
+    "مخطط الانتشار (Scatter Plot)",
+    "المخطط الخطي (Line Plot)",
+    "المدرج التكراري (Histogram)",
+    "الخريطة الحرارية (Heatmap)"
+   ],
+   "a": 2,
+   "e": {
+    "en": "A histogram groups values into bins and counts how many fall in each, which shows the distribution. A scatter plot is for two variables, and a line plot is for trends.",
+    "ar": "يقسّم المدرج التكراري القيم إلى فئات (Bins) ويعدّ ما في كل فئة فيُظهر التوزيع، أما مخطط الانتشار فللعلاقة بين متغيرين، والمخطط الخطي للاتجاهات."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "2.5",
+   "slide": 15,
+   "q": "What does this code print?",
+   "tq": "ما ناتج تنفيذ هذا الكود؟",
+   "c": "import re\ntext = \"Ali scored 78, Sara scored 92\"\nprint(re.findall(r\"\\d+\", text))",
+   "o": [
+    "['78', '92']",
+    "[78, 92]",
+    "'78'",
+    "None"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 0,
+   "e": {
+    "en": "\\d+ means one or more digits, and findall() returns every match as a list of strings, so the numbers stay as text: ['78', '92']. Wrap them in int() to get numbers.",
+    "ar": "النمط \\d+ يعني رقمًا واحدًا أو أكثر، وتُرجع findall() كل التطابقات في قائمة من النصوص، فتبقى الأرقام نصوصًا: ['78', '92']. ولتحويلها إلى أعداد استخدم int()."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "2.2",
+   "slide": 36,
+   "q": "Array a has shape (2, 3). Which shape of array b can be added with a + b without an error?",
+   "tq": "المصفوفة a شكلها (2, 3). ما شكل المصفوفة b الذي يمكن جمعه معها a + b دون خطأ؟",
+   "o": [
+    "(2,)",
+    "(3, 2)",
+    "(2, 1)",
+    "(4, 3)"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "Compare from the right. For (2, 1), 3 against 1 is fine because the 1 stretches, and 2 against 2 match. (2,) fails on 3 against 2, (3, 2) fails on 3 against 2 and (4, 3) fails on 2 against 4.",
+    "ar": "قارن من اليمين: في (2, 1) يتوافق 3 مع 1 لأن الـ 1 يُمدّ، ويتطابق 2 مع 2. أما (2,) فتفشل لأن 3 لا يوافق 2، و(3, 2) تفشل للسبب نفسه، و(4, 3) تفشل لأن 2 لا يوافق 4."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "2.1",
+   "q": "What does this print?",
+   "tq": "ما الناتج؟",
+   "c": "print(17 // 5, 17 % 5)",
+   "o": [
+    "3.4 2",
+    "2 3",
+    "3 2",
+    "3 3"
+   ],
+   "a": 2,
+   "f": {
+    "en": "5 goes into 17 three times (15) with 2 left over, so the output is 3 2.",
+    "ar": "العدد 5 يدخل في 17 ثلاث مرات (15) ويبقى 2، فالناتج 3 2."
+   }
+  },
+  {
+   "session": "2.1",
+   "q": "What does this print?",
+   "tq": "ما الناتج؟",
+   "c": "s = 'Hello World!'\nprint(s[-1], s[0:5])",
+   "o": [
+    "d Hello",
+    "! Hello",
+    "! Hell",
+    "H Hello"
+   ],
+   "a": 1,
+   "f": {
+    "en": "-1 is always the last character (!), and 0:5 stops before index 5, which gives the five letters 'Hello'.",
+    "ar": "الموضع -1 هو دائمًا آخر حرف (!)، والشريحة 0:5 تتوقف قبل الموضع 5 فتعطي الحروف الخمسة 'Hello'."
+   }
+  },
+  {
+   "session": "2.2",
+   "q": "What does this print?",
+   "tq": "ما الناتج؟",
+   "c": "import numpy as np\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.sum(axis=0))",
+   "o": [
+    "[ 6 15]",
+    "21",
+    "[1 4]",
+    "[5 7 9]"
+   ],
+   "a": 3,
+   "f": {
+    "en": "axis=0 collapses the rows and keeps one value per column: 1+4, 2+5 and 3+6.",
+    "ar": "المحور axis=0 يدمج الصفوف ويُبقي قيمة لكل عمود: 1+4 و2+5 و3+6."
+   }
+  },
+  {
+   "session": "2.5",
+   "q": "What does this print?",
+   "tq": "ما الناتج؟",
+   "c": "import re\nprint(re.sub(r\"\\d\", \"#\", \"A1B22\"))",
+   "o": [
+    "A#B#",
+    "A#B##",
+    "#1#22",
+    "A1B22"
+   ],
+   "a": 1,
+   "f": {
+    "en": "\\d matches one digit, and sub() replaces every match, so the three digits become three # signs.",
+    "ar": "النمط \\d يطابق رقمًا واحدًا، وsub() تستبدل كل تطابق، فتتحول الأرقام الثلاثة إلى ثلاث علامات #."
+   }
+  }
+ ]
 }

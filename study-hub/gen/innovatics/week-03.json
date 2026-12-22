@@ -1,0 +1,1159 @@
+{
+ "week": 3,
+ "title": {
+  "en": "SQL – Data Analysis for Data Science and AI",
+  "ar": "SQL – تحليل البيانات لعلوم البيانات والذكاء الاصطناعي"
+ },
+ "bigIdea": {
+  "en": "SQL lets you describe the result you want — filtered, grouped, joined and cleaned across related tables — and Python can pull that result straight into pandas for analysis and charts.",
+  "ar": "تتيح لك SQL أن تصف النتيجة التي تريدها — مصفّاة ومجمّعة ومربوطة ونظيفة عبر جداول مترابطة — ثم يسحبها Python مباشرة إلى pandas للتحليل والرسوم البيانية."
+ },
+ "sessions": [
+  {
+   "id": "3.1",
+   "title": {
+    "en": "Getting Started with SQL for Data Analysis",
+    "ar": "البداية مع SQL لتحليل البيانات"
+   },
+   "summary": {
+    "en": "An introduction to SQL as a set-oriented, nonprocedural language. It covers the four command families, data types, creating and altering tables with integrity constraints, and the first SELECT queries with WHERE, DISTINCT, IN, BETWEEN and LIKE. A first notebook connects Python to MySQL with pymysql.",
+    "ar": "مدخل إلى SQL بوصفها لغة تعمل على مجموعات الصفوف ولا تحتاج خطوات إجرائية. تتناول الجلسة عائلات الأوامر الأربع، وأنواع البيانات، وإنشاء الجداول وتعديلها مع قيود السلامة، وأول استعلامات SELECT باستخدام WHERE وDISTINCT وIN وBETWEEN وLIKE. ويربط أول دفتر Python بقاعدة MySQL عبر مكتبة pymysql."
+   },
+   "points": [
+    {
+     "en": "Command types: DDL (CREATE, ALTER, DROP, RENAME, TRUNCATE), DQL (SELECT), DML (INSERT, UPDATE, DELETE, MERGE) and DCL (GRANT, REVOKE).",
+     "ar": "أنواع الأوامر: DDL (CREATE وALTER وDROP وRENAME وTRUNCATE)، وDQL (SELECT)، وDML (INSERT وUPDATE وDELETE وMERGE)، وDCL (GRANT وREVOKE)."
+    },
+    {
+     "en": "SQL is set-oriented (one statement can return many rows from one or more tables) and nonprocedural (you say what you want; the system decides how to get it).",
+     "ar": "لغة SQL تعمل على المجموعات (أمر واحد قد يُرجع صفوفًا كثيرة من جدول أو أكثر) وغير إجرائية (تحدد ما تريد، والنظام يقرر طريقة الوصول إليه)."
+    },
+    {
+     "en": "All values in one column share one data type: numeric, character, temporal (date/time) or miscellaneous. Comments are written with -- for one line or /* */ for several lines.",
+     "ar": "كل قيم العمود الواحد من نوع بيانات واحد: رقمي أو نصي أو زمني (تاريخ/وقت) أو أنواع أخرى. وتُكتب التعليقات بـ -- لسطر واحد أو بـ /* */ لعدة أسطر."
+    },
+    {
+     "en": "CREATE TABLE defines columns as NOT NULL or NULL; constraints (DEFAULT, UNIQUE, PRIMARY KEY, CHECK, FOREIGN KEY) protect the data; ALTER TABLE can ADD a column (one per statement) or DROP COLUMN; DROP removes a whole object.",
+     "ar": "يعرّف CREATE TABLE الأعمدة بأنها NOT NULL أو NULL، وتحمي القيود (DEFAULT وUNIQUE وPRIMARY KEY وCHECK وFOREIGN KEY) سلامة البيانات، ويضيف ALTER TABLE عمودًا (عمودًا واحدًا في كل أمر) أو يحذفه بـ DROP COLUMN، بينما يحذف DROP الكائن كاملًا."
+    },
+    {
+     "en": "Filtering: WHERE with AND/OR, DISTINCT to drop repeated rows, IN for a list of values, BETWEEN for a range, and LIKE for text patterns.",
+     "ar": "التصفية: WHERE مع AND/OR، وDISTINCT لحذف الصفوف المكررة من النتيجة، وIN لقائمة قيم، وBETWEEN لمدى من القيم، وLIKE لأنماط النصوص."
+    }
+   ],
+   "deck": "1 - InnovatiCS Introduction to SQL.pdf"
+  },
+  {
+   "id": "3.2",
+   "title": {
+    "en": "Aggregating Data with SQL",
+    "ar": "تجميع البيانات وتلخيصها في SQL"
+   },
+   "summary": {
+    "en": "Moves from single rows to summaries. Aggregate functions (SUM, AVG, MIN, MAX, COUNT) work with GROUP BY and HAVING, while date and string functions reshape values. The session also covers CASE for if-then logic, UNION, UNION ALL and EXCEPT, and subqueries, including correlated ones.",
+    "ar": "تنتقل الجلسة من الصفوف المفردة إلى الملخصات؛ فدوال التجميع (SUM وAVG وMIN وMAX وCOUNT) تعمل مع GROUP BY وHAVING، بينما تعيد دوال التاريخ والنصوص تشكيل القيم. وتتناول أيضًا CASE للمنطق الشرطي، وUNION وUNION ALL وEXCEPT، والاستعلامات الفرعية ومنها المرتبطة (Correlated)."
+   },
+   "points": [
+    {
+     "en": "Aggregates: SUM, AVG, MIN, MAX and COUNT(*). GROUP BY gives one summary row per group, and ORDER BY 2 sorts by the second selected column.",
+     "ar": "دوال التجميع: SUM وAVG وMIN وMAX وCOUNT(*). يعطي GROUP BY صفًا ملخصًا لكل مجموعة، ويرتّب ORDER BY 2 النتيجة حسب العمود الثاني في قائمة SELECT."
+    },
+    {
+     "en": "HAVING filters groups after grouping, e.g. departments with HAVING COUNT(*) > 6.",
+     "ar": "تصفّي HAVING المجموعات بعد التجميع، مثل الأقسام التي تحقق HAVING COUNT(*) > 6."
+    },
+    {
+     "en": "MySQL date functions: CURDATE, CURTIME, DATEDIFF (days between two dates), DATE_ADD and DATE_SUB with INTERVAL, YEAR, MONTH, DAY, DAYNAME and MONTHNAME. String functions: LENGTH, UCASE, LCASE, TRIM, LTRIM, RTRIM, INSTR, REPLACE and CONCAT.",
+     "ar": "دوال التاريخ في MySQL: CURDATE وCURTIME وDATEDIFF (عدد الأيام بين تاريخين) وDATE_ADD وDATE_SUB مع INTERVAL وYEAR وMONTH وDAY وDAYNAME وMONTHNAME. ودوال النصوص: LENGTH وUCASE وLCASE وTRIM وLTRIM وRTRIM وINSTR وREPLACE وCONCAT."
+    },
+    {
+     "en": "CASE WHEN ... THEN ... ELSE ... END checks conditions in order and returns the first match — useful for labels like Male/Female/Unknown or raise percentages.",
+     "ar": "يفحص CASE WHEN ... THEN ... ELSE ... END الشروط بالترتيب ويُرجع أول تطابق، وهو مفيد لتسميات مثل Male/Female/Unknown أو لنسب الزيادة في الرواتب."
+    },
+    {
+     "en": "UNION combines two SELECT results and keeps distinct rows, UNION ALL keeps duplicates, and EXCEPT returns rows of the first query that are not in the second.",
+     "ar": "يدمج UNION نتيجتي استعلامين مع إبقاء الصفوف المميزة فقط، ويحتفظ UNION ALL بالمكرر، ويُرجع EXCEPT صفوف الاستعلام الأول غير الموجودة في الثاني."
+    },
+    {
+     "en": "Subqueries: the inner query runs first and feeds the outer one. A correlated subquery uses the outer row (highest salary per department), and NOT EXISTS or NOT IN find missing rows (employees without a HOME address).",
+     "ar": "الاستعلامات الفرعية: يُنفَّذ الاستعلام الداخلي أولًا ويغذّي الخارجي. والاستعلام الفرعي المرتبط يعتمد على صف الاستعلام الخارجي (أعلى راتب في كل قسم)، بينما يكشف NOT EXISTS أو NOT IN الصفوف الناقصة (موظفون بلا عنوان HOME)."
+    }
+   ],
+   "deck": "InnovatiCS Introduction to SQL - Day 2 - Solved Practice SQL.pdf"
+  },
+  {
+   "id": "3.3",
+   "title": {
+    "en": "Mastering SQL Joins and Relationships",
+    "ar": "إتقان الربط (Joins) والعلاقات في SQL"
+   },
+   "summary": {
+    "en": "Joins pull data from several tables, which lets a database store each fact once (non-redundant data). The session compares INNER, LEFT, RIGHT and FULL OUTER joins on two small example tables, shows explicit (JOIN ... ON) and implicit (comma + WHERE) syntax with table aliases, and practices multi-table joins on Employee, Department and Location.",
+    "ar": "يجلب الربط بيانات من عدة جداول، وهذا ما يسمح بتخزين كل معلومة مرة واحدة دون تكرار. تقارن الجلسة بين INNER وLEFT وRIGHT وFULL OUTER على جدولين صغيرين، وتعرض الصيغة الصريحة (JOIN ... ON) والضمنية (فاصلة مع WHERE) باستخدام الأسماء المختصرة للجداول، ثم تتدرّب على ربط جداول Employee وDepartment وLocation."
+   },
+   "points": [
+    {
+     "en": "Join keywords: CROSS JOIN, [INNER] JOIN, LEFT [OUTER] JOIN, RIGHT [OUTER] JOIN and FULL [OUTER] JOIN.",
+     "ar": "كلمات الربط: CROSS JOIN و[INNER] JOIN وLEFT [OUTER] JOIN وRIGHT [OUTER] JOIN وFULL [OUTER] JOIN."
+    },
+    {
+     "en": "INNER JOIN is the default and can be written two ways: FROM A INNER JOIN B ON (A.key = B.key), or FROM A, B WHERE A.key = B.key.",
+     "ar": "الربط INNER JOIN هو الافتراضي ويُكتب بطريقتين: FROM A INNER JOIN B ON (A.key = B.key)، أو FROM A, B WHERE A.key = B.key."
+    },
+    {
+     "en": "LEFT OUTER JOIN keeps every row of the first (left) table and RIGHT OUTER JOIN keeps every row of the second (right) table; columns with no match come back empty.",
+     "ar": "يحتفظ LEFT OUTER JOIN بكل صفوف الجدول الأول (الأيسر)، ويحتفظ RIGHT OUTER JOIN بكل صفوف الجدول الثاني (الأيمن)، وتظهر الأعمدة التي لا تطابق لها فارغة."
+    },
+    {
+     "en": "FULL OUTER JOIN keeps all rows of both tables, but MySQL does not support it (SQL Server and Oracle do); the practice combines outer joins with UNION instead.",
+     "ar": "يحتفظ FULL OUTER JOIN بكل صفوف الجدولين، لكن MySQL لا يدعمه (بخلاف SQL Server وOracle)، لذلك يجمع التمرين بين روابط خارجية باستخدام UNION."
+    },
+    {
+     "en": "Aliases (A, B, C or s, e, c) keep queries short, and several joins can be chained to link three tables in one query.",
+     "ar": "تختصر الأسماء البديلة للجداول (A وB وC أو s وe وc) الاستعلام، ويمكن ربط عدة Joins متتالية لوصل ثلاثة جداول في استعلام واحد."
+    }
+   ],
+   "deck": "InnovatiCS Introduction to SQL - Day 3 - Solved Practice SQL.pdf"
+  },
+  {
+   "id": "3.4",
+   "title": {
+    "en": "Advanced Querying Techniques",
+    "ar": "تقنيات الاستعلام المتقدمة"
+   },
+   "summary": {
+    "en": "This session's deck is about data cleanup and transformation: duplicates, missing or NULL values, invalid data and extra spaces. It uses LIKE and NOT LIKE wildcards, REPLACE and CASE to transform values, and UPDATE, INSERT and DELETE to change the table for good. A list of 20 descriptive questions on the student database is given for practice.",
+    "ar": "تركّز شرائح هذه الجلسة على تنظيف البيانات وتحويلها: التكرار، والقيم الناقصة أو NULL، والبيانات غير الصحيحة، والمسافات الزائدة. وتستخدم أنماط LIKE وNOT LIKE، وREPLACE وCASE لتحويل القيم، ثم UPDATE وINSERT وDELETE لتعديل الجدول بشكل دائم. ومعها قائمة من 20 سؤالًا وصفيًا على قاعدة بيانات الطلاب للتدريب."
+   },
+   "points": [
+    {
+     "en": "Cleanup is needed when data is inconsistent: removing duplicates, handling missing or NULL values, correcting invalid data and trimming extra spaces.",
+     "ar": "نحتاج التنظيف عندما تكون البيانات غير متسقة: إزالة التكرار، ومعالجة القيم الناقصة أو NULL، وتصحيح البيانات الخاطئة، وحذف المسافات الزائدة."
+    },
+    {
+     "en": "Wildcards: LIKE '%Intern%' finds the word anywhere in the title, and NOT LIKE '%Sr.%' excludes titles that contain it.",
+     "ar": "الأنماط: LIKE '%Intern%' يجد الكلمة في أي موضع من المسمى الوظيفي، وNOT LIKE '%Sr.%' يستبعد المسميات التي تحتويها."
+    },
+    {
+     "en": "REPLACE inside SELECT changes only what is displayed; UPDATE ... SET Job_Title = REPLACE(...) WHERE ... changes the stored data.",
+     "ar": "استخدام REPLACE داخل SELECT يغيّر المعروض فقط، أما UPDATE ... SET Job_Title = REPLACE(...) WHERE ... فيغيّر البيانات المخزنة."
+    },
+    {
+     "en": "INSERT adds missing rows (with VALUES, or INSERT INTO ... SELECT with the same number of columns); DELETE removes wrong rows, all rows if WHERE is left out, and NOT EXISTS can target departments with no employees.",
+     "ar": "يضيف INSERT الصفوف الناقصة (عبر VALUES أو INSERT INTO ... SELECT بعدد الأعمدة نفسه)، ويحذف DELETE الصفوف الخاطئة، أو كل الصفوف إذا غابت WHERE، ويمكن مع NOT EXISTS حذف الأقسام التي لا موظفين فيها."
+    },
+    {
+     "en": "Raises: ROUND(salary + salary * .028, 2) adds 2.8%, and a CASE inside UPDATE gives each department its own percent. Before changing data, ask: a report only, or update the table? Which rows, which values?",
+     "ar": "الزيادات: ROUND(salary + salary * .028, 2) تضيف 2.8%، ووضع CASE داخل UPDATE يعطي كل قسم نسبته. وقبل تعديل البيانات اسأل: هل المطلوب تقرير فقط أم تحديث الجدول؟ وأي الصفوف وبأي قيم؟"
+    },
+    {
+     "en": "The 20 descriptive questions practice real analysis: students per city, averages by course, gender or age group, top and bottom 10 students, and the pass rate with 60 as the passing score.",
+     "ar": "تتدرّب الأسئلة الوصفية العشرون على تحليل فعلي: عدد الطلاب في كل مدينة، والمتوسطات حسب المقرر أو الجنس أو الفئة العمرية، وأفضل 10 وأضعف 10 طلاب، ونسبة النجاح بدرجة نجاح 60."
+    }
+   ],
+   "deck": "InnovatiCS Introduction to SQL - Day 4 - Solved Practice SQL.pdf"
+  },
+  {
+   "id": "3.5",
+   "title": {
+    "en": "Data Cleaning and Transformation in SQL",
+    "ar": "تنظيف البيانات وتحويلها في SQL"
+   },
+   "summary": {
+    "en": "In the materials this session is a hands-on Python + MySQL lab. The EDA notebook joins Student, Enrolls_in, Course and Instructor into one DataFrame, saves it to CSV and Excel, explores it, and builds a one-row-per-student summary for charts. The Python to SQL Lab wraps queries in run_select and run_action helpers.",
+    "ar": "في مواد المقرر جاءت هذه الجلسة معملًا تطبيقيًا يجمع Python وMySQL؛ إذ يربط دفتر EDA جداول Student وEnrolls_in وCourse وInstructor في DataFrame واحد، ثم يحفظه بصيغتي CSV وExcel، ويستكشفه، ويبني ملخصًا بصف واحد لكل طالب لاستخدامه في الرسوم. ويغلّف دفتر Python to SQL Lab الاستعلامات بدالتين مساعدتين هما run_select وrun_action."
+   },
+   "points": [
+    {
+     "en": "pymysql or mysql.connector opens the connection; pd.read_sql runs a SELECT and returns the result as a pandas DataFrame.",
+     "ar": "تفتح pymysql أو mysql.connector الاتصال، وتنفّذ pd.read_sql استعلام SELECT وتُرجع النتيجة على شكل DataFrame في pandas."
+    },
+    {
+     "en": "run_action executes INSERT, UPDATE or DELETE and then calls commit() to save; %s placeholders pass values safely, and ON DELETE CASCADE removes a deleted student's enrollments too.",
+     "ar": "تنفّذ run_action أوامر INSERT أو UPDATE أو DELETE ثم تستدعي commit() للحفظ، وتمرّر العلامات %s القيم بأمان، وبفضل ON DELETE CASCADE تُحذف تسجيلات الطالب تلقائيًا عند حذفه."
+    },
+    {
+     "en": "The full query chains JOINs over four tables and uses LEFT JOIN Instructor so courses stay in the result even without a matching instructor.",
+     "ar": "يربط الاستعلام الكامل أربعة جداول بسلسلة من JOINs، ويستخدم LEFT JOIN Instructor حتى تبقى المقررات في النتيجة ولو لم يوجد مدرّس مطابق."
+    },
+    {
+     "en": "EDA checks: head and tail, shape, columns, info, describe for numeric and object columns, isnull().sum() for missing values and duplicated().sum() for repeated rows.",
+     "ar": "فحوص الاستكشاف (EDA): head وtail وshape وcolumns وinfo، وdescribe للأعمدة الرقمية والنصية، وisnull().sum() للقيم الناقصة، وduplicated().sum() للصفوف المكررة."
+    },
+    {
+     "en": "A student-level summary (groupby + agg: course count, mean, max and min score) is saved to CSV and Excel, then plotted with a countplot by gender and a barplot of average score by course.",
+     "ar": "يُحفظ ملخص على مستوى الطالب (groupby مع agg: عدد المقررات ومتوسط الدرجة وأعلاها وأدناها) بصيغتي CSV وExcel، ثم يُرسم بمخطط countplot حسب الجنس وbarplot لمتوسط الدرجة حسب المقرر."
+    }
+   ],
+   "deck": "KSA Students EDA & Visualization.ipynb"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "sql-command-types",
+   "type": "definition",
+   "session": "3.1",
+   "slide": 5,
+   "name": {
+    "en": "SQL command types",
+    "ar": "أنواع أوامر SQL"
+   },
+   "text": {
+    "en": "SQL commands fall into four families: DDL builds structure (CREATE, ALTER, DROP, RENAME, TRUNCATE), DQL reads data (SELECT), DML changes data (INSERT, UPDATE, DELETE, MERGE) and DCL grants or revokes access (GRANT, REVOKE).",
+    "ar": "تنقسم أوامر SQL إلى أربع عائلات: لغة تعريف البيانات (DDL) لبناء الهيكل مثل CREATE وALTER وDROP وRENAME وTRUNCATE، ولغة الاستعلام (DQL) لقراءة البيانات عبر SELECT، ولغة معالجة البيانات (DML) لتغييرها مثل INSERT وUPDATE وDELETE وMERGE، ولغة التحكم (DCL) لمنح الصلاحيات وسحبها عبر GRANT وREVOKE."
+   }
+  },
+  {
+   "id": "integrity-constraints",
+   "type": "definition",
+   "session": "3.1",
+   "slide": 19,
+   "name": {
+    "en": "Integrity constraints and the primary key",
+    "ar": "قيود السلامة والمفتاح الأساسي (Primary Key)"
+   },
+   "text": {
+    "en": "Constraints check every insert or change so the data stays reliable, which also cuts programming time and makes maintenance simpler. The groups are DEFAULT, UNIQUE, PRIMARY KEY, CHECK and FOREIGN KEY (referential integrity). Example: CONSTRAINT prim_empl PRIMARY KEY (emp_no) makes emp_no the key of the employee table.",
+    "ar": "تفحص القيود (Constraints) كل إدخال أو تعديل لتبقى البيانات موثوقة، كما تقلّل وقت البرمجة وتسهّل الصيانة. وهي: DEFAULT وUNIQUE وPRIMARY KEY وCHECK وFOREIGN KEY (السلامة المرجعية). مثال: CONSTRAINT prim_empl PRIMARY KEY (emp_no) يجعل emp_no المفتاح الأساسي لجدول الموظفين."
+   }
+  },
+  {
+   "id": "filter-operators",
+   "type": "code",
+   "session": "3.1",
+   "slide": 32,
+   "name": {
+    "en": "IN, BETWEEN and LIKE",
+    "ar": "عوامل التصفية IN وBETWEEN وLIKE"
+   },
+   "text": {
+    "en": "IN matches any value in a list, BETWEEN matches a range with a lower and an upper bound, and LIKE matches a text pattern: '_' stands for exactly one character and '%' for any run of characters. So WHERE emp_fname LIKE '_a%' finds first names whose second letter is a.",
+    "ar": "يطابق IN أي قيمة من قائمة محددة، ويحدد BETWEEN مدى له حد أدنى وحد أعلى، أما LIKE فيطابق نمطًا نصيًا: الرمز '_' يمثّل حرفًا واحدًا بالضبط، و'%' يمثّل أي عدد من الحروف. لذلك يجلب WHERE emp_fname LIKE '_a%' الأسماء التي حرفها الثاني a."
+   }
+  },
+  {
+   "id": "count-star-vs-column",
+   "type": "watch",
+   "session": "3.1",
+   "slide": 12,
+   "name": {
+    "en": "COUNT(*) vs COUNT(column)",
+    "ar": "الفرق بين COUNT(*) وCOUNT(column)"
+   },
+   "text": {
+    "en": "COUNT(column) counts only the non-NULL values in that column, while COUNT(*) counts every row whether or not it has NULLs. AVG and SUM need numeric columns; MIN and MAX also work on text and date/time values.",
+    "ar": "تَعُدّ COUNT(column) القيم غير الفارغة (non-NULL) فقط في ذلك العمود، بينما تَعُدّ COUNT(*) كل الصفوف سواء احتوت NULL أم لا. وتحتاج AVG وSUM إلى أعمدة رقمية، أما MIN وMAX فتعملان أيضًا على النصوص والتواريخ."
+   }
+  },
+  {
+   "id": "group-by-having",
+   "type": "definition",
+   "session": "3.2",
+   "slide": 9,
+   "name": {
+    "en": "GROUP BY and HAVING",
+    "ar": "التجميع بـ GROUP BY والتصفية بـ HAVING"
+   },
+   "text": {
+    "en": "GROUP BY gathers rows with the same values into one summary row, almost always with an aggregate such as COUNT or SUM. HAVING then filters those groups the way WHERE filters single rows: GROUP BY Dept_id HAVING COUNT(*) > 6 keeps departments with more than 6 employees.",
+    "ar": "يجمع GROUP BY الصفوف المتشابهة في القيم داخل صف ملخّص واحد، وغالبًا مع دالة تجميع مثل COUNT أو SUM. ثم تصفّي HAVING هذه المجموعات كما تصفّي WHERE الصفوف المفردة؛ فـ GROUP BY Dept_id HAVING COUNT(*) > 6 يُبقي الأقسام التي فيها أكثر من 6 موظفين."
+   }
+  },
+  {
+   "id": "case-when",
+   "type": "code",
+   "session": "3.2",
+   "slide": 11,
+   "name": {
+    "en": "CASE expression",
+    "ar": "تعبير CASE الشرطي"
+   },
+   "text": {
+    "en": "CASE adds if-then-else logic inside a query. It checks the WHEN conditions in order and returns the result of the first true one; ELSE covers everything else. Example: CASE WHEN Gender = 'F' THEN 'Female' WHEN Gender = 'M' THEN 'Male' ELSE 'Unknown' END.",
+    "ar": "يضيف CASE منطق «إذا… وإلا» داخل الاستعلام؛ فيفحص شروط WHEN بالترتيب ويُرجع نتيجة أول شرط يتحقق، وتغطي ELSE بقية الحالات. مثال: CASE WHEN Gender = 'F' THEN 'Female' WHEN Gender = 'M' THEN 'Male' ELSE 'Unknown' END."
+   }
+  },
+  {
+   "id": "age-from-dates",
+   "type": "formula",
+   "session": "3.2",
+   "slide": 18,
+   "name": {
+    "en": "Age and seniority from dates",
+    "ar": "حساب العمر والأقدمية من التواريخ"
+   },
+   "text": {
+    "en": "DATEDIFF returns the number of days between two dates. Dividing by 365 and rounding turns it into years; the practice uses this for age (from birthdate) and seniority (from hire_date), then sorts with ORDER BY 3 DESC.",
+    "ar": "تُرجع DATEDIFF عدد الأيام بين تاريخين، وبالقسمة على 365 ثم التقريب نحصل على عدد السنوات. وهكذا يحسب التمرين العمر من تاريخ الميلاد (birthdate) والأقدمية من تاريخ التعيين (hire_date)، ثم يرتّب تنازليًا بـ ORDER BY 3 DESC."
+   },
+   "formula": "age = ROUND(DATEDIFF(CURDATE(), birthdate) / 365)"
+  },
+  {
+   "id": "join-types",
+   "type": "definition",
+   "session": "3.3",
+   "slide": 3,
+   "name": {
+    "en": "Join types",
+    "ar": "أنواع الربط (Joins)"
+   },
+   "text": {
+    "en": "A join retrieves data from more than one table, so each fact can be stored once. INNER JOIN returns only matching rows, LEFT OUTER JOIN keeps all rows of the left table, RIGHT OUTER JOIN keeps all rows of the right table, and FULL OUTER JOIN keeps all rows of both. In the slides' example (5 customers, 4 employees, 2 shared names) INNER returns 2 rows, LEFT 5, RIGHT 4 and FULL 7.",
+    "ar": "يجلب الربط (Join) بيانات من أكثر من جدول، فيمكن تخزين كل معلومة مرة واحدة دون تكرار. يُرجع INNER JOIN الصفوف المتطابقة فقط، ويحتفظ LEFT OUTER JOIN بكل صفوف الجدول الأيسر، وRIGHT OUTER JOIN بكل صفوف الجدول الأيمن، وFULL OUTER JOIN بكل صفوف الجدولين. وفي مثال الشرائح (5 عملاء و4 موظفين بينهم اسمان مشتركان) يُرجع INNER صفّين، وLEFT خمسة، وRIGHT أربعة، وFULL سبعة."
+   }
+  },
+  {
+   "id": "mysql-full-outer-join",
+   "type": "tip",
+   "session": "3.3",
+   "slide": 23,
+   "name": {
+    "en": "No FULL OUTER JOIN in MySQL",
+    "ar": "لا يوجد FULL OUTER JOIN في MySQL"
+   },
+   "text": {
+    "en": "MySQL does not support FULL OUTER JOIN (SQL Server and Oracle do). To keep unmatched rows from both sides in MySQL, write two queries with outer joins and combine them with UNION, as the practice solution does for employees, departments and locations.",
+    "ar": "لا يدعم MySQL الربط FULL OUTER JOIN، بينما يدعمه SQL Server وOracle. وللإبقاء على الصفوف غير المتطابقة من الجهتين في MySQL، اكتب استعلامين بربط خارجي (Outer Join) واجمعهما بـ UNION، كما في حل التمرين الخاص بالموظفين والأقسام والمواقع."
+   }
+  },
+  {
+   "id": "replace-vs-update",
+   "type": "watch",
+   "session": "3.4",
+   "slide": 6,
+   "name": {
+    "en": "REPLACE in SELECT vs UPDATE",
+    "ar": "REPLACE داخل SELECT مقابل UPDATE"
+   },
+   "text": {
+    "en": "SELECT REPLACE(Job_Title, 'Sr.', 'Senior') only changes what you see; the table is untouched. To change the stored data use UPDATE Employee SET Job_Title = REPLACE(Job_Title, 'Sr.', 'Senior') WHERE Job_Title LIKE '%Sr.%'. REPLACE leaves values without 'Sr.' as they are.",
+    "ar": "الأمر SELECT REPLACE(Job_Title, 'Sr.', 'Senior') يغيّر ما يُعرض فقط ويبقى الجدول كما هو. ولتغيير البيانات المخزنة فعليًا استخدم: UPDATE Employee SET Job_Title = REPLACE(Job_Title, 'Sr.', 'Senior') WHERE Job_Title LIKE '%Sr.%'. وتترك REPLACE القيم التي لا تحتوي 'Sr.' دون تغيير."
+   }
+  },
+  {
+   "id": "percent-raise",
+   "type": "formula",
+   "session": "3.4",
+   "slide": 11,
+   "name": {
+    "en": "Percentage raise",
+    "ar": "حساب الزيادة بالنسبة المئوية"
+   },
+   "text": {
+    "en": "A raise of p% adds salary × p/100 to the salary. The practice rounds to 2 decimals and, with a CASE inside UPDATE, gives each department its own percent (for example D001 2.8%, D004 10%, all others 12%).",
+    "ar": "الزيادة بنسبة p% تعني إضافة salary × p/100 إلى الراتب. وفي التمرين يُقرَّب الناتج إلى منزلتين عشريتين، ومع CASE داخل UPDATE يأخذ كل قسم نسبته الخاصة (مثلًا D001 بنسبة 2.8%، وD004 بنسبة 10%، وبقية الأقسام 12%)."
+   },
+   "formula": "new_salary = ROUND(salary + salary * 0.028, 2)"
+  },
+  {
+   "id": "student-summary",
+   "type": "code",
+   "session": "3.5",
+   "name": {
+    "en": "One row per student",
+    "ar": "ملخص بصف واحد لكل طالب"
+   },
+   "text": {
+    "en": "After the join, each student appears once per course. The EDA notebook groups by the student's columns (ssn, name, age, gender, city, background) and uses agg to compute number_of_courses (count), average_score (mean), highest_score (max) and lowest_score (min), then saves the result to CSV and Excel.",
+    "ar": "بعد الربط يظهر الطالب مرة لكل مقرر مسجّل فيه، لذلك يجمّع دفتر EDA الصفوف حسب أعمدة الطالب (ssn والاسم والعمر والجنس والمدينة والخلفية) ويستخدم agg لحساب عدد المقررات (count) ومتوسط الدرجة (mean) وأعلاها (max) وأدناها (min)، ثم يحفظ الناتج بصيغتي CSV وExcel."
+   }
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "sql-command-types",
+   "file": "Connecting Python to MySQL.ipynb",
+   "session": "3.1",
+   "text": {
+    "en": "Python sends a DQL query and a DML INSERT through a pymysql cursor; the INSERT is saved only after commit().",
+    "ar": "يرسل Python استعلام قراءة (DQL) وأمر إدخال (DML INSERT) عبر مؤشر (cursor) من pymysql، ولا يُحفظ الإدخال إلا بعد commit()."
+   },
+   "snippet": "import pymysql\ndb = pymysql.connect(host='localhost', user='root', password='YOUR_PASSWORD', db='schooldb')\ncursor = db.cursor()\ncursor.execute(\"SELECT f_name, city FROM Student WHERE city = 'Riyadh';\")  # DQL: read\nprint(cursor.fetchall())\ncursor.execute(\"INSERT INTO Student VALUES ('999-00-0001', 'Sara', 'Test', '0550000000', 'Jeddah', '21411');\")  # DML\ndb.commit()  # without this the INSERT is not saved"
+  },
+  {
+   "concept": "group-by-having",
+   "file": "InnovatiCS Python to SQL Lab.ipynb",
+   "session": "3.2",
+   "text": {
+    "en": "GROUP BY with ROUND(AVG(...), 2) gives one average per course, which goes straight into a bar chart.",
+    "ar": "يعطي GROUP BY مع ROUND(AVG(...), 2) متوسطًا واحدًا لكل مقرر، ويذهب الناتج مباشرة إلى رسم أعمدة."
+   },
+   "snippet": "avg_by_course = pd.read_sql('''\n    SELECT c.name AS course_name, ROUND(AVG(e.score), 2) AS average_score\n    FROM Course c JOIN Enrolls_in e ON c.number = e.class\n    GROUP BY c.name\n    HAVING COUNT(*) > 50\n    ORDER BY average_score DESC;''', connection)\navg_by_course.plot(kind='bar', x='course_name', y='average_score', legend=False)"
+  },
+  {
+   "concept": "join-types",
+   "file": "InnovatiCS Python to SQL Lab.ipynb",
+   "session": "3.3",
+   "text": {
+    "en": "Two chained JOINs link Student to Enrolls_in to Course, giving one row per enrollment with the student's full name.",
+    "ar": "يربط JOIN مرتين Student بـ Enrolls_in ثم بـ Course، فينتج صف لكل تسجيل مع الاسم الكامل للطالب."
+   },
+   "snippet": "query = '''\nSELECT CONCAT(s.f_name, ' ', s.l_name) AS student_name, c.name AS course_name, e.score\nFROM Student s\nJOIN Enrolls_in e ON s.ssn = e.ssn\nJOIN Course c ON e.class = c.number;\n'''\nscores = pd.read_sql(query, connection)  # one row per enrollment"
+  },
+  {
+   "concept": "student-summary",
+   "file": "KSA Students EDA & Visualization.ipynb",
+   "session": "3.5",
+   "text": {
+    "en": "Basic EDA checks, then groupby + agg to turn many enrollment rows into one summary row per student.",
+    "ar": "فحوص استكشاف أساسية، ثم groupby مع agg لتحويل صفوف التسجيل الكثيرة إلى صف ملخّص واحد لكل طالب."
+   },
+   "snippet": "print(df.shape, df.isnull().sum().sum(), df.duplicated().sum())\nsummary = df.groupby(['ssn', 'student_name', 'city'], as_index=False).agg(\n    number_of_courses=('course_name', 'count'),\n    average_score=('score', 'mean'),\n    highest_score=('score', 'max'))\nsummary.to_csv('student_summary.csv', index=False)"
+  }
+ ],
+ "mistakes": [
+  {
+   "session": "3.2",
+   "slide": 13,
+   "text": {
+    "en": "Using UNION ALL when you want unique rows. UNION ALL keeps duplicates; UNION removes them. On slide 13 both examples are written as UNION ALL — the 'only distinct values' one should use UNION.",
+    "ar": "استخدام UNION ALL عندما تريد صفوفًا غير مكررة؛ فـ UNION ALL يحتفظ بالمكرر بينما UNION يحذفه. وفي الشريحة 13 كُتب المثالان بـ UNION ALL، والصحيح أن مثال «القيم المميزة فقط» يستخدم UNION."
+   }
+  },
+  {
+   "session": "3.2",
+   "slide": 12,
+   "text": {
+    "en": "Leaving gaps between CASE ranges. With '> 25000 AND < 70000' followed by '> 70000', a salary of exactly 70000 (or 110000) matches no branch. Use >= on one side or add an ELSE.",
+    "ar": "ترك فجوات بين مديات CASE؛ فعند كتابة '> 25000 AND < 70000' ثم '> 70000' لا يطابق راتبٌ قدره 70000 بالضبط (أو 110000) أي فرع. استخدم >= في أحد الطرفين أو أضف ELSE."
+   }
+  },
+  {
+   "session": "3.3",
+   "slide": 16,
+   "text": {
+    "en": "Writing the tables in the wrong order for an outer join. LEFT OUTER JOIN keeps every row of the table written first: FROM DEPARTMENT A LEFT OUTER JOIN EMPLOYEE B lists all departments, while swapping the tables would keep all employees instead.",
+    "ar": "كتابة الجداول بترتيب خاطئ في الربط الخارجي؛ فـ LEFT OUTER JOIN يحتفظ بكل صفوف الجدول المكتوب أولًا: FROM DEPARTMENT A LEFT OUTER JOIN EMPLOYEE B يعرض كل الأقسام، أما تبديل الجدولين فيحتفظ بكل الموظفين بدلًا من ذلك."
+   }
+  },
+  {
+   "session": "3.4",
+   "slide": 8,
+   "text": {
+    "en": "Running DELETE without WHERE. DELETE FROM Department; removes every row. Add a WHERE and check the rows with a SELECT first.",
+    "ar": "تنفيذ DELETE دون WHERE؛ فالأمر DELETE FROM Department; يحذف كل الصفوف. أضف شرط WHERE وتحقّق من الصفوف بـ SELECT قبل الحذف."
+   }
+  },
+  {
+   "session": "3.4",
+   "slide": 9,
+   "text": {
+    "en": "Checking only for blanks when fixing missing values. A missing gender may be a blank ' ' or NULL; the solution uses WHERE gender = ' ' OR gender IS NULL to catch both.",
+    "ar": "الاكتفاء بفحص القيم الفارغة عند معالجة الناقص؛ فقد يكون الجنس المفقود مسافة ' ' أو NULL، ولهذا يستخدم الحل WHERE gender = ' ' OR gender IS NULL ليلتقط الحالتين."
+   }
+  },
+  {
+   "session": "3.1",
+   "text": {
+    "en": "Forgetting commit() after INSERT, UPDATE or DELETE from Python. The change is not saved until db.commit() or connection.commit() runs.",
+    "ar": "نسيان commit() بعد INSERT أو UPDATE أو DELETE من Python؛ فالتغيير لا يُحفظ حتى يُنفَّذ db.commit() أو connection.commit()."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "session": "3.1",
+   "slide": 6,
+   "q": {
+    "en": "What does it mean that SQL is set-oriented and nonprocedural?",
+    "ar": "ما معنى أن SQL لغة تعمل على المجموعات وغير إجرائية؟"
+   },
+   "a": {
+    "en": "One statement can work on many rows from one or more tables, and you describe what result you want while the system decides how to get it.",
+    "ar": "أمر واحد يمكنه العمل على صفوف كثيرة من جدول أو أكثر، وأنت تصف النتيجة المطلوبة بينما يقرر النظام طريقة الوصول إليها."
+   }
+  },
+  {
+   "session": "3.2",
+   "slide": 22,
+   "q": {
+    "en": "Give two ways to find employees who have no HOME address row.",
+    "ar": "اذكر طريقتين لإيجاد الموظفين الذين ليس لهم صف عنوان HOME."
+   },
+   "a": {
+    "en": "NOT EXISTS with a correlated subquery on empl_address, or employee_id NOT IN (SELECT employee_id FROM empl_address WHERE addr_type = 'HOME').",
+    "ar": "استخدام NOT EXISTS مع استعلام فرعي مرتبط على جدول empl_address، أو employee_id NOT IN (SELECT employee_id FROM empl_address WHERE addr_type = 'HOME')."
+   }
+  },
+  {
+   "session": "3.3",
+   "slide": 16,
+   "q": {
+    "en": "How do you list all departments, including those with no employees?",
+    "ar": "كيف تعرض كل الأقسام بما فيها الأقسام التي لا موظفين فيها؟"
+   },
+   "a": {
+    "en": "Put Department first and use LEFT OUTER JOIN Employee ON (A.DEPT_ID = B.DEPT_ID), or write Employee RIGHT OUTER JOIN Department.",
+    "ar": "ضع جدول Department أولًا واستخدم LEFT OUTER JOIN Employee ON (A.DEPT_ID = B.DEPT_ID)، أو اكتب Employee RIGHT OUTER JOIN Department."
+   }
+  },
+  {
+   "session": "3.4",
+   "slide": 9,
+   "q": {
+    "en": "Write the statement that fills missing gender values with 'U'.",
+    "ar": "اكتب الأمر الذي يملأ قيم الجنس الناقصة بالقيمة 'U'."
+   },
+   "a": {
+    "en": "UPDATE employee SET gender = 'U' WHERE gender = ' ' OR gender IS NULL;",
+    "ar": "UPDATE employee SET gender = 'U' WHERE gender = ' ' OR gender IS NULL;"
+   }
+  },
+  {
+   "session": "3.5",
+   "q": {
+    "en": "Why does the EDA notebook build a student-level summary?",
+    "ar": "لماذا يبني دفتر EDA ملخصًا على مستوى الطالب؟"
+   },
+   "a": {
+    "en": "The joined data has one row per enrollment, so a student appears several times; grouping by student gives one row each with the course count and the average, highest and lowest score.",
+    "ar": "لأن البيانات المربوطة فيها صف لكل تسجيل، فيتكرر الطالب عدة مرات؛ والتجميع حسب الطالب يعطي صفًا واحدًا لكل طالب فيه عدد المقررات ومتوسط الدرجة وأعلاها وأدناها."
+   }
+  }
+ ],
+ "map": {
+  "root": {
+   "en": "SQL for Data Analysis",
+   "ar": "SQL لتحليل البيانات"
+  },
+  "branches": [
+   {
+    "id": "b1",
+    "session": "3.1",
+    "label": {
+     "en": "SQL basics",
+     "ar": "أساسيات SQL"
+    },
+    "def": {
+     "en": "Command types, table structure and simple filtering.",
+     "ar": "أنواع الأوامر وهيكل الجداول والتصفية البسيطة."
+    },
+    "children": [
+     {
+      "id": "b1-1",
+      "session": "3.1",
+      "slide": 5,
+      "label": {
+       "en": "Command types",
+       "ar": "أنواع الأوامر"
+      },
+      "def": {
+       "en": "DDL, DQL, DML and DCL.",
+       "ar": "DDL وDQL وDML وDCL."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "3.1",
+      "slide": 19,
+      "label": {
+       "en": "Constraints",
+       "ar": "القيود"
+      },
+      "def": {
+       "en": "DEFAULT, UNIQUE, PRIMARY KEY, CHECK, FOREIGN KEY.",
+       "ar": "DEFAULT وUNIQUE وPRIMARY KEY وCHECK وFOREIGN KEY."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "3.1",
+      "slide": 28,
+      "label": {
+       "en": "DISTINCT",
+       "ar": "DISTINCT"
+      },
+      "def": {
+       "en": "Removes repeated rows from the result.",
+       "ar": "يحذف الصفوف المكررة من النتيجة."
+      }
+     },
+     {
+      "id": "b1-4",
+      "session": "3.1",
+      "slide": 32,
+      "label": {
+       "en": "IN / BETWEEN / LIKE",
+       "ar": "IN وBETWEEN وLIKE"
+      },
+      "def": {
+       "en": "Filters by a list, a range or a text pattern.",
+       "ar": "تصفية بقائمة أو بمدى أو بنمط نصي."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "3.2",
+    "label": {
+     "en": "Aggregation and functions",
+     "ar": "التجميع والدوال"
+    },
+    "def": {
+     "en": "Summaries, functions and conditional logic.",
+     "ar": "الملخصات والدوال والمنطق الشرطي."
+    },
+    "children": [
+     {
+      "id": "b2-1",
+      "session": "3.2",
+      "slide": 4,
+      "label": {
+       "en": "Functions",
+       "ar": "الدوال"
+      },
+      "def": {
+       "en": "Numeric, date and string functions.",
+       "ar": "دوال رقمية ودوال تاريخ ودوال نصوص."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "3.2",
+      "slide": 9,
+      "label": {
+       "en": "GROUP BY + HAVING",
+       "ar": "GROUP BY مع HAVING"
+      },
+      "def": {
+       "en": "Summarize each group, then filter the groups.",
+       "ar": "تلخيص كل مجموعة ثم تصفية المجموعات."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "3.2",
+      "slide": 11,
+      "label": {
+       "en": "CASE",
+       "ar": "CASE"
+      },
+      "def": {
+       "en": "If-then-else inside a query.",
+       "ar": "منطق «إذا… وإلا» داخل الاستعلام."
+      }
+     },
+     {
+      "id": "b2-4",
+      "session": "3.2",
+      "slide": 16,
+      "label": {
+       "en": "Subqueries",
+       "ar": "الاستعلامات الفرعية"
+      },
+      "def": {
+       "en": "An inner query feeds the outer one; correlated ones use the outer row.",
+       "ar": "استعلام داخلي يغذّي الخارجي، والمرتبط منها يعتمد على صف الاستعلام الخارجي."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "3.3",
+    "label": {
+     "en": "Joins",
+     "ar": "الربط (Joins)"
+    },
+    "def": {
+     "en": "Combining rows from related tables.",
+     "ar": "دمج صفوف من جداول مترابطة."
+    },
+    "children": [
+     {
+      "id": "b3-1",
+      "session": "3.3",
+      "slide": 12,
+      "label": {
+       "en": "INNER JOIN",
+       "ar": "INNER JOIN"
+      },
+      "def": {
+       "en": "Only matching rows; the default join.",
+       "ar": "الصفوف المتطابقة فقط، وهو الربط الافتراضي."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "3.3",
+      "slide": 16,
+      "label": {
+       "en": "LEFT OUTER JOIN",
+       "ar": "LEFT OUTER JOIN"
+      },
+      "def": {
+       "en": "All rows of the left table.",
+       "ar": "كل صفوف الجدول الأيسر."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "3.3",
+      "slide": 20,
+      "label": {
+       "en": "RIGHT OUTER JOIN",
+       "ar": "RIGHT OUTER JOIN"
+      },
+      "def": {
+       "en": "All rows of the right table.",
+       "ar": "كل صفوف الجدول الأيمن."
+      }
+     },
+     {
+      "id": "b3-4",
+      "session": "3.3",
+      "slide": 23,
+      "label": {
+       "en": "FULL OUTER JOIN",
+       "ar": "FULL OUTER JOIN"
+      },
+      "def": {
+       "en": "All rows of both tables; not supported in MySQL.",
+       "ar": "كل صفوف الجدولين، ولا يدعمه MySQL."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "3.4",
+    "label": {
+     "en": "Data cleanup",
+     "ar": "تنظيف البيانات"
+    },
+    "def": {
+     "en": "Finding and fixing inconsistent data.",
+     "ar": "اكتشاف البيانات غير المتسقة وإصلاحها."
+    },
+    "children": [
+     {
+      "id": "b4-1",
+      "session": "3.4",
+      "slide": 3,
+      "label": {
+       "en": "Cleanup problems",
+       "ar": "مشكلات البيانات"
+      },
+      "def": {
+       "en": "Duplicates, NULLs, invalid data, extra spaces.",
+       "ar": "التكرار وقيم NULL والبيانات الخاطئة والمسافات الزائدة."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "3.4",
+      "slide": 4,
+      "label": {
+       "en": "Wildcards",
+       "ar": "الأنماط (Wildcards)"
+      },
+      "def": {
+       "en": "LIKE and NOT LIKE with %.",
+       "ar": "LIKE وNOT LIKE مع الرمز %."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "3.4",
+      "slide": 6,
+      "label": {
+       "en": "UPDATE",
+       "ar": "UPDATE"
+      },
+      "def": {
+       "en": "Makes a change permanent in the table.",
+       "ar": "يجعل التغيير دائمًا في الجدول."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "3.4",
+      "slide": 8,
+      "label": {
+       "en": "INSERT and DELETE",
+       "ar": "INSERT وDELETE"
+      },
+      "def": {
+       "en": "Add missing rows, remove wrong ones.",
+       "ar": "إضافة الصفوف الناقصة وحذف الخاطئة."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "3.5",
+    "label": {
+     "en": "Python + SQL EDA",
+     "ar": "استكشاف البيانات بـ Python وSQL"
+    },
+    "def": {
+     "en": "From a MySQL query to a DataFrame, files and charts.",
+     "ar": "من استعلام MySQL إلى DataFrame وملفات ورسوم."
+    },
+    "children": [
+     {
+      "id": "b5-1",
+      "session": "3.5",
+      "label": {
+       "en": "Connect and pull",
+       "ar": "الاتصال وسحب البيانات"
+      },
+      "def": {
+       "en": "pd.read_sql turns a query into a DataFrame.",
+       "ar": "تحوّل pd.read_sql الاستعلام إلى DataFrame."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "3.5",
+      "label": {
+       "en": "Save and explore",
+       "ar": "الحفظ والاستكشاف"
+      },
+      "def": {
+       "en": "to_csv, to_excel, info, describe, isnull, duplicated.",
+       "ar": "to_csv وto_excel وinfo وdescribe وisnull وduplicated."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "3.5",
+      "label": {
+       "en": "Summarize and plot",
+       "ar": "التلخيص والرسم"
+      },
+      "def": {
+       "en": "groupby + agg, then countplot and barplot.",
+       "ar": "groupby مع agg، ثم countplot وbarplot."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "starters": {
+  "en": [
+   "What's the difference between WHERE and HAVING?",
+   "When should I use LEFT JOIN instead of INNER JOIN?",
+   "Why didn't my REPLACE query change the table?"
+  ],
+  "ar": [
+   "وش الفرق بين WHERE و HAVING؟",
+   "متى أستخدم LEFT JOIN بدل INNER JOIN؟",
+   "ليه REPLACE ما غيّر البيانات في الجدول؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "3.1",
+   "slide": 5,
+   "q": "SELECT belongs to which type of SQL command?",
+   "tq": "إلى أي نوع من أوامر SQL ينتمي الأمر SELECT؟",
+   "o": [
+    "DDL",
+    "DQL",
+    "DML",
+    "DCL"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "SELECT is the Data Query Language (DQL) command. DDL builds structure, DML changes data and DCL handles GRANT and REVOKE.",
+    "ar": "SELECT هو أمر لغة الاستعلام (DQL)؛ أما DDL فلبناء الهيكل، وDML لتغيير البيانات، وDCL لأوامر GRANT وREVOKE."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "3.2",
+   "slide": 9,
+   "q": "Which clause filters groups after GROUP BY?",
+   "tq": "أي جملة تصفّي المجموعات بعد GROUP BY؟",
+   "o": [
+    "WHERE",
+    "ORDER BY",
+    "HAVING",
+    "DISTINCT"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "HAVING is applied to groups of rows after grouping, the way WHERE is applied to single rows.",
+    "ar": "تُطبَّق HAVING على مجموعات الصفوف بعد التجميع، كما تُطبَّق WHERE على الصفوف المفردة."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "3.4",
+   "slide": 8,
+   "q": "Which statement deletes every row in the Department table?",
+   "tq": "أي أمر يحذف كل الصفوف في جدول Department؟",
+   "o": [
+    "DELETE FROM Department;",
+    "DELETE FROM Department WHERE Dept_id = 'D008';",
+    "SELECT * FROM Department;",
+    "UPDATE Department SET Dept_name = NULL;"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 0,
+   "e": {
+    "en": "WHERE is optional in DELETE; without it, all rows of the table are removed.",
+    "ar": "شرط WHERE اختياري في DELETE، وإذا حُذف تُمسح كل صفوف الجدول."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "3.1",
+   "slide": 32,
+   "q": "What does WHERE Name LIKE '_a%' return?",
+   "tq": "ماذا يُرجع الشرط WHERE Name LIKE '_a%'؟",
+   "o": [
+    "Names that start with a",
+    "Names whose second letter is a",
+    "Names that end with a",
+    "Names that contain a anywhere"
+   ],
+   "to": [
+    "الأسماء التي تبدأ بالحرف a",
+    "الأسماء التي حرفها الثاني a",
+    "الأسماء التي تنتهي بالحرف a",
+    "الأسماء التي تحتوي a في أي موضع"
+   ],
+   "a": 1,
+   "e": {
+    "en": "'_' matches exactly one character and '%' matches the rest, so the a must be the second character.",
+    "ar": "الرمز '_' يطابق حرفًا واحدًا بالضبط و'%' يطابق ما بعده، لذا يجب أن يكون a هو الحرف الثاني."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "3.3",
+   "slide": 10,
+   "q": "Table A has customers Adam, Benjamin, Jack, Nick and Susan. Table B has employees Jack, John, Mary and Susan. How many rows does an INNER JOIN on the name return?",
+   "tq": "الجدول A فيه العملاء Adam وBenjamin وJack وNick وSusan، والجدول B فيه الموظفون Jack وJohn وMary وSusan. كم صفًا يُرجع INNER JOIN على الاسم؟",
+   "o": [
+    "2",
+    "4",
+    "5",
+    "7"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 0,
+   "e": {
+    "en": "INNER JOIN keeps only names found in both tables: Jack and Susan.",
+    "ar": "يحتفظ INNER JOIN بالأسماء الموجودة في الجدولين فقط: Jack وSusan."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "3.3",
+   "slide": 15,
+   "q": "With the same tables (A on the left), which join returns Adam and Benjamin with an empty Title and Wage, but does not return John or Mary?",
+   "tq": "بالجدولين نفسيهما (A على اليسار)، أي ربط يُرجع Adam وBenjamin مع Title وWage فارغين، ولا يُرجع John ولا Mary؟",
+   "o": [
+    "INNER JOIN",
+    "RIGHT OUTER JOIN",
+    "LEFT OUTER JOIN",
+    "FULL OUTER JOIN"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "LEFT OUTER JOIN keeps every row of the left table (A), filling missing B columns with blanks, and drops B rows with no match.",
+    "ar": "يحتفظ LEFT OUTER JOIN بكل صفوف الجدول الأيسر (A) ويترك أعمدة B فارغة عند عدم التطابق، ويستبعد صفوف B التي لا تطابق لها."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "3.4",
+   "slide": 5,
+   "q": "You run SELECT Employee_id, REPLACE(Job_Title, 'Sr.', 'Senior') FROM Employee; What happens to the Employee table?",
+   "tq": "نفّذت SELECT Employee_id, REPLACE(Job_Title, 'Sr.', 'Senior') FROM Employee; فماذا يحدث لجدول Employee؟",
+   "o": [
+    "Every 'Sr.' is saved as 'Senior'",
+    "Rows without 'Sr.' are deleted",
+    "The query fails because REPLACE needs UPDATE",
+    "Nothing; only the displayed result changes"
+   ],
+   "to": [
+    "تُحفظ كل 'Sr.' على أنها 'Senior'",
+    "تُحذف الصفوف التي لا تحتوي 'Sr.'",
+    "يفشل الاستعلام لأن REPLACE تحتاج UPDATE",
+    "لا شيء؛ يتغيّر المعروض في النتيجة فقط"
+   ],
+   "a": 3,
+   "e": {
+    "en": "REPLACE in a SELECT only changes the data as it is displayed. A permanent change needs UPDATE.",
+    "ar": "استخدام REPLACE داخل SELECT يغيّر البيانات عند العرض فقط، والتغيير الدائم يحتاج إلى UPDATE."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "3.2",
+   "slide": 13,
+   "q": "Which operator combines two SELECT results and keeps all duplicate rows?",
+   "tq": "أي عامل يدمج نتيجتي استعلامي SELECT ويحتفظ بكل الصفوف المكررة؟",
+   "o": [
+    "UNION",
+    "UNION ALL",
+    "EXCEPT",
+    "DISTINCT"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "UNION ALL retains duplicates; UNION keeps only distinct rows; EXCEPT returns rows of the first query missing from the second.",
+    "ar": "يحتفظ UNION ALL بالمكرر، بينما يُبقي UNION الصفوف المميزة فقط، ويُرجع EXCEPT صفوف الاستعلام الأول غير الموجودة في الثاني."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "3.2",
+   "slide": 12,
+   "q": "Using the query below, what is NewPercent for an employee whose salary is exactly 70000?",
+   "tq": "بحسب الاستعلام التالي، ما قيمة NewPercent لموظف راتبه 70000 بالضبط؟",
+   "c": "SELECT name, salary,\n  CASE WHEN salary <= 25000 THEN '20%'\n       WHEN salary > 25000 AND salary < 70000 THEN '15%'\n       WHEN salary > 70000 AND salary < 110000 THEN '10%'\n       WHEN salary > 110000 THEN '5%' END AS NewPercent\nFROM employee;",
+   "o": [
+    "15%",
+    "10%",
+    "5%",
+    "NULL, because no WHEN is true and there is no ELSE"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    "NULL، لأنه لا يتحقق أي شرط WHEN ولا توجد ELSE"
+   ],
+   "a": 3,
+   "e": {
+    "en": "70000 is neither < 70000 nor > 70000, so no branch matches. CASE only returns the first true WHEN, and with no ELSE nothing is returned (NULL). Using >= or an ELSE closes the gap.",
+    "ar": "الرقم 70000 ليس أصغر من 70000 ولا أكبر منه، فلا يتحقق أي فرع. ولأن CASE يُرجع نتيجة أول WHEN صحيح فقط ولا توجد ELSE، تكون النتيجة فارغة (NULL). ويُسد هذا الفراغ باستخدام >= أو بإضافة ELSE."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "3.3",
+   "slide": 25,
+   "q": "In MySQL you need every employee, every department and every location, even where there is no match. What did the practice solution use?",
+   "tq": "في MySQL تحتاج كل الموظفين وكل الأقسام وكل المواقع حتى عند عدم وجود تطابق. ماذا استخدم حل التمرين؟",
+   "o": [
+    "One FULL OUTER JOIN across the three tables",
+    "One INNER JOIN of the three tables",
+    "Two queries, each mixing an INNER JOIN and a RIGHT OUTER JOIN, combined with UNION",
+    "A LEFT OUTER JOIN starting from Location only"
+   ],
+   "to": [
+    "ربط FULL OUTER JOIN واحد بين الجداول الثلاثة",
+    "ربط INNER JOIN واحد للجداول الثلاثة",
+    "استعلامان يجمع كل منهما INNER JOIN وRIGHT OUTER JOIN، ثم يُدمجان بـ UNION",
+    "ربط LEFT OUTER JOIN يبدأ من Location فقط"
+   ],
+   "a": 2,
+   "e": {
+    "en": "MySQL has no FULL OUTER JOIN, so the solution writes one query that keeps all departments and one that keeps all locations, then merges them with UNION.",
+    "ar": "لا يوجد FULL OUTER JOIN في MySQL، لذلك يكتب الحل استعلامًا يحتفظ بكل الأقسام وآخر يحتفظ بكل المواقع، ثم يدمجهما بـ UNION."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "3.3",
+   "q": "Table A has 5 rows and Table B has 4 rows; 2 names appear in both. How many rows does a FULL OUTER JOIN on the name return?",
+   "tq": "الجدول A فيه 5 صفوف والجدول B فيه 4 صفوف، واسمان موجودان في الجدولين. كم صفًا يُرجع FULL OUTER JOIN على الاسم؟",
+   "o": [
+    "4",
+    "5",
+    "7",
+    "9"
+   ],
+   "a": 2,
+   "f": {
+    "en": "Rows of A + rows of B − matches = 5 + 4 − 2 = 7.",
+    "ar": "صفوف A + صفوف B − عدد التطابقات = 5 + 4 − 2 = 7."
+   }
+  },
+  {
+   "session": "3.4",
+   "q": "A salary of 50000 gets a 2.8% raise with ROUND(salary + salary * .028, 2). What is the new salary?",
+   "tq": "راتب قدره 50000 يحصل على زيادة 2.8% بالصيغة ROUND(salary + salary * .028, 2). كم الراتب الجديد؟",
+   "o": [
+    "50140",
+    "51400",
+    "52800",
+    "64000"
+   ],
+   "a": 1,
+   "f": {
+    "en": "1% of 50000 is 500, so 2.8% is 1400; 50000 + 1400 = 51400.",
+    "ar": "1% من 50000 يساوي 500، إذن 2.8% تساوي 1400، والراتب الجديد 50000 + 1400 = 51400."
+   }
+  },
+  {
+   "session": "3.2",
+   "q": "What does this query return?",
+   "tq": "ماذا يُرجع هذا الاستعلام؟",
+   "c": "SELECT LENGTH(TRIM('  Sara  '));",
+   "o": [
+    "4",
+    "6",
+    "8",
+    "2"
+   ],
+   "a": 0,
+   "f": {
+    "en": "TRIM removes the spaces on both sides, leaving 'Sara', which has 4 characters.",
+    "ar": "تحذف TRIM المسافات من الجهتين فيبقى 'Sara'، وطوله 4 حروف."
+   }
+  },
+  {
+   "session": "3.2",
+   "q": "Using the slide's rule, what is NewSalary for a salary of 25000?",
+   "tq": "بحسب قاعدة الشريحة، ما قيمة NewSalary لراتب قدره 25000؟",
+   "c": "CASE WHEN Salary <= 25000 THEN salary + (salary * .20)\n     WHEN salary > 25000 AND salary < 70000 THEN salary + (salary * .15)\nEND AS NewSalary",
+   "o": [
+    "26250",
+    "28750",
+    "27500",
+    "30000"
+   ],
+   "a": 3,
+   "f": {
+    "en": "25000 <= 25000 is true, so the first branch adds 20%: 25000 × 0.2 = 5000, giving 30000.",
+    "ar": "الشرط 25000 <= 25000 صحيح، فيضيف الفرع الأول 20%: 25000 × 0.2 = 5000، فيصبح الراتب 30000."
+   }
+  }
+ ]
+}
