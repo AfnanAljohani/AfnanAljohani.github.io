@@ -185,7 +185,8 @@ const SEC = {
       `<div class="tiles">${o.tiles.map(t => `<div class="tile"><div class="k">${TE(t.k)}</div><div class="v">${TE(t.v)}</div><p>${TE(t.p)}</p></div>`).join('')}</div>
       <div class="two"><div class="box"><h3><i></i>${L('مؤكد', 'Confirmed')}</h3><ul>${o.confirmed.map(x => `<li>${TE(x)}</li>`).join('')}</ul></div>
       <div class="box q"><h3><i></i>${L('للحين مو معروف', 'Still unknown')}</h3><ul>${o.unknown.map(x => `<li>${TE(x)}</li>`).join('')}</ul></div></div>
-      <ol class="prio">${tr.units.slice(0, 4).map(u => `<li><b><a href="${unitHash(tr, u)}">${T(unitName(tr, u))}</a></b><span>${TE(u.title)}</span></li>`).join('')}</ol>`;
+      <h3 class="h3s"><span class="n">↳</span>${L(`الأسابيع كلها (${tr.units.length})`, `All weeks (${tr.units.length})`)}</h3>
+      <ol class="prio p3">${tr.units.map(u => `<li><b><a href="${unitHash(tr, u)}">${T(unitName(tr, u))}</a></b><span>${TE(u.title)}</span></li>`).join('')}</ol>`;
   },
   ihsan(tr, i) {
     const ih = tr.ihsan, nq = tr.questions.filter(q => q.ihsan).length;
