@@ -559,3 +559,10 @@ footer ul a{text-decoration:none;color:var(--ink)}footer ul a:hover{color:var(--
  .s1.has-video .wrap{align-self:center}
  .s1.has-video .s1-txt{max-width:560px}
 }
+/* مشهد «وصلت» بفيديو الشريطة */
+.gift-box{position:relative}
+.s6.has-vid .gbox{display:none}
+.gift-vid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:0 20px 44px rgba(43,27,32,.18);background:#EBD2C4}
+.gift-box .vid-label{top:10px;inset-inline-start:10px}
+.s6.has-vid .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media(max-width:760px){.s6.has-vid .wrap{grid-template-columns:minmax(0,1fr)}.gift-vid{border-radius:16px}}

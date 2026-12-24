@@ -841,6 +841,13 @@ function renderS6() {
 function initS6() {
   renderS6();
   const box = $('.gift-box');
+  if (C.GIFT_VIDEO && !RM.matches) {
+    $('#s6').classList.add('has-vid');
+    box.insertAdjacentHTML('afterbegin', `<video class="gift-vid" muted loop playsinline preload="none" poster="${esc(C.GIFT_POSTER)}" aria-label="شريطة حرير عنابية تنربط فيونكة على صندوق هدية"><source src="${esc(C.GIFT_VIDEO)}" type="video/mp4"></video><span class="vid-label">فيديو توضيحي</span>`);
+    const v = $('video', box);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(() => { }); } else v.pause(); }), { threshold: .3 }).observe(box);
+    return;
+  }
   if (RM.matches || !('IntersectionObserver' in window)) { box.classList.add('tied'); return; }
   new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { box.classList.add('tied'); o.disconnect(); } }), { threshold: .5 }).observe(box);
 }

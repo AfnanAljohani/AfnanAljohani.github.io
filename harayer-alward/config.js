@@ -42,6 +42,10 @@ window.STORE_CONFIG = {
   HERO_POSTER: "assets/video/hero-poster.jpg",
   HERO_VIDEO_LABEL: "فيديو توضيحي",
 
+  // فيديو الشريطة في مشهد «وصلت» — فارغ = ترجع رسمة الهدية
+  GIFT_VIDEO: "assets/video/ribbon.mp4",
+  GIFT_POSTER: "assets/video/ribbon-poster.jpg",
+
   // فيديو التنسيق في «رحلة الهدية» (مثل "assets/video/tanseeq.mp4") — فارغ = تظهر صورة حقيقية مكانه
   WORKSHOP_VIDEO: "assets/video/hero.mp4",
   WORKSHOP_POSTER: "assets/video/hero-poster.jpg",
