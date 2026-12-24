@@ -1268,10 +1268,27 @@ document.addEventListener('click', e => {
 });
 if (ROSES_ON && !K.sections.some(x => x.id === 'roses')) K.sections.splice(1, 0, { id: 'roses', icon: 'flower', name: 'جوري بالعدد', note: 'اختاري النوع واللون والعدد', go: '#roses' });
 
+/* بنرات الفيديو (الأقسام وغيرها) */
+function initVidBanners() {
+  const vids = [];
+  $$('.vid-banner[data-vid]').forEach(b => {
+    const k = b.dataset.vid, src = C[k + '_VIDEO'], poster = C[k + '_POSTER'] || '';
+    if (!src) return;
+    b.hidden = false; b.nextElementSibling?.classList.contains('vb-alt') && (b.nextElementSibling.hidden = true);
+    const auto = !RM.matches;
+    $('.vb-media', b).innerHTML = `<video muted loop playsinline preload="none" ${poster ? `poster="${esc(poster)}"` : ''} aria-hidden="true"><source src="${esc(src)}" type="video/mp4"></video>`;
+    const v = $('video', b); if (auto) vids.push(v);
+  });
+  if (!vids.length) return;
+  if (!('IntersectionObserver' in window)) { vids.forEach(v => v.play().catch(() => { })); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .2 });
+  vids.forEach(v => io.observe(v));
+}
+
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
-applyConfig(); renderHome(); initJourney(); renderSections(); renderShop(); initHeaderSearch(); initFilterSheet(); initPill();
+applyConfig(); renderHome(); initJourney(); renderSections(); renderShop(); initHeaderSearch(); initFilterSheet(); initPill(); initVidBanners();
 $$('#occRail,#peopleRail,#catRail,#stickRail,#colRail').forEach(initRail); renderDabsh(); updBadge(); updFavBadge(); renderDbar();
 setInterval(() => { if (C.SAME_DAY_CUTOFF) renderDbar(); }, 60000);
 $('#q').addEventListener('input', doSearch); doSearch();

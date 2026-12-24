@@ -50,6 +50,9 @@ window.STORE_CONFIG = {
   SHOW_SPOTLIGHT: false,
 
   // فيديو الشريطة في مشهد «وصلت» — فارغ = ترجع رسمة الهدية
+  // مقطع قسم «تسوّقي حسب القسم» وصفحة الأقسام (يتكرر ذهاب وإياب) — اتركيه "" عشان يرجع العنوان العادي
+  SECTIONS_VIDEO: "assets/video/sections.mp4",
+  SECTIONS_POSTER: "assets/video/sections-poster.jpg",
   GIFT_VIDEO: "assets/video/ribbon.mp4",
   GIFT_POSTER: "assets/video/ribbon-poster.jpg",
 
