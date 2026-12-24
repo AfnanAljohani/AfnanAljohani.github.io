@@ -70,8 +70,7 @@ window.CATALOG = {
       images: [
         { src: "assets/photos/mudhila-1.jpg", kind: "shop" },
         { src: "assets/photos/mudhila-3.jpg", kind: "shop" },
-        { src: "assets/photos/mudhila-2.jpg", kind: "shop" },
-        { src: "assets/photos/mudhila-ai-edit.jpg", kind: "ai-edit" }
+        { src: "assets/photos/mudhila-2.jpg", kind: "shop" }
       ] },
     { id: "nihayat", code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: null, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["getwell", "success", "friend", "birthday"],
@@ -88,7 +87,7 @@ window.CATALOG = {
       desc: "جوري وردي طويل مع أغصان سوليداغو خضراء، ملفوف بورق أبيض مطفي، ومعه كرت تهنئة باسم اللي تحبينه.",
       images: [
         { src: "assets/photos/hams-1.jpg", kind: "shop" },
-        { src: "assets/photos/hams-2.jpg", kind: "shop" }
+        { src: "assets/photos/hams-detail.jpg", kind: "shop" }
       ] },
     { id: "ghala", code: "HR-004", contents: [{ flower: "جوري أحمر", count: null }, { flower: "سوليداغو", count: null }, { flower: "شريطة عنابية", count: 1 }, { flower: "كرت بعبارتك", count: 1 }], name: "جوري الغلا", badge: "جديد", price: null, palette: "burgundy", wrap: "black", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "getwell", "anniversary"],

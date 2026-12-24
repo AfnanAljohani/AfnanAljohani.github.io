@@ -44,7 +44,6 @@
  </defs>
 </svg>
 
-<div class="bloom-site" id="bloomSite" aria-hidden="true"></div>
 <header class="top">
  <div class="wrap">
   <a class="brand" href="#home" aria-label="الرئيسية">
@@ -201,7 +200,7 @@
    </div>
   </section>
 
-  <section class="sc s5 has-bloom" id="s5" aria-labelledby="s5h">
+  <section class="sc s5" id="s5" aria-labelledby="s5h">
    <div class="wrap">
     <div class="s5-txt">
      <p class="eyebrow">٣ · الكرت والتغريسة</p>
@@ -219,21 +218,15 @@
      <img class="card-front" id="giftFront" src="assets/designs/card-love.jpg" alt="" loading="lazy" width="420" height="583">
      <div class="msg-card"><img class="mc-logo" src="assets/logo/roshan-mark-color.svg" alt="" width="26" height="40"><p id="giftShow">رسالتك بتظهر هنا 🌷</p><span class="mc-from">حراير الورد</span></div>
      <img class="card-pick" id="giftPick" src="assets/designs/pick-03.png" alt="" loading="lazy" width="200" height="266" hidden>
-     <svg class="silk" viewBox="0 0 200 120"><path d="M0 70 C50 40 80 90 120 60 S180 30 200 50" fill="none" stroke="#7A1F3D" stroke-width="9" stroke-linecap="round"/><path d="M0 70 C50 40 80 90 120 60 S180 30 200 50" fill="none" stroke="#B0476B" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+
     </div>
    </div>
   </section>
 
-  <section class="sc s6 has-bloom" id="s6" aria-labelledby="s6h">
+  <section class="sc s6" id="s6" aria-labelledby="s6h">
    <div class="wrap">
     <div class="gift-box" aria-hidden="true">
-     <svg viewBox="0 0 220 200" class="gbox">
-      <rect x="30" y="92" width="160" height="96" rx="8" fill="#F3E3D3" stroke="#7A1F3D" stroke-width="2"/>
-      <rect x="22" y="70" width="176" height="28" rx="6" fill="#EBD2C4" stroke="#7A1F3D" stroke-width="2"/>
-      <g class="tie"><path pathLength="1" d="M110 70 V188" stroke="#7A1F3D" stroke-width="12"/><path pathLength="1" d="M22 84 H198" stroke="#7A1F3D" stroke-width="10"/></g>
-      <g class="bow"><path pathLength="1" d="M110 68 C80 30 46 44 60 66 C70 80 96 74 110 68 Z" fill="#9B2A4F" stroke="#5E1730" stroke-width="2"/><path pathLength="1" d="M110 68 C140 30 174 44 160 66 C150 80 124 74 110 68 Z" fill="#9B2A4F" stroke="#5E1730" stroke-width="2"/><path pathLength="1" d="M104 72 L86 104 M116 72 L134 104" stroke="#7A1F3D" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="69" r="9" fill="#7A1F3D"/></g>
-      <g class="peek"><circle cx="70" cy="66" r="10" fill="#C2185B"/><circle cx="150" cy="64" r="9" fill="#F2AFC2"/><circle cx="88" cy="58" r="7" fill="#E8A0B4"/></g>
-     </svg>
+     <img class="gift-vid" id="giftStill" src="assets/video/ribbon-poster.jpg" alt="" loading="lazy" width="960" height="540">
     </div>
     <div class="s6-txt">
      <p class="eyebrow">٤ · وصلت</p>
@@ -282,7 +275,7 @@
     <p>جاوبي على ٣ أسئلة سريعة: لمين الهدية، المناسبة، والذوق، ونرشّح لك الباقات اللي تناسب.</p>
     <a class="btn" href="#finder">ساعديني أختار</a>
    </div>
-   <div class="finder-art" aria-hidden="true"><img src="assets/logo/roshan-rose-color.svg" alt="" width="160" height="160"></div>
+
   </div>
  </div>
 
@@ -307,7 +300,7 @@
     <ul><li>تنسيق لوحة ألوان واحدة لكل القطع</li><li>تغليف بالحرير والتول وورق مطفي</li><li>ترتيب الصناديق والصواني مع ورد طبيعي</li></ul>
     <a class="btn" href="#dabsh">اكتشفي خدمة الدبش</a>
    </div>
-   <div class="pic" id="dabshTeaser"></div>
+   <ul class="tones" id="dabshTeaser" aria-label="لوحات ألوان الدبش"></ul>
   </div>
  </div>
 
@@ -430,9 +423,9 @@
      <div id="builder" aria-live="polite"></div>
     </div>
     <aside class="live" aria-label="معاينة باقتك">
-     <div id="livePic"></div>
+     <h2 class="live-h">باقتك للحين</h2>
      <ul id="liveList"></ul>
-     <p class="hint" style="margin:8px 0 0">المعاينة رسم تقريبي، والتنسيق النهائي حسب الورد المتوفر.</p>
+     <p class="hint" style="margin:8px 0 0">التنسيق النهائي حسب الورد المتوفر، ونأكده معك.</p>
     </aside>
    </div>
   </div>
@@ -474,7 +467,7 @@
 
 <!-- ═════════ ٢٠٠ تشكيلة ═════════ -->
 <section data-view="designs">
- <div class="band has-bloom"><div class="wrap">
+ <div class="band"><div class="wrap">
   <h1>٢٠٠ تشكيلة باقة</h1>
   <p class="lead">٥ أنواع تغليف × ٨ ألوان × ٥ أحجام. اختاري التشكيلة اللي تعجبك، ونسويها لك بالورد الطبيعي.</p>
   <p class="demo">تشكيلات مرسومة للإلهام — الورد المتوفر والسعر يتأكد معك على واتساب.</p>
@@ -491,7 +484,7 @@
 
 <!-- ═════════ مكتبة الورد ═════════ -->
 <section data-view="flowers">
- <div class="band has-bloom"><div class="wrap">
+ <div class="band"><div class="wrap">
   <h1>مكتبة ورد حراير</h1>
   <p class="lead">٤٠٠ وردة: ٨ أنواع × ١٠ ألوان × ٥ أشكال. اختاري وردك وحدة وحدة، ونرتّب لك منه باقة.</p>
   <p class="demo">رسوم توضيحية للأنواع والألوان — المتوفر من الورد الطبيعي يتأكد معك على واتساب.</p>
@@ -544,7 +537,6 @@
    <p class="lead">من أول قطعة لين آخر صينية، نرتّب دبشك بلون واحد متناغم وتغليف يليق بالفرحة.</p>
    <a class="btn" href="#dabsh-request">احجزي استشارة دبشك</a>
   </div>
-  <div class="pic" id="dabshHero"><span class="pic-note">رسم توضيحي</span></div>
  </div></div>
  <div class="band"><div class="wrap">
   <h2>وش يشمل التجهيز؟</h2>
@@ -556,8 +548,8 @@
   </div>
  </div></div>
  <div class="band" style="background:var(--paper)"><div class="wrap">
-  <h2>معرض إلهام</h2>
-  <p class="muted">اختاري تنسيق يعجبك كمرجع، ونرسله مع طلب الاستشارة. <span class="tag">صور إلهام وليست من أعمال المحل</span></p>
+  <h2>لوحات ألوان للدبش</h2>
+  <p class="muted">اختاري لوحة ألوان تعجبك، ونرسلها مع طلب الاستشارة.</p>
   <div class="grid" id="inspGrid" style="margin-top:12px"></div>
  </div></div>
  <div class="band" id="dabsh-form-anchor"><div class="wrap" style="max-width:760px">

@@ -37,7 +37,8 @@ const lineTotal = (b, q) => b.price == null ? 'اطلبي السعر' : money(b.
 function photo(b, cls = 'ph', withBadge = false) { // صورة الباقة: حقيقية لو موجودة، وإلا رسم
   const img = (cls === 'ph' && b.cover ? { src: b.cover, kind: 'shop' } : null) || (b.images && b.images[0]) || b.image || {};
   const inner = img.src ? `<img class="real" src="${esc(img.src)}" alt="باقة ${esc(b.name)}" loading="lazy">`
-    : A.bouquet({ colors: pal(b.palette).colors, wrap: wrapOf(b.wrap).color, size: b.size, label: 'رسم توضيحي لباقة ' + b.name });
+    : ILLUS ? A.bouquet({ colors: pal(b.palette).colors, wrap: wrapOf(b.wrap).color, size: b.size, label: 'رسم توضيحي لباقة ' + b.name })
+      : `<span class="no-ph">${esc(b.name)}</span>`;
   const flags = [kindLabel(img.kind) && `<span class="kind">${kindLabel(img.kind)}</span>`, withBadge && b.badge && `<span class="bdg">${esc(b.badge)}</span>`].filter(Boolean).join('');
   return `<div class="${cls}${img.src ? ' has-photo' : ''}">${flags ? `<span class="flags">${flags}</span>` : ''}${inner}</div>`;
 }
@@ -155,10 +156,11 @@ function renderHome() {
   }
   $('#featured').innerHTML = K.bouquets.slice(0, 4).map(card).join('');
   renderCampaign(); renderFootTrust();
-  $('#dabshTeaser').innerHTML = A.dabsh(K.dabsh[2].palette, 'رسم توضيحي لصينية دبش عنابية');
+  $('#dabshTeaser').innerHTML = K.dabsh.map(d => `<li>${tones(d)}<b>${esc(d.name)}</b></li>`).join('');
   $('#faqList').innerHTML = KN.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
 }
 
+const tones = d => `<span class="tone" aria-hidden="true">${d.palette.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span>`;
 const svgI = paths => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const OCC_IC = {
   love: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -486,8 +488,6 @@ function doSearch() {
 const STEPS = ['المناسبة', 'الألوان', 'الحجم والتغليف', 'الميزانية والتفاصيل', 'التوصيل والملخص'];
 const bs = { step: 0, occasion: '', palette: '', size: '', wrap: '', budget: '', idea: '' };
 function liveCard() {
-  const p = bs.palette ? pal(bs.palette) : { colors: ['#E4D6C6', '#D9CFBC', '#EFE6DA'] };
-  $('#livePic').innerHTML = A.bouquet({ colors: p.colors, wrap: bs.wrap ? wrapOf(bs.wrap).color : '#F4E8DC', size: bs.size || 'm', label: 'معاينة باقتك' });
   const rows = [['المناسبة', byId(K.occasions, bs.occasion)?.label], ['الألوان', bs.palette && pal(bs.palette).label], ['الحجم', byId(K.sizes, bs.size)?.label],
   ['التغليف', bs.wrap && wrapOf(bs.wrap).label], ['الميزانية', byId(K.budgets, bs.budget)?.label && byId(K.budgets, bs.budget).label + ' ' + C.CURRENCY]];
   $('#liveList').innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><b>${esc(v || '—')}</b></li>`).join('');
@@ -552,15 +552,14 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-bsta
 /* ───── الدبش ───── */
 const ds = { ref: '' };
 function renderDabsh() {
-  $('#dabshHero').insertAdjacentHTML('beforeend', A.dabsh(K.dabsh[0].palette, 'رسم توضيحي لصينية دبش عاجية'));
   $('#inspGrid').innerHTML = K.dabsh.map(d => `<button type="button" class="insp" data-ref="${esc(d.id)}" aria-pressed="false">
-    <div class="ph"><span class="kind">إلهام</span>${A.dabsh(d.palette, 'إلهام: ' + d.name)}</div>
-    <div class="bd"><b>${esc(d.name)}</b><p class="small muted" style="margin:2px 0 6px">${esc(d.note)}</p><span class="pick">اختاريه كمرجع</span></div></button>`).join('');
+    ${tones(d)}
+    <div class="bd"><b>${esc(d.name)}</b><p class="small muted" style="margin:2px 0 6px">${esc(d.note)}</p><span class="pick">اختاريها كمرجع</span></div></button>`).join('');
   $('#inspGrid').addEventListener('click', e => {
     const b = e.target.closest('.insp'); if (!b) return;
     ds.ref = ds.ref === b.dataset.ref ? '' : b.dataset.ref;
-    $$('.insp').forEach(x => { const on = x.dataset.ref === ds.ref; x.setAttribute('aria-pressed', on); $('.pick', x).textContent = on ? 'تم الاختيار ✓' : 'اختاريه كمرجع'; });
-    $('#dRefShow').textContent = ds.ref ? byId(K.dabsh, ds.ref).name : 'لم تختاري مرجع (اختياري)';
+    $$('.insp').forEach(x => { const on = x.dataset.ref === ds.ref; x.setAttribute('aria-pressed', on); $('.pick', x).textContent = on ? 'تم الاختيار ✓' : 'اختاريها كمرجع'; });
+    $('#dRefShow').textContent = ds.ref ? byId(K.dabsh, ds.ref).name : 'ما اخترتي لوحة (اختياري)';
     toast(ds.ref ? 'انضاف المرجع لطلب الاستشارة' : 'شلنا المرجع');
   });
   const f = $('#dabshForm');
@@ -576,7 +575,7 @@ function renderDabsh() {
    <div class="f"><span class="lbl" id="dColL">الألوان اللي تفكرين فيها</span><div class="radios" role="group" aria-labelledby="dColL">${K.palettes.slice(0, 5).map((p, i) => `<input type="checkbox" id="dC${i}" name="colors" value="${esc(p.label)}"><label for="dC${i}">${esc(p.label)}</label>`).join('')}</div>
     <input name="colorsOther" placeholder="أو اكتبي ألوانك: مثل سكري مع ذهبي" style="margin-top:8px" aria-label="ألوان أخرى"></div>
    <div class="f"><label for="dBudget">الميزانية <span class="hint">(اختياري)</span></label><input id="dBudget" name="budget" placeholder="مثال: من ٣٠٠٠ إلى ٤٠٠٠ ريال"></div>
-   <div class="f"><span class="lbl">التنسيق المرجعي</span><span class="hint" id="dRefShow">لم تختاري مرجع (اختياري)</span></div>
+   <div class="f"><span class="lbl">لوحة الألوان المرجعية</span><span class="hint" id="dRefShow">ما اخترتي لوحة (اختياري)</span></div>
    <div class="f"><label for="dNotes">تفاصيل إضافية <span class="hint">(اختياري)</span></label><textarea id="dNotes" name="notes" maxlength="500" placeholder="نوع القطع، عدد الصواني، أي فكرة في بالك"></textarea></div>
    <button class="btn" style="width:100%">جهّزي طلب الاستشارة</button>`;
   f.addEventListener('submit', e => {
@@ -585,7 +584,7 @@ function renderDabsh() {
     const s = readForm(f); s.colors = $$('input[name=colors]:checked', f).map(x => x.value).concat(s.colorsOther ? [s.colorsOther] : []).join('، ');
     const ref = ds.ref ? byId(K.dabsh, ds.ref).name : '';
     const msg = [`*طلب استشارة دبش العروس — ${C.STORE_NAME}* 💍`, '', `الاسم: ${s.name}`, `تاريخ المناسبة: ${niceDate(s.date)}`, `المدينة: ${s.city}`,
-    `عدد القطع التقريبي: ${s.count}`, `الألوان: ${s.colors || 'نتشاور فيها'}`, `الميزانية: ${s.budget || 'غير محددة'}`, ref ? `التنسيق المرجعي من معرض الإلهام: ${ref}` : null,
+    `عدد القطع التقريبي: ${s.count}`, `الألوان: ${s.colors || 'نتشاور فيها'}`, `الميزانية: ${s.budget || 'غير محددة'}`, ref ? `لوحة الألوان المرجعية: ${ref}` : null,
     s.notes ? `تفاصيل: ${s.notes}` : null, '', K.dabshPricesApproved ? 'أبي أحجز استشارة.' : 'أبي عرض سعر للتجهيز.'].filter(x => x !== null).join('\n');
     f.hidden = true;
     summaryBox($('#dabshSummary'), [['الاسم', s.name], ['تاريخ المناسبة', niceDate(s.date)], ['المدينة', s.city], ['عدد القطع', s.count], ['الألوان', s.colors], ['الميزانية', s.budget], ['المرجع', ref], ['تفاصيل', s.notes]],
@@ -890,27 +889,31 @@ function renderS6() {
 }
 function initS6() {
   renderS6();
-  const box = $('.gift-box');
+  const box = $('.gift-box'); $('#s6').classList.add('has-vid');
+  if (C.GIFT_POSTER) $('#giftStill').src = C.GIFT_POSTER;
   if (C.GIFT_VIDEO && !RM.matches) {
     $('#s6').classList.add('has-vid');
+    $('#giftStill').remove();
     box.insertAdjacentHTML('afterbegin', `<video class="gift-vid" muted loop playsinline preload="none" poster="${esc(C.GIFT_POSTER)}" aria-label="شريطة حرير عنابية تنربط فيونكة على صندوق هدية"><source src="${esc(C.GIFT_VIDEO)}" type="video/mp4"></video><span class="vid-label">فيديو توضيحي</span>`);
     const v = $('video', box);
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(() => { }); } else v.pause(); }), { threshold: .3 }).observe(box);
     return;
   }
-  if (RM.matches || !('IntersectionObserver' in window)) { box.classList.add('tied'); return; }
-  new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { box.classList.add('tied'); o.disconnect(); } }), { threshold: .5 }).observe(box);
 }
 /* أكواب الورد وجك القهوة */
 const CUP_ART = `<svg viewBox="0 0 160 170" class="cup-art" role="img" aria-label="رسم توضيحي لكوب قهوة عليه ستيكر حراير ومعه ورد"><ellipse cx="80" cy="160" rx="52" ry="7" fill="#000" opacity=".08"/><path d="M42 48 H118 L108 156 H52 Z" fill="#FBF7F1" stroke="#D9C9B8" stroke-width="2"/><rect x="36" y="38" width="88" height="14" rx="5" fill="#7A1F3D"/><path d="M48 32 H112 L118 40 H42 Z" fill="#5E1730"/><path d="M80 92 C70 80 54 86 58 100 C62 112 80 122 80 122 C80 122 98 112 102 100 C106 86 90 80 80 92 Z" fill="#7A1F3D"/><text x="80" y="106" text-anchor="middle" font-size="10" fill="#FBF7F1" font-family="El Messiri,serif">حراير</text><path d="M118 60 C140 60 140 96 114 98" fill="none" stroke="#5E7B3A" stroke-width="2.5"/><g transform="translate(126 54)"><circle r="9" fill="#C2185B"/><circle cx="-7" cy="10" r="7" fill="#F2AFC2"/><circle cx="8" cy="12" r="6" fill="#E8A0B4"/><path d="M-12 18 C-6 14 0 16 4 22" stroke="#5E7B3A" stroke-width="2" fill="none"/></g><path d="M66 22 C62 14 70 10 66 2 M82 22 C78 14 86 10 82 2" stroke="#C9B8A8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const JUG_ART = `<svg viewBox="0 0 160 170" class="cup-art" role="img" aria-label="رسم توضيحي لجك قهوة مزيّن بإكليل ورد"><ellipse cx="78" cy="160" rx="54" ry="7" fill="#000" opacity=".08"/><path d="M50 24 H100 L104 40 C122 50 126 72 124 96 L120 146 C119 152 114 156 108 156 H48 C42 156 37 152 36 146 L32 96 C30 72 34 50 52 40 Z" fill="#7A1F3D"/><path d="M50 24 H100 L102 32 H48 Z" fill="#5E1730"/><path d="M124 70 C146 70 148 116 122 118" fill="none" stroke="#5E1730" stroke-width="9" stroke-linecap="round"/><path d="M36 62 C26 58 18 64 14 70 L34 72" fill="#7A1F3D"/><rect x="46" y="96" width="64" height="34" rx="6" fill="#FBF7F1"/><text x="78" y="118" text-anchor="middle" font-size="12" fill="#7A1F3D" font-family="El Messiri,serif">قهوة حراير</text><g>${[[44, 46, '#C2185B'], [58, 40, '#F2AFC2'], [74, 38, '#FBF7F1'], [90, 40, '#E8A0B4'], [106, 46, '#C2185B'], [116, 56, '#F2AFC2'], [36, 56, '#FBF7F1']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#5E1730" stroke-width=".6"/>`).join('')}<path d="M36 56 C50 48 66 46 78 46 C92 46 108 48 118 56" fill="none" stroke="#5E7B3A" stroke-width="2"/></g></svg>`;
 function renderCups() {
   const mk = (art, title, note, sec) => `<article class="cup-card"><div class="cup-ph">${art}<span class="kind">رسم توضيحي</span></div><h3>${title}</h3><p class="small muted">${note}</p><button type="button" class="btn ghost" data-wa-sec="${sec}"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبي عبر واتساب</button></article>`;
-  $('#cupsGrid').innerHTML = (ILLUS ? mk(CUP_ART, 'كوب ورد مع قهوة', 'كوب قهوة بستيكر حراير ومعه ورد صغير — هدية لطيفة للصباح.', 'cups')
-    + mk(JUG_ART, 'جك القهوة بالورد', 'جك قهوة مزيّن بإكليل ورد للجمعات والضيافة.', 'jug') : '')
-    + `<article class="cup-card"><div class="cup-ph photo"><img src="assets/designs/cups-mockup.jpg" alt="تصميم أكواب الأغاني من حراير مع ستيكرات القلوب" loading="lazy" width="900" height="1273"><span class="kind">تصميم توضيحي</span></div><h3>أكواب الأغاني</h3><p class="small muted">كوب ورد عليه قلب باسم أغنيتك المفضلة — اطلبي قبلها بيومين.</p><button type="button" class="btn ghost" data-wa-sec="songs"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبي عبر واتساب</button></article>`;
-  $('#stickRail').innerHTML = K.designs.cupStickers.map(x => `<figure class="stk"><img src="${esc(x.img)}" alt="ستيكر قلب باسم ${esc(x.label)}" loading="lazy"><figcaption>${esc(x.label)}</figcaption></figure>`).join('');
+  $('#cupsGrid').innerHTML = ILLUS ? mk(CUP_ART, 'كوب ورد مع قهوة', 'كوب قهوة بستيكر حراير ومعه ورد صغير — هدية لطيفة للصباح.', 'cups')
+    + mk(JUG_ART, 'جك القهوة بالورد', 'جك قهوة مزيّن بإكليل ورد للجمعات والضيافة.', 'jug') : '';
+  $('#songList').innerHTML = K.designs.cupStickers.map(x => `<button type="button" class="chip" data-song="${esc(x.label)}">${esc(x.label)}</button>`).join('');
 }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-song]'); if (!b) return;
+  const msg = `السلام عليكم، أبي كوب ورد من أكواب الأغاني عليه «${b.dataset.song}» من ${C.STORE_NAME} 🌷`;
+  if (WA.ready()) window.open(WA.link(msg), '_blank', 'noopener') || (location.href = WA.link(msg)); else toast('التواصل عبر واتساب بيتفعّل قريبًا 🌷');
+});
 /* مكتبة الورد */
 const F = window.FLOWERS, BQ_KEY = 'harayer-mybq';
 const flt = { type: 'all', color: 'all', shape: 'all', limit: 40 };
@@ -971,25 +974,6 @@ $('#myBqBar').addEventListener('click', () => {
   const p = $('#myBqPanel'), o = p.hidden; p.hidden = !o; $('#myBqBar').setAttribute('aria-expanded', o); $('#myBq').classList.toggle('open', o);
   if (o) { renderBqPanel(); $('#bqList').scrollIntoView({ block: 'nearest' }); }
 });
-/* ورد يتحرك بالخلفية */
-function bloomLayer(host, n) {
-  const types = F.TYPES.map(t => t.id), cols = ['#C2185B', '#F2AFC2', '#7A1F3D', '#F3B08F', '#FBF7F1', '#B39BD0', '#F2C230', '#E8A0B4'];
-  const lay = document.createElement('div'); lay.className = 'bloom'; lay.setAttribute('aria-hidden', 'true');
-  let h = '';
-  for (let i = 0; i < n; i++) {
-    const t = types[(i * 3 + host.id.length) % types.length], c = cols[(i * 5 + 1) % cols.length];
-    const x = ((i * 37 + 11) % 96) + 2, d = 16 + (i * 7) % 14, dl = -((i * 5.3) % d), sz = 22 + (i * 13) % 30, r = (i % 2 ? 1 : -1) * (40 + (i * 17) % 80);
-    h += `<span style="--x:${x}%;--d:${d}s;--dl:${dl.toFixed(1)}s;--s:${sz}px;--r:${r}deg"><svg viewBox="-30 -30 60 60">${F.head(t, c)}</svg></span>`;
-  }
-  lay.innerHTML = h; host.prepend(lay);
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => lay.classList.toggle('run', en.isIntersecting))).observe(host);
-  else lay.classList.add('run');
-}
-function initBlooms() {
-  const small = innerWidth < 600;
-  $$('.has-bloom').forEach((h, i) => { if (!h.id) h.id = 'bl' + i; bloomLayer(h, small ? 7 : 12); });
-  bloomLayer($('#bloomSite'), small ? 6 : 10); $('#bloomSite .bloom').classList.add('run');
-}
 /* الروشان: الشباك ينفتح، والورد ينزل من فوق الدرابزين */
 const FALLS = [[36, 0, 6.4, 'fall-1', 3.4, 200], [43, 1.1, 7.2, 'petal', 2, -260], [39, 2.6, 6.8, 'fall-3', 2.8, -160], [46, 3.4, 7.6, 'fall-4', 2.9, 220], [34, 4.4, 7, 'petal', 1.7, 300], [41, 5.2, 6.6, 'fall-2', 3, -200], [47.5, 6, 7.4, 'petal', 1.8, 240]];
 const FALL_IMG = { 'fall-1': "assets/roshan/fall-1.webp", 'fall-2': "assets/roshan/fall-2.webp", 'fall-3': "assets/roshan/fall-3.webp", 'fall-4': "assets/roshan/fall-4.webp", petal: "assets/roshan/petal.webp" };
@@ -1025,7 +1009,7 @@ function initHeroVideo() {
     if (C.HERO_POSTER) { s1.classList.add('has-video'); box.hidden = false; box.innerHTML = `<img src="${esc(C.HERO_POSTER)}" alt="">`; }
     return;
   }
-  s1.classList.add('has-video'); s1.querySelector('.bloom')?.remove(); box.hidden = false;
+  s1.classList.add('has-video'); box.hidden = false;
   box.style.setProperty('--poster', `url("${new URL(C.HERO_POSTER, location.href).href}")`);
   const auto = !RM.matches;
   const wide = C.HERO_VIDEO_WIDE && matchMedia('(min-width: 900px)').matches;
@@ -1086,7 +1070,7 @@ function renumberScenes() {
   let k = 0;
   $$('.story .sc:not(.s1)').forEach(sc => { if (sc.hidden) return; const e = $('.eyebrow', sc); if (!e) return; k++; e.textContent = e.textContent.replace(/^[^·]+·/, k.toLocaleString('ar-SA') + ' ·'); });
 }
-function initJourney() { if (C.SHOW_SPOTLIGHT === false) $('#s3').hidden = true; if (K.bouquets.length < 8) $('#s3').classList.add('compact'); initHeroVideo(); renderDzTeaser(); renderSpots(); initWindow(); if ($('#s4')) initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); renumberScenes(); }
+function initJourney() { if (C.SHOW_SPOTLIGHT === false) $('#s3').hidden = true; if (K.bouquets.length < 8) $('#s3').classList.add('compact'); initHeroVideo(); renderDzTeaser(); renderSpots(); initWindow(); if ($('#s4')) initS4(); initS5(); initS6(); renderCups(); initWords(); renumberScenes(); }
 
 
 /* ═════════ ترقية التسوّق ═════════ */
@@ -1323,7 +1307,7 @@ function initVidBanners() {
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
 applyConfig(); renderHome(); initJourney(); renderSections(); renderShop(); initHeaderSearch(); initFilterSheet(); initPill(); initVidBanners();
-$$('#occRail,#peopleRail,#catRail,#stickRail,#colRail').forEach(initRail); renderDabsh(); updBadge(); updFavBadge(); renderDbar();
+$$('#occRail,#peopleRail,#catRail,#bqStart,#colRail').forEach(initRail); renderDabsh(); updBadge(); updFavBadge(); renderDbar();
 setInterval(() => { if (C.SAME_DAY_CUTOFF) renderDbar(); }, 60000);
 $('#q').addEventListener('input', doSearch); doSearch();
 window.addEventListener('hashchange', route); route();
