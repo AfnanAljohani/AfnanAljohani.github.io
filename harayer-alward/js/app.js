@@ -92,6 +92,7 @@ function route() {
   let view = h, scrollTo = null;
   if (h.startsWith('bouquet-')) { view = 'bouquet'; renderBouquet(h.slice(8)); }
   else if (h === 'faq') { view = 'home'; scrollTo = '#faqBand'; }
+  else if (h === 'start') { view = 'home'; scrollTo = '#start'; }
   else if (h === 'dabsh-request') { view = 'dabsh'; scrollTo = '#dabsh-form-anchor'; }
   else if (h === 'shop' || h.startsWith('shop/')) {
     view = 'shop'; Object.assign(filt, { occ: 'all', col: 'all', bud: 'all' });
@@ -119,7 +120,6 @@ function route() {
 
 /* ───── الرئيسية ───── */
 function renderHome() {
-  $('#heroPic').insertAdjacentHTML('beforeend', `<img class="hero-photo" src="assets/photos/mudhila-1.jpg" alt="باقة مذهلة من حراير: بيبي روز فوشي ووردي في فازة بيضاء عليها شعار حراير" width="825" height="1100">`);
   $('#trustStrip').innerHTML = TRUST.map(t => `<div class="tr"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[0]}</svg><span>${t[1]}</span></div>`).join('');
   $('#catRail').innerHTML = [{ id: 'all', icon: 'flower', name: 'كل الباقات', go: '#shop' }, ...K.sections.filter(x => x.id !== 'occasions')].map(x =>
     x.go ? `<a class="cat" href="${esc(x.go)}"><span class="ci">${svgI(ICONS[x.icon] || ICONS.gift)}</span><span>${esc(x.name)}</span></a>`
@@ -329,7 +329,7 @@ function renderBouquet(id) {
     orderState.qty = Math.max(1, Math.min(20, (orderState.qty || 1) + +q.dataset.q));
     $('.buybox output', el).textContent = orderState.qty.toLocaleString('ar-SA'); $('#bbPrice').textContent = lineTotal(b, orderState.qty);
   });
-  $('#bbAdd').addEventListener('click', () => addToCart(b.id, orderState.qty || 1));
+  $('#bbAdd').addEventListener('click', e => { flyToCart(e.currentTarget); addToCart(b.id, orderState.qty || 1); });
   $('#bbNow').addEventListener('click', () => { $('#orderHead').scrollIntoView({ behavior: 'smooth' }); $('#oName').focus({ preventScroll: true }); });
   const f = $('#orderForm'), ta = $('#oCard');
   const upd = () => { $('#oCardN').textContent = ta.value.length; const p = $('#oCardPrev'); p.hidden = !ta.value.trim(); p.textContent = ta.value; };
@@ -576,7 +576,7 @@ $('#ddDate').addEventListener('change', e => { if (e.target.value) { setDate(e.t
 
 /* ───── السلة السريعة والمفضلة والعبارات ───── */
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-add]'); if (a) { addToCart(a.dataset.add, 1); return; }
+  const a = e.target.closest('[data-add]'); if (a) { flyToCart(a); addToCart(a.dataset.add, 1); return; }
   const f = e.target.closest('[data-fav]'); if (f) { toggleFav(f.dataset.fav); return; }
   const m = e.target.closest('[data-msg]');
   if (m) { const ta = document.getElementById(m.dataset.target); if (ta) { ta.value = m.dataset.msg; ta.dispatchEvent(new Event('input', { bubbles: true })); ta.focus(); } }
@@ -669,10 +669,113 @@ $('#remForm').addEventListener('submit', e => {
   const s = readForm(f); downloadICS({ who: s.who, occ: s.occ, date: s.date });
 });
 
+/* ═════ رحلة الهدية ═════ */
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+// العناوين تطلع كلمة كلمة
+function splitWords(el) {
+  if (el.dataset.split) return; el.dataset.split = 1;
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute('aria-label', el.textContent.trim());
+  el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
+}
+const wordsIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); wordsIO.unobserve(en.target); } }), { rootMargin: '0px 0px -12% 0px' }) : null;
+function initWords(root = document) {
+  $$('.words', root).forEach(el => { splitWords(el); if (RM.matches || !wordsIO || el.classList.contains('now')) requestAnimationFrame(() => el.classList.add('in')); else wordsIO.observe(el); });
+}
+// المشهد ٣: الأضواء على باقاتنا الحقيقية
+const tint = (c, pct) => `color-mix(in srgb, ${c} ${pct}%, var(--bg))`;
+function renderSpots() {
+  const real = K.bouquets.filter(b => b.real);
+  $('#spots').innerHTML = real.map((b, i) => {
+    const src = b.spot || (b.images && b.images[0] && b.images[0].src);
+    return `<article class="spot" data-tint="${esc(pal(b.palette).colors[1])}" data-deep="${esc(pal(b.palette).colors[0])}">
+     <div class="spot-ph"><img src="${esc(src)}" alt="باقة ${esc(b.name)} من أعمال حراير" loading="lazy" width="960" height="1063"><span class="flags"><span class="kind">من أعمالنا</span>${b.badge ? `<span class="bdg">${esc(b.badge)}</span>` : ''}</span></div>
+     <div class="spot-bd">
+      <span class="spot-n" aria-hidden="true">${(i + 1).toLocaleString('ar-SA', { minimumIntegerDigits: 2 })}</span>
+      <h3 class="words">${esc(b.name)}</h3>
+      <p>${esc(b.desc)}</p>
+      <p class="small muted">${esc(b.occasions.map(o => byId(K.occasions, o)?.label).filter(Boolean).join(' · '))}</p>
+      <p class="price spot-price">${money(b.price)}</p>
+      <div class="spot-acts">
+       <button type="button" class="btn" data-add="${esc(b.id)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>أضيفي للسلة</button>
+       <a class="btn ghost" href="#bouquet-${esc(b.id)}">التفاصيل والطلب</a>
+       ${favBtn(b, 'fav big')}
+      </div>
+     </div></article>`;
+  }).join('');
+  const s3 = $('#s3');
+  const setTint = sp => { s3.style.setProperty('--tint', tint(sp.dataset.tint, 30)); s3.style.setProperty('--deep', sp.dataset.deep); };
+  const first = $('.spot', s3); if (first) setTint(first);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { setTint(en.target); en.target.classList.add('on'); } }), { threshold: .3 });
+    $$('.spot', s3).forEach(sp => io.observe(sp));
+  } else $$('.spot', s3).forEach(sp => sp.classList.add('on'));
+}
+// المشهد ٢: الدخول من الشباك — يتبع النزول بدون ما يتحكم فيه
+function initWindow() {
+  const sec = $('#s2'), win = $('.s2-stage');
+  if (C.WORKSHOP_VIDEO) {
+    $('#s2media').innerHTML = `<video muted loop playsinline preload="none" poster="${esc(C.WORKSHOP_POSTER)}" aria-label="يدين تنسق باقة ورد في مشغل حراير"><source src="${esc(C.WORKSHOP_VIDEO)}" type="video/mp4"></video>`;
+    $('#s2note').hidden = true;
+  }
+  const vid = $('#s2media video');
+  if (RM.matches) { win.style.setProperty('--p', 1); return; }
+  let on = false, raf = 0;
+  const tick = () => {
+    raf = 0; const r = sec.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * .95 - r.top) / (vh * .75)));
+    win.style.setProperty('--p', p.toFixed(3));
+  };
+  const onScroll = () => { if (on && !raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => {
+    on = en.isIntersecting; if (on) onScroll();
+    if (vid) { if (on) { vid.preload = 'auto'; vid.play().catch(() => { }); } else vid.pause(); }
+  }), { rootMargin: '10% 0px' }).observe(sec);
+  else win.style.setProperty('--p', 1);
+  tick();
+}
+// زر «شاهدي»: يفتح الفيديو بشاشة كاملة (أو الصورة لين يوصل)
+function openWatch() {
+  const d = $('#vidDlg'), body = $('#vidBody');
+  body.innerHTML = C.WORKSHOP_VIDEO
+    ? `<video controls autoplay playsinline poster="${esc(C.WORKSHOP_POSTER)}"><source src="${esc(C.WORKSHOP_VIDEO)}" type="video/mp4"></video>`
+    : `<img src="${esc(C.WORKSHOP_POSTER)}" alt="باقة مذهلة على طاولة المشغل في حراير"><p class="vid-soon">فيديو التنسيق بيوصل قريبًا 🌷</p>`;
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  $('#vidClose').focus();
+}
+function closeWatch() { const d = $('#vidDlg'); $('video', d)?.pause(); d.close ? d.close() : d.removeAttribute('open'); $('#vidBody').innerHTML = ''; $('#s2watch').focus(); }
+$('#s2watch').addEventListener('click', openWatch);
+$('#vidClose').addEventListener('click', closeWatch);
+$('#vidDlg').addEventListener('click', e => { if (e.target.id === 'vidDlg') closeWatch(); });
+$('#vidDlg').addEventListener('cancel', e => { e.preventDefault(); closeWatch(); });
+// الباقة تطير للسلة
+function flyToCart(btn) {
+  if (RM.matches) return;
+  const host = btn.closest('.card, .spot, .split, .live') || document;
+  const img = $('img.real, .spot-ph img, .big-ph img, svg.art', host);
+  const target = $$('a[href="#cart"]').find(a => { const r = a.getBoundingClientRect(); return r.width && r.height && getComputedStyle(a).visibility !== 'hidden'; });
+  if (!img || !target) return;
+  const a = img.getBoundingClientRect(), t = target.getBoundingClientRect();
+  if (!a.width) return;
+  const g = img.cloneNode(true); g.removeAttribute('id'); g.classList.add('flyer'); g.setAttribute('aria-hidden', 'true');
+  const size = Math.min(a.width, a.height, 160);
+  Object.assign(g.style, { left: (a.left + a.width / 2 - size / 2) + 'px', top: (a.top + a.height / 2 - size / 2) + 'px', width: size + 'px', height: size + 'px' });
+  document.body.append(g);
+  const dx = t.left + t.width / 2 - (a.left + a.width / 2), dy = t.top + t.height / 2 - (a.top + a.height / 2);
+  const anim = g.animate([
+    { transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 },
+    { transform: `translate(${dx * .45}px, ${dy * .2 - 90}px) scale(.7) rotate(-12deg)`, opacity: 1, offset: .45 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.12) rotate(-25deg)`, opacity: .4 }
+  ], { duration: 750, easing: 'cubic-bezier(.5,0,.3,1)' });
+  anim.onfinish = () => { g.remove(); target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump'); };
+}
+function initJourney() { renderSpots(); initWindow(); initWords(); }
+
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
-applyConfig(); renderHome(); renderSections(); renderShop(); renderDabsh(); updBadge(); updFavBadge(); renderDbar();
+applyConfig(); renderHome(); initJourney(); renderSections(); renderShop(); renderDabsh(); updBadge(); updFavBadge(); renderDbar();
 setInterval(() => { if (C.SAME_DAY_CUTOFF) renderDbar(); }, 60000);
 $('#q').addEventListener('input', doSearch); doSearch();
 window.addEventListener('hashchange', route); route();

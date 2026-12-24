@@ -37,6 +37,10 @@ window.STORE_CONFIG = {
   // قسم «اشتراك ورد حراير» (أسبوعي / كل أسبوعين / شهري) — true لتفعيله
   SUBSCRIPTIONS: false,
 
+  // فيديو التنسيق في «رحلة الهدية» (مثل "assets/video/tanseeq.mp4") — فارغ = تظهر صورة حقيقية مكانه
+  WORKSHOP_VIDEO: "",
+  WORKSHOP_POSTER: "assets/photos/mudhila-1.jpg",
+
   // عملة العرض
   CURRENCY: "ر.س",
 

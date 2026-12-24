@@ -64,7 +64,7 @@ window.CATALOG = {
     // dims: المقاس بالسنتيمتر — اكتبيه مثل "٣٥ × ٣٠ سم" أو خليه null لين ينقاس
     // price: null لين تعتمد لائحة الأسعار (يظهر «اطلبي السعر»)
     // buyUrl: رابط المنتج في سلة — لما ينحط يطلع زر «ادفعي الآن» (Apple Pay ومدى عبر سلة)
-    { id: "mudhila", name: "مذهلة", badge: "جديد", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "mudhila", name: "مذهلة", badge: "جديد", spot: "assets/photos/mudhila-2.jpg", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "birthday", "friend", "anniversary"],
       desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
       images: [
