@@ -25,7 +25,7 @@
     return `<path d="M${cx - 66} ${base - 120} L${cx - 8} ${base} L${cx + 8} ${base} L${cx + 66} ${base - 120} L${cx + 30} ${base - 96} L${cx} ${base - 124} L${cx - 30} ${base - 96} Z" fill="${col}" stroke="rgba(0,0,0,.12)"/><path d="M${cx - 18} ${base - 34} q18 10 36 0 M${cx} ${base - 32} l-14 18 M${cx} ${base - 32} l14 18" stroke="#7A1F3D" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   }
   function svg(d) {
-    const R = rnd(d.n * 131 + 7), pal = (K.palettes.find(p => p.id === d.palette) || K.palettes[0]).colors;
+    const R = rnd(d.n * 131 + 7), base0 = d.colors && d.colors[0], pal = base0 ? [base0, F.shade(base0, -.12), F.shade(base0, .12)] : (K.palettes.find(p => p.id === d.palette) || K.palettes[0]).colors;
     const size = SIZES.find(s => s.id === d.size), cx = 100, base = 236;
     const domeY = { wrap: 118, glass: 150, basket: 186, box: 182, vase: 178 }[d.container];
     const tall = d.size === 'tall', n = size.n, rw = { mini: 42, mid: 56, big: 68, lux: 80, tall: 50 }[d.size];

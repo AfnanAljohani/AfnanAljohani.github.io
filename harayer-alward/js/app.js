@@ -86,7 +86,7 @@ function applyConfig() {
 }
 
 /* ───── التنقل ───── */
-const VIEWS = ['home', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'flowers', 'designs', 'bouquet', 'custom', 'dabsh'];
+const VIEWS = ['home', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'flowers', 'designs', 'catalog', 'bouquet', 'custom', 'dabsh'];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   let view = h, scrollTo = null;
@@ -113,6 +113,7 @@ function route() {
   if (view === 'subscribe') renderSub();
   if (view === 'flowers') renderFlowers();
   if (view === 'designs') renderDesigns();
+  if (view === 'catalog') renderCatalog();
   if (view === 'home') renderS6();
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (view === 'custom') renderBuilder();
@@ -977,6 +978,28 @@ document.addEventListener('click', e => {
   if (cu) { const d = DZ.ALL.find(x => x.id === cu.dataset.dzCustom); bs.palette = d.palette; bs.size = { mini: 's', mid: 'm', big: 'l', lux: 'xl', tall: 'm' }[d.size]; bs.wrap = { vase: 'vase', wrap: 'ivory', box: 'black', basket: 'kraft', glass: 'vase' }[d.container]; bs.idea = `مثل التشكيلة «${d.name}» رقم ${d.n}`; bs.step = 0; }
 });
 $('#dzMore').addEventListener('click', () => { dzf.limit += 24; renderDesigns(); });
+/* كتالوج حراير (١٢٢ باقة بأسماء أصلية) */
+const CT = window.HARAYER_CATALOG || [], ctf = { cat: 'all', limit: 24 };
+const ctCats = [...new Set(CT.map(x => x.cat))].map(c => ({ id: c, label: c }));
+const ctCard = x => `<article class="dz"><div class="dz-ph">${x.img ? `<img class="real" src="${esc(x.img)}" alt="باقة ${esc(x.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="kind">من أعمالنا</span>`
+  : DZ.svg(Object.assign({ n: x.n + 500, name: x.name, palette: 'mixed' }, x.art)) + '<span class="kind">رسم توضيحي</span>'}</div><div class="dz-bd"><h3>${esc(x.name)}</h3>
+ <p class="small muted">${esc(x.cat)} · ${esc(x.size)}</p><p class="small">${esc(x.desc)}</p><p class="small muted">للمناسبات: ${esc(x.occ)}</p>
+ <div class="dz-acts"><button type="button" class="btn" data-ct-wa="${x.n}"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبيها</button></div></div></article>`;
+function renderCatalog() {
+  $('#ctCat').innerHTML = [{ id: 'all', label: 'الكل' }, ...ctCats].map(o => `<button type="button" class="chip" data-ctk="${esc(o.id)}" aria-pressed="${ctf.cat === o.id}">${esc(o.label)}</button>`).join('');
+  const items = CT.filter(x => ctf.cat === 'all' || x.cat === ctf.cat);
+  $('#ctCount').textContent = items.length.toLocaleString('ar-SA') + ' باقة';
+  $('#ctGrid').innerHTML = items.slice(0, ctf.limit).map(ctCard).join('');
+  $('#ctMore').hidden = items.length <= ctf.limit;
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip[data-ctk]'); if (c) { ctf.cat = c.dataset.ctk; ctf.limit = 24; renderCatalog(); return; }
+  const w = e.target.closest('[data-ct-wa]');
+  if (w) { const x = CT.find(i => i.n === +w.dataset.ctWa); const msg = [`السلام عليكم، أبي باقة «${x.name}» (رقم ${x.n} في كتالوج ${C.STORE_NAME}) 🌷`, `${x.cat} · ${x.size}`, `التغليف: ${x.wrap}`, getDate() ? `التوصيل: ${niceDate(getDate())}` : null, gift.text ? `نص الكرت: «${gift.text}»` : null, '', 'أرجو تأكيد المتوفر والسعر.'].filter(v => v !== null).join('\n');
+    if (WA.ready()) window.open(WA.link(msg), '_blank', 'noopener') || (location.href = WA.link(msg)); else toast('التواصل عبر واتساب بيتفعّل قريبًا 🌷'); }
+});
+$('#ctMore').addEventListener('click', () => { ctf.limit += 24; renderCatalog(); });
+
 function renderDzTeaser() { const pick = [3, 27, 58, 91, 122, 147, 176, 199].map(n => DZ.ALL[n - 1]); $('#dzTeaser').innerHTML = pick.map(dzCard).join(''); }
 
 function initJourney() { initHeroVideo(); renderDzTeaser(); renderSpots(); initWindow(); if ($('#s4')) initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); }
