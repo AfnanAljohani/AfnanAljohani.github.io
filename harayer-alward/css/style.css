@@ -840,3 +840,4 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 @media(min-width:761px){.bq-band .vid-banner{min-height:420px}[data-view=custom] .vid-banner.tall{min-height:380px}}
 @media(max-width:760px){.bq-band .vid-banner{min-height:320px}[data-view=custom] .vid-banner.tall{min-height:260px}[data-vid=BUILDER] .vb-media video{object-position:50% 45%}}
 @media(min-width:1100px){.sec:last-child:nth-child(4n+1){grid-column:1/-1}}
+.vid-banner .vid-label{inset-inline-start:auto;inset-inline-end:12px}

@@ -1316,6 +1316,7 @@ function initVidBanners() {
     b.hidden = false; b.nextElementSibling?.classList.contains('vb-alt') && (b.nextElementSibling.hidden = true);
     const auto = !RM.matches;
     $('.vb-media', b).innerHTML = `<video muted loop playsinline preload="none" ${poster ? `poster="${esc(poster)}"` : ''} aria-hidden="true"><source src="${esc(src)}" type="video/mp4"></video>`;
+    if (C[k + '_LABEL']) b.insertAdjacentHTML('beforeend', `<span class="vid-label">${esc(C[k + '_LABEL'])}</span>`);
     const v = $('video', b); if (auto) vids.push(v);
   });
   if (!vids.length) return;

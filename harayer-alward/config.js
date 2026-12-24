@@ -51,6 +51,7 @@ window.STORE_CONFIG = {
   BUILDER_VIDEO: "assets/video/hero.mp4",
   BUILDER_VIDEO_WIDE: "assets/video/hero-1080.mp4",
   BUILDER_POSTER: "assets/video/hero-poster.jpg",
+  BUILDER_LABEL: "فيديو توضيحي",
 
   // فيديو أول شاشة لو انطفى الروشان — فارغ = تظهر صورة HERO_POSTER ثابتة
   HERO_VIDEO: "assets/video/hero.mp4",
