@@ -230,7 +230,6 @@ body.chat-open .fabs .wa{display:none}
 .qty output{min-width:28px;text-align:center;font:700 18px var(--body)}
 .buy-btns{display:flex;flex-wrap:wrap;gap:8px}.buy-btns .btn{flex:1 1 140px}
 .btn.pay{background:#111;border-color:#111;color:#fff}
-@media(max-width:760px){.buybox{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:20}}
 /* cart */
 .cart-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
 .cart-list li{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px;position:relative}
@@ -768,3 +767,23 @@ body.sheet-open .tabbar,body.sheet-open .fabs,body.sheet-open .bpill{display:non
 
 .songs{margin-top:40px}.no-illus .songs .cups{display:none}
 #colBudBand[hidden]{display:none}
+
+/* صفحة الباقة */
+.ask{display:inline-flex;align-items:center;min-height:44px;font:600 16px var(--body);color:var(--burg);text-decoration:underline;text-underline-offset:4px}
+.card .ask{font-size:14px}
+.bqp{margin-top:8px;grid-template-areas:"g t" "g d";grid-template-rows:auto 1fr;row-gap:0}
+.bqp-t{grid-area:t}.bqp-g{grid-area:g}.bqp-d{grid-area:d}
+.big-ph .flags .kind{position:static;white-space:nowrap}
+.buybar{display:none}
+@media(max-width:860px){
+ .bqp{grid-template-areas:"t" "g" "d";grid-template-rows:none;row-gap:8px}
+ [data-view=bouquet] .band{padding-top:8px}
+ .bqp-t .title-row h1{font-size:28px;margin:0!important}.bqp-t .bdg{display:none}
+ .bqp-g .big-ph img.real{aspect-ratio:auto;height:min(38svh,340px)}
+ .bqp-g .th{flex-basis:56px;height:56px}.bqp-d .buybox{margin-top:4px}
+}
+@media(max-width:760px){
+ .buybar:not([hidden]){display:flex;align-items:center;gap:8px;position:fixed;z-index:34;inset-inline:10px;bottom:calc(88px + env(safe-area-inset-bottom));padding:8px 16px 8px 8px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(43,27,32,.18)}
+ .buybar b{flex:1;font-family:var(--head)}.buybar .btn{padding-inline:16px;min-height:44px;font-size:14px;white-space:nowrap}
+ body.buy-on .fabs{display:none}
+}

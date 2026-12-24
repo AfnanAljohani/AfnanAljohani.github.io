@@ -32,6 +32,8 @@ function updBadge() { $$('[data-cart-count]').forEach(e => { const n = cartCount
 function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { } updBadge(); if (typeof renderS6 === 'function') renderS6(); }
 function addToCart(id, qty) { const it = cart.find(i => i.id === id); if (it) it.qty = Math.min(20, it.qty + qty); else cart.push({ id, qty }); saveCart(); toast('انضافت للسلة 🌷'); }
 const qtyCtl = (id, q) => `<div class="qty" role="group" aria-label="الكمية"><button type="button" data-q="-1" ${id ? `data-id="${id}"` : ''} aria-label="أنقصي الكمية">−</button><output aria-live="polite">${q.toLocaleString('ar-SA')}</output><button type="button" data-q="1" ${id ? `data-id="${id}"` : ''} aria-label="زيدي الكمية">+</button></div>`;
+const askLink = b => WA.link(`السلام عليكم، كم سعر باقة «${b.name}»${b.code ? ' (' + b.code + ')' : ''} من ${C.STORE_NAME}؟ 🌷`);
+const priceUI = (b, attr = '') => b.price == null && WA.ready() ? `<a class="ask" href="${esc(askLink(b))}" target="_blank" rel="noopener" aria-label="اسألي عن سعر باقة ${esc(b.name)} على واتساب">اسألي عن السعر</a>` : `<span class="price"${attr}>${money(b.price)}</span>`;
 const lineTotal = (b, q) => b.price == null ? 'اطلبي السعر' : money(b.price * q);
 
 function photo(b, cls = 'ph', withBadge = false) { // صورة الباقة: حقيقية لو موجودة، وإلا رسم
@@ -69,7 +71,7 @@ function gallery(b) {
 }
 const card = b => `<article class="card"><a class="card-a" href="#bouquet-${esc(b.id)}">${photo(b, 'ph', true)}<div class="bd"><h3>${esc(b.name)}</h3>
  <p class="small muted" style="margin:0">${esc(b.occasions.map(o => byId(K.occasions, o)?.label).filter(Boolean).join(' · '))}</p></div></a>
- <div class="card-ft"><span class="price">${money(b.price)}</span><button type="button" class="qa" data-add="${esc(b.id)}" aria-label="أضيفي ${esc(b.name)} للسلة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg><span>للسلة</span></button></div>
+ <div class="card-ft">${priceUI(b)}<button type="button" class="qa" data-add="${esc(b.id)}" aria-label="أضيفي ${esc(b.name)} للسلة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg><span>للسلة</span></button></div>
  ${favBtn(b)}</article>`;
 
 /* ───── الإعدادات العامة ───── */
@@ -327,14 +329,16 @@ function renderBouquet(id) {
   if (!b) { el.innerHTML = `<div class="empty"><p>ما لقينا هالباقة.</p><a class="btn" href="#shop">رجوع للباقات</a></div>`; return; }
   if (orderState.id !== id) orderState = applyGift({ id, qty: 1 });
   el.innerHTML = `<a class="back" href="#shop">→ كل الباقات</a>
-  <div class="split" style="margin-top:8px">
-   <div>${gallery(b)}</div>
-   <div>
+  <div class="split bqp">
+   <div class="bqp-t">
     <div class="title-row"><h1 style="margin-bottom:6px">${esc(b.name)}</h1><button type="button" class="share" id="bShare" aria-label="شاركي الباقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>${favBtn(b, 'fav big')}</div>
     ${b.badge ? `<span class="bdg">${esc(b.badge)}</span>` : ''}
+   </div>
+   <div class="bqp-g">${gallery(b)}</div>
+   <div class="bqp-d">
     ${K.demo && !b.real ? '<p class="demo">سعر وصورة تجريبية للعرض</p>' : ''}
     <div class="buybox">
-     <div class="buy-top"><span class="price" id="bbPrice">${lineTotal(b, orderState.qty)}</span>${qtyCtl('', orderState.qty)}</div>
+     <div class="buy-top">${b.price == null ? priceUI(b) : `<span class="price" id="bbPrice">${lineTotal(b, orderState.qty)}</span>`}${qtyCtl('', orderState.qty)}</div>
      <div class="buy-btns">
       <button type="button" class="btn" id="bbAdd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>أضيفي للسلة</button>
       <button type="button" class="btn ghost" id="bbNow">اطلبي الآن</button>
@@ -366,6 +370,8 @@ function renderBouquet(id) {
     <div id="orderSummary"></div>
    </div>
   </div>`;
+  el.insertAdjacentHTML('beforeend', `<div class="buybar" id="buyBar" hidden><b>${esc(b.name)}</b><button type="button" class="btn" data-add="${esc(b.id)}">أضيفي للسلة</button><button type="button" class="btn ghost" id="barNow">اطلبي الآن</button></div>`);
+  $('#barNow').addEventListener('click', () => $('#bbNow').click());
   const sim = similar(b);
   if (sim.length) el.insertAdjacentHTML('beforeend', `<div class="similar"><h2>باقات قريبة من ذوقك</h2><div class="grid">${sim.map(card).join('')}</div></div>`);
   $('#bShare').addEventListener('click', () => shareBouquet(b));
@@ -378,7 +384,7 @@ function renderBouquet(id) {
   $('.buybox', el).addEventListener('click', e => {
     const q = e.target.closest('[data-q]'); if (!q) return;
     orderState.qty = Math.max(1, Math.min(20, (orderState.qty || 1) + +q.dataset.q));
-    $('.buybox output', el).textContent = orderState.qty.toLocaleString('ar-SA'); $('#bbPrice').textContent = lineTotal(b, orderState.qty);
+    $('.buybox output', el).textContent = orderState.qty.toLocaleString('ar-SA'); if (b.price != null) $('#bbPrice').textContent = lineTotal(b, orderState.qty);
   });
   $('#bbAdd').addEventListener('click', e => { flyToCart(e.currentTarget); addToCart(b.id, orderState.qty || 1); });
   $('#bbNow').addEventListener('click', () => { $('#orderHead').scrollIntoView({ behavior: 'smooth' }); $('#oName').focus({ preventScroll: true }); });
@@ -443,7 +449,7 @@ function renderCart() {
   const total = cart.reduce((a, i) => a + (byId(K.bouquets, i.id).price || 0) * i.qty, 0);
   el.innerHTML = `<ul class="cart-list">${cart.map(i => { const b = byId(K.bouquets, i.id); return `<li>
     <a class="cl-ph" href="#bouquet-${esc(b.id)}">${photo(b, 'ph')}</a>
-    <div class="cl-bd"><b>${esc(b.name)}</b><span class="price">${lineTotal(b, i.qty)}</span>${qtyCtl(b.id, i.qty)}</div>
+    <div class="cl-bd"><b>${esc(b.name)}</b><span class="${b.price == null ? 'small muted' : 'price'}">${b.price == null ? 'السعر يتأكد معك بالواتساب' : lineTotal(b, i.qty)}</span>${qtyCtl(b.id, i.qty)}</div>
     <button type="button" class="cl-x" data-rm="${esc(b.id)}" aria-label="شيلي ${esc(b.name)} من السلة">×</button></li>`; }).join('')}</ul>
    <p class="cart-total">المجموع: <b>${priced ? money(total) : 'يتأكد معك بالواتساب'}</b></p>
    <h2 style="font-size:24px">تفاصيل الاستلام</h2>
@@ -1185,6 +1191,15 @@ function shareBouquet(b) {
   const data = { title: `${b.name} — ${C.STORE_NAME}`, text: `شوفي باقة «${b.name}» من ${C.STORE_NAME} 🌷`, url };
   if (navigator.share) navigator.share(data).catch(() => { }); else copyText(url, 'انسخ رابط الباقة');
 }
+
+/* شريط الطلب الثابت بالجوال: يطلع بعد ما تنزل عن أزرار الطلب، ويختفي عند النموذج */
+function updBuyBar() {
+  const bar = $('#buyBar'), box = $('.buybox'); if (!bar || !box) { document.body.classList.remove('buy-on'); return; }
+  const f = $('#orderHead').getBoundingClientRect(), s = $('.similar')?.getBoundingClientRect();
+  const on = document.body.dataset.view === 'bouquet' && box.getBoundingClientRect().bottom < 120 && (f.top > innerHeight * .7 || !!(s && s.top < innerHeight * .5));
+  bar.hidden = !on; document.body.classList.toggle('buy-on', on);
+}
+{ let t = 0; window.addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; updBuyBar(); }); }, { passive: true }); window.addEventListener('hashchange', () => requestAnimationFrame(updBuyBar)); }
 
 /* زر «نسّقي باقتك» العائم */
 const PILL_KEY = 'harayer-pill-x';
