@@ -826,3 +826,5 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 .secs{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--olive);outline-offset:2px}
 .s1 :is(a,button):focus-visible,.vb-t a:focus-visible,.ribbon-band a:focus-visible{outline-color:#FBF7F1}
+[data-view=custom] .vid-banner{margin-bottom:24px}
+@media(max-width:760px){[data-view=custom] .band{padding-top:16px}[data-view=custom] .vid-banner.tall{min-height:200px}}
