@@ -718,10 +718,11 @@ function renderSpots() {
 // المشهد ٢: الدخول من الشباك — يتبع النزول بدون ما يتحكم فيه
 function initWindow() {
   const sec = $('#s2'), win = $('.s2-stage');
-  if (C.WORKSHOP_VIDEO) {
+  if (C.WORKSHOP_VIDEO && C.WORKSHOP_VIDEO !== C.HERO_VIDEO) {
     $('#s2media').innerHTML = `<video muted loop playsinline preload="none" poster="${esc(C.WORKSHOP_POSTER)}" aria-label="يدين تنسق باقة ورد في مشغل حراير"><source src="${esc(C.WORKSHOP_VIDEO)}" type="video/mp4"></video>`;
     $('#s2note').hidden = true;
   }
+  if (C.WORKSHOP_VIDEO) $('#s2note').hidden = true;
   const vid = $('#s2media video');
   if (RM.matches) { win.style.setProperty('--p', 1); return; }
   let on = false, raf = 0;
@@ -931,7 +932,21 @@ function initBlooms() {
   $$('.has-bloom').forEach((h, i) => { if (!h.id) h.id = 'bl' + i; bloomLayer(h, small ? 7 : 12); });
   bloomLayer($('#bloomSite'), small ? 6 : 10); $('#bloomSite .bloom').classList.add('run');
 }
-function initJourney() { renderSpots(); initWindow(); initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); }
+/* فيديو أول شاشة */
+function initHeroVideo() {
+  const s1 = $('#s1'), box = $('#s1vid');
+  $('#heroSearch').addEventListener('submit', e => { e.preventDefault(); $('#q').value = $('#heroQ').value; location.hash = 'search'; doSearch(); });
+  if (!C.HERO_VIDEO) return;
+  s1.classList.add('has-video'); s1.querySelector('.bloom')?.remove(); box.hidden = false;
+  const auto = !RM.matches;
+  box.innerHTML = `<video ${auto ? 'autoplay' : ''} muted loop playsinline preload="${auto ? 'auto' : 'none'}" poster="${esc(C.HERO_POSTER)}" aria-hidden="true"><source src="${esc(C.HERO_VIDEO)}" type="video/mp4"></video>
+   ${C.HERO_VIDEO_LABEL ? `<span class="vid-label">${esc(C.HERO_VIDEO_LABEL)}</span>` : ''}
+   <button type="button" class="vid-toggle" id="heroToggle" aria-label="${auto ? 'أوقفي الفيديو' : 'شغّلي الفيديو'}">${auto ? '❚❚' : '▶'}</button>`;
+  const v = $('video', box), t = $('#heroToggle');
+  t.addEventListener('click', () => { if (v.paused) { v.play().catch(() => { }); t.textContent = '❚❚'; t.setAttribute('aria-label', 'أوقفي الفيديو'); } else { v.pause(); t.textContent = '▶'; t.setAttribute('aria-label', 'شغّلي الفيديو'); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { if (!auto || t.textContent === '▶') return; en.isIntersecting ? v.play().catch(() => { }) : v.pause(); })).observe(s1);
+}
+function initJourney() { initHeroVideo(); renderSpots(); initWindow(); initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); }
 
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);

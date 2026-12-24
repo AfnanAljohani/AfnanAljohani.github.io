@@ -37,9 +37,14 @@ window.STORE_CONFIG = {
   // قسم «اشتراك ورد حراير» (أسبوعي / كل أسبوعين / شهري) — true لتفعيله
   SUBSCRIPTIONS: false,
 
+  // فيديو أول شاشة (يتحرك أول ما تدخل الزائرة) — فارغ = ترجع رسمة البيت الجداوي
+  HERO_VIDEO: "assets/video/hero.mp4",
+  HERO_POSTER: "assets/video/hero-poster.jpg",
+  HERO_VIDEO_LABEL: "فيديو توضيحي",
+
   // فيديو التنسيق في «رحلة الهدية» (مثل "assets/video/tanseeq.mp4") — فارغ = تظهر صورة حقيقية مكانه
-  WORKSHOP_VIDEO: "",
-  WORKSHOP_POSTER: "assets/photos/mudhila-1.jpg",
+  WORKSHOP_VIDEO: "assets/video/hero.mp4",
+  WORKSHOP_POSTER: "assets/video/hero-poster.jpg",
 
   // عملة العرض
   CURRENCY: "ر.س",
