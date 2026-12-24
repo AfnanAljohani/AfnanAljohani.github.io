@@ -21,7 +21,7 @@ const CART_KEY = 'harayer-cart';
 let cart = []; try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]').filter(i => byId(K.bouquets, i.id)); } catch (e) { cart = []; }
 const cartCount = () => cart.reduce((a, i) => a + i.qty, 0);
 function updBadge() { $$('[data-cart-count]').forEach(e => { const n = cartCount(); e.textContent = n.toLocaleString('ar-SA'); e.hidden = !n; }); }
-function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { } updBadge(); }
+function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { } updBadge(); if (typeof renderS6 === 'function') renderS6(); }
 function addToCart(id, qty) { const it = cart.find(i => i.id === id); if (it) it.qty = Math.min(20, it.qty + qty); else cart.push({ id, qty }); saveCart(); toast('انضافت للسلة 🌷'); }
 const qtyCtl = (id, q) => `<div class="qty" role="group" aria-label="الكمية"><button type="button" data-q="-1" ${id ? `data-id="${id}"` : ''} aria-label="أنقصي الكمية">−</button><output aria-live="polite">${q.toLocaleString('ar-SA')}</output><button type="button" data-q="1" ${id ? `data-id="${id}"` : ''} aria-label="زيدي الكمية">+</button></div>`;
 const lineTotal = (b, q) => b.price == null ? 'اطلبي السعر' : money(b.price * q);
@@ -86,7 +86,7 @@ function applyConfig() {
 }
 
 /* ───── التنقل ───── */
-const VIEWS = ['home', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'bouquet', 'custom', 'dabsh'];
+const VIEWS = ['home', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'flowers', 'bouquet', 'custom', 'dabsh'];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   let view = h, scrollTo = null;
@@ -111,6 +111,8 @@ function route() {
   if (view === 'favorites') renderFavs();
   if (view === 'finder') renderFinder();
   if (view === 'subscribe') renderSub();
+  if (view === 'flowers') renderFlowers();
+  if (view === 'home') renderS6();
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (view === 'custom') renderBuilder();
   if (view === 'cart') renderCart();
@@ -171,7 +173,8 @@ const ICONS = {
   crown: '<path d="M4 18h16M5 16 3 7l5 4 4-6 4 6 5-4-2 9z"/>',
   flower: '<circle cx="12" cy="9" r="2"/><path d="M12 5a2.5 2.5 0 0 1 0 0M12 11v10M12 16c2-2 4-2 5-1-1 2-3 2-5 1"/><circle cx="12" cy="5.5" r="2"/><circle cx="15.5" cy="9" r="2"/><circle cx="8.5" cy="9" r="2"/><circle cx="12" cy="12.5" r="2"/>',
   gem: '<path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l3 16M15 4l-3 16"/>',
-  car: '<path d="M3 16v-4l2-5h14l2 5v4zM3 16h18M6 16v2M18 16v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>'
+  car: '<path d="M3 16v-4l2-5h14l2 5v4zM3 16h18M6 16v2M18 16v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
+  jug: '<path d="M8 4h7l1 3c2 1 3 3 3 6v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-6c0-3 1-5 3-6zM16 9h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1M9 13h6"/>'
 };
 const secCard = s => `<article class="sec">
   <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[s.icon] || ICONS.gift}</svg></div>
@@ -283,7 +286,7 @@ let orderState = {};
 function renderBouquet(id) {
   const b = byId(K.bouquets, id), el = $('#bouquetPage');
   if (!b) { el.innerHTML = `<div class="empty"><p>ما لقينا هالباقة.</p><a class="btn" href="#shop">رجوع للباقات</a></div>`; return; }
-  if (orderState.id !== id) orderState = { id, qty: 1 };
+  if (orderState.id !== id) orderState = applyGift({ id, qty: 1 });
   el.innerHTML = `<a class="back" href="#shop">→ كل الباقات</a>
   <div class="split" style="margin-top:8px">
    <div>${gallery(b)}</div>
@@ -386,7 +389,7 @@ function showOrderSummary(b) {
 /* ───── صفحة السلة ───── */
 const cartState = {};
 function renderCart() {
-  const el = $('#cartBox');
+  const el = $('#cartBox'); applyGift(cartState);
   if (!cart.length) { el.innerHTML = `<div class="empty"><p>سلتك فاضية.</p><a class="btn" href="#shop">تصفحي الباقات</a></div>`; return; }
   const priced = cart.every(i => byId(K.bouquets, i.id).price != null);
   const total = cart.reduce((a, i) => a + (byId(K.bouquets, i.id).price || 0) * i.qty, 0);
@@ -456,6 +459,7 @@ function renderBuilder() {
     + `<div class="lbl" style="margin:18px 0 8px">نوع التغليف</div>` + optButtons(K.wraps, 'wrap', o => `<span class="dots"><i style="background:${esc(o.color)};width:40px;border-radius:8px"></i></span>${esc(o.label)}`);
   if (st === 3) body += `<div class="lbl" style="margin-bottom:8px">الميزانية التقريبية (${C.CURRENCY})</div>` + optButtons(K.budgets, 'budget', o => esc(o.label))
     + `<div class="f" style="margin-top:18px"><label for="bIdea">وش التفاصيل اللي في بالك؟</label><textarea id="bIdea" maxlength="400" placeholder="مثل: أبيها مرتفعة، فيها ورد أبيض صغير، وشريطة عنابية">${esc(bs.idea)}</textarea></div>`;
+  if (st === 4) applyGift(bs);
   if (st === 4) body += `<form id="customForm" novalidate>${deliveryFields('c', bs)}${addonsFields('c', bs)}
     <div class="f"><label for="cCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="cCard" name="card" maxlength="250">${esc(bs.card)}</textarea>${msgChips([bs.occasion || 'friend'], 'cCard')}</div>
     <button class="btn" style="width:100%">جهّزي الطلب</button></form><div id="customSummary"></div>`;
@@ -770,7 +774,164 @@ function flyToCart(btn) {
   ], { duration: 750, easing: 'cubic-bezier(.5,0,.3,1)' });
   anim.onfinish = () => { g.remove(); target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump'); };
 }
-function initJourney() { renderSpots(); initWindow(); initWords(); }
+/* ═════ رحلة الهدية: المشاهد ٤–٦ ═════ */
+const GIFT_KEY = 'harayer-gift';
+let gift = { text: '', card: '', pick: '' };
+try { gift = Object.assign(gift, JSON.parse(localStorage.getItem(GIFT_KEY) || '{}')); } catch (e) { }
+const saveGift = () => { try { localStorage.setItem(GIFT_KEY, JSON.stringify(gift)); } catch (e) { } renderS6(); };
+function applyGift(st) {
+  if (st._gift) return st; st._gift = 1;
+  if (!st.card && gift.text) st.card = gift.text;
+  const cd = gift.card && byId(K.designs.cards, gift.card);
+  if (cd && !st.cardType) { st.addCard = '1'; st.cardType = cd.label; }
+  if (gift.pick && !st.pick) { st.addPick = '1'; st.pick = gift.pick; }
+  return st;
+}
+const FEEL = { fuchsia: 'فرح', sunny: 'بهجة', burgundy: 'حب عميق', blush: 'حنان', white: 'صفاء', peach: 'دفء', lilac: 'هدوء', mixed: 'احتفال' };
+function renderS4(colId) {
+  const sec = $('#s4'), p = pal(colId);
+  $$('#feelSw .feel-b').forEach(b => b.setAttribute('aria-pressed', b.dataset.col === colId));
+  sec.style.setProperty('--tint', tint(p.colors[1], 26)); sec.style.setProperty('--deep', p.colors[0]);
+  const items = K.bouquets.filter(b => b.palette === colId);
+  $('#feelLine').innerHTML = `<b>${esc(FEEL[colId] || p.label)}</b> — ${esc(p.label)}: ${items.length ? `${items.length.toLocaleString('ar-SA')} ${items.length > 2 ? 'باقات' : 'باقة'} بهالإحساس` : 'ما عندنا باقة جاهزة بهاللون للحين، نقدر ننسقها لك'}`;
+  $('#feelRail').innerHTML = items.length ? items.map(card).join('') : `<a class="btn" href="#custom" id="feelCustom">نسّقي باقة بلون ${esc(p.label)}</a>`;
+  $('#feelCustom')?.addEventListener('click', () => { bs.palette = colId; });
+  $('#feelAll').href = '#shop/col-' + colId; $('#feelAll').hidden = !items.length;
+}
+function initS4() {
+  $('#feelSw').innerHTML = K.palettes.map(p => `<button type="button" class="feel-b" data-col="${esc(p.id)}" aria-pressed="false" style="--c1:${esc(p.colors[0])};--c2:${esc(p.colors[1])};--c3:${esc(p.colors[2])}"><span class="feel-dot" aria-hidden="true"></span><span>${esc(FEEL[p.id] || p.label)}</span></button>`).join('');
+  $('#feelSw').addEventListener('click', e => { const b = e.target.closest('.feel-b'); if (b) renderS4(b.dataset.col); });
+  renderS4('fuchsia');
+}
+function initS5() {
+  const D = K.designs, ta = $('#giftMsg');
+  const thumb = (img, label, kind, val) => `<button type="button" class="gthumb ${kind}" data-g="${kind}" data-v="${esc(val)}" aria-pressed="false" aria-label="${esc(label)}"><img src="${esc(img)}" alt="" loading="lazy"><span>${esc(label)}</span></button>`;
+  $('#panCards').innerHTML = D.cards.map(c => thumb(c.img, c.label, 'card', c.id)).join('');
+  $('#panPicks').innerHTML = D.picks.map(c => thumb(c.img, c.label, 'pick', c.label)).join('');
+  const chips = () => { const occ = (D.cards.find(c => c.id === gift.card) || {}).id; $('#giftChips').innerHTML = msgChips(occ && K.cardMessages[occ] ? [occ] : ['love', 'birthday', 'friend'], 'giftMsg').replace('msg-chips', 'msg-chips inner'); };
+  const show = () => {
+    $('#giftShow').textContent = gift.text || 'رسالتك بتظهر هنا 🌷';
+    $('#giftN').textContent = (gift.text || '').length.toLocaleString('ar-SA');
+    const cd = byId(D.cards, gift.card); $('#giftFront').src = cd ? cd.img : D.cards[0].img;
+    const pk = D.picks.find(x => x.label === gift.pick); $('#giftPick').hidden = !pk; if (pk) $('#giftPick').src = pk.img;
+    $$('.gthumb').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === 'card' ? b.dataset.v === gift.card : b.dataset.v === gift.pick));
+  };
+  ta.value = gift.text || '';
+  ta.addEventListener('input', () => { gift.text = ta.value; show(); saveGift(); });
+  $('#s5').addEventListener('click', e => {
+    const b = e.target.closest('.gthumb'); if (!b) return;
+    const k = b.dataset.g, v = b.dataset.v; gift[k] = gift[k] === v ? '' : v; show(); saveGift(); if (k === 'card') chips();
+    toast(gift[k] ? (k === 'card' ? 'اخترتي كرت ' : 'اخترتي تغريسة ') + (k === 'card' ? byId(D.cards, v).label : v) + ' — ينضاف لطلبك' : 'انشال الاختيار');
+  });
+  $$('.gtabs [role=tab]').forEach(t => t.addEventListener('click', () => {
+    $$('.gtabs [role=tab]').forEach(x => x.setAttribute('aria-selected', x === t));
+    $('#panCards').hidden = t.id !== 'tabCards'; $('#panPicks').hidden = t.id !== 'tabPicks';
+  }));
+  chips(); show();
+}
+function renderS6() {
+  const el = $('#s6acts'); if (!el) return;
+  const n = cartCount();
+  el.innerHTML = (n ? `<a class="btn" href="#cart">كمّلي طلبك (${n.toLocaleString('ar-SA')} ${n > 2 ? 'باقات' : 'باقة'})</a><a class="btn ghost" href="#shop">أضيفي باقة ثانية</a>`
+    : `<a class="btn" href="#shop">اختاري باقتك واطلبي</a><a class="btn ghost" href="#custom">نسّقي باقتك بنفسك</a>`)
+    + (gift.text || gift.card || gift.pick ? `<p class="small muted s6-gift">ينضاف لطلبك: ${[gift.card && 'كرت ' + byId(K.designs.cards, gift.card).label, gift.pick && 'تغريسة «' + esc(gift.pick) + '»', gift.text && 'رسالتك على الكرت'].filter(Boolean).join(' · ')}</p>` : '');
+}
+function initS6() {
+  renderS6();
+  const box = $('.gift-box');
+  if (RM.matches || !('IntersectionObserver' in window)) { box.classList.add('tied'); return; }
+  new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { box.classList.add('tied'); o.disconnect(); } }), { threshold: .5 }).observe(box);
+}
+/* أكواب الورد وجك القهوة */
+const CUP_ART = `<svg viewBox="0 0 160 170" class="cup-art" role="img" aria-label="رسم توضيحي لكوب قهوة عليه ستيكر حراير ومعه ورد"><ellipse cx="80" cy="160" rx="52" ry="7" fill="#000" opacity=".08"/><path d="M42 48 H118 L108 156 H52 Z" fill="#FBF7F1" stroke="#D9C9B8" stroke-width="2"/><rect x="36" y="38" width="88" height="14" rx="5" fill="#7A1F3D"/><path d="M48 32 H112 L118 40 H42 Z" fill="#5E1730"/><path d="M80 92 C70 80 54 86 58 100 C62 112 80 122 80 122 C80 122 98 112 102 100 C106 86 90 80 80 92 Z" fill="#7A1F3D"/><text x="80" y="106" text-anchor="middle" font-size="10" fill="#FBF7F1" font-family="El Messiri,serif">حراير</text><path d="M118 60 C140 60 140 96 114 98" fill="none" stroke="#5E7B3A" stroke-width="2.5"/><g transform="translate(126 54)"><circle r="9" fill="#C2185B"/><circle cx="-7" cy="10" r="7" fill="#F2AFC2"/><circle cx="8" cy="12" r="6" fill="#E8A0B4"/><path d="M-12 18 C-6 14 0 16 4 22" stroke="#5E7B3A" stroke-width="2" fill="none"/></g><path d="M66 22 C62 14 70 10 66 2 M82 22 C78 14 86 10 82 2" stroke="#C9B8A8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const JUG_ART = `<svg viewBox="0 0 160 170" class="cup-art" role="img" aria-label="رسم توضيحي لجك قهوة مزيّن بإكليل ورد"><ellipse cx="78" cy="160" rx="54" ry="7" fill="#000" opacity=".08"/><path d="M50 24 H100 L104 40 C122 50 126 72 124 96 L120 146 C119 152 114 156 108 156 H48 C42 156 37 152 36 146 L32 96 C30 72 34 50 52 40 Z" fill="#7A1F3D"/><path d="M50 24 H100 L102 32 H48 Z" fill="#5E1730"/><path d="M124 70 C146 70 148 116 122 118" fill="none" stroke="#5E1730" stroke-width="9" stroke-linecap="round"/><path d="M36 62 C26 58 18 64 14 70 L34 72" fill="#7A1F3D"/><rect x="46" y="96" width="64" height="34" rx="6" fill="#FBF7F1"/><text x="78" y="118" text-anchor="middle" font-size="12" fill="#7A1F3D" font-family="El Messiri,serif">قهوة حراير</text><g>${[[44, 46, '#C2185B'], [58, 40, '#F2AFC2'], [74, 38, '#FBF7F1'], [90, 40, '#E8A0B4'], [106, 46, '#C2185B'], [116, 56, '#F2AFC2'], [36, 56, '#FBF7F1']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#5E1730" stroke-width=".6"/>`).join('')}<path d="M36 56 C50 48 66 46 78 46 C92 46 108 48 118 56" fill="none" stroke="#5E7B3A" stroke-width="2"/></g></svg>`;
+function renderCups() {
+  const mk = (art, title, note, sec) => `<article class="cup-card"><div class="cup-ph">${art}<span class="kind">رسم توضيحي</span></div><h3>${title}</h3><p class="small muted">${note}</p><button type="button" class="btn ghost" data-wa-sec="${sec}"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبي عبر واتساب</button></article>`;
+  $('#cupsGrid').innerHTML = mk(CUP_ART, 'كوب ورد مع قهوة', 'كوب قهوة بستيكر حراير ومعه ورد صغير — هدية لطيفة للصباح.', 'cups')
+    + mk(JUG_ART, 'جك القهوة بالورد', 'جك قهوة مزيّن بإكليل ورد للجمعات والضيافة.', 'jug')
+    + `<article class="cup-card"><div class="cup-ph photo"><img src="assets/designs/cups-mockup.jpg" alt="تصميم أكواب الأغاني من حراير مع ستيكرات القلوب" loading="lazy" width="900" height="1273"><span class="kind">تصميم توضيحي</span></div><h3>أكواب الأغاني</h3><p class="small muted">كوب ورد عليه قلب باسم أغنيتك المفضلة — اطلبي قبلها بيومين.</p><button type="button" class="btn ghost" data-wa-sec="songs"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبي عبر واتساب</button></article>`;
+  $('#stickRail').innerHTML = K.designs.cupStickers.map(x => `<figure class="stk"><img src="${esc(x.img)}" alt="ستيكر قلب باسم ${esc(x.label)}" loading="lazy"><figcaption>${esc(x.label)}</figcaption></figure>`).join('');
+}
+/* مكتبة الورد */
+const F = window.FLOWERS, BQ_KEY = 'harayer-mybq';
+const flt = { type: 'all', color: 'all', shape: 'all', limit: 40 };
+let myBq = {}; try { myBq = JSON.parse(localStorage.getItem(BQ_KEY) || '{}'); } catch (e) { myBq = {}; }
+const bqCount = () => Object.values(myBq).reduce((a, b) => a + b, 0);
+const flById = id => F.ALL.find(f => f.id === id);
+function saveBq() { try { localStorage.setItem(BQ_KEY, JSON.stringify(myBq)); } catch (e) { } renderBqBar(); }
+function flChips(el, list, key) { el.innerHTML = [{ id: 'all', label: 'الكل' }, ...list].map(o => `<button type="button" class="chip" data-flk="${key}" data-v="${esc(o.id)}" aria-pressed="${flt[key] === o.id}">${o.hex ? `<i class="cdot" style="background:${esc(o.hex)}"></i>` : ''}${esc(o.label)}</button>`).join(''); }
+function renderFlowers() {
+  flChips($('#flType'), F.TYPES, 'type'); flChips($('#flColor'), F.COLORS, 'color'); flChips($('#flShape'), F.SHAPES, 'shape');
+  const items = F.ALL.filter(f => (flt.type === 'all' || f.type === flt.type) && (flt.color === 'all' || f.color === flt.color) && (flt.shape === 'all' || f.shape === flt.shape));
+  $('#flCount').textContent = `${items.length.toLocaleString('ar-SA')} وردة`;
+  $('#flGrid').innerHTML = items.slice(0, flt.limit).map(f => `<button type="button" class="fl" data-fl="${f.id}" aria-label="أضيفي ${esc(f.name)} ${esc(f.shapeLabel)} لباقتك">${F.svgFor(f)}<b>${esc(f.name)}</b><span>${esc(f.shapeLabel)} · #${f.n.toLocaleString('ar-SA')}</span><i class="fl-n"${myBq[f.id] ? '' : ' hidden'}>${(myBq[f.id] || 0).toLocaleString('ar-SA')}</i></button>`).join('');
+  $('#flMore').hidden = items.length <= flt.limit;
+  renderBqBar();
+}
+function renderBqBar() {
+  const n = bqCount(); $('#myBq').hidden = !n && $('#myBqPanel').hidden;
+  $('#myBqN').textContent = n.toLocaleString('ar-SA');
+  $('#myBqDots').innerHTML = Object.keys(myBq).slice(0, 8).map(id => `<i style="background:${esc(flById(id).hex)}"></i>`).join('');
+  $$('.fl[data-fl]').forEach(b => { const i = $('.fl-n', b), q = myBq[b.dataset.fl] || 0; i.hidden = !q; i.textContent = q.toLocaleString('ar-SA'); });
+  if (!$('#myBqPanel').hidden) renderBqPanel();
+}
+const bqState = {};
+function renderBqPanel() {
+  const ids = Object.keys(myBq);
+  $('#bqList').innerHTML = ids.length ? ids.map(id => { const f = flById(id); return `<li><span class="bq-ic">${F.svgFor(f)}</span><span><b>${esc(f.name)}</b><span class="small muted"> · ${esc(f.shapeLabel)}</span></span>${qtyCtl(id, myBq[id])}</li>`; }).join('') : '<li class="muted">باقتك فاضية — اضغطي على أي وردة.</li>';
+  const f = $('#bqForm');
+  if (!f.dataset.ready) {
+    f.dataset.ready = 1;
+    f.innerHTML = `<div class="f"><label for="bqWrap">التغليف</label><select id="bqWrap" name="wrap">${K.wraps.map(w => `<option>${esc(w.label)}</option>`).join('')}</select></div>
+     ${deliveryFields('q', applyGift(bqState))}
+     <div class="f"><label for="qCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="qCard" name="card" maxlength="250">${esc(bqState.card)}</textarea></div>
+     <button class="btn" style="width:100%">جهّزي طلب باقتي</button>`;
+    f.addEventListener('submit', e => {
+      e.preventDefault(); const s = Object.assign(bqState, readForm(f));
+      if (!bqCount()) { toast('أضيفي ورد لباقتك أول'); return; }
+      if (!validate(f, [['name', 'اكتبي اسمك'], ['district', 'اكتبي الحي'], ['date', 'اختاري التاريخ'], ['time', 'اختاري الساعة']])) return;
+      const lines = Object.keys(myBq).map(id => { const fl = flById(id); return `${fl.name} (${fl.shapeLabel}) × ${myBq[id]} — #${fl.n}`; });
+      const msg = [`*باقة من اختياري — مكتبة ورد ${C.STORE_NAME}* 🌷`, '', ...lines.map(x => '• ' + x), `المجموع: ${bqCount()} وردة`, `التغليف: ${s.wrap}`, '',
+        `الاسم: ${s.name}`, s.to ? `المستلم: ${s.to}` : null, `المدينة والحي: ${s.city} — ${s.district}`, `موعد الاستلام: ${whenTxt(s)}`, `اسم المهدي: ${fromTxt(s)}`,
+        s.card ? `\\nنص البطاقة:\\n«${s.card}»` : null, '', 'أرجو تأكيد المتوفر من هالورد والسعر.'].filter(x => x !== null).join('\n').replace(/\\n/g, '\n');
+      f.hidden = true;
+      summaryBox($('#bqSummary'), [['الورد', lines.join(' ، ')], ['التغليف', s.wrap], ['الاسم', s.name], ['المدينة والحي', s.city + ' — ' + s.district], ['موعد الاستلام', whenTxt(s)], ['اسم المهدي', fromTxt(s)]],
+        s.card, msg, () => { $('#bqSummary').innerHTML = ''; f.hidden = false; $('#qName').focus(); }, 'أرسلي باقتي عبر واتساب');
+    });
+  }
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip[data-flk]'); if (c) { flt[c.dataset.flk] = c.dataset.v; flt.limit = 40; renderFlowers(); return; }
+  const fl = e.target.closest('.fl[data-fl]');
+  if (fl) { if (bqCount() >= 80) { toast('وصلتي ٨٠ وردة — كلمينا للباقات الأكبر'); return; } const id = fl.dataset.fl; myBq[id] = (myBq[id] || 0) + 1; saveBq(); toast('انضافت ' + flById(id).name + ' لباقتك 🌷'); return; }
+  const q = e.target.closest('#bqList [data-q]');
+  if (q) { const id = q.dataset.id; myBq[id] = (myBq[id] || 0) + +q.dataset.q; if (myBq[id] <= 0) delete myBq[id]; saveBq(); }
+});
+$('#flMore').addEventListener('click', () => { flt.limit += 40; renderFlowers(); });
+$('#myBqBar').addEventListener('click', () => {
+  const p = $('#myBqPanel'), o = p.hidden; p.hidden = !o; $('#myBqBar').setAttribute('aria-expanded', o); $('#myBq').classList.toggle('open', o);
+  if (o) { renderBqPanel(); $('#bqList').scrollIntoView({ block: 'nearest' }); }
+});
+/* ورد يتحرك بالخلفية */
+function bloomLayer(host, n) {
+  const types = F.TYPES.map(t => t.id), cols = ['#C2185B', '#F2AFC2', '#7A1F3D', '#F3B08F', '#FBF7F1', '#B39BD0', '#F2C230', '#E8A0B4'];
+  const lay = document.createElement('div'); lay.className = 'bloom'; lay.setAttribute('aria-hidden', 'true');
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const t = types[(i * 3 + host.id.length) % types.length], c = cols[(i * 5 + 1) % cols.length];
+    const x = ((i * 37 + 11) % 96) + 2, d = 16 + (i * 7) % 14, dl = -((i * 5.3) % d), sz = 22 + (i * 13) % 30, r = (i % 2 ? 1 : -1) * (40 + (i * 17) % 80);
+    h += `<span style="--x:${x}%;--d:${d}s;--dl:${dl.toFixed(1)}s;--s:${sz}px;--r:${r}deg"><svg viewBox="-30 -30 60 60">${F.head(t, c)}</svg></span>`;
+  }
+  lay.innerHTML = h; host.prepend(lay);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => lay.classList.toggle('run', en.isIntersecting))).observe(host);
+  else lay.classList.add('run');
+}
+function initBlooms() {
+  const small = innerWidth < 600;
+  $$('.has-bloom').forEach((h, i) => { if (!h.id) h.id = 'bl' + i; bloomLayer(h, small ? 7 : 12); });
+  bloomLayer($('#bloomSite'), small ? 6 : 10); $('#bloomSite .bloom').classList.add('run');
+}
+function initJourney() { renderSpots(); initWindow(); initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); }
 
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);

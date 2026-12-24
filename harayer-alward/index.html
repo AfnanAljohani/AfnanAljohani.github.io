@@ -44,6 +44,7 @@
  </defs>
 </svg>
 
+<div class="bloom-site" id="bloomSite" aria-hidden="true"></div>
 <header class="top">
  <div class="wrap">
   <a class="brand" href="#home" aria-label="الرئيسية">
@@ -58,6 +59,7 @@
    <a href="#sections">الأقسام</a>
    <a href="#shop">الباقات</a>
    <a href="#custom">نسّقي باقتك</a>
+   <a href="#flowers">مكتبة الورد</a>
    <a href="#dabsh">دبش العروس</a>
    <a href="#faq">الأسئلة الشائعة</a>
    <a href="#search">بحث</a>
@@ -83,7 +85,7 @@
 <section data-view="home">
  <!-- ═════ رحلة الهدية: المشاهد ١–٣ ═════ -->
  <div class="story" id="story">
-  <section class="sc s1" aria-labelledby="s1h">
+  <section class="sc s1 has-bloom" id="s1" aria-labelledby="s1h">
    <div class="wrap">
     <div class="s1-art"><svg class="house" viewBox="0 0 400 470" role="img" aria-label="رسمة واجهة بيت جداوي قديم فيه شباك روشان، ومن الشباك تبان باقة ورد">
  <g class="hf">
@@ -166,6 +168,63 @@
     <div id="spots"></div>
    </div>
   </section>
+
+  <section class="sc s4 has-bloom" id="s4" aria-labelledby="s4h">
+   <div class="wrap">
+    <p class="eyebrow">٣ · اختاري بإحساسك</p>
+    <h2 id="s4h" class="words">كل لون يقول شي</h2>
+    <div class="feel" id="feelSw" role="group" aria-label="اختاري لون الإحساس"></div>
+    <div class="feel-res">
+     <p class="feel-line" id="feelLine" aria-live="polite"></p>
+     <div class="rail feel-rail" id="feelRail"></div>
+     <div class="feel-links"><a class="btn ghost" id="feelAll" href="#shop">كل باقات هاللون</a><a class="more" href="#flowers">أو اختاري وردة وردة من مكتبة الورد ‹</a></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sc s5 has-bloom" id="s5" aria-labelledby="s5h">
+   <div class="wrap">
+    <div class="s5-txt">
+     <p class="eyebrow">٤ · الكرت والتغريسة</p>
+     <h2 id="s5h" class="words">قولي اللي في قلبك</h2>
+     <div class="f"><label for="giftMsg">رسالتك على الكرت</label><textarea id="giftMsg" maxlength="250" placeholder="اكتبي رسالتك وشوفيها على الكرت…"></textarea><span class="hint"><span id="giftN">٠</span>/٢٥٠ — تنتقل لطلبك تلقائيًا</span></div>
+     <div class="msg-chips" id="giftChips"></div>
+     <div class="gtabs" role="tablist" aria-label="تصاميم حراير">
+      <button type="button" role="tab" id="tabCards" aria-selected="true" aria-controls="panCards">كروت التهنئة</button>
+      <button type="button" role="tab" id="tabPicks" aria-selected="false" aria-controls="panPicks">التغريسات</button>
+     </div>
+     <div class="gpan rail" id="panCards" role="tabpanel" aria-labelledby="tabCards"></div>
+     <div class="gpan rail" id="panPicks" role="tabpanel" aria-labelledby="tabPicks" hidden></div>
+    </div>
+    <div class="s5-card" aria-hidden="true">
+     <img class="card-front" id="giftFront" src="assets/designs/card-love.jpg" alt="" loading="lazy" width="420" height="583">
+     <div class="msg-card"><img class="mc-logo" src="assets/logo/roshan-mark-color.svg" alt="" width="26" height="40"><p id="giftShow">رسالتك بتظهر هنا 🌷</p><span class="mc-from">حراير الورد</span></div>
+     <img class="card-pick" id="giftPick" src="assets/designs/pick-03.png" alt="" loading="lazy" width="200" height="266" hidden>
+     <svg class="silk" viewBox="0 0 200 120"><path d="M0 70 C50 40 80 90 120 60 S180 30 200 50" fill="none" stroke="#7A1F3D" stroke-width="9" stroke-linecap="round"/><path d="M0 70 C50 40 80 90 120 60 S180 30 200 50" fill="none" stroke="#B0476B" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+    </div>
+   </div>
+  </section>
+
+  <section class="sc s6 has-bloom" id="s6" aria-labelledby="s6h">
+   <div class="wrap">
+    <div class="gift-box" aria-hidden="true">
+     <svg viewBox="0 0 220 200" class="gbox">
+      <rect x="30" y="92" width="160" height="96" rx="8" fill="#F3E3D3" stroke="#7A1F3D" stroke-width="2"/>
+      <rect x="22" y="70" width="176" height="28" rx="6" fill="#EBD2C4" stroke="#7A1F3D" stroke-width="2"/>
+      <g class="tie"><path pathLength="1" d="M110 70 V188" stroke="#7A1F3D" stroke-width="12"/><path pathLength="1" d="M22 84 H198" stroke="#7A1F3D" stroke-width="10"/></g>
+      <g class="bow"><path pathLength="1" d="M110 68 C80 30 46 44 60 66 C70 80 96 74 110 68 Z" fill="#9B2A4F" stroke="#5E1730" stroke-width="2"/><path pathLength="1" d="M110 68 C140 30 174 44 160 66 C150 80 124 74 110 68 Z" fill="#9B2A4F" stroke="#5E1730" stroke-width="2"/><path pathLength="1" d="M104 72 L86 104 M116 72 L134 104" stroke="#7A1F3D" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="69" r="9" fill="#7A1F3D"/></g>
+      <g class="peek"><circle cx="70" cy="66" r="10" fill="#C2185B"/><circle cx="150" cy="64" r="9" fill="#F2AFC2"/><circle cx="88" cy="58" r="7" fill="#E8A0B4"/></g>
+     </svg>
+    </div>
+    <div class="s6-txt">
+     <p class="eyebrow">٥ · وصلت</p>
+     <h2 id="s6h" class="words">هديتك جاهزة توصل</h2>
+     <p class="muted" id="s6sum">نرتّب الباقة والكرت والتغريسة، ونربطها بشريطة حرير، ونوصلها في <span data-city>جدة</span> بالموعد اللي تختارينه.</p>
+     <div class="s6-acts" id="s6acts"></div>
+    </div>
+   </div>
+  </section>
+ 
  </div>
 
  <div class="band start-band" id="start">
@@ -194,6 +253,15 @@
  <div id="vidBody"></div>
 </dialog>
  <div class="trust"><div class="wrap" id="trustStrip"></div></div>
+
+ <div class="band cups-band">
+  <div class="wrap">
+   <div class="sec-head"><div><h2>أكواب الورد وجك القهوة</h2><p class="muted" style="margin:0">هدايا صغيرة تفرّح، وضيافة بالورد لجمعاتكم</p></div></div>
+   <div class="cups" id="cupsGrid"></div>
+   <h3 style="margin-top:22px">ستيكرات أكواب الأغاني</h3>
+   <div class="rail stickers" id="stickRail"></div>
+  </div>
+ </div>
 
  <div class="cats-band">
   <div class="wrap">
@@ -375,6 +443,34 @@
  </div></div>
 </section>
 
+<!-- ═════════ مكتبة الورد ═════════ -->
+<section data-view="flowers">
+ <div class="band has-bloom"><div class="wrap">
+  <h1>مكتبة ورد حراير</h1>
+  <p class="lead">٤٠٠ وردة: ٨ أنواع × ١٠ ألوان × ٥ أشكال. اختاري وردك وحدة وحدة، ونرتّب لك منه باقة.</p>
+  <p class="demo">رسوم توضيحية للأنواع والألوان — المتوفر من الورد الطبيعي يتأكد معك على واتساب.</p>
+  <div class="fbox fl-filters">
+   <div class="filter-label">النوع</div><div class="filters" id="flType"></div>
+   <div class="filter-label">اللون</div><div class="filters" id="flColor"></div>
+   <div class="filter-label">الشكل</div><div class="filters" id="flShape"></div>
+   <p class="small muted" id="flCount" aria-live="polite"></p>
+  </div>
+  <div class="fl-grid" id="flGrid"></div>
+  <div style="text-align:center;margin-top:18px"><button type="button" class="btn ghost" id="flMore">عرض المزيد</button></div>
+ </div></div>
+ <div class="my-bq" id="myBq" hidden>
+  <button type="button" class="my-bq-bar" id="myBqBar" aria-expanded="false" aria-controls="myBqPanel"><span>باقتي: <b id="myBqN">٠</b> وردة</span><span class="my-bq-dots" id="myBqDots"></span><span>اطلبيها ‹</span></button>
+  <div class="my-bq-panel" id="myBqPanel" hidden>
+   <div class="wrap" style="max-width:760px">
+    <h2 style="font-size:24px">باقتي</h2>
+    <ul class="bq-list" id="bqList"></ul>
+    <form id="bqForm" novalidate></form>
+    <div id="bqSummary"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <!-- ═════════ ساعديني أختار ═════════ -->
 <section data-view="finder">
  <div class="band"><div class="wrap" style="max-width:900px">
@@ -483,6 +579,7 @@
 <script src="data/knowledge.js"></script>
 <script src="js/art.js"></script>
 <script src="js/whatsapp.js"></script>
+<script src="js/flowers.js"></script>
 <script src="js/app.js"></script>
 <script src="js/bot.js"></script>
 </body>
