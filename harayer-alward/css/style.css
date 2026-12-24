@@ -566,3 +566,9 @@ footer ul a{text-decoration:none;color:var(--ink)}footer ul a:hover{color:var(--
 .gift-box .vid-label{top:10px;inset-inline-start:10px}
 .s6.has-vid .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 @media(max-width:760px){.s6.has-vid .wrap{grid-template-columns:minmax(0,1fr)}.gift-vid{border-radius:16px}}
+/* بدون رسومات: الأقسام المرسومة تختفي لين توصل صورها الحقيقية */
+.no-illus .nav a[href="#designs"],.no-illus .nav a[href="#flowers"],.no-illus .dz-band,.no-illus [data-demo],.no-illus .feel-links .more,
+.no-illus .dz-band a[href="#catalog"]{display:none!important}
+.no-illus:not(.has-cat-photos) .nav a[href="#catalog"]{display:none!important}
+.no-illus .cups{grid-template-columns:minmax(0,1fr);max-width:420px}
+.no-illus .cups .cup-card:last-child{grid-column:auto}

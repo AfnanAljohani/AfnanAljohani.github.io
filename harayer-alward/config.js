@@ -50,6 +50,10 @@ window.STORE_CONFIG = {
   WORKSHOP_VIDEO: "assets/video/hero.mp4",
   WORKSHOP_POSTER: "assets/video/hero-poster.jpg",
 
+  // الرسومات التوضيحية (باقات مرسومة، ٢٠٠ تشكيلة، مكتبة الورد، رسومات الكتالوج)
+  // false = الموقع يعرض صور حقيقية بس، والأقسام المرسومة تختفي لين توصل صورها
+  SHOW_ILLUSTRATIONS: false,
+
   // عملة العرض
   CURRENCY: "ر.س",
 

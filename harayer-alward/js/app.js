@@ -1,6 +1,14 @@
 /* المنطق الرئيسي للموقع: التنقل، الكتالوج، الطلبات، تنسيق الباقة، الدبش */
 {
 const C = window.STORE_CONFIG, K = window.CATALOG, KN = window.KNOWLEDGE, A = window.ART, WA = window.WA;
+const ILLUS = C.SHOW_ILLUSTRATIONS !== false;
+if (!ILLUS) {
+  K.bouquets = K.bouquets.filter(b => b.real);
+  const hasCatPhotos = (window.HARAYER_CATALOG || []).some(x => x.img);
+  K.sections = K.sections.filter(x => !['designs', 'flowers'].includes(x.id) && (x.id !== 'catalog' || hasCatPhotos));
+  document.documentElement.classList.add('no-illus');
+  if (hasCatPhotos) document.documentElement.classList.add('has-cat-photos');
+}
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = (arr, id) => arr.find(x => x.id === id);
@@ -101,6 +109,7 @@ function route() {
     requestAnimationFrame(() => $$('#fOcc .chip[aria-pressed=true],#fCol .chip[aria-pressed=true]').forEach(c => c.scrollIntoView({ block: 'nearest', inline: 'center' })));
   }
   else if (h === 'subscribe' && !C.SUBSCRIPTIONS) view = 'home';
+  else if (!ILLUS && (h === 'designs' || h === 'flowers' || (h === 'catalog' && !document.documentElement.classList.contains('has-cat-photos')))) view = 'home';
   if (!VIEWS.includes(view)) view = 'home';
   $$('section[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === view));
   document.body.dataset.view = view;
@@ -857,8 +866,8 @@ const CUP_ART = `<svg viewBox="0 0 160 170" class="cup-art" role="img" aria-labe
 const JUG_ART = `<svg viewBox="0 0 160 170" class="cup-art" role="img" aria-label="رسم توضيحي لجك قهوة مزيّن بإكليل ورد"><ellipse cx="78" cy="160" rx="54" ry="7" fill="#000" opacity=".08"/><path d="M50 24 H100 L104 40 C122 50 126 72 124 96 L120 146 C119 152 114 156 108 156 H48 C42 156 37 152 36 146 L32 96 C30 72 34 50 52 40 Z" fill="#7A1F3D"/><path d="M50 24 H100 L102 32 H48 Z" fill="#5E1730"/><path d="M124 70 C146 70 148 116 122 118" fill="none" stroke="#5E1730" stroke-width="9" stroke-linecap="round"/><path d="M36 62 C26 58 18 64 14 70 L34 72" fill="#7A1F3D"/><rect x="46" y="96" width="64" height="34" rx="6" fill="#FBF7F1"/><text x="78" y="118" text-anchor="middle" font-size="12" fill="#7A1F3D" font-family="El Messiri,serif">قهوة حراير</text><g>${[[44, 46, '#C2185B'], [58, 40, '#F2AFC2'], [74, 38, '#FBF7F1'], [90, 40, '#E8A0B4'], [106, 46, '#C2185B'], [116, 56, '#F2AFC2'], [36, 56, '#FBF7F1']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#5E1730" stroke-width=".6"/>`).join('')}<path d="M36 56 C50 48 66 46 78 46 C92 46 108 48 118 56" fill="none" stroke="#5E7B3A" stroke-width="2"/></g></svg>`;
 function renderCups() {
   const mk = (art, title, note, sec) => `<article class="cup-card"><div class="cup-ph">${art}<span class="kind">رسم توضيحي</span></div><h3>${title}</h3><p class="small muted">${note}</p><button type="button" class="btn ghost" data-wa-sec="${sec}"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبي عبر واتساب</button></article>`;
-  $('#cupsGrid').innerHTML = mk(CUP_ART, 'كوب ورد مع قهوة', 'كوب قهوة بستيكر حراير ومعه ورد صغير — هدية لطيفة للصباح.', 'cups')
-    + mk(JUG_ART, 'جك القهوة بالورد', 'جك قهوة مزيّن بإكليل ورد للجمعات والضيافة.', 'jug')
+  $('#cupsGrid').innerHTML = (ILLUS ? mk(CUP_ART, 'كوب ورد مع قهوة', 'كوب قهوة بستيكر حراير ومعه ورد صغير — هدية لطيفة للصباح.', 'cups')
+    + mk(JUG_ART, 'جك القهوة بالورد', 'جك قهوة مزيّن بإكليل ورد للجمعات والضيافة.', 'jug') : '')
     + `<article class="cup-card"><div class="cup-ph photo"><img src="assets/designs/cups-mockup.jpg" alt="تصميم أكواب الأغاني من حراير مع ستيكرات القلوب" loading="lazy" width="900" height="1273"><span class="kind">تصميم توضيحي</span></div><h3>أكواب الأغاني</h3><p class="small muted">كوب ورد عليه قلب باسم أغنيتك المفضلة — اطلبي قبلها بيومين.</p><button type="button" class="btn ghost" data-wa-sec="songs"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبي عبر واتساب</button></article>`;
   $('#stickRail').innerHTML = K.designs.cupStickers.map(x => `<figure class="stk"><img src="${esc(x.img)}" alt="ستيكر قلب باسم ${esc(x.label)}" loading="lazy"><figcaption>${esc(x.label)}</figcaption></figure>`).join('');
 }
@@ -987,7 +996,7 @@ const ctCard = x => `<article class="dz"><div class="dz-ph">${x.img ? `<img clas
  <div class="dz-acts"><button type="button" class="btn" data-ct-wa="${x.n}"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبيها</button></div></div></article>`;
 function renderCatalog() {
   $('#ctCat').innerHTML = [{ id: 'all', label: 'الكل' }, ...ctCats].map(o => `<button type="button" class="chip" data-ctk="${esc(o.id)}" aria-pressed="${ctf.cat === o.id}">${esc(o.label)}</button>`).join('');
-  const items = CT.filter(x => ctf.cat === 'all' || x.cat === ctf.cat);
+  const items = CT.filter(x => (ILLUS || x.img) && (ctf.cat === 'all' || x.cat === ctf.cat));
   $('#ctCount').textContent = items.length.toLocaleString('ar-SA') + ' باقة';
   $('#ctGrid').innerHTML = items.slice(0, ctf.limit).map(ctCard).join('');
   $('#ctMore').hidden = items.length <= ctf.limit;
