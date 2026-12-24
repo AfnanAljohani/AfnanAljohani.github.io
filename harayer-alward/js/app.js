@@ -144,6 +144,7 @@ function renderHome() {
   $('#peopleBand').hidden = !ppl.length;
   $('#peopleRail').innerHTML = ppl.map(([r, n]) => `<a class="person" href="#shop/for-${esc(r.id)}"><span class="ci${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : svgI(PPL_IC[r.id] || ICONS.gift)}</span><span><b>${esc(r.label)}</b><small>${n.toLocaleString('ar-SA')} ${n > 2 && n < 11 ? 'باقات' : 'باقة'}</small></span></a>`).join('');
   $('#colRail').innerHTML = K.palettes.map(p => `<a class="swatch" href="#shop/col-${esc(p.id)}"><span class="dots">${p.colors.slice(0, 3).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span><span>${esc(p.label)}</span></a>`).join('');
+  $('#bqStart').innerHTML = K.palettes.map(p => `<button type="button" class="swatch" data-bstart="${esc(p.id)}"><span class="dots">${p.colors.slice(0, 3).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span><span>${esc(p.label)}</span></button>`).join('');
   $('#budBox').hidden = !HAS_PRICES;
   $('#budRail').innerHTML = K.budgets.map(b => `<a class="chip" href="#shop/bud-${esc(b.id)}">${esc(b.label)} ${C.CURRENCY}</a>`).join('');
   $('#footOcc').innerHTML = K.occasions.map(o => `<li><a href="#shop/occ-${esc(o.id)}">${esc(o.label)}</a></li>`).join('');
@@ -545,6 +546,8 @@ document.addEventListener('click', e => {
   if ($('#bNext')) $('#bNext').disabled = !need;
   liveCard();
 });
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-bstart]'); if (b) { bs.palette = b.dataset.bstart; bs.step = 0; location.hash = 'custom'; } });
 
 /* ───── الدبش ───── */
 const ds = { ref: '' };
@@ -987,10 +990,41 @@ function initBlooms() {
   $$('.has-bloom').forEach((h, i) => { if (!h.id) h.id = 'bl' + i; bloomLayer(h, small ? 7 : 12); });
   bloomLayer($('#bloomSite'), small ? 6 : 10); $('#bloomSite .bloom').classList.add('run');
 }
+/* الروشان: الشباك ينفتح، والورد ينزل من فوق الدرابزين */
+const FALLS = [[36, 0, 6.4, 'fall-1', 3.4, 200], [43, 1.1, 7.2, 'petal', 2, -260], [39, 2.6, 6.8, 'fall-3', 2.8, -160], [46, 3.4, 7.6, 'fall-4', 2.9, 220], [34, 4.4, 7, 'petal', 1.7, 300], [41, 5.2, 6.6, 'fall-2', 3, -200], [47.5, 6, 7.4, 'petal', 1.8, 240]];
+const FALL_IMG = { 'fall-1': "assets/roshan/fall-1.webp", 'fall-2': "assets/roshan/fall-2.webp", 'fall-3': "assets/roshan/fall-3.webp", 'fall-4': "assets/roshan/fall-4.webp", petal: "assets/roshan/petal.webp" };
+function initRoshan() {
+  const s1 = $('#s1'), el = $('#roshan'), small = matchMedia('(max-width: 899px)').matches;
+  s1.classList.add('has-video', 'has-roshan'); el.hidden = false;
+  el.innerHTML = `<div class="rsh-sc" role="img" aria-label="شباك روشان خشبي في جدار حجر جداوي، ينفتح على باقة ورد وينزل منه الورد">
+    <picture><source media="(max-width: 899px)" srcset="assets/roshan/wall-m.webp"><img class="rsh-wall" src="assets/roshan/wall.webp" alt="" fetchpriority="high"></picture>
+    <div class="rsh-open"><img class="rsh-bq" src="assets/roshan/bouquet.webp" alt=""><img class="rsh-d l" src="assets/roshan/door-l.webp" alt=""><img class="rsh-d r" src="assets/roshan/door-r.webp" alt=""></div>
+    <img class="rsh-lat" src="assets/roshan/lattice.webp" alt=""><img class="rsh-spill" src="assets/roshan/spill.webp" alt="">
+    ${RM.matches ? '' : FALLS.map(([x, d, t, k, w, r]) => `<img class="rsh-f" src="${FALL_IMG[k]}" alt="" style="--x:${small ? (x * 3196 / 100 - 647) / 12.8 : x};--w:${small ? w * 2.5 : w};--dl:${d + 2.2}s;--t:${t}s;--r:${r}deg">`).join('')}
+   </div>${C.HERO_ROSHAN_LABEL ? `<span class="vid-label">${esc(C.HERO_ROSHAN_LABEL)}</span>` : ''}
+   ${RM.matches ? '' : '<button type="button" class="vid-toggle" id="rshToggle" aria-label="أوقفي الحركة">❚❚</button>'}`;
+  if (RM.matches) { el.classList.add('open'); return; }
+  const start = () => el.classList.add('open', 'run');
+  const imgs = $$('.rsh-wall, .rsh-d, .rsh-bq, .rsh-spill', el).map(i => i.decode ? i.decode().catch(() => { }) : 0);
+  Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(start, 350));
+  let paused = false;
+  $('#rshToggle').addEventListener('click', e => { paused = !paused; el.classList.toggle('paused', paused); e.currentTarget.textContent = paused ? '▶' : '❚❚'; e.currentTarget.setAttribute('aria-label', paused ? 'شغّلي الحركة' : 'أوقفي الحركة'); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => el.classList.toggle('off', !en.isIntersecting)).observe(s1);
+}
 /* فيديو أول شاشة */
 function initHeroVideo() {
-  const s1 = $('#s1'), box = $('#s1vid');
-  if (!C.HERO_VIDEO) return;
+  const s1 = $('#s1'), box = $('#s1vid'), big = matchMedia('(min-width: 900px)').matches;
+  const rv = big ? C.ROSHAN_VIDEO_WIDE || C.ROSHAN_VIDEO : C.ROSHAN_VIDEO || C.ROSHAN_VIDEO_WIDE;
+  if (rv) {
+    s1.classList.add('has-video'); box.hidden = false;
+    box.innerHTML = `<video ${RM.matches ? '' : 'autoplay'} muted playsinline preload="${RM.matches ? 'none' : 'auto'}" ${C.ROSHAN_POSTER ? `poster="${esc(C.ROSHAN_POSTER)}"` : ''} aria-hidden="true"><source src="${esc(rv)}" type="video/mp4"></video>${C.HERO_VIDEO_LABEL ? `<span class="vid-label">${esc(C.HERO_VIDEO_LABEL)}</span>` : ''}`;
+    return;
+  }
+  if (C.HERO_ROSHAN) return initRoshan();
+  if (!C.HERO_VIDEO) {
+    if (C.HERO_POSTER) { s1.classList.add('has-video'); box.hidden = false; box.innerHTML = `<img src="${esc(C.HERO_POSTER)}" alt="">`; }
+    return;
+  }
   s1.classList.add('has-video'); s1.querySelector('.bloom')?.remove(); box.hidden = false;
   box.style.setProperty('--poster', `url("${new URL(C.HERO_POSTER, location.href).href}")`);
   const auto = !RM.matches;
@@ -1272,7 +1306,7 @@ if (ROSES_ON && !K.sections.some(x => x.id === 'roses')) K.sections.splice(1, 0,
 function initVidBanners() {
   const vids = [];
   $$('.vid-banner[data-vid]').forEach(b => {
-    const k = b.dataset.vid, src = C[k + '_VIDEO'], poster = C[k + '_POSTER'] || '';
+    const k = b.dataset.vid, src = (matchMedia('(min-width: 900px)').matches && C[k + '_VIDEO_WIDE']) || C[k + '_VIDEO'], poster = C[k + '_POSTER'] || '';
     if (!src) return;
     b.hidden = false; b.nextElementSibling?.classList.contains('vb-alt') && (b.nextElementSibling.hidden = true);
     const auto = !RM.matches;
