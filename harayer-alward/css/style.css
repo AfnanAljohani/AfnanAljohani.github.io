@@ -765,3 +765,6 @@ body.sheet-open .tabbar,body.sheet-open .fabs,body.sheet-open .bpill{display:non
 @media(max-width:480px){.tones{grid-template-columns:repeat(2,minmax(0,1fr))}}
 [data-view=dabsh] .hero .wrap{grid-template-columns:minmax(0,1fr)}
 .finder-band .wrap{grid-template-columns:minmax(0,1fr)}
+
+.songs{margin-top:40px}.no-illus .songs .cups{display:none}
+#colBudBand[hidden]{display:none}

@@ -95,13 +95,13 @@ function applyConfig() {
 }
 
 /* ───── التنقل ───── */
-const VIEWS = ['home', 'roses', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'flowers', 'designs', 'catalog', 'bouquet', 'custom', 'dabsh'];
+const VIEWS = ['home', 'reminder', 'roses', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'flowers', 'designs', 'catalog', 'bouquet', 'custom', 'dabsh'];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   let view = h, scrollTo = null;
   if (h.startsWith('bouquet-')) { view = 'bouquet'; renderBouquet(h.slice(8)); }
   else if (h === 'faq') { view = 'home'; scrollTo = '#faqBand'; }
-  else if (h === 'start') { view = 'home'; scrollTo = '#start'; }
+  else if (h === 'start') { view = 'home'; scrollTo = '#occBand'; }
   else if (h === 'dabsh-request') { view = 'dabsh'; scrollTo = '#dabsh-form-anchor'; }
   else if (h === 'shop' || h.startsWith('shop/')) {
     view = 'shop'; Object.assign(filt, { occ: 'all', col: 'all', bud: 'all', for: 'all' });
@@ -146,7 +146,7 @@ function renderHome() {
   $('#peopleRail').innerHTML = ppl.map(([r, n]) => `<a class="person" href="#shop/for-${esc(r.id)}"><span class="ci${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : svgI(PPL_IC[r.id] || ICONS.gift)}</span><span><b>${esc(r.label)}</b><small>${n.toLocaleString('ar-SA')} ${n > 2 && n < 11 ? 'باقات' : 'باقة'}</small></span></a>`).join('');
   $('#colRail').innerHTML = K.palettes.map(p => `<a class="swatch" href="#shop/col-${esc(p.id)}"><span class="dots">${p.colors.slice(0, 3).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span><span>${esc(p.label)}</span></a>`).join('');
   $('#bqStart').innerHTML = K.palettes.map(p => `<button type="button" class="swatch" data-bstart="${esc(p.id)}"><span class="dots">${p.colors.slice(0, 3).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span><span>${esc(p.label)}</span></button>`).join('');
-  $('#budBox').hidden = !HAS_PRICES;
+  $('#colBudBand').hidden = !HAS_PRICES; $('#budBox').hidden = !HAS_PRICES;
   $('#budRail').innerHTML = K.budgets.map(b => `<a class="chip" href="#shop/bud-${esc(b.id)}">${esc(b.label)} ${C.CURRENCY}</a>`).join('');
   $('#footOcc').innerHTML = K.occasions.map(o => `<li><a href="#shop/occ-${esc(o.id)}">${esc(o.label)}</a></li>`).join('');
   $('#remOcc').innerHTML = K.occasions.map(o => `<option>${esc(o.label)}</option>`).join('') + '<option>مناسبة ثانية</option>';
