@@ -550,3 +550,12 @@ footer ul a{text-decoration:none;color:var(--ink)}footer ul a:hover{color:var(--
 .dz-rail{gap:14px}.dz-rail .dz{flex:none;width:220px;scroll-snap-align:start}
 .dz-band{background:var(--bg)}
 @media(max-width:600px){.dz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dz-bd{padding:10px}.dz-bd h3{font-size:16px}.dz-acts{flex-direction:column}.dz-rail .dz{width:170px}}
+/* فيديو أول شاشة على الشاشات العريضة: الفيديو بدقته الأصلية كلوحة طولية، وخلفه نسخة مغبّشة تعبّي العرض */
+@media(min-width:900px){
+ .s1.has-video{min-height:min(calc(100svh - 114px),860px)}
+ .s1-vid::before{content:"";position:absolute;inset:-60px;background:var(--poster) center/cover no-repeat;filter:blur(36px) saturate(1.1) brightness(.62);transform:scale(1.05)}
+ .s1-vid video{position:absolute;top:0;bottom:0;inset-inline-end:max(4vw,calc((100vw - 1180px)/2));width:auto;height:100%;aspect-ratio:9/16;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.35);z-index:1}
+ .s1-vid::after{background:linear-gradient(270deg,rgba(28,19,22,.72) 0%,rgba(28,19,22,.45) 45%,rgba(28,19,22,0) 70%);z-index:1}
+ .s1.has-video .wrap{align-self:center}
+ .s1.has-video .s1-txt{max-width:560px}
+}

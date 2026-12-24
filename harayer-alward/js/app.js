@@ -939,6 +939,7 @@ function initHeroVideo() {
   $('#heroSearch').addEventListener('submit', e => { e.preventDefault(); $('#q').value = $('#heroQ').value; location.hash = 'search'; doSearch(); });
   if (!C.HERO_VIDEO) return;
   s1.classList.add('has-video'); s1.querySelector('.bloom')?.remove(); box.hidden = false;
+  box.style.setProperty('--poster', `url("${new URL(C.HERO_POSTER, location.href).href}")`);
   const auto = !RM.matches;
   box.innerHTML = `<video ${auto ? 'autoplay' : ''} muted loop playsinline preload="${auto ? 'auto' : 'none'}" poster="${esc(C.HERO_POSTER)}" aria-hidden="true"><source src="${esc(C.HERO_VIDEO)}" type="video/mp4"></video>
    ${C.HERO_VIDEO_LABEL ? `<span class="vid-label">${esc(C.HERO_VIDEO_LABEL)}</span>` : ''}
@@ -971,7 +972,7 @@ document.addEventListener('click', e => {
 $('#dzMore').addEventListener('click', () => { dzf.limit += 24; renderDesigns(); });
 function renderDzTeaser() { const pick = [3, 27, 58, 91, 122, 147, 176, 199].map(n => DZ.ALL[n - 1]); $('#dzTeaser').innerHTML = pick.map(dzCard).join(''); }
 
-function initJourney() { initHeroVideo(); renderDzTeaser(); renderSpots(); initWindow(); initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); }
+function initJourney() { initHeroVideo(); renderDzTeaser(); renderSpots(); initWindow(); if ($('#s4')) initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); }
 
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
