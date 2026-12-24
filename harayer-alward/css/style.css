@@ -778,8 +778,8 @@ body.sheet-open .tabbar,body.sheet-open .fabs,body.sheet-open .bpill{display:non
 @media(max-width:860px){
  .bqp{grid-template-areas:"t" "g" "d";grid-template-rows:none;row-gap:8px}
  [data-view=bouquet] .band{padding-top:8px}
- .bqp-t .title-row h1{font-size:var(--t2);margin:0!important}.bqp-t .bdg{display:none}
- .bqp-g .big-ph img.real{aspect-ratio:auto;height:min(38svh,340px)}
+ .bqp-t .title-row h1{font-size:var(--t2);margin:0!important;margin-inline-end:auto!important}.bqp-t .bdg{display:none}
+ .bqp-g .big-ph img.real{aspect-ratio:auto;height:min(30svh,280px);object-position:50% 45%}
  .bqp-g .th{flex-basis:56px;height:56px}.bqp-d .buybox{margin-top:4px}
 }
 @media(max-width:760px){
@@ -828,3 +828,15 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 .s1 :is(a,button):focus-visible,.vb-t a:focus-visible,.ribbon-band a:focus-visible{outline-color:#FBF7F1}
 [data-view=custom] .vid-banner{margin-bottom:24px}
 @media(max-width:760px){[data-view=custom] .band{padding-top:16px}[data-view=custom] .vid-banner.tall{min-height:200px}}
+.buy-btns .btn{white-space:nowrap}
+@media(max-width:760px){
+ .buy-btns .btn{padding-inline:12px}.buybox{padding:12px}
+ body.box-on .fabs{display:none}
+ .s1.has-video h1{font-size:var(--t1)}
+ #bqStart{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}#bqStart .swatch{flex:none}
+}
+/* مقطع التنسيق: مساحة أكبر والورد هو الواضح */
+[data-vid=BUILDER] .vb-media video{object-position:50% 32%}
+@media(min-width:761px){.bq-band .vid-banner{min-height:420px}[data-view=custom] .vid-banner.tall{min-height:380px}}
+@media(max-width:760px){.bq-band .vid-banner{min-height:320px}[data-view=custom] .vid-banner.tall{min-height:260px}[data-vid=BUILDER] .vb-media video{object-position:50% 45%}}
+@media(min-width:1100px){.sec:last-child:nth-child(4n+1){grid-column:1/-1}}

@@ -1198,12 +1198,13 @@ function shareBouquet(b) {
 
 /* شريط الطلب الثابت بالجوال: يطلع بعد ما تنزل عن أزرار الطلب، ويختفي عند النموذج */
 function updBuyBar() {
-  const bar = $('#buyBar'), box = $('.buybox'); if (!bar || !box) { document.body.classList.remove('buy-on'); return; }
+  const bar = $('#buyBar'), box = $('.buybox'); if (!bar || !box) { document.body.classList.remove('buy-on', 'box-on'); return; }
   const f = $('#orderHead').getBoundingClientRect(), s = $('.similar')?.getBoundingClientRect();
   const on = document.body.dataset.view === 'bouquet' && box.getBoundingClientRect().bottom < 120 && (f.top > innerHeight * .7 || !!(s && s.top < innerHeight * .5));
   bar.hidden = !on; document.body.classList.toggle('buy-on', on);
+  document.body.classList.toggle('box-on', document.body.dataset.view === 'bouquet' && box.getBoundingClientRect().bottom > 0);
 }
-{ let t = 0; window.addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; updBuyBar(); }); }, { passive: true }); window.addEventListener('hashchange', () => requestAnimationFrame(updBuyBar)); }
+{ let t = 0; window.addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(() => { t = 0; updBuyBar(); }); }, { passive: true }); window.addEventListener('hashchange', () => setTimeout(updBuyBar, 60)); setTimeout(updBuyBar, 60); }
 
 /* زر «نسّقي باقتك» العائم */
 const PILL_KEY = 'harayer-pill-x';
