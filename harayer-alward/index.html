@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حراير الورد</title>
+<title>توصيل ورد وهدايا في جدة | حراير الورد</title>
 <meta name="claude:search" content="موقع متجر ورد سعودي باسم حراير الورد بالعربية ومن اليمين لليسار. تطلب الزائرة باقة توصيل، أو تنسق باقتها خطوة بخطوة، أو تحجز استشارة لتجهيز دبش العروس، وترسل الطلب عبر واتساب. ألوانه عاجية وعنابية وزيتونية مع رسومات باقات وشرائط حرير، وفيه مساعدة محادثة اسمها حرائر. يشبه متاجر الورد الإلكترونية مثل فلاورد.">
-<meta name="description" content="حراير الورد في جدة — نحن نعمل من فرحتك وردًا منسوجًا بالحرير. باقات لكل مناسبة، صمّمي هديتك، ودبش العروسة.">
+<meta name="description" content="حراير الورد — توصيل ورد وهدايا داخل جدة. باقات لكل مناسبة بكرت وتغريسة بعبارتك، صمّمي باقتك بنفسك، وتنسيق دبش العروسة. اطلبي بسهولة عبر واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="حراير الورد">
+<meta property="og:title" content="توصيل ورد وهدايا في جدة | حراير الورد">
+<meta property="og:description" content="نحن نعمل من فرحتك وردًا منسوجًا بالحرير — باقات لكل مناسبة في جدة، واطلبي عبر واتساب.">
+<meta property="og:image" content="https://afnanaljohani.github.io/harayer-alward/assets/photos/mudhila-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="توصيل ورد وهدايا في جدة | حراير الورد">
+<meta name="twitter:image" content="https://afnanaljohani.github.io/harayer-alward/assets/photos/mudhila-1.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Florist","name":"حراير الورد","alternateName":"Harayer Al-Ward","slogan":"نحن نعمل من فرحتك وردًا منسوجًا بالحرير","url":"https://afnanaljohani.github.io/harayer-alward/","logo":"https://afnanaljohani.github.io/harayer-alward/assets/logo/icon-512.png","image":"https://afnanaljohani.github.io/harayer-alward/assets/photos/mudhila-1.jpg","telephone":"+966566071713","areaServed":{"@type":"City","name":"جدة"},"address":{"@type":"PostalAddress","addressLocality":"جدة","addressCountry":"SA"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","url":"https://wa.me/966566071713","availableLanguage":"ar"}}</script>
 <meta name="theme-color" content="#7A1F3D">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/icon-180.png">
@@ -51,8 +61,20 @@
    <a href="#dabsh">دبش العروس</a>
    <a href="#faq">الأسئلة الشائعة</a>
    <a href="#search">بحث</a>
+   <a href="#favorites" class="nav-cart">المفضلة <span class="badge" data-fav-count hidden>0</span></a>
    <a href="#cart" class="nav-cart">السلة <span class="badge" data-cart-count hidden>0</span></a>
   </nav>
+ </div>
+ <div class="dbar">
+  <div class="wrap">
+   <span class="dbar-to"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>التوصيل إلى: <b data-city>جدة</b></span>
+   <div class="dbar-days" role="group" aria-label="يوم التوصيل">
+    <button type="button" class="dd" data-dd="today" aria-pressed="false">اليوم</button>
+    <button type="button" class="dd" data-dd="tomorrow" aria-pressed="false">بكرة</button>
+    <label class="dd dd-pick"><span id="ddPickTxt">اختاري تاريخ</span><input type="date" id="ddDate" aria-label="اختاري تاريخ التوصيل"></label>
+   </div>
+   <span class="dbar-cut" id="ddCut" aria-live="polite" hidden></span>
+  </div>
  </div>
 </header>
 
@@ -65,6 +87,7 @@
     <h1>ورد على ذوقك، <span>ودبش يليق بفرحتك</span></h1>
     <p class="slogan" data-slogan>نحن نعمل من فرحتك وردًا منسوجًا بالحرير</p>
     <p class="lead">باقات لكل مناسبة في جدة، وكرت وتغريسة بعبارتك، ونرتّب معك كل تفصيلة لين دبش العروسة.</p>
+    <a class="finder-cta" href="#finder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>محتارة؟ ساعديني أختار الهدية</a>
     <div class="choices" role="list">
      <a class="choice" role="listitem" href="#shop">
       <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
@@ -84,9 +107,18 @@
   </div>
  </div>
 
+ <div class="trust"><div class="wrap" id="trustStrip"></div></div>
+
+ <div class="cats-band">
+  <div class="wrap">
+   <div class="sec-head slim"><h2>تسوّقي حسب القسم</h2><a class="more" href="#sections">كل الأقسام ‹</a></div>
+   <div class="rail cats" id="catRail"></div>
+  </div>
+ </div>
+
  <div class="band">
   <div class="wrap">
-   <div class="sec-head"><div><h2>مختارات من الباقات</h2><p class="muted" style="margin:0">أكثر الباقات طلبًا لهالموسم</p></div><a class="btn ghost" href="#shop">كل الباقات</a></div>
+   <div class="sec-head"><div><h2>مختارات من الباقات</h2><p class="muted" style="margin:0">من أعمالنا وتنسيقات تناسب كل مناسبة</p></div><a class="btn ghost" href="#shop">كل الباقات</a></div>
    <p class="demo" data-demo>الصور اللي عليها «من أعمالنا» حقيقية. باقي الباقات رسومات وأسعار تجريبية للعرض لين تعتمد.</p>
    <div class="grid" id="featured" style="margin-top:12px"></div>
   </div>
@@ -94,8 +126,29 @@
 
  <div class="band" style="background:var(--paper)">
   <div class="wrap">
-   <div class="sec-head"><div><h2>أقسام حراير</h2><p class="muted" style="margin:0">من الباقات اليومية لين دبش العروسة وتزيين السيارات</p></div><a class="btn ghost" href="#sections">كل الأقسام</a></div>
-   <div class="secs" id="secTeaser"></div>
+   <div class="sec-head slim"><h2>تسوّقي حسب المناسبة</h2><a class="more" href="#shop">كل المناسبات ‹</a></div>
+   <div class="rail occs" id="occRail"></div>
+   <div class="by-two">
+    <div><h3>حسب اللون</h3><div class="colrail" id="colRail"></div></div>
+    <div><h3>حسب الميزانية</h3><div class="filters wrap-chips" id="budRail"></div></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band finder-band">
+  <div class="wrap">
+   <div>
+    <h2>محتارة وش تهدين؟</h2>
+    <p>جاوبي على ٣ أسئلة سريعة: لمين الهدية، المناسبة، والذوق، ونرشّح لك الباقات اللي تناسب.</p>
+    <a class="btn" href="#finder">ساعديني أختار</a>
+   </div>
+   <div class="finder-art" aria-hidden="true"><img src="assets/logo/roshan-rose-color.svg" alt="" width="160" height="160"></div>
+  </div>
+ </div>
+
+ <div class="band sub-band" id="subTeaser" hidden>
+  <div class="wrap">
+   <div class="sec-head"><div><h2>اشتراك ورد حراير</h2><p class="muted" style="margin:0">ورد طازج يوصلك كل أسبوع أو أسبوعين أو كل شهر</p></div><a class="btn" href="#subscribe">اشتركي الحين</a></div>
   </div>
  </div>
 
@@ -108,6 +161,38 @@
     <a class="btn" href="#dabsh">اكتشفي خدمة الدبش</a>
    </div>
    <div class="pic" id="dabshTeaser"></div>
+  </div>
+ </div>
+
+ <div class="band reminder-band">
+  <div class="wrap">
+   <div>
+    <h2>ذكّريني بالمناسبة</h2>
+    <p class="muted">لا تفوّتين عيد ميلاد أو ذكرى زواج. اكتبي المناسبة ونحمّل لك تذكير في تقويم جوالك يتكرر كل سنة، وينبهك قبلها بـ٣ أيام.</p>
+   </div>
+   <form id="remForm" class="rem-form" novalidate>
+    <div class="f"><label class="req" for="remName">لمين المناسبة؟</label><input id="remName" name="who" placeholder="مثل: أمي، سارة" required><span class="err"></span></div>
+    <div class="two">
+     <div class="f"><label for="remOcc">المناسبة</label><select id="remOcc" name="occ"></select></div>
+     <div class="f"><label class="req" for="remDate">التاريخ</label><input type="date" id="remDate" name="date" required><span class="err"></span></div>
+    </div>
+    <button class="btn olive" style="width:100%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>نزّلي التذكير لتقويمي</button>
+    <p class="hint" style="margin:6px 0 0">ما نحفظ أي بيانات عندنا — الملف ينزل على جوالك بس.</p>
+   </form>
+  </div>
+ </div>
+
+ <div class="band" id="reviewsBand" hidden>
+  <div class="wrap">
+   <h2>وش قالوا عن حراير</h2>
+   <div class="reviews" id="reviewsList"></div>
+  </div>
+ </div>
+
+ <div class="band about-band">
+  <div class="wrap" style="max-width:820px">
+   <h2>عن حراير الورد</h2>
+   <p>حراير الورد متجر ورد في جدة، ننسّق كل باقة يدويًا ونغلّفها بفازة أو ورق يحمل شعارنا، ونكتب لك الكرت والتغريسة بعبارتك. تقدرين تطلبين باقة جاهزة، أو تنسّقين باقتك بنفسك، أو نرتّب معك دبش العروسة وتزيين سيارة المناسبة — وكل الطلبات تتأكد معك على واتساب.</p>
   </div>
  </div>
 
@@ -155,10 +240,15 @@
    <h1>باقات بتوصيل</h1>
    <p class="muted">اختاري حسب المناسبة واللون والميزانية.</p>
    <p class="demo" data-demo>الباقات اللي عليها «من أعمالنا» حقيقية، وباقي الباقات رسومات وأسعار تجريبية لين تعتمد.</p>
-   <div class="filter-label">المناسبة</div><div class="filters" id="fOcc"></div>
-   <div class="filter-label">اللون</div><div class="filters" id="fCol"></div>
-   <div class="filter-label">الميزانية</div><div class="filters" id="fBud"></div>
-   <p class="small muted" id="resultCount" aria-live="polite"></p>
+   <div class="fbox">
+    <div class="filter-label">المناسبة</div><div class="filters" id="fOcc"></div>
+    <details class="fmore" id="fMore"><summary>اللون والميزانية <span id="fMoreN"></span></summary>
+     <div class="filter-label">اللون</div><div class="filters" id="fCol"></div>
+     <div class="filter-label">الميزانية</div><div class="filters" id="fBud"></div>
+    </details>
+    <div class="fbar"><p class="small muted" id="resultCount" aria-live="polite"></p>
+     <label class="sort"><span>ترتيب:</span><select id="fSort"><option value="new">الأحدث</option><option value="asc">السعر من الأقل</option><option value="desc">السعر من الأعلى</option></select></label></div>
+   </div>
    <div class="grid" id="shopGrid"></div>
   </div>
  </div>
@@ -188,6 +278,34 @@
    </div>
   </div>
  </div>
+</section>
+
+<!-- ═════════ المفضلة ═════════ -->
+<section data-view="favorites">
+ <div class="band"><div class="wrap">
+  <h1>المفضلة</h1>
+  <p class="muted">الباقات اللي حطيتي عليها قلب، محفوظة بجوالك.</p>
+  <div id="favBox"></div>
+ </div></div>
+</section>
+
+<!-- ═════════ ساعديني أختار ═════════ -->
+<section data-view="finder">
+ <div class="band"><div class="wrap" style="max-width:900px">
+  <h1>ساعديني أختار</h1>
+  <div class="steps" id="fSteps" aria-hidden="true"></div>
+  <div id="finderBox" aria-live="polite"></div>
+ </div></div>
+</section>
+
+<!-- ═════════ الاشتراك ═════════ -->
+<section data-view="subscribe">
+ <div class="band"><div class="wrap" style="max-width:760px">
+  <h1>اشتراك ورد حراير</h1>
+  <p class="lead">ورد طازج يوصل لبيتك أو لمكتبك بانتظام. اختاري كل كم يوصل، والألوان، ومن متى نبدأ، ونأكد معك التفاصيل والسعر على واتساب.</p>
+  <form id="subForm" novalidate></form>
+  <div id="subSummary"></div>
+ </div></div>
 </section>
 
 <!-- ═════════ الدبش ═════════ -->
@@ -224,15 +342,21 @@
 </main>
 
 <footer>
- <div class="wrap">
+ <div class="wrap foot-grid">
   <div>
    <picture><source srcset="assets/logo/roshan-logo-cream.svg" media="(prefers-color-scheme: dark)"><img class="foot-logo" src="assets/logo/roshan-logo-color.svg" alt="حراير الورد" width="110" height="196"></picture>
    <p class="foot-slogan" data-slogan>نحن نعمل من فرحتك وردًا منسوجًا بالحرير</p>
    <p class="small muted" id="footHours"></p>
   </div>
-  <div class="small">
-   <p style="margin:0 0 8px"><a href="#" data-wa-direct>تواصلي معنا عبر واتساب</a></p>
-   <p class="muted" style="margin:0">© <span id="yr"></span> <span data-store-name>حراير الورد</span></p>
+  <nav aria-label="المناسبات"><h3>المناسبات</h3><ul id="footOcc"></ul></nav>
+  <nav aria-label="الأقسام"><h3>الأقسام</h3><ul>
+   <li><a href="#shop">كل الباقات</a></li><li><a href="#custom">نسّقي باقتك</a></li><li><a href="#finder">ساعديني أختار</a></li>
+   <li><a href="#dabsh">دبش العروسة</a></li><li><a href="#sections">كل الأقسام</a></li><li data-sub-link hidden><a href="#subscribe">اشتراك الورد</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></nav>
+  <div><h3>تواصلي معنا</h3><ul>
+   <li><a href="#" data-wa-direct>واتساب</a></li>
+   <li id="footIg" hidden><a target="_blank" rel="noopener">إنستقرام</a></li>
+   <li class="muted">التوصيل داخل <span data-city>جدة</span></li></ul>
+   <p class="muted small" style="margin-top:14px">© <span id="yr"></span> <span data-store-name>حراير الورد</span></p>
   </div>
  </div>
 </footer>
@@ -241,6 +365,7 @@
  <a href="#home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-5h-6v5H4z"/></svg><span>الرئيسية</span></a>
  <a href="#sections"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>الأقسام</span></a>
  <a href="#search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>بحث</span></a>
+ <a href="#favorites"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>المفضلة</span><span class="badge" data-fav-count hidden>0</span></a>
  <a href="#cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>السلة</span><span class="badge" data-cart-count hidden>0</span></a>
  <a href="#" data-wa-direct><svg width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg><span>تواصل</span></a>
 </nav>

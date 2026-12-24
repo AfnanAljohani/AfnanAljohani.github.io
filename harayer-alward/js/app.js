@@ -26,25 +26,49 @@ function addToCart(id, qty) { const it = cart.find(i => i.id === id); if (it) it
 const qtyCtl = (id, q) => `<div class="qty" role="group" aria-label="الكمية"><button type="button" data-q="-1" ${id ? `data-id="${id}"` : ''} aria-label="أنقصي الكمية">−</button><output aria-live="polite">${q.toLocaleString('ar-SA')}</output><button type="button" data-q="1" ${id ? `data-id="${id}"` : ''} aria-label="زيدي الكمية">+</button></div>`;
 const lineTotal = (b, q) => b.price == null ? 'اطلبي السعر' : money(b.price * q);
 
-function photo(b, cls = 'ph') { // صورة الباقة: حقيقية لو موجودة، وإلا رسم
+function photo(b, cls = 'ph', withBadge = false) { // صورة الباقة: حقيقية لو موجودة، وإلا رسم
   const img = (b.images && b.images[0]) || b.image || {};
   const inner = img.src ? `<img class="real" src="${esc(img.src)}" alt="باقة ${esc(b.name)}" loading="lazy">`
     : A.bouquet({ colors: pal(b.palette).colors, wrap: wrapOf(b.wrap).color, size: b.size, label: 'رسم توضيحي لباقة ' + b.name });
-  return `<div class="${cls}${img.src ? ' has-photo' : ''}">${kindLabel(img.kind) ? `<span class="kind">${kindLabel(img.kind)}</span>` : ''}${inner}</div>`;
+  const flags = [kindLabel(img.kind) && `<span class="kind">${kindLabel(img.kind)}</span>`, withBadge && b.badge && `<span class="bdg">${esc(b.badge)}</span>`].filter(Boolean).join('');
+  return `<div class="${cls}${img.src ? ' has-photo' : ''}">${flags ? `<span class="flags">${flags}</span>` : ''}${inner}</div>`;
 }
+
+/* ───── المفضلة + تاريخ التوصيل المحفوظ ───── */
+const FAV_KEY = 'harayer-favs', DATE_KEY = 'harayer-date';
+let favs = []; try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]').filter(id => byId(K.bouquets, id)); } catch (e) { favs = []; }
+const isFav = id => favs.includes(id);
+function updFavBadge() { $$('[data-fav-count]').forEach(e => { e.textContent = favs.length.toLocaleString('ar-SA'); e.hidden = !favs.length; }); }
+function toggleFav(id) {
+  favs = isFav(id) ? favs.filter(x => x !== id) : [...favs, id];
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) { }
+  updFavBadge();
+  $$(`[data-fav="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', isFav(id)); b.setAttribute('aria-label', (isFav(id) ? 'شيلي ' : 'أضيفي ') + byId(K.bouquets, id).name + (isFav(id) ? ' من المفضلة' : ' للمفضلة')); });
+  toast(isFav(id) ? 'انحفظت بالمفضلة 🤍' : 'انشالت من المفضلة');
+  if (document.body.dataset.view === 'favorites') renderFavs();
+}
+const plusDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d + n); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+const getDate = () => { try { const v = localStorage.getItem(DATE_KEY) || ''; return v >= todayISO() ? v : ''; } catch (e) { return ''; } };
+function setDate(v) { try { v ? localStorage.setItem(DATE_KEY, v) : localStorage.removeItem(DATE_KEY); } catch (e) { } renderDbar(); }
+const HEART = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const favBtn = (b, cls = 'fav') => `<button type="button" class="${cls}" data-fav="${esc(b.id)}" aria-pressed="${isFav(b.id)}" aria-label="${isFav(b.id) ? 'شيلي ' + esc(b.name) + ' من المفضلة' : 'أضيفي ' + esc(b.name) + ' للمفضلة'}">${HEART}</button>`;
 function gallery(b) {
   const ims = b.images || [];
   if (ims.length < 2) return photo(b, 'big-ph');
   return `<div class="gal">${photo(b, 'big-ph')}<div class="thumbs" role="group" aria-label="صور الباقة">${ims.map((im, i) =>
     `<button type="button" class="th" data-i="${i}" aria-pressed="${i === 0}" aria-label="الصورة ${i + 1} من ${ims.length}"><img src="${esc(im.src)}" alt=""></button>`).join('')}</div></div>`;
 }
-const card = b => `<a class="card" href="#bouquet-${esc(b.id)}">${photo(b)}<div class="bd"><h3>${esc(b.name)}</h3>
- <p class="small muted" style="margin:0">${esc(b.occasions.map(o => byId(K.occasions, o)?.label).filter(Boolean).join(' · '))}</p>
- <div class="row"><span class="price">${money(b.price)}</span><span class="tag">${esc(pal(b.palette).label)}</span></div></div></a>`;
+const card = b => `<article class="card"><a class="card-a" href="#bouquet-${esc(b.id)}">${photo(b, 'ph', true)}<div class="bd"><h3>${esc(b.name)}</h3>
+ <p class="small muted" style="margin:0">${esc(b.occasions.map(o => byId(K.occasions, o)?.label).filter(Boolean).join(' · '))}</p></div></a>
+ <div class="card-ft"><span class="price">${money(b.price)}</span><button type="button" class="qa" data-add="${esc(b.id)}" aria-label="أضيفي ${esc(b.name)} للسلة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg><span>للسلة</span></button></div>
+ ${favBtn(b)}</article>`;
 
 /* ───── الإعدادات العامة ───── */
 function applyConfig() {
-  document.title = C.STORE_NAME;
+  document.title = `توصيل ورد وهدايا في ${C.CITY} | ${C.STORE_NAME}`;
+  $$('[data-city]').forEach(e => e.textContent = C.CITY);
+  if (C.INSTAGRAM) { const li = $('#footIg'); li.hidden = false; $('a', li).href = 'https://instagram.com/' + C.INSTAGRAM.replace(/^@/, ''); }
+  $('#subTeaser').hidden = !C.SUBSCRIPTIONS; $$('[data-sub-link]').forEach(e => e.hidden = !C.SUBSCRIPTIONS);
   $$('[data-store-name]').forEach(e => e.textContent = C.STORE_NAME);
   $$('[data-store-short]').forEach(e => e.textContent = C.STORE_NAME_SHORT);
   $$('[data-store-short-svg]').forEach(e => e.textContent = C.STORE_NAME_SHORT);
@@ -62,19 +86,30 @@ function applyConfig() {
 }
 
 /* ───── التنقل ───── */
-const VIEWS = ['home', 'sections', 'shop', 'search', 'cart', 'bouquet', 'custom', 'dabsh'];
+const VIEWS = ['home', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'bouquet', 'custom', 'dabsh'];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   let view = h, scrollTo = null;
   if (h.startsWith('bouquet-')) { view = 'bouquet'; renderBouquet(h.slice(8)); }
   else if (h === 'faq') { view = 'home'; scrollTo = '#faqBand'; }
   else if (h === 'dabsh-request') { view = 'dabsh'; scrollTo = '#dabsh-form-anchor'; }
+  else if (h === 'shop' || h.startsWith('shop/')) {
+    view = 'shop'; Object.assign(filt, { occ: 'all', col: 'all', bud: 'all' });
+    h.split('/').slice(1).forEach(part => { const [k, ...v] = part.split('-'); if (k in filt && k !== 'sort') filt[k] = v.join('-') || 'all'; });
+    renderShop();
+    requestAnimationFrame(() => $$('#fOcc .chip[aria-pressed=true],#fCol .chip[aria-pressed=true]').forEach(c => c.scrollIntoView({ block: 'nearest', inline: 'center' })));
+  }
+  else if (h === 'subscribe' && !C.SUBSCRIPTIONS) view = 'home';
   if (!VIEWS.includes(view)) view = 'home';
   $$('section[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === view));
   document.body.dataset.view = view;
   $$('.nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + h || (h === 'home' && a.getAttribute('href') === '#home')));
   $$('.nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
   $$('.tabbar a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + view));
+  if (view === 'shop') $$('.nav a[href="#shop"]').forEach(a => a.setAttribute('aria-current', 'page'));
+  if (view === 'favorites') renderFavs();
+  if (view === 'finder') renderFinder();
+  if (view === 'subscribe') renderSub();
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (view === 'custom') renderBuilder();
   if (view === 'cart') renderCart();
@@ -85,11 +120,43 @@ function route() {
 /* ───── الرئيسية ───── */
 function renderHome() {
   $('#heroPic').insertAdjacentHTML('beforeend', `<img class="hero-photo" src="assets/photos/mudhila-1.jpg" alt="باقة مذهلة من حراير: بيبي روز فوشي ووردي في فازة بيضاء عليها شعار حراير" width="825" height="1100">`);
-  $('#secTeaser').innerHTML = K.sections.slice(0, 6).map(secCard).join('');
+  $('#trustStrip').innerHTML = TRUST.map(t => `<div class="tr"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[0]}</svg><span>${t[1]}</span></div>`).join('');
+  $('#catRail').innerHTML = [{ id: 'all', icon: 'flower', name: 'كل الباقات', go: '#shop' }, ...K.sections.filter(x => x.id !== 'occasions')].map(x =>
+    x.go ? `<a class="cat" href="${esc(x.go)}"><span class="ci">${svgI(ICONS[x.icon] || ICONS.gift)}</span><span>${esc(x.name)}</span></a>`
+      : `<button type="button" class="cat" data-wa-sec="${esc(x.id)}"><span class="ci">${svgI(ICONS[x.icon] || ICONS.gift)}</span><span>${esc(x.name)}</span></button>`).join('');
+  $('#occRail').innerHTML = K.occasions.map(o => `<a class="occ" href="#shop/occ-${esc(o.id)}"><span class="ci">${svgI(OCC_IC[o.id] || ICONS.gift)}</span><span>${esc(o.label)}</span></a>`).join('');
+  $('#colRail').innerHTML = K.palettes.map(p => `<a class="swatch" href="#shop/col-${esc(p.id)}"><span class="dots">${p.colors.slice(0, 3).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span><span>${esc(p.label)}</span></a>`).join('');
+  $('#budRail').innerHTML = K.budgets.map(b => `<a class="chip" href="#shop/bud-${esc(b.id)}">${esc(b.label)} ${C.CURRENCY}</a>`).join('');
+  $('#footOcc').innerHTML = K.occasions.map(o => `<li><a href="#shop/occ-${esc(o.id)}">${esc(o.label)}</a></li>`).join('');
+  $('#remOcc').innerHTML = K.occasions.map(o => `<option>${esc(o.label)}</option>`).join('') + '<option>مناسبة ثانية</option>';
+  if ((K.reviews || []).length) {
+    $('#reviewsBand').hidden = false;
+    $('#reviewsList').innerHTML = K.reviews.map(r => `<figure class="review"><blockquote>${esc(r.text)}</blockquote><figcaption>— ${esc(r.name)}${r.bouquet && byId(K.bouquets, r.bouquet) ? ` · <a href="#bouquet-${esc(r.bouquet)}">${esc(byId(K.bouquets, r.bouquet).name)}</a>` : ''}</figcaption></figure>`).join('');
+  }
   $('#featured').innerHTML = K.bouquets.slice(0, 4).map(card).join('');
   $('#dabshTeaser').innerHTML = A.dabsh(K.dabsh[2].palette, 'رسم توضيحي لصينية دبش عنابية');
   $('#faqList').innerHTML = KN.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
 }
+
+const svgI = paths => `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const OCC_IC = {
+  love: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  engagement: '<circle cx="12" cy="15" r="5.5"/><path d="M9.5 6 12 9l2.5-3-1-2h-3z"/>',
+  birthday: '<path d="M4 20h16v-7H4zM4 16c2 1.5 4-1.5 6 0s4 1.5 6 0 3-1.5 4 0M8 13V10M12 13V10M16 13V10M8 7.5v.5M12 7.5v.5M16 7.5v.5"/>',
+  anniversary: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 4l1 2-1 1.5L11 6z"/>',
+  newborn: '<path d="M8 10h8l-1 10H9zM10 10V7a2 2 0 0 1 4 0v3M9.5 14h5M9.5 17h5"/>',
+  friend: '<circle cx="8.5" cy="8" r="3"/><circle cx="15.5" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M11 15.2c1.2-.8 2.8-1.2 4.5-1.2 3 0 5.5 2.5 5.5 6"/>',
+  newhome: '<path d="M4 11 12 4l8 7v9h-5v-5h-6v5H4z"/>',
+  success: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
+  graduation: '<path d="M2 9.5 12 5l10 4.5L12 14zM6 11.5V16c3 2.5 9 2.5 12 0v-4.5M21 10v5"/>',
+  getwell: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'
+};
+const TRUST = [
+  ['<path d="M7 11V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v5M15 9a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a1.8 1.8 0 0 1 3-2L7 13"/>', 'تنسيق يدوي في جدة'],
+  ['<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 9l9 5 9-5"/>', 'كرت وتغريسة بعبارتك'],
+  ['<path d="M9 3h6M10 3v3c-3 2-4 5-4 8a6 6 0 0 0 12 0c0-3-1-6-4-8V3"/>', 'تغليف حراير بشعارنا'],
+  ['<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/>', 'الطلب سهل عبر واتساب']
+];
 
 /* ───── الأقسام ───── */
 const ICONS = {
@@ -121,7 +188,7 @@ document.addEventListener('click', e => {
 });
 
 /* ───── الكتالوج مع التصفية ───── */
-const filt = { occ: 'all', col: 'all', bud: 'all' };
+const filt = { occ: 'all', col: 'all', bud: 'all', sort: 'new' };
 function chips(el, list, key) {
   el.innerHTML = [{ id: 'all', label: 'الكل' }, ...list].map(o => `<button type="button" class="chip" data-k="${key}" data-v="${esc(o.id)}" aria-pressed="${filt[key] === o.id}">${esc(o.label)}</button>`).join('');
 }
@@ -130,18 +197,29 @@ function renderShop() {
   const bud = byId(K.budgets, filt.bud), prev = K.budgets[K.budgets.indexOf(bud) - 1];
   const items = K.bouquets.filter(b => (filt.occ === 'all' || b.occasions.includes(filt.occ)) && (filt.col === 'all' || b.palette === filt.col)
     && (filt.bud === 'all' || (b.price != null && b.price <= bud.max && b.price > (prev ? prev.max : 0))));
-  $('#resultCount').textContent = items.length + ' باقة';
+  if (filt.sort !== 'new') items.sort((a, b) => a.price == null ? 1 : b.price == null ? -1 : (filt.sort === 'asc' ? a.price - b.price : b.price - a.price));
+  $('#fSort').value = filt.sort;
+  const extra = (filt.col !== 'all') + (filt.bud !== 'all');
+  $('#fMoreN').textContent = extra ? `(${extra.toLocaleString('ar-SA')})` : '';
+  if (extra) $('#fMore').open = true;
+  $('#resultCount').textContent = items.length.toLocaleString('ar-SA') + ' باقة';
   $('#shopGrid').innerHTML = items.length ? items.map(card).join('')
     : `<div class="empty"><p>ما فيه باقة بهالاختيارات حاليًا.</p><a class="btn" href="#custom">نسّقي باقة على ذوقك</a></div>`;
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('.chip[data-k]'); if (!c) return;
-  filt[c.dataset.k] = c.dataset.v; renderShop();
+  filt[c.dataset.k] = c.dataset.v; renderShop(); syncShopHash();
 });
+function syncShopHash() {
+  const parts = ['occ', 'col', 'bud'].filter(k => filt[k] !== 'all').map(k => `${k}-${filt[k]}`);
+  try { history.replaceState(null, '', '#' + ['shop', ...parts].join('/')); } catch (e) { }
+}
+$('#fSort').addEventListener('change', e => { filt.sort = e.target.value; renderShop(); });
 
 /* ───── صفحة الباقة + نموذج الطلب ───── */
 function deliveryFields(prefix, st = {}) {
   const d = KN.delivery;
+  if (!st.date && getDate()) st.date = getDate();
   return `
   <div class="two">
    <div class="f"><label class="req" for="${prefix}Name">اسمك</label><input id="${prefix}Name" name="name" autocomplete="name" value="${esc(st.name)}" required><span class="err"></span></div>
@@ -161,21 +239,29 @@ function deliveryFields(prefix, st = {}) {
 }
 function addonsFields(prefix, st = {}) {
   const ad = K.addons;
-  return `<fieldset class="addons"><legend>إضافات <span class="hint">(اختياري)</span></legend>
+  return `<fieldset class="addons"><legend>كمّلي هديتك <span class="hint">(اختياري)</span></legend>
+   ${(ad.extras || []).map(x => `<div class="addon"><input type="checkbox" id="${prefix}X${esc(x.id)}" name="x_${esc(x.id)}" value="1" ${st['x_' + x.id] ? 'checked' : ''}><label for="${prefix}X${esc(x.id)}">${esc(x.label)}</label></div>`).join('')}
    <div class="addon"><input type="checkbox" id="${prefix}AddPick" name="addPick" value="1" ${st.addPick ? 'checked' : ''}><label for="${prefix}AddPick">تغريسة بعبارة</label>
     <select name="pick" aria-label="عبارة التغريسة">${ad.picks.map(p => `<option ${st.pick === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
    <div class="addon"><input type="checkbox" id="${prefix}AddCard" name="addCard" value="1" ${st.addCard ? 'checked' : ''}><label for="${prefix}AddCard">كرت مناسبة مطبوع</label>
     <select name="cardType" aria-label="نوع الكرت">${ad.cards.map(p => `<option ${st.cardType === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
    <div class="addon"><input type="checkbox" id="${prefix}AddVoucher" name="addVoucher" value="1" ${st.addVoucher ? 'checked' : ''}><label for="${prefix}AddVoucher">قسيمة هدايا</label>
     <input name="voucher" inputmode="numeric" maxlength="6" value="${esc(st.voucher)}" placeholder="القيمة بالريال" aria-label="قيمة قسيمة الهدايا"></div>
+   ${C.VIDEO_QR_MESSAGE ? `<div class="addon"><input type="checkbox" id="${prefix}AddVideo" name="addVideo" value="1" ${st.addVideo ? 'checked' : ''}><label for="${prefix}AddVideo">رسالة فيديو أو صوت برمز QR على الكرت</label><span class="hint">ترسلين المقطع لنا على واتساب</span></div>` : ''}
   </fieldset>`;
 }
-const addonsList = s => [s.addPick && `تغريسة: ${s.pick}`, s.addCard && `كرت مناسبة: ${s.cardType}`, s.addVoucher && `قسيمة هدايا${s.voucher ? ` بقيمة ${s.voucher} ${C.CURRENCY}` : ''}`].filter(Boolean);
+const addonsList = s => [...(K.addons.extras || []).filter(x => s['x_' + x.id]).map(x => x.label), s.addPick && `تغريسة: ${s.pick}`, s.addCard && `كرت مناسبة: ${s.cardType}`, s.addVoucher && `قسيمة هدايا${s.voucher ? ` بقيمة ${s.voucher} ${C.CURRENCY}` : ''}`,
+  C.VIDEO_QR_MESSAGE && s.addVideo && 'رسالة فيديو/صوت برمز QR على الكرت (بأرسل المقطع هنا في المحادثة)'].filter(Boolean);
+const msgChips = (occIds, target) => {
+  const list = [...new Set(occIds.flatMap(o => (K.cardMessages || {})[o] || []))].slice(0, 4);
+  return list.length ? `<div class="msg-chips" role="group" aria-label="عبارات جاهزة للبطاقة"><span class="hint">عبارات جاهزة:</span>${list.map(m => `<button type="button" class="chip sm" data-msg="${esc(m)}" data-target="${target}">${esc(m)}</button>`).join('')}</div>` : '';
+};
 const whenTxt = s => `${niceDate(s.date)} — الساعة ${timeTxt(s.time)}`;
 const fromTxt = s => s.from === 'مخفي' ? 'مخفي (هدية من مجهول)' : 'يظهر للمستلم';
 document.addEventListener('input', e => {
   const t = e.target; if (!t.matches('input[type=date][data-day]')) return;
   const h = document.getElementById(t.dataset.day); if (h) h.textContent = t.value ? 'اليوم: ' + dayName(t.value) : '';
+  if (t.value && t.value >= todayISO()) setDate(t.value);
 });
 function readForm(f) { const o = {}; new FormData(f).forEach((v, k) => o[k] = String(v).trim()); $$('input[type=checkbox][name]', f).forEach(c => { if (!(c.name in o)) o[c.name] = ''; }); return o; }
 function validate(f, rules) {
@@ -202,7 +288,8 @@ function renderBouquet(id) {
   <div class="split" style="margin-top:8px">
    <div>${gallery(b)}</div>
    <div>
-    <h1 style="margin-bottom:6px">${esc(b.name)}</h1>
+    <div class="title-row"><h1 style="margin-bottom:6px">${esc(b.name)}</h1>${favBtn(b, 'fav big')}</div>
+    ${b.badge ? `<span class="bdg">${esc(b.badge)}</span>` : ''}
     <p class="price" style="font-size:24px;margin:0 0 8px">${money(b.price)}</p>
     <p>${esc(b.desc)}</p>
     <p class="small muted">الألوان: ${esc(pal(b.palette).label)} · الحجم: ${esc(byId(K.sizes, b.size)?.label)} · ${b.wrap === 'vase' ? '' : 'التغليف: '}${esc(wrapOf(b.wrap).label)}</p>
@@ -223,6 +310,7 @@ function renderBouquet(id) {
      ${addonsFields('o', orderState)}
      <div class="f"><label for="oCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label>
       <textarea id="oCard" name="card" maxlength="250" placeholder="مثال: كل عام وأنتِ أجمل ما في أيامي 🌷">${esc(orderState.card)}</textarea>
+      ${msgChips(b.occasions.slice(0, 2), 'oCard')}
       <span class="hint"><span id="oCardN">0</span>/250 — نطبعها بخط مرتب على بطاقة مجانية</span></div>
      <div class="card-preview" id="oCardPrev" hidden></div>
      <div class="f"><label for="oNotes">ملاحظات <span class="hint">(اختياري)</span></label><input id="oNotes" name="notes" value="${esc(orderState.notes)}" placeholder="مثل: اتصلوا قبل الوصول"></div>
@@ -275,6 +363,15 @@ function summaryBox(target, rows, cardText, msg, editFn, label) {
   const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'btn ghost'; edit.textContent = 'تعديل الطلب';
   edit.addEventListener('click', editFn); acts.insertBefore(edit, acts.children[1] || null);
   box.append(acts);
+  const dateRow = rows.find(r => r[0] === 'موعد الاستلام' || r[0] === 'تاريخ المناسبة');
+  const iso = (target.closest('section')?.querySelector('input[type=date]') || {}).value;
+  if (dateRow && iso) {
+    const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn ghost rem-again';
+    rb.textContent = '📅 ذكّريني بهالمناسبة السنة الجاية';
+    const who = (rows.find(r => r[0] === 'المستلم') || [])[1] || '';
+    rb.addEventListener('click', () => downloadICS({ who: who || 'هدية حراير', occ: 'مناسبة', date: iso }));
+    box.append(rb);
+  }
   const pre = document.createElement('details'); pre.innerHTML = '<summary>نص الرسالة اللي بتنرسل</summary><pre style="white-space:pre-wrap;padding:0 18px 16px;margin:0;font:14px/1.7 var(--body)"></pre>';
   $('pre', pre).textContent = msg; pre.style.marginTop = '12px'; box.append(pre);
   target.replaceChildren(box); box.focus(); box.scrollIntoView({ block: 'start' });
@@ -300,7 +397,7 @@ function renderCart() {
    <p class="cart-total">المجموع: <b>${priced ? money(total) : 'يتأكد معك بالواتساب'}</b></p>
    <h2 style="font-size:24px">تفاصيل الاستلام</h2>
    <form id="cartForm" novalidate>${deliveryFields('k', cartState)}${addonsFields('k', cartState)}
-    <div class="f"><label for="kCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="kCard" name="card" maxlength="250">${esc(cartState.card)}</textarea></div>
+    <div class="f"><label for="kCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="kCard" name="card" maxlength="250">${esc(cartState.card)}</textarea>${msgChips(['friend', 'birthday', 'love'], 'kCard')}</div>
     <div class="f"><label for="kNotes">ملاحظات <span class="hint">(اختياري)</span></label><input id="kNotes" name="notes" value="${esc(cartState.notes)}"></div>
     <button class="btn" style="width:100%">راجعي الطلب</button></form><div id="cartSummary"></div>`;
   const f = $('#cartForm');
@@ -360,7 +457,7 @@ function renderBuilder() {
   if (st === 3) body += `<div class="lbl" style="margin-bottom:8px">الميزانية التقريبية (${C.CURRENCY})</div>` + optButtons(K.budgets, 'budget', o => esc(o.label))
     + `<div class="f" style="margin-top:18px"><label for="bIdea">وش التفاصيل اللي في بالك؟</label><textarea id="bIdea" maxlength="400" placeholder="مثل: أبيها مرتفعة، فيها ورد أبيض صغير، وشريطة عنابية">${esc(bs.idea)}</textarea></div>`;
   if (st === 4) body += `<form id="customForm" novalidate>${deliveryFields('c', bs)}${addonsFields('c', bs)}
-    <div class="f"><label for="cCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="cCard" name="card" maxlength="250">${esc(bs.card)}</textarea></div>
+    <div class="f"><label for="cCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="cCard" name="card" maxlength="250">${esc(bs.card)}</textarea>${msgChips([bs.occasion || 'friend'], 'cCard')}</div>
     <button class="btn" style="width:100%">جهّزي الطلب</button></form><div id="customSummary"></div>`;
   const need = [bs.occasion, bs.palette, bs.size && bs.wrap, bs.budget][st];
   body += `<div class="nav-steps">${st > 0 ? '<button type="button" class="btn ghost" id="bPrev">→ السابق</button>' : '<span></span>'}
@@ -443,10 +540,140 @@ function renderDabsh() {
   });
 }
 
+/* ───── شريط التوصيل ───── */
+function cutoffInfo() {
+  const c = C.SAME_DAY_CUTOFF; if (!c || !/^\d{1,2}:\d{2}$/.test(c)) return null;
+  const [h, m] = c.split(':').map(Number), now = new Date(), end = new Date(); end.setHours(h, m, 0, 0);
+  return { left: Math.round((end - now) / 60000), closed: now >= end };
+}
+function renderDbar() {
+  const today = todayISO(), tom = plusDays(today, 1), cur = getDate(), ci = cutoffInfo();
+  $$('.dd[data-dd]').forEach(b => {
+    const v = b.dataset.dd === 'today' ? today : tom;
+    b.setAttribute('aria-pressed', cur === v);
+    if (b.dataset.dd === 'today') { b.disabled = !!(ci && ci.closed); b.title = b.disabled ? 'طلبات اليوم انقفلت' : ''; }
+  });
+  const pick = $('#ddDate'); pick.min = today;
+  const custom = cur && cur !== today && cur !== tom;
+  $('.dd-pick').classList.toggle('on', !!custom);
+  if (custom) pick.value = cur;
+  $('#ddPickTxt').textContent = custom ? dayName(cur) + ' ' + cur.slice(8).replace(/^0/, '') + '/' + cur.slice(5, 7).replace(/^0/, '') : 'اختاري تاريخ';
+  const cut = $('#ddCut');
+  if (ci) {
+    cut.hidden = false;
+    if (ci.closed) cut.textContent = 'طلبات اليوم انقفلت — نوصل من بكرة';
+    else { const hh = Math.floor(ci.left / 60), mm = ci.left % 60; cut.textContent = `اطلبي خلال ${hh ? hh.toLocaleString('ar-SA') + ' س ' : ''}${mm.toLocaleString('ar-SA')} د ويوصل اليوم`; }
+  } else cut.hidden = true;
+  $$('input[type=date][name=date]').forEach(i => { if (!i.value && cur) { i.value = cur; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.dd[data-dd]'); if (!b || b.disabled) return;
+  const v = b.dataset.dd === 'today' ? todayISO() : plusDays(todayISO(), 1);
+  setDate(getDate() === v ? '' : v);
+  if (getDate()) toast('التوصيل: ' + dayName(v) + ' 🌷');
+});
+$('#ddDate').addEventListener('change', e => { if (e.target.value) { setDate(e.target.value); toast('التوصيل: ' + niceDate(e.target.value)); } });
+
+/* ───── السلة السريعة والمفضلة والعبارات ───── */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a) { addToCart(a.dataset.add, 1); return; }
+  const f = e.target.closest('[data-fav]'); if (f) { toggleFav(f.dataset.fav); return; }
+  const m = e.target.closest('[data-msg]');
+  if (m) { const ta = document.getElementById(m.dataset.target); if (ta) { ta.value = m.dataset.msg; ta.dispatchEvent(new Event('input', { bubbles: true })); ta.focus(); } }
+});
+function renderFavs() {
+  const items = favs.map(id => byId(K.bouquets, id)).filter(Boolean);
+  $('#favBox').innerHTML = items.length ? `<div class="grid">${items.map(card).join('')}</div>`
+    : `<div class="empty"><p>ما حطيتي قلب على أي باقة للحين. اضغطي ${HEART.replace('width="20" height="20"', 'width="18" height="18" style="vertical-align:-3px;fill:none"')} على الباقة اللي تعجبك وبتلقينها هنا.</p><a class="btn" href="#shop">تصفحي الباقات</a></div>`;
+}
+
+/* ───── ساعديني أختار ───── */
+const fd = { step: 0, who: '', occ: '', col: '' };
+function renderFinder() {
+  const steps = ['لمين الهدية؟', 'وش المناسبة؟', 'وش الذوق؟', 'ترشيحاتنا لك'];
+  $('#fSteps').innerHTML = steps.map((_, i) => `<span class="${i <= fd.step ? 'on' : ''}"></span>`).join('');
+  const el = $('#finderBox'); let h = `<p class="small muted" style="margin:0">الخطوة ${(fd.step + 1).toLocaleString('ar-SA')} من ٤</p><h2 tabindex="-1">${steps[fd.step]}</h2>`;
+  const opt = (list, key, lab) => `<div class="swatches" role="group">${list.map(o => `<button type="button" class="sw" data-fd="${key}" data-v="${esc(o.id)}" aria-pressed="${fd[key] === o.id}">${lab(o)}</button>`).join('')}</div>`;
+  if (fd.step === 0) h += opt(K.recipients, 'who', o => esc(o.label));
+  if (fd.step === 1) {
+    const r = byId(K.recipients, fd.who), first = r ? r.occ : [];
+    const occs = [...first.map(id => byId(K.occasions, id)), ...K.occasions.filter(o => !first.includes(o.id))].filter(Boolean);
+    h += opt(occs, 'occ', o => `<span class="ci sm">${svgI(OCC_IC[o.id] || ICONS.gift)}</span>${esc(o.label)}`);
+  }
+  if (fd.step === 2) h += opt([{ id: 'any', label: 'يفاجئني — أي لون حلو', colors: ['#C2185B', '#F2B705', '#F6F1E7'] }, ...K.palettes], 'col', o => `<span class="dots">${o.colors.slice(0, 3).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span>${esc(o.label)}`);
+  if (fd.step === 3) {
+    const exact = K.bouquets.filter(b => b.occasions.includes(fd.occ) && (fd.col === 'any' || b.palette === fd.col));
+    const near = K.bouquets.filter(b => !exact.includes(b) && (b.occasions.includes(fd.occ) || (fd.col !== 'any' && b.palette === fd.col)));
+    const r = byId(K.recipients, fd.who), o = byId(K.occasions, fd.occ), c = fd.col === 'any' ? 'أي لون' : pal(fd.col).label;
+    h += `<p class="muted">لـ <b>${esc(r?.label)}</b> · ${esc(o?.label)} · ${esc(c)}</p>`;
+    h += exact.length ? `<div class="grid">${exact.map(card).join('')}</div>` : `<div class="empty"><p>ما عندنا باقة جاهزة بهالاختيارات بالضبط، بس نقدر ننسقها لك.</p></div>`;
+    if (near.length) h += `<h3 style="margin-top:24px">باقات قريبة من ذوقك</h3><div class="grid">${near.slice(0, 4).map(card).join('')}</div>`;
+    h += `<div class="finder-acts"><a class="btn" href="#custom" id="fdCustom">نسّقي باقة على ذوقك</a><button type="button" class="btn ghost" id="fdWa"><svg width="18" height="18"><use href="#i-wa"/></svg>ساعدوني أختار عبر واتساب</button></div>`;
+  }
+  h += `<div class="nav-steps">${fd.step > 0 ? '<button type="button" class="btn ghost" id="fdPrev">→ السابق</button>' : '<span></span>'}${fd.step === 3 ? '<button type="button" class="btn ghost" id="fdReset">ابدئي من جديد</button>' : ''}</div>`;
+  el.innerHTML = h;
+  $('#fdPrev')?.addEventListener('click', () => { fd.step--; renderFinder(); $('#finderBox h2').focus(); });
+  $('#fdReset')?.addEventListener('click', () => { Object.assign(fd, { step: 0, who: '', occ: '', col: '' }); renderFinder(); $('#finderBox h2').focus(); });
+  $('#fdCustom')?.addEventListener('click', () => { if (fd.occ) bs.occasion = fd.occ; if (fd.col && fd.col !== 'any') bs.palette = fd.col; });
+  $('#fdWa')?.addEventListener('click', () => {
+    const msg = [`السلام عليكم، ساعدوني أختار هدية من ${C.STORE_NAME} 🌷`, '', `الهدية لـ: ${byId(K.recipients, fd.who)?.label}`, `المناسبة: ${byId(K.occasions, fd.occ)?.label}`, `الذوق: ${fd.col === 'any' ? 'أي لون حلو' : pal(fd.col).label}`, getDate() ? `التوصيل: ${niceDate(getDate())}` : null].filter(Boolean).join('\n');
+    if (WA.ready()) window.open(WA.link(msg), '_blank', 'noopener') || (location.href = WA.link(msg)); else toast('التواصل عبر واتساب بيتفعّل قريبًا 🌷');
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sw[data-fd]'); if (!b) return;
+  fd[b.dataset.fd] = b.dataset.v; fd.step++; renderFinder(); $('#finderBox h2').focus(); window.scrollTo({ top: 0 });
+});
+
+/* ───── الاشتراك (يتفعّل من config) ───── */
+const subState = { freq: 'أسبوعي', weeks: '4' };
+function renderSub() {
+  const f = $('#subForm'); if (f.dataset.ready) return; f.dataset.ready = 1;
+  f.innerHTML = `<div class="f"><span class="lbl" id="sFreqL">كل كم يوصل الورد؟</span><div class="radios" role="radiogroup" aria-labelledby="sFreqL">
+    ${['أسبوعي', 'كل أسبوعين', 'شهري'].map((v, i) => `<input type="radio" id="sF${i}" name="freq" value="${v}" ${i === 0 ? 'checked' : ''}><label for="sF${i}">${v}</label>`).join('')}</div></div>
+   <div class="two"><div class="f"><label for="sCount">عدد التوصيلات</label><select id="sCount" name="count">${[4, 6, 8, 12].map(n => `<option>${n.toLocaleString('ar-SA')}</option>`).join('')}</select></div>
+    <div class="f"><label for="sPal">الألوان المفضلة</label><select id="sPal" name="palette"><option>نوّعوا لي كل مرة</option>${K.palettes.map(p => `<option>${esc(p.label)}</option>`).join('')}</select></div></div>
+   ${deliveryFields('s', subState)}
+   <div class="f"><label for="sNotes">ملاحظات <span class="hint">(اختياري)</span></label><input id="sNotes" name="notes" placeholder="مثل: يوصل للمكتب يوم الأحد"></div>
+   <button class="btn" style="width:100%">جهّزي طلب الاشتراك</button>`;
+  $('label[for=sDate]', f).textContent = 'أول توصيل';
+  f.addEventListener('submit', e => {
+    e.preventDefault(); const s = Object.assign(subState, readForm(f));
+    if (!validate(f, [['name', 'اكتبي اسمك'], ['district', 'اكتبي الحي'], ['date', 'اختاري تاريخ أول توصيل'], ['time', 'اختاري الساعة']])) return;
+    const msg = [`*طلب اشتراك ورد — ${C.STORE_NAME}* 🌷`, '', `التكرار: ${s.freq}`, `عدد التوصيلات: ${s.count}`, `الألوان: ${s.palette}`, `الاسم: ${s.name}`, s.to ? `المستلم: ${s.to}` : null,
+      `المدينة والحي: ${s.city} — ${s.district}`, `أول توصيل: ${whenTxt(s)}`, s.notes ? `ملاحظات: ${s.notes}` : null, '', 'أرجو تأكيد السعر والتفاصيل.'].filter(x => x !== null).join('\n');
+    f.hidden = true;
+    summaryBox($('#subSummary'), [['التكرار', s.freq], ['عدد التوصيلات', s.count], ['الألوان', s.palette], ['الاسم', s.name], ['المدينة والحي', s.city + ' — ' + s.district], ['أول توصيل', whenTxt(s)], ['ملاحظات', s.notes]],
+      '', msg, () => { $('#subSummary').innerHTML = ''; f.hidden = false; $('#sName').focus(); }, 'أرسلي طلب الاشتراك عبر واتساب');
+  });
+}
+
+/* ───── ذكّريني بالمناسبة (ملف تقويم .ics بدون خادم) ───── */
+function downloadICS({ who, occ, date }) {
+  const icsEsc = t => String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const d = date.replace(/-/g, ''), d2 = plusDays(date, 1).replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const title = `${occ} — ${who}`;
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Harayer Al-Ward//AR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:${d}-${Math.random().toString(36).slice(2)}@harayer`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`, 'RRULE:FREQ=YEARLY',
+    `SUMMARY:${icsEsc('🌷 ' + title)}`, `DESCRIPTION:${icsEsc(`لا تنسين ${occ} لـ ${who}. اطلبي ورد من ${C.STORE_NAME}: ${location.href.split('#')[0]}`)}`,
+    'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc('بعد ٣ أيام: ' + title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = `تذكير ${who}.ics`.replace(/[\\/:*?"<>|]/g, ''); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('نزل التذكير — افتحيه وأضيفيه لتقويمك 📅');
+}
+$('#remForm').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  if (!validate(f, [['who', 'اكتبي لمين المناسبة'], ['date', 'اختاري التاريخ']])) return;
+  const s = readForm(f); downloadICS({ who: s.who, occ: s.occ, date: s.date });
+});
+
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
-applyConfig(); renderHome(); renderSections(); renderShop(); renderDabsh(); updBadge();
+applyConfig(); renderHome(); renderSections(); renderShop(); renderDabsh(); updBadge(); updFavBadge(); renderDbar();
+setInterval(() => { if (C.SAME_DAY_CUTOFF) renderDbar(); }, 60000);
 $('#q').addEventListener('input', doSearch); doSearch();
 window.addEventListener('hashchange', route); route();
 window.APP = { esc, byId, pal, money, card };
