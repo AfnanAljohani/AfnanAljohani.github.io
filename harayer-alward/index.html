@@ -44,7 +44,6 @@
  </defs>
 </svg>
 
-<div class="bloom-site" id="bloomSite" aria-hidden="true"></div>
 <header class="top">
  <div class="wrap">
   <a class="brand" href="#home" aria-label="الرئيسية">
@@ -69,9 +68,9 @@
    <a href="#flowers">مكتبة الورد</a>
    <a href="#dabsh">دبش العروس</a>
    <a href="#faq">الأسئلة الشائعة</a>
-   <a href="#search">بحث</a>
-   <a href="#favorites" class="nav-cart">المفضلة <span class="badge" data-fav-count hidden>0</span></a>
-   <a href="#cart" class="nav-cart">السلة <span class="badge" data-cart-count hidden>0</span></a>
+   <a href="#search" class="nav-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="tx">بحث</span></a>
+   <a href="#favorites" class="nav-cart nav-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="tx">المفضلة</span> <span class="badge" data-fav-count hidden>0</span></a>
+   <a href="#cart" class="nav-cart nav-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="tx">السلة</span> <span class="badge" data-cart-count hidden>0</span></a>
   </nav>
  </div>
  <div class="dbar">
@@ -91,65 +90,37 @@
 <!-- ═════════ الرئيسية ═════════ -->
 <section data-view="home">
  <!-- ═════ رحلة الهدية: المشاهد ١–٣ ═════ -->
- <section class="sc s1 has-bloom" id="s1" aria-labelledby="s1h">
+ <section class="sc s1" id="s1" aria-labelledby="s1h">
   <div class="s1-vid" id="s1vid" hidden></div>
+  <div class="rsh" id="roshan" hidden></div>
   <div class="wrap">
-   <div class="s1-art"><svg class="house" viewBox="0 0 400 470" role="img" aria-label="رسمة واجهة بيت جداوي قديم فيه شباك روشان، ومن الشباك تبان باقة ورد">
- <g class="hf">
- <rect x="50" y="118" width="300" height="337" fill="#EFE0CB"/>
- <path d="M50 118 L60 104 L70 118 L80 104 L90 118 L100 104 L110 118 L120 104 L130 118 L140 104 L150 118 L160 104 L170 118 L180 104 L190 118 L200 104 L210 118 L220 104 L230 118 L240 104 L250 118 L260 104 L270 118 L280 104 L290 118 L300 104 L310 118 L320 104 L330 118 L340 104 L350 118 Z" fill="#E6D2B8"/>
- <path d="M108 150 L130 128 H270 L292 150 Z" fill="#7A1F3D"/>
- <rect x="118" y="150" width="164" height="168" fill="#7A1F3D"/>
- <path d="M128 318 l8 18 h128 l8 -18 Z" fill="#5E1730"/>
- <path d="M162 296 V210 A38 38 0 0 1 238 210 V296 Z" fill="#FBEFE6"/>
- <rect x="72" y="268" width="40" height="50" fill="#7A1F3D"/><rect x="288" y="268" width="40" height="50" fill="#7A1F3D"/>
- <rect x="72" y="160" width="34" height="52" fill="#7A1F3D"/><rect x="294" y="160" width="34" height="52" fill="#7A1F3D"/>
- <path d="M172 455 V392 A28 28 0 0 1 228 392 V455 Z" fill="#5E7B3A"/>
- </g>
- <g class="ink" fill="none" stroke="#7A1F3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
- <path pathLength="1" d="M10 455 H390"/>
- <path pathLength="1" d="M50 455 V118 H350 V455"/>
- <path pathLength="1" d="M50 118 L60 104 L70 118 L80 104 L90 118 L100 104 L110 118 L120 104 L130 118 L140 104 L150 118 L160 104 L170 118 L180 104 L190 118 L200 104 L210 118 L220 104 L230 118 L240 104 L250 118 L260 104 L270 118 L280 104 L290 118 L300 104 L310 118 L320 104 L330 118 L340 104 L350 118"/>
- <path pathLength="1" d="M50 242 H118 M282 242 H350 M50 334 H350"/>
- <path pathLength="1" d="M108 150 L130 128 H270 L292 150 Z"/>
- <path pathLength="1" d="M118 150 H282 V318 H118 Z"/>
- <path pathLength="1" d="M132 164 H268 V304 H132 Z"/>
- <path pathLength="1" d="M162 296 V210 A38 38 0 0 1 238 210 V296"/>
- <path pathLength="1" d="M147 164 V304 M253 164 V304 M132 186 H162 M132 210 H162 M132 234 H162 M132 258 H162 M132 282 H162 M238 186 H268 M238 210 H268 M238 234 H268 M238 258 H268 M238 282 H268 "/>
- <path pathLength="1" d="M128 318 l8 18 h128 l8 -18"/>
- <path pathLength="1" d="M72 268 H112 V318 H72 Z M92 268 V318 M72 293 H112 M288 268 H328 V318 H288 Z M308 268 V318 M288 293 H328"/>
- <path pathLength="1" d="M72 160 H106 V212 H72 Z M89 160 V212 M72 186 H106 M294 160 H328 V212 H294 Z M311 160 V212 M294 186 H328"/>
- <path pathLength="1" d="M172 455 V392 A28 28 0 0 1 228 392 V455 M200 364 V455 M160 455 H240"/>
- </g>
- <g class="hf top">
- <g stroke="#F3E3D3" stroke-width="1.6" fill="none" stroke-linecap="round">
-  <path d="M147 164 V304 M253 164 V304 M132 186 H162 M132 210 H162 M132 234 H162 M132 258 H162 M132 282 H162 M238 186 H268 M238 210 H268 M238 234 H268 M238 258 H268 M238 282 H268 "/>
-  <path d="M132 164 H268 V304 H132 Z"/>
-  <path d="M92 268 V318 M72 293 H112 M308 268 V318 M288 293 H328 M89 160 V212 M72 186 H106 M311 160 V212 M294 186 H328"/>
-  <path d="M200 366 V455" stroke="#3F5426"/>
- </g>
- <path d="M184 296 q-7 -20 5 -28 h22 q12 8 5 28 Z" fill="#FFFFFF" stroke="#D9C9B8"/>
- <path d="M196 279 h8 v8 h-8 z" fill="#7A1F3D" opacity=".85"/>
- <g stroke="#5E7B3A" stroke-width="2" stroke-linecap="round"><path d="M200 268 V246 M192 268 L182 248 M208 268 L219 249 M196 268 L188 238 M205 268 L213 238"/></g>
- <circle cx="200" cy="240" r="9" fill="#C2185B"/><circle cx="185" cy="246" r="8" fill="#E8A0B4"/><circle cx="216" cy="246" r="8" fill="#D81B3C"/>
- <circle cx="190" cy="232" r="7" fill="#F6C9D3"/><circle cx="211" cy="231" r="7" fill="#C2185B"/><circle cx="178" cy="257" r="5" fill="#9CB548"/><circle cx="223" cy="257" r="5" fill="#9CB548"/>
- </g>
-</svg></div>
    <div class="s1-txt">
     <p class="eyebrow">حراير الورد · <span data-city>جدة</span></p>
     <h1 id="s1h" class="words now">من شبّاك حراير… لقلب اللي تحبينه</h1>
     <p class="slogan" data-slogan>نحن نعمل من فرحتك وردًا منسوجًا بالحرير</p>
     <div class="s1-acts">
      <a class="btn" href="#shop">اطلبي وردك</a>
-     <a class="skip" href="#start">تخطي للتسوق ‹</a>
+     <a class="skip" href="#custom">نسّقي باقتك ‹</a>
     </div>
     <form class="hero-search" id="heroSearch" role="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="heroQ" placeholder="عندك هدية في بالك؟ اكتبي مناسبة أو لون" aria-label="ابحثي عن هدية" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="heroSug" aria-autocomplete="list"><ul class="sug" id="heroSug" role="listbox" hidden></ul></form>
-    <p class="cue" aria-hidden="true">انزلي وشوفي رحلة هديتك <span>↓</span></p>
-   </div>
+       </div>
   </div>
  </section>
 
  <div class="campaign" id="campaign" hidden></div>
+
+ <!-- نسّقي باقتك: تحت أول شاشة على طول -->
+ <div class="band bq-band" id="bqBand">
+  <div class="wrap">
+   <div class="vid-banner" data-vid="BUILDER" hidden>
+    <div class="vb-media"></div>
+    <div class="vb-t"><h2>نسّقي باقتك بنفسك</h2><p>اختاري لون وردك، وبعدها الحجم والتغليف والكرت، ونرتّبها لك يدويًا.</p><a class="btn" href="#custom">ابدئي التنسيق</a></div>
+   </div>
+   <div class="sec-head vb-alt"><div><h2>نسّقي باقتك بنفسك</h2><p class="muted" style="margin:0">اختاري لون وردك، وبعدها الحجم والتغليف والكرت.</p></div><a class="btn" href="#custom">ابدئي التنسيق</a></div>
+   <h3 id="bqStartL">ابدئي بلون وردك</h3>
+   <div class="colrail" id="bqStart" role="group" aria-labelledby="bqStartL"></div>
+  </div>
+ </div>
 
  <div class="band occ-band" id="occBand">
   <div class="wrap">
@@ -174,27 +145,6 @@
  </div>
 
  <div class="trust" id="trustBand"><div class="wrap" id="trustStrip"></div></div>
-
- <div class="band start-band" id="start">
-  <div class="wrap">
-   <h2>وش تبين اليوم؟</h2>
-   <a class="finder-cta" href="#finder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>محتارة؟ ساعديني أختار الهدية</a>
-       <div class="choices" role="list">
-     <a class="choice" role="listitem" href="#shop">
-      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
-      <span><b>أبي ورد يوصل</b><span>اختاري باقة جاهزة وحددي موعد التوصيل</span></span><span class="arrow" aria-hidden="true">‹</span>
-     </a>
-     <a class="choice" role="listitem" href="#custom">
-      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M12 12v9M12 16c-3 0-5-2-6-4M12 18c2.5 0 4.5-1.5 5.5-3.5"/></svg></span>
-      <span><b>أبي أنسّق باقتي</b><span>اختاري الألوان والحجم والتغليف بنفسك</span></span><span class="arrow" aria-hidden="true">‹</span>
-     </a>
-     <a class="choice" role="listitem" href="#dabsh">
-      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3-2-5 1"/></svg></span>
-      <span><b>أبي أجهّز دبشي</b><span>احجزي استشارة لتنسيق دبش العروس</span></span><span class="arrow" aria-hidden="true">‹</span>
-     </a>
-    </div>
-  </div>
- </div>
 
 <dialog class="vid-dlg" id="vidDlg" aria-label="فيديو التنسيق">
  <button type="button" class="x" id="vidClose" aria-label="إغلاق">×</button>
@@ -229,7 +179,7 @@
    </div>
   </section>
 
-  <section class="sc s5 has-bloom" id="s5" aria-labelledby="s5h">
+  <section class="sc s5" id="s5" aria-labelledby="s5h">
    <div class="wrap">
     <div class="s5-txt">
      <p class="eyebrow">٣ · الكرت والتغريسة</p>
@@ -247,21 +197,15 @@
      <img class="card-front" id="giftFront" src="assets/designs/card-love.jpg" alt="" loading="lazy" width="420" height="583">
      <div class="msg-card"><img class="mc-logo" src="assets/logo/roshan-mark-color.svg" alt="" width="26" height="40"><p id="giftShow">رسالتك بتظهر هنا 🌷</p><span class="mc-from">حراير الورد</span></div>
      <img class="card-pick" id="giftPick" src="assets/designs/pick-03.png" alt="" loading="lazy" width="200" height="266" hidden>
-     <svg class="silk" viewBox="0 0 200 120"><path d="M0 70 C50 40 80 90 120 60 S180 30 200 50" fill="none" stroke="#7A1F3D" stroke-width="9" stroke-linecap="round"/><path d="M0 70 C50 40 80 90 120 60 S180 30 200 50" fill="none" stroke="#B0476B" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+
     </div>
    </div>
   </section>
 
-  <section class="sc s6 has-bloom" id="s6" aria-labelledby="s6h">
+  <section class="sc s6" id="s6" aria-labelledby="s6h">
    <div class="wrap">
     <div class="gift-box" aria-hidden="true">
-     <svg viewBox="0 0 220 200" class="gbox">
-      <rect x="30" y="92" width="160" height="96" rx="8" fill="#F3E3D3" stroke="#7A1F3D" stroke-width="2"/>
-      <rect x="22" y="70" width="176" height="28" rx="6" fill="#EBD2C4" stroke="#7A1F3D" stroke-width="2"/>
-      <g class="tie"><path pathLength="1" d="M110 70 V188" stroke="#7A1F3D" stroke-width="12"/><path pathLength="1" d="M22 84 H198" stroke="#7A1F3D" stroke-width="10"/></g>
-      <g class="bow"><path pathLength="1" d="M110 68 C80 30 46 44 60 66 C70 80 96 74 110 68 Z" fill="#9B2A4F" stroke="#5E1730" stroke-width="2"/><path pathLength="1" d="M110 68 C140 30 174 44 160 66 C150 80 124 74 110 68 Z" fill="#9B2A4F" stroke="#5E1730" stroke-width="2"/><path pathLength="1" d="M104 72 L86 104 M116 72 L134 104" stroke="#7A1F3D" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="69" r="9" fill="#7A1F3D"/></g>
-      <g class="peek"><circle cx="70" cy="66" r="10" fill="#C2185B"/><circle cx="150" cy="64" r="9" fill="#F2AFC2"/><circle cx="88" cy="58" r="7" fill="#E8A0B4"/></g>
-     </svg>
+     <img class="gift-vid" id="giftStill" src="assets/video/ribbon-poster.jpg" alt="" loading="lazy" width="960" height="540">
     </div>
     <div class="s6-txt">
      <p class="eyebrow">٤ · وصلت</p>
@@ -285,32 +229,12 @@
   </div>
  </div>
 
- <div class="band" id="colBudBand" style="background:var(--paper)">
+ <div class="band" id="colBudBand" style="background:var(--paper)" hidden>
   <div class="wrap">
    <div class="by-two">
     <div><h3>حسب اللون</h3><div class="colrail" id="colRail"></div></div>
     <div id="budBox"><h3>حسب الميزانية</h3><div class="filters wrap-chips" id="budRail"></div></div>
    </div>
-  </div>
- </div>
-
- <div class="band cups-band" id="cupsBand">
-  <div class="wrap">
-   <div class="sec-head"><div><h2>أكواب الورد وجك القهوة</h2><p class="muted" style="margin:0">هدايا صغيرة تفرّح، وضيافة بالورد لجمعاتكم</p></div></div>
-   <div class="cups" id="cupsGrid"></div>
-   <h3 style="margin-top:22px">ستيكرات أكواب الأغاني</h3>
-   <div class="rail stickers" id="stickRail"></div>
-  </div>
- </div>
-
- <div class="band finder-band" id="finderBand">
-  <div class="wrap">
-   <div>
-    <h2>محتارة وش تهدين؟</h2>
-    <p>جاوبي على ٣ أسئلة سريعة: لمين الهدية، المناسبة، والذوق، ونرشّح لك الباقات اللي تناسب.</p>
-    <a class="btn" href="#finder">ساعديني أختار</a>
-   </div>
-   <div class="finder-art" aria-hidden="true"><img src="assets/logo/roshan-rose-color.svg" alt="" width="160" height="160"></div>
   </div>
  </div>
 
@@ -335,25 +259,7 @@
     <ul><li>تنسيق لوحة ألوان واحدة لكل القطع</li><li>تغليف بالحرير والتول وورق مطفي</li><li>ترتيب الصناديق والصواني مع ورد طبيعي</li></ul>
     <a class="btn" href="#dabsh">اكتشفي خدمة الدبش</a>
    </div>
-   <div class="pic" id="dabshTeaser"></div>
-  </div>
- </div>
-
- <div class="band reminder-band" id="remBand">
-  <div class="wrap">
-   <div>
-    <h2>ذكّريني بالمناسبة</h2>
-    <p class="muted">لا تفوّتين عيد ميلاد أو ذكرى زواج. اكتبي المناسبة ونحمّل لك تذكير في تقويم جوالك يتكرر كل سنة، وينبهك قبلها بـ٣ أيام.</p>
-   </div>
-   <form id="remForm" class="rem-form" novalidate>
-    <div class="f"><label class="req" for="remName">لمين المناسبة؟</label><input id="remName" name="who" placeholder="مثل: أمي، سارة" required><span class="err"></span></div>
-    <div class="two">
-     <div class="f"><label for="remOcc">المناسبة</label><select id="remOcc" name="occ"></select></div>
-     <div class="f"><label class="req" for="remDate">التاريخ</label><input type="date" id="remDate" name="date" required><span class="err"></span></div>
-    </div>
-    <button class="btn olive" style="width:100%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>نزّلي التذكير لتقويمي</button>
-    <p class="hint" style="margin:6px 0 0">ما نحفظ أي بيانات عندنا — الملف ينزل على جوالك بس.</p>
-   </form>
+   <ul class="tones" id="dabshTeaser" aria-label="لوحات ألوان الدبش"></ul>
   </div>
  </div>
 
@@ -390,6 +296,33 @@
    <div class="vb-alt"><h1>أقسام حراير الورد</h1>
    <p class="muted">اختاري القسم، والأقسام اللي ما فيها طلب مباشر نرتبها معك عبر واتساب.</p></div>
    <div class="secs" id="sectionsGrid" style="margin-top:16px"></div>
+   <div class="songs" id="cupsBand">
+    <h2>أكواب الأغاني</h2>
+    <p class="muted">كوب ورد عليه قلب باسم أغنيتك. اختاري الأغنية ونرتّبها معك على واتساب، واطلبي قبلها بيومين.</p>
+    <div class="cups" id="cupsGrid"></div>
+    <div class="filters wrap-chips" id="songList"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ═════════ ذكّريني بالمناسبة ═════════ -->
+<section data-view="reminder">
+ <div class="band reminder-band" id="remBand">
+  <div class="wrap">
+   <div>
+    <h1>ذكّريني بالمناسبة</h1>
+    <p class="muted">لا تفوّتين عيد ميلاد أو ذكرى زواج. اكتبي المناسبة ونحمّل لك تذكير في تقويم جوالك يتكرر كل سنة، وينبهك قبلها بـ٣ أيام.</p>
+   </div>
+   <form id="remForm" class="rem-form" novalidate>
+    <div class="f"><label class="req" for="remName">لمين المناسبة؟</label><input id="remName" name="who" placeholder="مثل: أمي، سارة" required><span class="err"></span></div>
+    <div class="two">
+     <div class="f"><label for="remOcc">المناسبة</label><select id="remOcc" name="occ"></select></div>
+     <div class="f"><label class="req" for="remDate">التاريخ</label><input type="date" id="remDate" name="date" required><span class="err"></span></div>
+    </div>
+    <button class="btn olive" style="width:100%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>نزّلي التذكير لتقويمي</button>
+    <p class="hint" style="margin:6px 0 0">ما نحفظ أي بيانات عندنا — الملف ينزل على جوالك بس.</p>
+   </form>
   </div>
  </div>
 </section>
@@ -449,8 +382,12 @@
 <section data-view="custom">
  <div class="band">
   <div class="wrap">
-   <h1>نسّقي باقتك</h1>
-   <p class="muted">خمس خطوات قصيرة، وتشوفين باقتك تتشكل قدامك.</p>
+   <div class="vid-banner tall" data-vid="BUILDER" hidden>
+    <div class="vb-media"></div>
+    <div class="vb-t"><h1>نسّقي باقتك</h1><p>خمس خطوات قصيرة، وننسّقها لك يدويًا مثل ما اخترتي.</p></div>
+   </div>
+   <div class="vb-alt"><h1>نسّقي باقتك</h1>
+   <p class="muted">خمس خطوات قصيرة، وننسّقها لك يدويًا مثل ما اخترتي.</p></div>
    <div class="my-designs" id="myDesigns"></div>
    <div class="split" style="margin-top:18px">
     <div>
@@ -458,9 +395,9 @@
      <div id="builder" aria-live="polite"></div>
     </div>
     <aside class="live" aria-label="معاينة باقتك">
-     <div id="livePic"></div>
+     <h2 class="live-h">باقتك للحين</h2>
      <ul id="liveList"></ul>
-     <p class="hint" style="margin:8px 0 0">المعاينة رسم تقريبي، والتنسيق النهائي حسب الورد المتوفر.</p>
+     <p class="hint" style="margin:8px 0 0">التنسيق النهائي حسب الورد المتوفر، ونأكده معك.</p>
     </aside>
    </div>
   </div>
@@ -502,7 +439,7 @@
 
 <!-- ═════════ ٢٠٠ تشكيلة ═════════ -->
 <section data-view="designs">
- <div class="band has-bloom"><div class="wrap">
+ <div class="band"><div class="wrap">
   <h1>٢٠٠ تشكيلة باقة</h1>
   <p class="lead">٥ أنواع تغليف × ٨ ألوان × ٥ أحجام. اختاري التشكيلة اللي تعجبك، ونسويها لك بالورد الطبيعي.</p>
   <p class="demo">تشكيلات مرسومة للإلهام — الورد المتوفر والسعر يتأكد معك على واتساب.</p>
@@ -519,7 +456,7 @@
 
 <!-- ═════════ مكتبة الورد ═════════ -->
 <section data-view="flowers">
- <div class="band has-bloom"><div class="wrap">
+ <div class="band"><div class="wrap">
   <h1>مكتبة ورد حراير</h1>
   <p class="lead">٤٠٠ وردة: ٨ أنواع × ١٠ ألوان × ٥ أشكال. اختاري وردك وحدة وحدة، ونرتّب لك منه باقة.</p>
   <p class="demo">رسوم توضيحية للأنواع والألوان — المتوفر من الورد الطبيعي يتأكد معك على واتساب.</p>
@@ -536,7 +473,7 @@
   <button type="button" class="my-bq-bar" id="myBqBar" aria-expanded="false" aria-controls="myBqPanel"><span>باقتي: <b id="myBqN">٠</b> وردة</span><span class="my-bq-dots" id="myBqDots"></span><span>اطلبيها ‹</span></button>
   <div class="my-bq-panel" id="myBqPanel" hidden>
    <div class="wrap" style="max-width:760px">
-    <h2 style="font-size:24px">باقتي</h2>
+    <h2 style="font-size:20px">باقتي</h2>
     <ul class="bq-list" id="bqList"></ul>
     <form id="bqForm" novalidate></form>
     <div id="bqSummary"></div>
@@ -572,7 +509,6 @@
    <p class="lead">من أول قطعة لين آخر صينية، نرتّب دبشك بلون واحد متناغم وتغليف يليق بالفرحة.</p>
    <a class="btn" href="#dabsh-request">احجزي استشارة دبشك</a>
   </div>
-  <div class="pic" id="dabshHero"><span class="pic-note">رسم توضيحي</span></div>
  </div></div>
  <div class="band"><div class="wrap">
   <h2>وش يشمل التجهيز؟</h2>
@@ -584,8 +520,8 @@
   </div>
  </div></div>
  <div class="band" style="background:var(--paper)"><div class="wrap">
-  <h2>معرض إلهام</h2>
-  <p class="muted">اختاري تنسيق يعجبك كمرجع، ونرسله مع طلب الاستشارة. <span class="tag">صور إلهام وليست من أعمال المحل</span></p>
+  <h2>لوحات ألوان للدبش</h2>
+  <p class="muted">اختاري لوحة ألوان تعجبك، ونرسلها مع طلب الاستشارة.</p>
   <div class="grid" id="inspGrid" style="margin-top:12px"></div>
  </div></div>
  <div class="band" id="dabsh-form-anchor"><div class="wrap" style="max-width:760px">
@@ -607,7 +543,7 @@
   <nav aria-label="المناسبات"><h3>المناسبات</h3><ul id="footOcc"></ul></nav>
   <nav aria-label="الأقسام"><h3>الأقسام</h3><ul>
    <li><a href="#shop">كل الباقات</a></li><li><a href="#custom">نسّقي باقتك</a></li><li><a href="#finder">ساعديني أختار</a></li>
-   <li><a href="#dabsh">دبش العروسة</a></li><li><a href="#sections">كل الأقسام</a></li><li data-sub-link hidden><a href="#subscribe">اشتراك الورد</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></nav>
+   <li><a href="#dabsh">دبش العروسة</a></li><li><a href="#sections">كل الأقسام</a></li><li data-sub-link hidden><a href="#subscribe">اشتراك الورد</a></li><li><a href="#reminder">ذكّريني بالمناسبة</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></nav>
   <div><h3>تواصلي معنا</h3><ul>
    <li><a href="#" data-wa-direct>واتساب</a></li>
    <li id="footIg" hidden><a target="_blank" rel="noopener">إنستقرام</a></li>

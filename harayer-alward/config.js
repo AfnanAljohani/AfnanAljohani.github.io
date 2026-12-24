@@ -37,7 +37,23 @@ window.STORE_CONFIG = {
   // قسم «اشتراك ورد حراير» (أسبوعي / كل أسبوعين / شهري) — true لتفعيله
   SUBSCRIPTIONS: false,
 
-  // فيديو أول شاشة (يتحرك أول ما تدخل الزائرة) — فارغ = ترجع رسمة البيت الجداوي
+  // ───── أول شاشة ─────
+  // الروشان: الشباك ينفتح وينزل منه الورد (صور جاهزة في assets/roshan) — false = يرجع فيديو التنسيق HERO_VIDEO
+  HERO_ROSHAN: true,
+  HERO_ROSHAN_LABEL: "صورة توضيحية",
+  // لما يجهز مقطع الروشان من Google Flow حطي مساره هنا وياخذ مكان الصور لحاله. يشتغل مرة وحدة ويوقف على آخر لقطة
+  // مثال: "assets/video/roshan-1080.mp4" و "assets/video/roshan.mp4" (طولي للجوال) و "assets/video/roshan-poster.jpg"
+  ROSHAN_VIDEO_WIDE: "",
+  ROSHAN_VIDEO: "",
+  ROSHAN_POSTER: "",
+
+  // مقطع بنر «نسّقي باقتك» تحت أول شاشة — فارغ = يظهر العنوان بدون فيديو
+  BUILDER_VIDEO: "assets/video/hero.mp4",
+  BUILDER_VIDEO_WIDE: "assets/video/hero-1080.mp4",
+  BUILDER_POSTER: "assets/video/hero-poster.jpg",
+  BUILDER_LABEL: "فيديو توضيحي",
+
+  // فيديو أول شاشة لو انطفى الروشان — فارغ = تظهر صورة HERO_POSTER ثابتة
   HERO_VIDEO: "assets/video/hero.mp4",
   HERO_POSTER: "assets/video/hero-poster.jpg",
   HERO_VIDEO_LABEL: "فيديو توضيحي",
