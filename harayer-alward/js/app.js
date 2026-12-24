@@ -355,7 +355,7 @@ function renderBouquet(id) {
       ${b.dims ? `<p class="small">المقاس (الطول × العرض): <b>${esc(b.dims)}</b></p>` : ''}
       ${b.code ? `<p class="small code-row">رقم الباقة: <b dir="ltr">${esc(b.code)}</b> <button type="button" class="link" id="bCopy">انسخي الرقم</button></p><p class="hint">اذكري الرقم لو تواصلتي معنا عشان نعرف الباقة على طول.</p>` : ''}</div></details>` : ''}
     </div>
-    <h2 style="font-size:24px;margin-top:18px" id="orderHead">تفاصيل الاستلام</h2>
+    <h2 style="font-size:20px;margin-top:18px" id="orderHead">تفاصيل الاستلام</h2>
     <form id="orderForm" novalidate>
      ${deliveryFields('o', orderState)}
      ${addonsFields('o', orderState)}
@@ -452,7 +452,7 @@ function renderCart() {
     <div class="cl-bd"><b>${esc(b.name)}</b><span class="${b.price == null ? 'small muted' : 'price'}">${b.price == null ? 'السعر يتأكد معك بالواتساب' : lineTotal(b, i.qty)}</span>${qtyCtl(b.id, i.qty)}</div>
     <button type="button" class="cl-x" data-rm="${esc(b.id)}" aria-label="شيلي ${esc(b.name)} من السلة">×</button></li>`; }).join('')}</ul>
    <p class="cart-total">المجموع: <b>${priced ? money(total) : 'يتأكد معك بالواتساب'}</b></p>
-   <h2 style="font-size:24px">تفاصيل الاستلام</h2>
+   <h2 style="font-size:20px">تفاصيل الاستلام</h2>
    <form id="cartForm" novalidate>${deliveryFields('k', cartState)}${addonsFields('k', cartState)}
     <div class="f"><label for="kCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label><textarea id="kCard" name="card" maxlength="250">${esc(cartState.card)}</textarea>${msgChips(['friend', 'birthday', 'love'], 'kCard')}</div>
     <div class="f"><label for="kNotes">ملاحظات <span class="hint">(اختياري)</span></label><input id="kNotes" name="notes" value="${esc(cartState.notes)}"></div>
@@ -485,8 +485,8 @@ function doSearch() {
   if (!q) { out.innerHTML = `<p class="muted">اكتبي اسم باقة أو مناسبة أو لون، مثل: تخرج، فوشي، سلامة، دبش</p>`; return; }
   const bs2 = K.bouquets.filter(b => hit(bqText(b), q));
   const ss = K.sections.filter(x => hit(x.name + ' ' + x.note, q));
-  out.innerHTML = (bs2.length ? `<h2 style="font-size:22px">الباقات</h2><div class="grid">${bs2.map(card).join('')}</div>` : '')
-    + (ss.length ? `<h2 style="font-size:22px;margin-top:20px">الأقسام</h2><div class="secs">${ss.map(secCard).join('')}</div>` : '')
+  out.innerHTML = (bs2.length ? `<h2 style="font-size:20px">الباقات</h2><div class="grid">${bs2.map(card).join('')}</div>` : '')
+    + (ss.length ? `<h2 style="font-size:20px;margin-top:20px">الأقسام</h2><div class="secs">${ss.map(secCard).join('')}</div>` : '')
     || `<div class="empty"><p>ما لقينا شي بهالكلمة.</p><a class="btn" href="#custom">نسّقي باقتك</a>${WA.ready() ? ` <a class="btn ghost" href="${esc(WA.link('السلام عليكم، أدور على: ' + $('#q').value.trim()))}" target="_blank" rel="noopener">اسألينا على واتساب</a>` : ''}</div>`;
 }
 
@@ -505,7 +505,7 @@ function renderBuilder() {
   renderMyDesigns();
   $('#bSteps').innerHTML = STEPS.map((_, i) => `<span class="${i <= bs.step ? 'on' : ''}"></span>`).join('');
   const el = $('#builder'), st = bs.step;
-  let body = `<p class="small muted" style="margin:0">الخطوة ${st + 1} من ${STEPS.length}</p><h2 style="font-size:26px">${STEPS[st]}</h2>`;
+  let body = `<p class="small muted" style="margin:0">الخطوة ${st + 1} من ${STEPS.length}</p><h2 >${STEPS[st]}</h2>`;
   if (st === 0) body += optButtons(K.occasions, 'occasion', o => esc(o.label));
   if (st === 1) body += optButtons(K.palettes, 'palette', o => `<span class="dots">${o.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span>${esc(o.label)}`);
   if (st === 2) body += `<div class="lbl" style="margin-bottom:8px">حجم الباقة</div>` + optButtons(K.sizes, 'size', o => `${esc(o.label)}<br><span class="hint">${esc(o.note)} · من ${money(o.from)}</span>`)
@@ -1287,7 +1287,7 @@ function renderRoses() {
    <div class="filter-label">اللون</div><div class="filters">${fl.colors.map(c => opt('color', c, `<i class="dot" style="background:${esc(COLOR_HEX[c] || '#ccc')}"></i>${esc(c)}`, c === rs.color)).join('')}</div>
    <div class="filter-label">العدد</div><div class="filters">${fl.counts.map(n => opt('count', n, n.toLocaleString('ar-SA') + ' وردة', n === rs.count)).join('')}</div>
    <div class="filter-label">التغليف</div><div class="filters">${K.wraps.map(w => opt('wrap', w.id, esc(w.label), w.id === rs.wrap)).join('')}</div>
-   <p class="price" style="font-size:24px">${price != null ? money(price) : 'اطلبي السعر'}</p>
+   <p class="price" style="font-size:20px">${price != null ? money(price) : 'اطلبي السعر'}</p>
    <button type="button" class="btn" id="rsSend" style="width:100%">اطلبيها عبر واتساب</button></div></div>`;
   $('#rsSend').addEventListener('click', () => {
     const msg = [`*طلب ورد بالعدد — ${C.STORE_NAME}* 🌷`, '', `النوع: ${fl.label}`, `اللون: ${rs.color}`, `العدد: ${rs.count}`, `التغليف: ${wrapOf(rs.wrap).label}`, `السعر المعروض: ${price != null ? money(price) : 'أرجو تأكيد السعر'}`, '', 'أرجو تأكيد التوفر والموعد.'].join('\n');
