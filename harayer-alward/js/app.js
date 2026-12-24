@@ -87,7 +87,7 @@ function applyConfig() {
   $$('[data-slogan]').forEach(e => e.textContent = C.SLOGAN || '');
   $$('[data-demo]').forEach(e => e.hidden = !K.demo);
   $('#footHours').textContent = 'ساعات العمل: ' + C.WORKING_HOURS;
-  $('#yr').textContent = new Date().getFullYear();
+  $('#yr').textContent = new Date().getFullYear().toLocaleString('ar-SA', { useGrouping: false });
   $$('[data-wa-direct]').forEach(el => el.addEventListener('click', e => {
     e.preventDefault();
     const msg = `السلام عليكم، عندي استفسار عن ${C.STORE_NAME} 🌷`;
@@ -306,17 +306,21 @@ document.addEventListener('input', e => {
   const h = document.getElementById(t.dataset.day); if (h) h.textContent = t.value ? 'اليوم: ' + dayName(t.value) : '';
   if (t.value && t.value >= todayISO()) setDate(t.value);
 });
+document.addEventListener('input', e => { const x = e.target; if (x.getAttribute?.('aria-invalid') && x.value.trim()) { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); const r = x.closest('.f')?.querySelector('.err'); if (r) r.textContent = ''; } });
 function readForm(f) { const o = {}; new FormData(f).forEach((v, k) => o[k] = String(v).trim()); $$('input[type=checkbox][name]', f).forEach(c => { if (!(c.name in o)) o[c.name] = ''; }); return o; }
 function validate(f, rules) {
   let ok = true;
-  $$('.err', f).forEach(e => e.textContent = '');
+  $$('.err', f).forEach(e => e.textContent = ''); $$('[aria-invalid]', f).forEach(x => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
   rules.forEach(([name, msg]) => {
     if (name === 'district' && f.elements.noAddr?.checked) return;
     const els = f.elements[name]; const v = els && (els.value ?? '');
     if (!String(v).trim()) {
       ok = false;
       const err = $(`.err[data-for="${name}"]`, f) || (els.closest ? els.closest('.f')?.querySelector('.err') : null) || (els[0] && els[0].closest('.f').querySelector('.err'));
-      if (err) err.textContent = msg;
+      if (err) {
+        err.textContent = msg; const x = els.closest ? els : els[0];
+        err.id = err.id || (x.id || f.id + '-' + name) + '-err'; x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', err.id);
+      }
     }
   });
   if (!ok) { const first = $$('.err', f).find(e => e.textContent); first?.closest('.f')?.querySelector('input,select,textarea')?.focus(); }
@@ -362,7 +366,7 @@ function renderBouquet(id) {
      <div class="f"><label for="oCard">نص بطاقة الإهداء <span class="hint">(اختياري)</span></label>
       <textarea id="oCard" name="card" maxlength="250" placeholder="مثال: كل عام وأنتِ أجمل ما في أيامي 🌷">${esc(orderState.card)}</textarea>
       ${msgChips(b.occasions.slice(0, 2), 'oCard')}
-      <span class="hint"><span id="oCardN">0</span>/250 — نطبعها بخط مرتب على بطاقة مجانية</span></div>
+      <span class="hint"><span id="oCardN">٠</span>/٢٥٠ — نطبعها بخط مرتب على بطاقة مجانية</span></div>
      <div class="card-preview" id="oCardPrev" hidden></div>
      <div class="f"><label for="oNotes">ملاحظات <span class="hint">(اختياري)</span></label><input id="oNotes" name="notes" value="${esc(orderState.notes)}" placeholder="مثل: اتصلوا قبل الوصول"></div>
      <button class="btn" style="width:100%">راجعي الطلب</button>
@@ -389,7 +393,7 @@ function renderBouquet(id) {
   $('#bbAdd').addEventListener('click', e => { flyToCart(e.currentTarget); addToCart(b.id, orderState.qty || 1); });
   $('#bbNow').addEventListener('click', () => { $('#orderHead').scrollIntoView({ behavior: 'smooth' }); $('#oName').focus({ preventScroll: true }); });
   const f = $('#orderForm'), ta = $('#oCard');
-  const upd = () => { $('#oCardN').textContent = ta.value.length; const p = $('#oCardPrev'); p.hidden = !ta.value.trim(); p.textContent = ta.value; };
+  const upd = () => { $('#oCardN').textContent = ta.value.length.toLocaleString('ar-SA'); const p = $('#oCardPrev'); p.hidden = !ta.value.trim(); p.textContent = ta.value; };
   ta.addEventListener('input', upd); upd();
   f.addEventListener('input', () => Object.assign(orderState, readForm(f)));
   f.addEventListener('submit', e => {
@@ -505,7 +509,7 @@ function renderBuilder() {
   renderMyDesigns();
   $('#bSteps').innerHTML = STEPS.map((_, i) => `<span class="${i <= bs.step ? 'on' : ''}"></span>`).join('');
   const el = $('#builder'), st = bs.step;
-  let body = `<p class="small muted" style="margin:0">الخطوة ${st + 1} من ${STEPS.length}</p><h2 >${STEPS[st]}</h2>`;
+  let body = `<p class="small muted" style="margin:0">الخطوة ${(st + 1).toLocaleString('ar-SA')} من ${STEPS.length.toLocaleString('ar-SA')}</p><h2 >${STEPS[st]}</h2>`;
   if (st === 0) body += optButtons(K.occasions, 'occasion', o => esc(o.label));
   if (st === 1) body += optButtons(K.palettes, 'palette', o => `<span class="dots">${o.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span>${esc(o.label)}`);
   if (st === 2) body += `<div class="lbl" style="margin-bottom:8px">حجم الباقة</div>` + optButtons(K.sizes, 'size', o => `${esc(o.label)}<br><span class="hint">${esc(o.note)} · من ${money(o.from)}</span>`)
@@ -1226,6 +1230,7 @@ function saveDesign() {
 }
 function renderMyDesigns() {
   const list = loadDesigns(), el = $('#myDesigns'); if (!el) return;
+  el.hidden = !list.length;
   el.innerHTML = `<h2>تصاميمي</h2>` + (list.length ? `<ul class="mydz">${list.map((d, i) => `<li><span class="dots">${pal(d.palette).colors.slice(0, 3).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span>
     <span class="mydz-t"><b>${esc(byId(K.occasions, d.occasion)?.label || 'باقة')}</b><small>${esc([pal(d.palette).label, byId(K.sizes, d.size)?.label, wrapOf(d.wrap).label].filter(Boolean).join(' · '))}</small></span>
     <span class="mydz-a"><button type="button" class="btn sm" data-dz-again="${i}">اطلبيها مرة ثانية</button><button type="button" class="link" data-dz-edit="${i}">عدّلي</button><button type="button" class="link danger" data-dz-del="${i}" aria-label="احذفي التصميم">احذفي</button></span></li>`).join('')}</ul>`

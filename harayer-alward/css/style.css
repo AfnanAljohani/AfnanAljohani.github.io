@@ -794,3 +794,35 @@ body.sheet-open .tabbar,body.sheet-open .fabs,body.sheet-open .bpill{display:non
 .people-band{padding-block:clamp(24px,3vw,40px)}
 .sec-head,.sec-head.slim{margin-bottom:16px}
 [data-view=sections] .vid-banner{margin-bottom:24px}
+
+/* أيقونات الهيدر */
+.nav-ic{position:relative}
+@media(min-width:761px){
+ .nav{flex-wrap:nowrap;align-items:center}.nav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+ .nav-ic{width:44px;justify-content:center;padding:0!important}
+ .nav-ic .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .nav-ic .badge{position:absolute;top:2px;inset-inline-end:0}
+}
+@media(min-width:761px) and (max-width:1180px){.nav a{padding-inline:8px}.hs-on .brand span{display:none}}
+@media(min-width:761px) and (max-width:1023px){.nav a[href="#faq"],.nav a[href="#home"]{display:none}}
+@media(max-width:760px){.nav-ic svg{display:none}}
+/* مساحة ضغط ٤٤ */
+.dd,.dd-pick,.qa,.chip.sm,.finder-cta,.gtabs [role=tab],.msg .acts button,.quick button{min-height:44px!important}
+.dd{min-width:52px;justify-content:center}.fav,.qa,.cl-x{width:44px;height:44px}.qa{width:auto;min-width:44px;justify-content:center}
+.cl-bd .qty button{width:44px;height:44px}
+.more{display:inline-flex;align-items:center;min-height:44px}
+footer li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}footer li{margin:0!important}
+.brand{min-width:44px;min-height:44px}.menu-btn{flex:none}.link{min-width:44px}
+@media(max-width:600px){.fav{width:44px;height:44px;top:4px;inset-inline-end:4px}.qa{padding:4px 8px}.flags{max-width:calc(100% - 56px)}}
+/* تباين */
+.brand small{color:var(--olive-ink)}.s1.has-video .slogan{color:#FBE3E9}
+/* أخطاء النماذج */
+[aria-invalid=true]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
+.err:not(:empty){font-weight:600}
+form :is(input,select,textarea){scroll-margin-block:180px 120px}
+/* المساعدة ما تغطي بحث أول شاشة */
+@media(max-width:760px){body[data-view=home]:not(.hs-on) .fabs{display:none}}
+.my-designs[hidden]{display:none}
+.secs{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.s1 :is(a,button):focus-visible,.vb-t a:focus-visible,.ribbon-band a:focus-visible{outline-color:#FBF7F1}
