@@ -41,6 +41,13 @@ window.STORE_CONFIG = {
   HERO_VIDEO: "assets/video/hero.mp4",
   HERO_POSTER: "assets/video/hero-poster.jpg",
   HERO_VIDEO_LABEL: "فيديو توضيحي",
+  // نسخة عرضية 16:9 للشاشات الكبيرة (أوضح بكامل الصفحة) — فارغ = يستخدم HERO_VIDEO
+  HERO_VIDEO_WIDE: "assets/video/hero-1080.mp4",
+
+  // مقطع مشهد «المشغل» — فارغ = المشهد مخفي لين يوصل المقطع
+  S2_VIDEO: "",
+  // مشهد «من أعمالنا» (الباقات الكبيرة) — false = مخفي لين تتعدل خلفيات الصور
+  SHOW_SPOTLIGHT: false,
 
   // فيديو الشريطة في مشهد «وصلت» — فارغ = ترجع رسمة الهدية
   GIFT_VIDEO: "assets/video/ribbon.mp4",

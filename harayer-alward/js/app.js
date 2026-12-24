@@ -729,8 +729,10 @@ function renderSpots() {
 // المشهد ٢: الدخول من الشباك — يتبع النزول بدون ما يتحكم فيه
 function initWindow() {
   const sec = $('#s2'), win = $('.s2-stage');
-  if (C.WORKSHOP_VIDEO && C.WORKSHOP_VIDEO !== C.HERO_VIDEO) {
-    $('#s2media').innerHTML = `<video muted loop playsinline preload="none" poster="${esc(C.WORKSHOP_POSTER)}" aria-label="يدين تنسق باقة ورد في مشغل حراير"><source src="${esc(C.WORKSHOP_VIDEO)}" type="video/mp4"></video>`;
+  if (!C.S2_VIDEO) { sec.hidden = true; return; }
+  $$('.mag', sec).forEach(m => m.remove());
+  if (C.S2_VIDEO) {
+    $('#s2media').innerHTML = `<video muted loop playsinline preload="none" poster="${esc(C.WORKSHOP_POSTER)}" aria-label="يدين تنسق باقة ورد في مشغل حراير"><source src="${esc(C.S2_VIDEO)}" type="video/mp4"></video>`;
     $('#s2note').hidden = true;
   }
   if (C.WORKSHOP_VIDEO) $('#s2note').hidden = true;
@@ -958,7 +960,8 @@ function initHeroVideo() {
   s1.classList.add('has-video'); s1.querySelector('.bloom')?.remove(); box.hidden = false;
   box.style.setProperty('--poster', `url("${new URL(C.HERO_POSTER, location.href).href}")`);
   const auto = !RM.matches;
-  box.innerHTML = `<video ${auto ? 'autoplay' : ''} muted loop playsinline preload="${auto ? 'auto' : 'none'}" poster="${esc(C.HERO_POSTER)}" aria-hidden="true"><source src="${esc(C.HERO_VIDEO)}" type="video/mp4"></video>
+  const wide = C.HERO_VIDEO_WIDE && matchMedia('(min-width: 900px)').matches;
+  box.innerHTML = `<video ${auto ? 'autoplay' : ''} muted loop playsinline preload="${auto ? 'auto' : 'none'}" poster="${esc(C.HERO_POSTER)}" aria-hidden="true"><source src="${esc(wide ? C.HERO_VIDEO_WIDE : C.HERO_VIDEO)}" type="video/mp4"></video>
    ${C.HERO_VIDEO_LABEL ? `<span class="vid-label">${esc(C.HERO_VIDEO_LABEL)}</span>` : ''}
    <button type="button" class="vid-toggle" id="heroToggle" aria-label="${auto ? 'أوقفي الفيديو' : 'شغّلي الفيديو'}">${auto ? '❚❚' : '▶'}</button>`;
   const v = $('video', box), t = $('#heroToggle');
@@ -1011,7 +1014,11 @@ $('#ctMore').addEventListener('click', () => { ctf.limit += 24; renderCatalog();
 
 function renderDzTeaser() { const pick = [3, 27, 58, 91, 122, 147, 176, 199].map(n => DZ.ALL[n - 1]); $('#dzTeaser').innerHTML = pick.map(dzCard).join(''); }
 
-function initJourney() { initHeroVideo(); renderDzTeaser(); renderSpots(); initWindow(); if ($('#s4')) initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); }
+function renumberScenes() {
+  let k = 0;
+  $$('.story .sc:not(.s1)').forEach(sc => { if (sc.hidden) return; const e = $('.eyebrow', sc); if (!e) return; k++; e.textContent = e.textContent.replace(/^[^·]+·/, k.toLocaleString('ar-SA') + ' ·'); });
+}
+function initJourney() { if (C.SHOW_SPOTLIGHT === false) $('#s3').hidden = true; initHeroVideo(); renderDzTeaser(); renderSpots(); initWindow(); if ($('#s4')) initS4(); initS5(); initS6(); renderCups(); initBlooms(); initWords(); renumberScenes(); }
 
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
