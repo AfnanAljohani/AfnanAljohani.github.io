@@ -253,7 +253,7 @@ body.chat-open .fabs .wa{display:none}
 }
 @media(max-width:760px){.toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}}
 
-/* ═════ أفكار متاجر التوصيل (فلاورد وفلاوري) مطبّقة على حراير ═════ */
+/* ═════ تجربة تسوق متجر التوصيل ═════ */
 html{scroll-padding-top:128px}
 /* شريط التوصيل */
 .dbar{border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 70%,transparent)}
