@@ -729,7 +729,7 @@ body.sheet-open .tabbar,body.sheet-open .fabs,body.sheet-open .bpill{display:non
 .rsh-bq{width:94%;left:3%;bottom:2.4%;filter:brightness(.94)}
 .rsh-d{top:0;height:100%;transition:transform 2.2s cubic-bezier(.5,.05,.2,1),filter 2.2s}
 .rsh-d.l{left:0;width:49.7%;transform-origin:0 50%}.rsh-d.r{right:0;width:50.4%;transform-origin:100% 50%}
-.rsh.open .rsh-d.l{transform:rotateY(80deg);filter:brightness(.5)}.rsh.open .rsh-d.r{transform:rotateY(-80deg);filter:brightness(.6)}
+.rsh.open .rsh-d.l{transform:rotateY(85deg);filter:brightness(.5)}.rsh.open .rsh-d.r{transform:rotateY(-85deg);filter:brightness(.6)}
 .rsh-lat{left:31.758%;top:68.668%;width:17.209%;height:16.563%}
 .rsh-spill{left:28.16%;top:64.182%;width:25.031%;height:35.818%;clip-path:inset(0 0 100% 0);transition:clip-path 2.6s cubic-bezier(.3,.1,.3,1) 1.3s}
 .rsh.open .rsh-spill{clip-path:inset(0)}
@@ -740,9 +740,9 @@ body.sheet-open .tabbar,body.sheet-open .fabs,body.sheet-open .bpill{display:non
 .rsh::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(42,12,24,.94) 0%,rgba(42,12,24,.86) 40%,rgba(42,12,24,.3) 60%,rgba(42,12,24,0) 74%)}
 .s1.has-roshan .vid-label{z-index:3}
 @media(max-width:899px){
- .rsh-sc{--h:max(66cqh,113.21cqw);--w0:calc(var(--h) * .88337);top:0;left:calc((100cqw - var(--w0)) / 2)}
+ .rsh-sc{--h:max(66cqh,113.21cqw);--w0:calc(var(--h) * .88337);top:-3cqh;left:calc((100cqw - var(--w0)) / 2)}
  .rsh-open{left:29.297%;width:41.719%}.rsh-lat{left:28.75%;width:42.969%}.rsh-spill{left:19.766%;width:62.5%}
- .rsh::after{background:linear-gradient(180deg,rgba(42,12,24,0) 0%,rgba(42,12,24,0) 38%,rgba(42,12,24,.86) 58%,#2A0C18 74%)}
+ .rsh::after{background:linear-gradient(180deg,rgba(42,12,24,0) 0%,rgba(42,12,24,0) 46%,rgba(42,12,24,.72) 58%,#2A0C18 64%)}
  .s1.has-roshan .eyebrow{display:none}
 }
 @media(prefers-reduced-motion:reduce){.rsh-d,.rsh-spill{transition:none}}
@@ -750,3 +750,5 @@ body.sheet-open .tabbar,body.sheet-open .fabs,body.sheet-open .bpill{display:non
 .bq-band{padding-bottom:16px}
 .bq-band h3{margin:0 0 12px}
 .bq-band .swatch{cursor:pointer;background:var(--paper)}
+.s1.has-video .wrap{width:100%}
+@media(min-width:900px){.s1.has-roshan .s1-txt{max-width:min(520px,44vw)}}
