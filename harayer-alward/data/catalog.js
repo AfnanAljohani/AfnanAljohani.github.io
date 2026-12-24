@@ -69,8 +69,9 @@ window.CATALOG = {
       desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
       images: [
         { src: "assets/photos/mudhila-1.jpg", kind: "shop" },
+        { src: "assets/photos/mudhila-3.jpg", kind: "shop" },
         { src: "assets/photos/mudhila-2.jpg", kind: "shop" },
-        { src: "assets/photos/mudhila-ai.jpg", kind: "ai" }
+        { src: "assets/photos/mudhila-ai-edit.jpg", kind: "ai-edit" }
       ] },
     { id: "nihayat", name: "النهايات السعيدة", badge: "جديد", price: null, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["getwell", "success", "friend", "birthday"],
@@ -79,6 +80,21 @@ window.CATALOG = {
         { src: "assets/photos/nihayat-1.jpg", kind: "shop" },
         { src: "assets/photos/nihayat-2.jpg", kind: "shop" },
         { src: "assets/photos/nihayat-3.jpg", kind: "shop" }
+      ] },
+
+    // الاسم مقترح — غيّريه براحتك
+    { id: "hams", name: "همس وردي", badge: "جديد", price: null, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["success", "graduation", "friend", "birthday"],
+      desc: "جوري وردي طويل مع أغصان سوليداغو خضراء، ملفوف بورق أبيض مطفي، ومعه كرت تهنئة باسم اللي تحبينه.",
+      images: [
+        { src: "assets/photos/hams-1.jpg", kind: "shop" },
+        { src: "assets/photos/hams-2.jpg", kind: "shop" }
+      ] },
+    { id: "ghala", name: "جوري الغلا", badge: "جديد", price: null, palette: "burgundy", wrap: "black", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "getwell", "anniversary"],
+      desc: "جوري أحمر مع سوليداغو أخضر، ملفوف بورق رمادي داكن وشريطة عنابية، ومعه كرت بعبارتك.",
+      images: [
+        { src: "assets/photos/ghala-1.jpg", kind: "shop" }
       ] },
 
     // ───── باقات تجريبية (رسومات) — احذفيها لما تتصور الباقات الحقيقية ─────
@@ -130,6 +146,7 @@ window.CATALOG = {
     { id: "boxes", icon: "box", name: "بوكسات ورد وشوكلت", note: "ورد طبيعي أو صناعي مع شوكلت فاخر — تبدأ من ١٠٠ ريال", go: "" },
     { id: "cups", icon: "cup", name: "أكواب ورد مع قهوة", note: "كوب ورد مع قهوة، هدية صغيرة ولطيفة", go: "" },
     { id: "jug", icon: "jug", name: "جك القهوة بالورد", note: "جك قهوة مزيّن بالورد للجمعات والضيافة", go: "" },
+    { id: "designs", icon: "vase", name: "٢٠٠ تشكيلة باقة", note: "تشكيلات مرسومة بأشكال وألوان وتغليف مختلف — اختاري وحدة ونسويها لك", go: "#designs" },
     { id: "flowers", icon: "flower", name: "مكتبة ورد حراير", note: "٤٠٠ وردة بأنواع وألوان وأشكال — اختاري وردك ونرتّبه لك", go: "#flowers" },
     { id: "songs", icon: "music", name: "باقات الأغاني", note: "باقات بأسماء أغاني، ونطبع لك الأغنية اللي تبينها — اطلبي قبلها بيومين", go: "" },
     { id: "custom", icon: "vase", name: "صمّمي هديتك", note: "اختاري الفازة ونوع الورد وألوانه بنفسك", go: "#custom" },
