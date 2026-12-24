@@ -64,7 +64,7 @@ window.CATALOG = {
     // dims: المقاس بالسنتيمتر — اكتبيه مثل "٣٥ × ٣٠ سم" أو خليه null لين ينقاس
     // price: null لين تعتمد لائحة الأسعار (يظهر «اطلبي السعر»)
     // buyUrl: رابط المنتج في سلة — لما ينحط يطلع زر «ادفعي الآن» (Apple Pay ومدى عبر سلة)
-    { id: "mudhila", name: "مذهلة", badge: "جديد", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "mudhila", name: "مذهلة", badge: "جديد", spot: "assets/photos/mudhila-2.jpg", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "birthday", "friend", "anniversary"],
       desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
       images: [
@@ -129,6 +129,8 @@ window.CATALOG = {
     { id: "seasons", icon: "moon", name: "المواسم والتوزيعات", note: "توزيعات العيد (ورد صناعي بجودة عالية مع شوكلت)، شعبنة، رمضان، وعيد الأم", go: "" },
     { id: "boxes", icon: "box", name: "بوكسات ورد وشوكلت", note: "ورد طبيعي أو صناعي مع شوكلت فاخر — تبدأ من ١٠٠ ريال", go: "" },
     { id: "cups", icon: "cup", name: "أكواب ورد مع قهوة", note: "كوب ورد مع قهوة، هدية صغيرة ولطيفة", go: "" },
+    { id: "jug", icon: "jug", name: "جك القهوة بالورد", note: "جك قهوة مزيّن بالورد للجمعات والضيافة", go: "" },
+    { id: "flowers", icon: "flower", name: "مكتبة ورد حراير", note: "٤٠٠ وردة بأنواع وألوان وأشكال — اختاري وردك ونرتّبه لك", go: "#flowers" },
     { id: "songs", icon: "music", name: "باقات الأغاني", note: "باقات بأسماء أغاني، ونطبع لك الأغنية اللي تبينها — اطلبي قبلها بيومين", go: "" },
     { id: "custom", icon: "vase", name: "صمّمي هديتك", note: "اختاري الفازة ونوع الورد وألوانه بنفسك", go: "#custom" },
     { id: "vip", icon: "crown", name: "VIP", note: "تنسيقات فخمة وطلبات خاصة لمناسباتك الكبيرة", go: "" },
@@ -141,7 +143,7 @@ window.CATALOG = {
   addons: {
     picks: ["أحبك", "مبروك الخطوبة", "كل عام وأنت بخير", "عيد زواج سعيد", "مبروك المولود", "لأجمل صديقة",
       "منزل مبارك", "مبروك النجاح", "مبروك التخرج", "الحمد لله على السلامة", "كل عام وأنتِ أمي", "رمضان كريم",
-      "عيدكم مبارك", "شعبنة سعيدة", "مبروك يا عروس", "شكرًا", "يا هلا بالمولود"],
+      "عيدكم مبارك", "شعبنة سعيدة", "مبروك يا عروس", "شكرًا", "يا هلا بالمولود", "حراير الورد"],
     cards: ["حب", "خطوبة", "عيد ميلاد", "عيد زواج", "مواليد", "صديقتي", "منزل مبارك (مع الآية)", "مبروك النجاح",
       "مبروك التخرج", "الحمد لله على السلامة", "عيد الأم", "رمضان", "العيد", "شعبنة", "مبروك يا عروس", "بطاقة إهداء عامة"],
     // «كمّلي هديتك» — منتجات حراير فقط (بدون أسماء ماركات)
@@ -175,6 +177,58 @@ window.CATALOG = {
     { id: "sick", label: "أحد مريض", occ: ["getwell"] }
   ],
 
+
+  // ───── تصاميم حراير المطبوعة (من ملفات الطباعة) ─────
+  designs: {
+    cards: [
+      { id: "love", label: "حب", img: "assets/designs/card-love.jpg" },
+      { id: "engagement", label: "خطوبة", img: "assets/designs/card-engagement.jpg" },
+      { id: "birthday", label: "عيد ميلاد", img: "assets/designs/card-birthday.jpg" },
+      { id: "anniversary", label: "عيد زواج", img: "assets/designs/card-anniversary.jpg" },
+      { id: "newborn", label: "مواليد", img: "assets/designs/card-newborn.jpg" },
+      { id: "friend", label: "صديقتي", img: "assets/designs/card-friend.jpg" },
+      { id: "newhome", label: "منزل مبارك (مع الآية)", img: "assets/designs/card-newhome.jpg" },
+      { id: "success", label: "مبروك النجاح", img: "assets/designs/card-success.jpg" },
+      { id: "graduation", label: "مبروك التخرج", img: "assets/designs/card-graduation.jpg" },
+      { id: "getwell", label: "الحمد لله على السلامة", img: "assets/designs/card-getwell.jpg" },
+      { id: "mother", label: "عيد الأم", img: "assets/designs/card-mother.jpg" },
+      { id: "ramadan", label: "رمضان", img: "assets/designs/card-ramadan.jpg" },
+      { id: "eid", label: "العيد", img: "assets/designs/card-eid.jpg" },
+      { id: "shaabana", label: "شعبنة", img: "assets/designs/card-shaabana.jpg" },
+      { id: "bride", label: "مبروك يا عروس", img: "assets/designs/card-bride.jpg" }
+    ],
+    picks: [
+      { label: "كل عام وأنت بخير", img: "assets/designs/pick-01.png" },
+      { label: "مبروك الخطوبة", img: "assets/designs/pick-02.png" },
+      { label: "أحبك", img: "assets/designs/pick-03.png" },
+      { label: "لأجمل صديقة", img: "assets/designs/pick-04.png" },
+      { label: "مبروك المولود", img: "assets/designs/pick-05.png" },
+      { label: "عيد زواج سعيد", img: "assets/designs/pick-06.png" },
+      { label: "مبروك التخرج", img: "assets/designs/pick-07.png" },
+      { label: "مبروك النجاح", img: "assets/designs/pick-08.png" },
+      { label: "منزل مبارك", img: "assets/designs/pick-09.png" },
+      { label: "رمضان كريم", img: "assets/designs/pickb-01.png" },
+      { label: "كل عام وأنتِ أمي", img: "assets/designs/pickb-02.png" },
+      { label: "الحمد لله على السلامة", img: "assets/designs/pickb-03.png" },
+      { label: "مبروك يا عروس", img: "assets/designs/pickb-04.png" },
+      { label: "شعبنة سعيدة", img: "assets/designs/pickb-05.png" },
+      { label: "عيدكم مبارك", img: "assets/designs/pickb-06.png" },
+      { label: "حراير الورد", img: "assets/designs/pickb-07.png" },
+      { label: "يا هلا بالمولود", img: "assets/designs/pickb-08.png" },
+      { label: "شكرًا", img: "assets/designs/pickb-09.png" }
+    ],
+    cupStickers: [
+      { label: "كل ما نسنس", img: "assets/designs/cupsticker-01.png" },
+      { label: "بنت النور", img: "assets/designs/cupsticker-02.png" },
+      { label: "البرواز", img: "assets/designs/cupsticker-03.png" },
+      { label: "ليلة خميس", img: "assets/designs/cupsticker-04.png" },
+      { label: "أبعاد", img: "assets/designs/cupsticker-05.png" },
+      { label: "الأماكن", img: "assets/designs/cupsticker-06.png" },
+      { label: "شبيه الريح", img: "assets/designs/cupsticker-07.png" },
+      { label: "على البال", img: "assets/designs/cupsticker-08.png" },
+      { label: "مذهلة", img: "assets/designs/cupsticker-09.png" }
+    ]
+  },
   // آراء العملاء — حطي هنا آراء حقيقية فقط (القسم مخفي إذا القائمة فاضية)
   // مثال: { name: "أم سارة", text: "الباقة وصلت أحلى من الصورة", bouquet: "mudhila" }
   reviews: [],
