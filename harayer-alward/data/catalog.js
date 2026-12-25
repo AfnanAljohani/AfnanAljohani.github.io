@@ -66,6 +66,20 @@ window.CATALOG = {
       images: [
         { src: "assets/photos/qalb-alharayer.jpg", kind: "ai" }
       ] },
+    { id: "baby-rose-wardi", code: "HR-032", contents: [{ flower: "بيبي روز وردي (فرع)", count: 15 }, { flower: "ورق وردي باهت", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "بيبي روز الوردي", badge: "جديد", price: 99, palette: "blush", wrap: "blush", size: "s", real: true, dims: null, buyUrl: "",
+      occasions: ["birthday", "friend", "newborn"],
+      desc: "١٥ فرع بيبي روز وردي بورق وردي باهت وشريطة عنابية. ناعمة وسعرها حلو.",
+      cover: "assets/photos/baby-rose-wardi.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/baby-rose-wardi.jpg", kind: "ai" }
+      ] },
+    { id: "naqa-alabyad", code: "HR-033", contents: [{ flower: "جوري أبيض", count: 20 }, { flower: "ورق عاجي", count: 1 }, { flower: "شريطة ساتان كريمية", count: 1 }], name: "نقاء الجوري الأبيض", badge: "جديد", price: 159, palette: "white", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["newborn", "getwell", "newhome"],
+      desc: "٢٠ وردة جوري أبيض بورق عاجي وشريطة ساتان كريمية. هادية وفخمة.",
+      cover: "assets/photos/naqa-alabyad.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/naqa-alabyad.jpg", kind: "ai" }
+      ] },
     { id: "dalal-alzanbaq", code: "HR-031", contents: [{ flower: "زنبق وردي", count: 3 }, { flower: "جوري وردي", count: 7 }, { flower: "جوري خوخي صغير", count: 6 }, { flower: "أقحوان أخضر", count: 6 }, { flower: "ورق عاجي", count: 1 }], name: "دلال الزنبق", badge: "جديد", price: 169, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["birthday", "newborn", "friend"],
       desc: "زنبق وردي مع جوري وردي وخوخي ولمسة أقحوان أخضر، بورق عاجي وربطة رافيا. ناعمة ومنعشة.",
