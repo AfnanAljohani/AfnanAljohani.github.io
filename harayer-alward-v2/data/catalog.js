@@ -169,7 +169,7 @@ window.CATALOG = {
     // dims: المقاس بالسنتيمتر — اكتبيه مثل "٣٥ × ٣٠ سم" أو خليه null لين ينقاس
     // price: null لين تعتمد لائحة الأسعار (يظهر «اطلبي السعر»)
     // buyUrl: رابط المنتج في سلة — لما ينحط يطلع زر «ادفعي الآن» (Apple Pay ومدى عبر سلة)
-    { id: "mudhila", code: "HR-001", contents: [{ flower: "بيبي روز فوشي ووردي فاتح", count: null }, { flower: "قرنفل فوشي", count: null }, { flower: "أسترومريا", count: null }, { flower: "أغصان خضراء", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "مذهلة", badge: "جديد", price: 79, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "mudhila", hidden: true, code: "HR-001", contents: [{ flower: "بيبي روز فوشي ووردي فاتح", count: null }, { flower: "قرنفل فوشي", count: null }, { flower: "أسترومريا", count: null }, { flower: "أغصان خضراء", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "مذهلة", badge: "جديد", price: 79, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "birthday", "friend", "anniversary"],
       desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
       cover: "assets/photos/mudhila-w1.jpg", coverKind: "ai-edit",
@@ -177,7 +177,7 @@ window.CATALOG = {
         { src: "assets/photos/mudhila-w1.jpg", kind: "ai-edit" },
         { src: "assets/photos/mudhila-w2.jpg", kind: "ai-edit" }
       ] },
-    { id: "nihayat", code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: 89, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "nihayat", hidden: true, code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: 89, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["getwell", "success", "friend", "birthday"],
       desc: "جوري برتقالي وبيبي روز أصفر مع أغصان سوليداغو خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير. باقة مبهجة للسلامة والنجاح.",
       cover: "assets/photos/nihayat-w1.jpg", coverKind: "ai-edit",
