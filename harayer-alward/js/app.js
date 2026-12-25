@@ -84,6 +84,7 @@ function applyConfig() {
   $$('[data-store-short]').forEach(e => e.textContent = C.STORE_NAME_SHORT);
   $$('[data-store-short-svg]').forEach(e => e.textContent = C.STORE_NAME_SHORT);
   $$('[data-bot-name]').forEach(e => e.textContent = C.BOT_NAME);
+  if (C.BOT_AVATAR) { $('#botFab').innerHTML = $('.chat .av').innerHTML = `<img class="bot-av" src="${esc(C.BOT_AVATAR)}" alt="">`; }
   $$('[data-slogan]').forEach(e => e.textContent = C.SLOGAN || '');
   $$('[data-demo]').forEach(e => e.hidden = !K.demo);
   $('#footHours').textContent = 'ساعات العمل: ' + C.WORKING_HOURS;

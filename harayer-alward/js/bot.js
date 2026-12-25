@@ -1,4 +1,4 @@
-/* «حرائر» — مساعدة المتجر. تشتغل فورًا بدون اشتراك أو مفتاح API،
+/* «حريرة» — مساعدة المتجر. تشتغل فورًا بدون اشتراك أو مفتاح API،
    وتعتمد على data/knowledge.js و data/catalog.js */
 {
 const C = window.STORE_CONFIG, K = window.CATALOG, KN = window.KNOWLEDGE, WA = window.WA, AP = window.APP;
@@ -119,7 +119,7 @@ function add(who, text, acts, ask) {
 function toggle(open) {
   chat.classList.toggle('on', open); document.body.classList.toggle('chat-open', open);
   fab.setAttribute('aria-expanded', open);
-  if (open) { if (!log.children.length) add('b', KN.answers.greeting.replace('حرائر', C.BOT_NAME)); setTimeout(() => input.focus(), 50); }
+  if (open) { if (!log.children.length) add('b', KN.answers.greeting.replace('حريرة', C.BOT_NAME)); setTimeout(() => input.focus(), 50); }
   else fab.focus();
 }
 async function send(text) {

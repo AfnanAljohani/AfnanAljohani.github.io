@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>توصيل ورد وهدايا في جدة | حراير الورد</title>
-<meta name="claude:search" content="موقع متجر ورد سعودي باسم حراير الورد بالعربية ومن اليمين لليسار. تطلب الزائرة باقة توصيل، أو تنسق باقتها خطوة بخطوة، أو تحجز استشارة لتجهيز دبش العروس، وترسل الطلب عبر واتساب. ألوانه عاجية وعنابية وزيتونية مع رسومات باقات وشرائط حرير، وفيه مساعدة محادثة اسمها حرائر.">
+<meta name="claude:search" content="موقع متجر ورد سعودي باسم حراير الورد بالعربية ومن اليمين لليسار. تطلب الزائرة باقة توصيل، أو تنسق باقتها خطوة بخطوة، أو تحجز استشارة لتجهيز دبش العروس، وترسل الطلب عبر واتساب. ألوانه عاجية وعنابية وزيتونية مع رسومات باقات وشرائط حرير، وفيه مساعدة محادثة اسمها حريرة.">
 <meta name="description" content="حراير الورد — توصيل ورد وهدايا داخل جدة. باقات لكل مناسبة بكرت وتغريسة بعبارتك، صمّمي باقتك بنفسك، وتنسيق دبش العروسة. اطلبي بسهولة عبر واتساب.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
@@ -213,6 +213,7 @@ textarea{min-height:96px;resize:vertical}
 .fab{width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(43,27,32,.22)}
 .fab.wa{background:#1F8F55;color:#fff}.fab.bot{background:var(--burg);color:var(--burg-ink)}
 .fab svg{width:28px;height:28px}
+.bot-av{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block}
 body.chat-open .fabs .wa{display:none}
 @media(max-width:760px){.nav-steps{padding-inline-end:76px}body:not([data-view=home]) .fabs .wa{display:none}body:has(form :is(input,textarea,select):focus) .fabs{display:none}}
 
@@ -1450,13 +1451,13 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 <div class="bpill" id="bPill" hidden><a href="#custom" class="bpill-a"><b>نسّقي باقتك</b><span>اختاري الورد والألوان والتغليف</span></a><button type="button" class="bpill-x" id="bPillX" aria-label="إغلاق">×</button></div>
 <div class="fabs">
  <button class="fab wa" id="waFab" aria-label="تواصل عبر واتساب" data-wa-direct><svg><use href="#i-wa"/></svg></button>
- <button class="fab bot" id="botFab" aria-label="افتحي المحادثة مع حرائر" aria-expanded="false" aria-controls="chat"><svg style="width:26px;height:36px;--leaf:#C9CF9E"><use href="#logo"/></svg></button>
+ <button class="fab bot" id="botFab" aria-label="افتحي المحادثة مع حريرة" aria-expanded="false" aria-controls="chat"><svg style="width:26px;height:36px;--leaf:#C9CF9E"><use href="#logo"/></svg></button>
 </div>
 
-<div class="chat" id="chat" role="dialog" aria-label="المحادثة مع حرائر">
+<div class="chat" id="chat" role="dialog" aria-label="المحادثة مع حريرة">
  <header>
   <span class="av"><svg style="color:#7A2338;--leaf:#5F6A3A"><use href="#logo"/></svg></span>
-  <span><b data-bot-name>حرائر</b><small>مساعدة المتجر — ترد فورًا</small></span>
+  <span><b data-bot-name>حريرة</b><small>مساعدة المتجر — ترد فورًا</small></span>
   <button class="x" id="chatClose" aria-label="إغلاق المحادثة">×</button>
  </header>
  <div class="log" id="chatLog" aria-live="polite"></div>
@@ -1482,7 +1483,9 @@ window.STORE_CONFIG = {
   STORE_NAME_EN: "Harayer Al-Ward",
 
   // اسم المساعدة داخل الموقع
-  BOT_NAME: "حرائر",
+  BOT_NAME: "حريرة",
+  // صورة المساعدة: لما تجهز حطيها في assets/photos/ واكتبي "assets/photos/harira.jpg" — فارغ = يظهر الشعار
+  BOT_AVATAR: "",
 
   // عبارة المتجر المعتمدة
   SLOGAN: "نحن نعمل من فرحتك وردًا منسوجًا بالحرير",
@@ -1917,7 +1920,7 @@ window.CATALOG = {
 </script>
 <script>
 /* =========================================================
-   ملف معرفة «حرائر» + الأسئلة الشائعة + مناطق التوصيل
+   ملف معرفة «حريرة» + الأسئلة الشائعة + مناطق التوصيل
    - عدّلي الإجابات بلهجتك، والمساعدة تعتمد عليها مباشرة.
    - keywords: كلمات لو وردت في سؤال الزائرة تختار هالإجابة (بدون تشكيل).
    ========================================================= */
@@ -1974,7 +1977,7 @@ window.KNOWLEDGE = {
 
   // ردود عامة للمساعدة
   answers: {
-    greeting: "يا هلا، أنا حرائر 🌷 تبين أساعدك تختارين باقة، أو نرتّب تفاصيل دبشك؟",
+    greeting: "يا هلا، أنا حريرة 🌷 تبين أساعدك تختارين باقة، أو نرتّب تفاصيل دبشك؟",
     hours: "ساعات العمل: {hours}.",
     location: "نشتغل حاليًا من {city} ونوصل للأحياء المحددة. الموقع والاستلام الشخصي يأكدها لك فريق المتجر.",
     prices: "أسعار الباقات تبدأ من {min} {cur}. قولي لي ميزانيتك والمناسبة وأرشح لك.",
@@ -5017,6 +5020,7 @@ function applyConfig() {
   $$('[data-store-short]').forEach(e => e.textContent = C.STORE_NAME_SHORT);
   $$('[data-store-short-svg]').forEach(e => e.textContent = C.STORE_NAME_SHORT);
   $$('[data-bot-name]').forEach(e => e.textContent = C.BOT_NAME);
+  if (C.BOT_AVATAR) { $('#botFab').innerHTML = $('.chat .av').innerHTML = `<img class="bot-av" src="${esc(C.BOT_AVATAR)}" alt="">`; }
   $$('[data-slogan]').forEach(e => e.textContent = C.SLOGAN || '');
   $$('[data-demo]').forEach(e => e.hidden = !K.demo);
   $('#footHours').textContent = 'ساعات العمل: ' + C.WORKING_HOURS;
@@ -6353,7 +6357,7 @@ window.APP = { esc, byId, pal, money, card };
 
 </script>
 <script>
-/* «حرائر» — مساعدة المتجر. تشتغل فورًا بدون اشتراك أو مفتاح API،
+/* «حريرة» — مساعدة المتجر. تشتغل فورًا بدون اشتراك أو مفتاح API،
    وتعتمد على data/knowledge.js و data/catalog.js */
 {
 const C = window.STORE_CONFIG, K = window.CATALOG, KN = window.KNOWLEDGE, WA = window.WA, AP = window.APP;
@@ -6474,7 +6478,7 @@ function add(who, text, acts, ask) {
 function toggle(open) {
   chat.classList.toggle('on', open); document.body.classList.toggle('chat-open', open);
   fab.setAttribute('aria-expanded', open);
-  if (open) { if (!log.children.length) add('b', KN.answers.greeting.replace('حرائر', C.BOT_NAME)); setTimeout(() => input.focus(), 50); }
+  if (open) { if (!log.children.length) add('b', KN.answers.greeting.replace('حريرة', C.BOT_NAME)); setTimeout(() => input.focus(), 50); }
   else fab.focus();
 }
 async function send(text) {

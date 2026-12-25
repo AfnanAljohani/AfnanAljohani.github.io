@@ -9,7 +9,9 @@ window.STORE_CONFIG = {
   STORE_NAME_EN: "Harayer Al-Ward",
 
   // اسم المساعدة داخل الموقع
-  BOT_NAME: "حرائر",
+  BOT_NAME: "حريرة",
+  // صورة المساعدة: لما تجهز حطيها في assets/photos/ واكتبي "assets/photos/harira.jpg" — فارغ = يظهر الشعار
+  BOT_AVATAR: "",
 
   // عبارة المتجر المعتمدة
   SLOGAN: "نحن نعمل من فرحتك وردًا منسوجًا بالحرير",
