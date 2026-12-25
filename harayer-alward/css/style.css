@@ -859,6 +859,19 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 .col-amt{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .col-sum{font-size:15px}.col-sum b{font:700 20px var(--head);color:var(--burg)}
 .col-card .btn{align-self:stretch;justify-content:center}
+.col-ph{position:relative}
+.col-ph .kind{position:absolute;top:10px;inset-inline-start:10px;font-size:14px;background:var(--paper);border-radius:8px;padding:1px 8px;color:var(--soft)}
+.col-wide .col-ph img{aspect-ratio:1}
+.col-thumbs{display:flex;gap:8px;padding:12px 18px 0}
+.col-thumbs button{width:64px;height:64px;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:none;cursor:pointer}
+.col-thumbs button[aria-pressed=true]{border-color:var(--burg)}
+.col-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.col-lbl{font-size:17px;margin:8px 0 0}.col-lbl .muted{font-weight:400;font-size:15px}
+.col-opts{display:flex;flex-wrap:wrap;gap:8px}
+.col-sw{display:inline-flex;align-items:center;gap:8px}
+.col-sw i{width:24px;height:24px;border-radius:50%;border:1.5px solid #8C7A74}
+.col-wide .col-price{margin-top:8px!important}
+@media(min-width:760px){.col-wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;max-width:960px}.col-wide .col-media{padding-bottom:16px}.col-wide .col-bd{justify-content:center;padding:24px}}
 .col-card.sold{opacity:.6}.col-card.sold .col-badge{background:#6E5A60}
 .col-special{margin-top:22px;padding:18px;border:1.5px dashed var(--burg);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .col-special p{margin:0;font:700 18px var(--head)}

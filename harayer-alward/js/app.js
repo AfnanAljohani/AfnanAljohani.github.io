@@ -1106,6 +1106,7 @@ function suggest(raw) {
   const has = f => K.bouquets.some(f);
   const g = [
     ['الباقات', K.bouquets.filter(b => hit(bqText(b), q)).map(b => ({ t: b.name, s: b.code || '', h: '#bouquet-' + b.id }))],
+    ['منتجات الضيافة', (K.collections.coffee?.items || []).filter(i => hit(`${K.collections.coffee.title} ${i.name} جك قهوة ضيافة أكواب`, q)).map(i => ({ t: K.collections.coffee.title, h: '#col-coffee' }))],
     ['المناسبات', K.occasions.filter(o => hit(o.label, q) && has(b => b.occasions.includes(o.id))).map(o => ({ t: o.label, h: '#shop/occ-' + o.id }))],
     ['لمين الهدية', (K.recipients || []).filter(r => hit(r.label, q) && has(b => forMatch(b, r.id))).map(r => ({ t: r.label, h: '#shop/for-' + r.id }))],
     ['الألوان', K.palettes.filter(p => hit(p.label, q) && has(b => b.palette === p.id)).map(p => ({ t: p.label, h: '#shop/col-' + p.id }))]];
@@ -1326,12 +1327,35 @@ function initVidBanners() {
   vids.forEach(v => io.observe(v));
 }
 
-/* المجموعات: VIP • النادرة • المواجيب */
-const mz = { amount: {} };
+/* المجموعات: VIP • النادرة • المواجيب • بوكس القهوة */
+const mz = { amount: {}, color: {}, photo: {}, phrase: {} };
+const colColor = it => byId(it.colors, mz.color[it.id]) || it.colors[0];
+const colPhrase = it => mz.phrase[it.id] ?? it.phraseDefault;
 function renderCollection(id) {
   const c = K.collections[id], el = $('#colBox'), isMoney = !!c.amounts;
   const amt = it => mz.amount[it.id] ?? c.amounts?.[0];
+  const photoCard = it => {
+    const col = colColor(it), ph = colPhrase(it);
+    const list = it.photos.filter(p => !p.color || p.color === col.id), cur = list[mz.photo[it.id] || 0] || list[0];
+    return `<article class="col-card col-wide" id="${esc(it.id)}">
+    <div class="col-media"><div class="col-ph"><img src="${esc(cur.src)}" alt="${esc(cur.alt)}"><span class="kind">${kindLabel(cur.kind)}</span></div>
+     ${list.length > 1 ? `<div class="col-thumbs" role="group" aria-label="صور ${esc(it.name)}">${list.map((p, i) => `<button type="button" data-cph="${esc(it.id)}" data-v="${i}" aria-pressed="${p === cur}" aria-label="صورة ${(i + 1).toLocaleString('ar-SA')}"><img src="${esc(p.src)}" alt=""></button>`).join('')}</div>` : ''}</div>
+    <div class="col-bd">
+     <span class="col-badge">${esc(c.badge)}</span>
+     <h2>${esc(it.name)}</h2>
+     <p>${esc(it.desc)}</p>
+     ${(it.details || []).length ? `<ul class="col-det">${it.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+     <h3 class="col-lbl">لون البوكس</h3>
+     <div class="col-opts" role="group" aria-label="لون البوكس">${it.colors.map(o => `<button type="button" class="chip col-sw" data-ccol="${esc(it.id)}" data-v="${esc(o.id)}" aria-pressed="${o.id === col.id}"><i style="background:${esc(o.hex)}"></i>${esc(o.label)}</button>`).join('')}</div>
+     ${it.phrases ? `<h3 class="col-lbl">العبارة على الأكواب <span class="muted">(اختياري)</span></h3>
+     <div class="col-opts" role="group" aria-label="العبارة على الأكواب">${K.designs.cupStickers.map(x => `<button type="button" class="chip" data-cphr="${esc(it.id)}" data-v="${esc(x.label)}" aria-pressed="${x.label === ph}">${esc(x.label)}</button>`).join('')}</div>
+     ${ph !== it.phraseDefault ? `<p class="small muted">الصورة على عبارة «${esc(it.phraseDefault)}»، وطلبك بيكون على «${esc(ph)}».</p>` : ''}` : ''}
+     <p class="col-price">${money(it.price)}</p>
+     <button type="button" class="btn" data-col-order="${esc(id)}:${esc(it.id)}"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبيه عبر واتساب</button>
+    </div></article>`;
+  };
   const card = it => {
+    if (it.photos) return photoCard(it);
     const a = isMoney ? amt(it) : 0, total = (it.price || 0) + a;
     return `<article class="col-card${it.sold ? ' sold' : ''}" id="${esc(it.id)}">
     ${it.img ? `<div class="col-ph"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy"></div>` : ''}
@@ -1354,11 +1378,25 @@ function renderCollection(id) {
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-mz]');
   if (m) { mz.amount[m.dataset.mz] = +m.dataset.v; const id = location.hash.slice(5); renderCollection(id); $(`[data-mz="${m.dataset.mz}"][data-v="${m.dataset.v}"]`)?.focus(); return; }
+  const op = e.target.closest('[data-ccol],[data-cph],[data-cphr]');
+  if (op) {
+    const d = op.dataset, k = d.ccol ? 'ccol' : d.cph ? 'cph' : 'cphr', v = d.v;
+    if (k === 'ccol') { mz.color[d.ccol] = v; mz.photo[d.ccol] = 0; }
+    else if (k === 'cph') mz.photo[d.cph] = +v;
+    else mz.phrase[d.cphr] = v;
+    renderCollection(location.hash.slice(5));
+    $(`[data-${k}="${d[k]}"][data-v="${v}"]`)?.focus({ preventScroll: true }); return;
+  }
   const b = e.target.closest('[data-col-order]'); if (!b) return;
   const [cid, iid] = b.dataset.colOrder.split(':'), c = K.collections[cid], it = c.items.find(x => x.id === iid);
   let lines;
   if (!it) lines = [`السلام عليكم، أبي تنسيق خاص من «${c.title}» في ${C.STORE_NAME} 🌷`, 'الفكرة: ', 'المناسبة والتاريخ: '];
-  else {
+  else if (it.photos) {
+    lines = [`*طلب ${c.title} — ${C.STORE_NAME}* 🌷`, '', `المنتج: ${it.name}`, `اللون: ${colColor(it).label}`];
+    if (it.phrases) lines.push(`العبارة على الأكواب: «${colPhrase(it)}»`);
+    if (it.price != null) lines.push(`السعر: ${money(it.price)}`);
+    lines.push('', 'التاريخ: ', 'عدد الضيوف: ', '', it.price == null ? 'أرجو إرسال السعر وتأكيد التوفر.' : 'أرجو تأكيد التوفر والموعد.');
+  } else {
     lines = [`*طلب من ${c.title} — ${C.STORE_NAME}* 🌷`, '', `الباقة: ${it.name}`, `سعر الباقة: ${money(it.price)}`];
     if (c.amounts) { const a = mz.amount[it.id] ?? c.amounts[0]; lines.push(`مبلغ المواجيب: ${money(a)}`, `الإجمالي: ${money(it.price + a)}`); }
     if (cid === 'rare') lines.push('(قطعة نادرة — صُنعت مرة وحدة)');
