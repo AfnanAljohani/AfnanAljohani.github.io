@@ -901,7 +901,7 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 }
 
 /* ═══ النسخة ٢: ترتيب احترافي (كل الباقات تحت بعض، وبعدها الأقسام) ═══ */
-.eyebrow{display:inline-block;font:700 13px/1 var(--body,inherit);letter-spacing:.02em;color:var(--olive-ink);margin-bottom:8px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--olive) 14%,transparent)}
+.sec-head .eyebrow{display:inline-block;font:700 13px/1 var(--body,inherit);letter-spacing:.02em;color:var(--olive-ink);margin-bottom:8px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--olive) 14%,transparent)}
 .sec-head h2{font-size:clamp(24px,4.6vw,36px);line-height:1.2;margin:0 0 4px}
 .sec-head .cnt{display:inline-block;vertical-align:middle;font:600 14px/1 var(--body,inherit);color:var(--burg);border:1px solid color-mix(in srgb,var(--burg) 35%,transparent);border-radius:999px;padding:5px 10px;margin-inline-start:6px;transform:translateY(-3px)}
 #featuredBand{background:var(--bg);padding-block:clamp(28px,5vw,64px)}
@@ -924,3 +924,30 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 @media(max-width:600px){#featuredBand .grid{grid-template-columns:1fr 1fr;gap:12px}.card .bd{padding:10px 11px 4px}.card-ft{padding:2px 11px 11px}.card h3{font-size:16px}.card .occ-line{font-size:13px}.price{font-size:17px}}
 /* إيقاع الأقسام: مسافات ثابتة */
 .band .sec-head{margin-bottom:clamp(14px,2.4vw,24px)}
+
+/* ═══ النسخة ٢: لمسات سينمائية ═══ */
+/* ظهور تدريجي */
+.mo .rv{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:var(--d,0ms)}
+.mo .rv.in{opacity:1;transform:none;filter:none}
+/* عنوان أول شاشة يطلع بعد ما ينفتح الباب */
+.mo #s1 .words .w{transform:translateY(.7em);filter:blur(6px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .7s ease;transition-delay:calc(var(--i) * 110ms)}
+.mo #s1 .words.in .w{transform:none;filter:none}
+.mo #s1 .s1-txt > :not(h1){animation:mo-up .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:3.1s}
+.mo #s1 .s1-txt > :not(h1):nth-child(n+3){animation-delay:3.3s}
+.mo #s1 .s1-txt > :not(h1):nth-child(n+4){animation-delay:3.5s}
+@keyframes mo-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* حبيبات فيلم خفيفة فوق الروشن */
+.s1.has-roshan::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* خط تقدّم القراءة */
+.mo-bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:200;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(270deg,#7A1F3D,#C98B95 60%,#B9C08F);pointer-events:none}
+/* لمعة تلحق الإصبع على الكرت */
+.card .ph::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),transparent 60%)}
+@media(hover:hover){.card:hover .ph::after{opacity:1}}
+/* شارة «جديد» تلمع مرة وحدة */
+.mo .card.in .bdg{animation:mo-shine 1.6s ease .4s 1}
+@keyframes mo-shine{0%{box-shadow:0 0 0 0 rgba(94,123,58,.5)}60%{box-shadow:0 0 0 8px rgba(94,123,58,0)}100%{box-shadow:none}}
+/* خط تحت وسم القسم يرتسم */
+.sec-head .eyebrow{position:relative}
+.mo .sec-head.rv .eyebrow::after{content:"";position:absolute;inset-inline-start:10px;bottom:-5px;height:2px;width:0;background:var(--burg);border-radius:2px;transition:width .9s cubic-bezier(.2,.7,.2,1) .35s}
+.mo .sec-head.rv.in .eyebrow::after{width:calc(100% - 20px)}
+@media(prefers-reduced-motion:reduce){.mo-bar{display:none}}
