@@ -71,7 +71,7 @@ function gallery(b) {
     `<button type="button" class="th" data-i="${i}" aria-pressed="${i === 0}" aria-label="الصورة ${i + 1} من ${ims.length}"><img src="${esc(im.src)}" alt=""></button>`).join('')}</div></div>`;
 }
 const card = b => `<article class="card"><a class="card-a" href="#bouquet-${esc(b.id)}">${photo(b, 'ph', true)}<div class="bd"><h3>${esc(b.name)}</h3>
- <p class="small muted" style="margin:0">${esc(b.occasions.map(o => byId(K.occasions, o)?.label).filter(Boolean).join(' · '))}</p></div></a>
+ <p class="small muted occ-line" style="margin:0">${esc(b.occasions.slice(0, 2).map(o => byId(K.occasions, o)?.label).filter(Boolean).join(' · '))}</p></div></a>
  <div class="card-ft">${priceUI(b)}<button type="button" class="qa" data-add="${esc(b.id)}" aria-label="أضيفي ${esc(b.name)} للسلة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2M12 12v5M9.5 14.5h5"/></svg><span>للسلة</span></button></div>
  ${favBtn(b)}</article>`;
 
@@ -159,7 +159,7 @@ function renderHome() {
     $('#reviewsBand').hidden = false;
     $('#reviewsList').innerHTML = K.reviews.map(r => `<figure class="review"><blockquote>${esc(r.text)}</blockquote><figcaption>— ${esc(r.name)}${r.bouquet && byId(K.bouquets, r.bouquet) ? ` · <a href="#bouquet-${esc(r.bouquet)}">${esc(byId(K.bouquets, r.bouquet).name)}</a>` : ''}</figcaption></figure>`).join('');
   }
-  $('#featured').innerHTML = K.bouquets.slice(0, 4).map(card).join('');
+  $('#featured').innerHTML = K.bouquets.map(card).join(''); { const n = $('#allCount'); if (n) n.textContent = K.bouquets.length.toLocaleString('ar-SA') + ' باقة'; }
   renderCampaign(); renderFootTrust();
   $('#dabshTeaser').innerHTML = K.dabsh.map(d => `<li>${tones(d)}<b>${esc(d.name)}</b></li>`).join('');
   $('#faqList').innerHTML = KN.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');

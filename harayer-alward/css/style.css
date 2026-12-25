@@ -899,3 +899,28 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
  .rsh-sc{--h:max(100cqh,62cqw);left:calc(30cqw - .5 * var(--w0))}
  .s1.has-roshan{background:#2A1219}
 }
+
+/* ═══ النسخة ٢: ترتيب احترافي (كل الباقات تحت بعض، وبعدها الأقسام) ═══ */
+.eyebrow{display:inline-block;font:700 13px/1 var(--body,inherit);letter-spacing:.02em;color:var(--olive-ink);margin-bottom:8px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--olive) 14%,transparent)}
+.sec-head h2{font-size:clamp(24px,4.6vw,36px);line-height:1.2;margin:0 0 4px}
+.sec-head .cnt{display:inline-block;vertical-align:middle;font:600 14px/1 var(--body,inherit);color:var(--burg);border:1px solid color-mix(in srgb,var(--burg) 35%,transparent);border-radius:999px;padding:5px 10px;margin-inline-start:6px;transform:translateY(-3px)}
+#featuredBand{background:var(--bg);padding-block:clamp(28px,5vw,64px)}
+#featuredBand .grid{gap:clamp(12px,2vw,22px)}
+@media(min-width:1000px){#featuredBand .grid{grid-template-columns:repeat(4,1fr)}}
+#catsBand{background:var(--paper);border-block:1px solid var(--line);padding-block:clamp(26px,4vw,48px)}
+/* الكروت: صورة كاملة، اسم وسطر واحد، ظل ناعم */
+.card{border-radius:18px;border-color:var(--line);box-shadow:0 1px 0 rgba(43,27,32,.03),0 10px 24px -18px rgba(43,27,32,.35);transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -20px rgba(43,27,32,.45)}}
+.card .ph:has(img.real){padding:0;background:var(--paper)}
+.card .ph img.real{transition:transform .5s ease}
+@media(hover:hover){.card:hover .ph img.real{transform:scale(1.04)}}
+.card .ph{overflow:hidden}
+.card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.card .occ-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .bd{padding:12px 14px 6px}
+.card-ft{padding:4px 14px 14px}
+.card .qa{transition:background .2s,color .2s}
+.card .qa:hover{background:var(--burg);color:var(--burg-ink)}
+@media(max-width:600px){#featuredBand .grid{grid-template-columns:1fr 1fr;gap:12px}.card .bd{padding:10px 11px 4px}.card-ft{padding:2px 11px 11px}.card h3{font-size:16px}.card .occ-line{font-size:13px}.price{font-size:17px}}
+/* إيقاع الأقسام: مسافات ثابتة */
+.band .sec-head{margin-bottom:clamp(14px,2.4vw,24px)}
