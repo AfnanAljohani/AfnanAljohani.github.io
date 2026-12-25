@@ -113,6 +113,64 @@ window.CATALOG = {
         { src: "assets/photos/lamsa-pink.jpg", kind: "ai" }
       ] },
 
+    // الأسعار مقترحة (مثل جوري بالعدد في config.js) وتحتاج اعتماد مشاعل وندى
+    { id: "hekaya-red", code: "HR-007", contents: [{ flower: "جوري أحمر", count: 35 }, { flower: "ورق أسود مطفي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "حكاية الجوري الأحمر", badge: "جديد", price: 219, palette: "burgundy", wrap: "black", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "engagement", "anniversary"],
+      desc: "٣٥ وردة جوري أحمر ملفوفة بورق أسود مطفي وشريطة عنابية. حكاية حب ما تنسى.",
+      cover: "assets/photos/hekaya-red.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/hekaya-red.jpg", kind: "ai" }
+      ] },
+    { id: "lamsa-orange", code: "HR-008", contents: [{ flower: "جوري برتقالي", count: 15 }, { flower: "ورق أبيض مطفي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "لمسة الجوري البرتقالي", badge: "جديد", price: 119, palette: "sunny", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["success", "graduation", "friend"],
+      desc: "١٥ وردة جوري برتقالي بورق أبيض وشريطة عنابية. لون يفتح النفس ويبارك بالنجاح.",
+      cover: "assets/photos/lamsa-orange.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/lamsa-orange.jpg", kind: "ai" }
+      ] },
+    { id: "lamsa-yellow", code: "HR-009", contents: [{ flower: "جوري أصفر", count: 15 }, { flower: "ورق أبيض مطفي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "لمسة الجوري الأصفر", badge: "جديد", price: 119, palette: "sunny", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["friend", "getwell", "success"],
+      desc: "١٥ وردة جوري أصفر بورق أبيض وشريطة عنابية. فرحة صغيرة لصديقتك أو لمن تبين تقولين له سلامتك.",
+      cover: "assets/photos/lamsa-yellow.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/lamsa-yellow.jpg", kind: "ai" }
+      ] },
+    { id: "lamsa-deep", code: "HR-010", contents: [{ flower: "جوري وردي غامق", count: 15 }, { flower: "ورق أبيض مطفي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "لمسة الجوري الوردي الغامق", badge: "جديد", price: 119, palette: "fuchsia", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["birthday", "love", "friend"],
+      desc: "١٥ وردة جوري وردي غامق بورق أبيض وشريطة عنابية. ناعمة وفيها دلع.",
+      cover: "assets/photos/lamsa-deep.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/lamsa-deep.jpg", kind: "ai" }
+      ] },
+    { id: "lamsa-purple", code: "HR-011", contents: [{ flower: "جوري بنفسجي", count: 15 }, { flower: "ورق أبيض مطفي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "لمسة الجوري البنفسجي", badge: "جديد", price: 119, palette: "lilac", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["birthday", "anniversary", "friend"],
+      desc: "١٥ وردة جوري بنفسجي بورق أبيض وشريطة عنابية. لون مميز لذوق مميز.",
+      cover: "assets/photos/lamsa-purple.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/lamsa-purple.jpg", kind: "ai" }
+      ] },
+    { id: "lamsa-white", code: "HR-012", contents: [{ flower: "جوري أبيض", count: 15 }, { flower: "ورق عاجي", count: 1 }, { flower: "شريطة حرير كريمية", count: 1 }], name: "لمسة الجوري الأبيض", badge: "جديد", price: 119, palette: "white", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["newborn", "newhome", "getwell"],
+      desc: "١٥ وردة جوري أبيض بورق عاجي وشريطة كريمية. هادية ونقية تناسب المولود والبيت الجديد.",
+      cover: "assets/photos/lamsa-white.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/lamsa-white.jpg", kind: "ai" }
+      ] },
+    { id: "hekaya-pink", code: "HR-013", contents: [{ flower: "جوري وردي فاتح", count: 35 }, { flower: "ورق أبيض مطفي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "حكاية الجوري الوردي", badge: "جديد", price: 219, palette: "blush", wrap: "ivory", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["birthday", "newborn", "engagement"],
+      desc: "٣٥ وردة جوري وردي ناعم بورق أبيض وشريطة عنابية. باقة كبيرة تملا القلب.",
+      cover: "assets/photos/hekaya-pink.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/hekaya-pink.jpg", kind: "ai" }
+      ] },
+    { id: "hekaya-deep", code: "HR-014", contents: [{ flower: "جوري وردي غامق", count: 35 }, { flower: "ورق أبيض مطفي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "حكاية الجوري الوردي الغامق", badge: "جديد", price: 219, palette: "fuchsia", wrap: "ivory", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "birthday", "anniversary"],
+      desc: "٣٥ وردة جوري وردي غامق بورق أبيض وشريطة عنابية. حضور فخم لمناسبة تستاهل.",
+      cover: "assets/photos/hekaya-deep.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/hekaya-deep.jpg", kind: "ai" }
+      ] },
+
     // ───── باقات تجريبية (رسومات) — احذفيها لما تتصور الباقات الحقيقية ─────
     { id: "nada", name: "ندى الصباح", price: 165, palette: "blush", wrap: "ivory", size: "s",
       occasions: ["birthday", "friend", "newborn"],
