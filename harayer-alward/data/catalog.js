@@ -214,6 +214,7 @@ window.CATALOG = {
           photos: [
             { src: "assets/photos/coffee-box-white.jpg", kind: "ai", color: "white", alt: "بوكس قهوة أبيض بصنبور وأكواب عليها قلب عنابي" },
             { src: "assets/photos/coffee-box-pink.jpg", kind: "ai", color: "pink", alt: "بوكس قهوة وردي بصنبور وأكواب عليها قلب عنابي" },
+            { src: "assets/photos/coffee-box-both.jpg", kind: "ai", alt: "بوكس القهوة باللونين: الأبيض والوردي جنب بعض" },
             { src: "assets/photos/coffee-box-scene.jpg", kind: "ai", alt: "بوكس القهوة الأبيض على طاولة ضيافة مع ورد وأكواب قهوة" }
           ],
           phrases: true, phraseDefault: "كل ما نسنس" // العبارات من designs.cupStickers
