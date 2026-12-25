@@ -170,6 +170,111 @@ window.CATALOG = {
       images: [
         { src: "assets/photos/hekaya-deep.jpg", kind: "ai" }
       ] },
+    { id: "shams-jeddah", code: "HR-015", contents: [{ flower: "دوار الشمس", count: 5 }, { flower: "جوري أصفر", count: 9 }, { flower: "كرات خضراء", count: 6 }, { flower: "أوكالبتوس", count: 1 }, { flower: "ورق كرافت", count: 1 }], name: "شمس جدة", badge: "جديد", price: 149, palette: "sunny", wrap: "kraft", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["success", "friend", "graduation"],
+      desc: "دوار الشمس مع جوري أصفر وكرات خضراء بورق كرافت. باقة مبهجة للنجاح والصديقة.",
+      cover: "assets/photos/shams-jeddah.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/shams-jeddah.jpg", kind: "ai" }
+      ] },
+    { id: "nasma-khadra", code: "HR-016", contents: [{ flower: "جوري أبيض", count: 5 }, { flower: "هيليبوروس أخضر", count: 7 }, { flower: "توت أخضر", count: 1 }, { flower: "أغصان زيتون", count: 1 }, { flower: "ورق أخضر", count: 1 }], name: "نسمة خضراء", badge: "جديد", price: 139, palette: "white", wrap: "kraft", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["getwell", "newhome", "friend"],
+      desc: "جوري أبيض مع زهر أخضر وأغصان زيتون بورق أخضر. هادية ومنعشة، تناسب السلامة والبيت الجديد.",
+      cover: "assets/photos/nasma-khadra.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/nasma-khadra.jpg", kind: "ai" }
+      ] },
+    { id: "matar-albalad", code: "HR-017", contents: [{ flower: "توليب أبيض", count: 9 }, { flower: "موسكاري أزرق", count: 6 }, { flower: "أوكالبتوس", count: 1 }, { flower: "ورق أزرق فاتح", count: 1 }], name: "مطر البلد", badge: "جديد", price: 159, palette: "white", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["newborn", "getwell", "friend"],
+      desc: "توليب أبيض مع موسكاري أزرق وأوكالبتوس بورق أزرق فاتح. ناعمة ومنعشة، حلوة للمولود.",
+      cover: "assets/photos/matar-albalad.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/matar-albalad.jpg", kind: "ai" }
+      ] },
+    { id: "dala-alfawania", code: "HR-018", contents: [{ flower: "فاوانيا وردي", count: 5 }, { flower: "جوري حديقة فوشي", count: 6 }, { flower: "بازلاء عطرية", count: 8 }, { flower: "ورق وردي", count: 1 }], name: "دلع الفاوانيا", badge: "جديد", price: 229, palette: "fuchsia", wrap: "blush", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "engagement", "birthday"],
+      desc: "فاوانيا وردي مع جوري حديقة فوشي وبازلاء عطرية بورق وردي. باقة دلع للخطوبة والحب.",
+      cover: "assets/photos/dala-alfawania.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/dala-alfawania.jpg", kind: "ai" }
+      ] },
+    { id: "shaqaiq-albahr", code: "HR-019", contents: [{ flower: "شقائق النعمان البيضاء", count: 7 }, { flower: "رانونكولس أبيض", count: 5 }, { flower: "أغصان زيتون", count: 1 }, { flower: "ورق أخضر", count: 1 }], name: "شقائق البحر", badge: "جديد", price: 179, palette: "white", wrap: "kraft", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["newhome", "success", "friend"],
+      desc: "شقائق نعمان بيضاء بقلب كحلي مع رانونكولس أبيض وزيتون. أنيقة وبسيطة.",
+      cover: "assets/photos/shaqaiq-albahr.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/shaqaiq-albahr.jpg", kind: "ai" }
+      ] },
+    { id: "saif-alcalla", code: "HR-020", contents: [{ flower: "كالا برتقالي", count: 6 }, { flower: "جوري أصفر", count: 12 }, { flower: "مونستيرا", count: 3 }, { flower: "ورق كرافت", count: 1 }], name: "صيف الكالا", badge: "جديد", price: 169, palette: "sunny", wrap: "kraft", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["success", "graduation", "birthday"],
+      desc: "كالا برتقالي مع جوري أصفر وأوراق مونستيرا بورق كرافت. صيفية وتفتح النفس.",
+      cover: "assets/photos/saif-alcalla.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/saif-alcalla.jpg", kind: "ai" }
+      ] },
+    { id: "souq-albahar", code: "HR-021", contents: [{ flower: "جوري أصفر", count: 4 }, { flower: "رانونكولس برتقالي", count: 4 }, { flower: "ليسيانثوس بنفسجي", count: 4 }, { flower: "أعواد قرفة", count: 1 }, { flower: "ورق كرافت", count: 1 }], name: "سوق البهار", badge: "جديد", price: 159, palette: "mixed", wrap: "kraft", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["friend", "birthday", "newhome"],
+      desc: "جوري أصفر ورانونكولس برتقالي وليسيانثوس بنفسجي مع لمسة قرفة. دافية وألوانها مبهجة.",
+      cover: "assets/photos/souq-albahar.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/souq-albahar.jpg", kind: "ai" }
+      ] },
+    { id: "layali-albalad", code: "HR-022", contents: [{ flower: "جوري أبيض", count: 15 }, { flower: "دلفينيوم أزرق", count: 5 }, { flower: "سعف ذهبي", count: 3 }, { flower: "ورق أزرق فاتح", count: 1 }, { flower: "شريطة ذهبية", count: 1 }], name: "ليالي البلد", badge: "جديد", price: 259, palette: "white", wrap: "ivory", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["anniversary", "engagement", "success"],
+      desc: "جوري أبيض مع دلفينيوم أزرق وسعف ذهبي، بورق أزرق وشريطة ذهبية. فخمة للمناسبات.",
+      cover: "assets/photos/layali-albalad.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/layali-albalad.jpg", kind: "ai" }
+      ] },
+    { id: "ward-alhadiqa", code: "HR-023", contents: [{ flower: "جوري حديقة وردي", count: 15 }, { flower: "ورق عاجي", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "ورد الحديقة", badge: "جديد", price: 199, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "birthday", "anniversary"],
+      desc: "١٥ جوري حديقة وردي بورق عاجي وشريطة عنابية. ناعمة وكلاسيكية.",
+      cover: "assets/photos/ward-alhadiqa.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/ward-alhadiqa.jpg", kind: "ai" }
+      ] },
+    { id: "orchid-allail", code: "HR-024", contents: [{ flower: "أوركيد فوشي (فرع)", count: 4 }, { flower: "ورق أسود", count: 1 }, { flower: "شريطة سوداء", count: 1 }], name: "أوركيد الليل", badge: "جديد", price: 299, palette: "lilac", wrap: "black", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["anniversary", "success", "newhome"],
+      desc: "٤ فروع أوركيد فوشي بورق أسود أنيق. مميزة وتعيش أيام أطول.",
+      cover: "assets/photos/orchid-allail.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/orchid-allail.jpg", kind: "ai" }
+      ] },
+    { id: "turab-albalad", code: "HR-025", contents: [{ flower: "جوري برتقالي", count: 4 }, { flower: "قرنفل خوخي", count: 4 }, { flower: "سعف مجفف", count: 2 }, { flower: "سنابل مجففة", count: 1 }, { flower: "ورق كرافت", count: 1 }], name: "تراب البلد", badge: "جديد", price: 189, palette: "peach", wrap: "kraft", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["newhome", "friend", "success"],
+      desc: "جوري برتقالي وقرنفل خوخي مع سعف وسنابل مجففة بورق كرافت. ألوانها ترابية دافية.",
+      cover: "assets/photos/turab-albalad.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/turab-albalad.jpg", kind: "ai" }
+      ] },
+    { id: "izz-almajlis", code: "HR-026", contents: [{ flower: "جوري عنابي", count: 8 }, { flower: "جوري كريمي صغير", count: 12 }, { flower: "سوليداغو", count: 1 }, { flower: "سعف ذهبي", count: 2 }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "عزّ المجلس", badge: "جديد", price: 269, palette: "burgundy", wrap: "vase", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["newhome", "anniversary", "success"],
+      desc: "جوري عنابي وكريمي مع سوليداغو وسعف ذهبي في فازة سيراميك بيضاء. تزين المجلس.",
+      cover: "assets/photos/izz-almajlis.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/izz-almajlis.jpg", kind: "ai" }
+      ] },
+    { id: "alwan-alrabee", code: "HR-027", contents: [{ flower: "رانونكولس ملون", count: 18 }, { flower: "ورق أبيض", count: 1 }], name: "ألوان الربيع", badge: "جديد", price: 179, palette: "mixed", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["birthday", "friend", "newborn"],
+      desc: "١٨ رانونكولس بألوان الوردي والبرتقالي والأصفر والأبيض بورق أبيض. مفرحة.",
+      cover: "assets/photos/alwan-alrabee.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/alwan-alrabee.jpg", kind: "ai" }
+      ] },
+    { id: "hams-almarjan", code: "HR-028", contents: [{ flower: "فاوانيا مرجاني", count: 5 }, { flower: "رانونكولس أبيض", count: 4 }, { flower: "دلفينيوم أزرق", count: 6 }, { flower: "أستيلبي", count: 3 }, { flower: "ورق عاجي", count: 1 }], name: "همس المرجان", badge: "جديد", price: 249, palette: "peach", wrap: "ivory", size: "l", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "engagement", "birthday"],
+      desc: "فاوانيا مرجاني مع دلفينيوم أزرق ورانونكولس أبيض بورق عاجي. ألوان ناعمة ومميزة.",
+      cover: "assets/photos/hams-almarjan.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/hams-almarjan.jpg", kind: "ai" }
+      ] },
+    { id: "corniche-jeddah", code: "HR-029", contents: [{ flower: "هايدرنجا زرقاء", count: 2 }, { flower: "ليسيانثوس أبيض", count: 8 }, { flower: "أوكالبتوس", count: 1 }, { flower: "ورق شفاف", count: 1 }], name: "كورنيش جدة", badge: "جديد", price: 189, palette: "white", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["newborn", "getwell", "newhome"],
+      desc: "هايدرنجا زرقاء مع ليسيانثوس أبيض وأوكالبتوس بورق شفاف. باردة ومنعشة مثل البحر.",
+      cover: "assets/photos/corniche-jeddah.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/corniche-jeddah.jpg", kind: "ai" }
+      ] },
 
     // ───── باقات تجريبية (رسومات) — احذفيها لما تتصور الباقات الحقيقية ─────
     { id: "nada", name: "ندى الصباح", price: 165, palette: "blush", wrap: "ivory", size: "s",
