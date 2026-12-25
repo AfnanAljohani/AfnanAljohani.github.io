@@ -42,7 +42,7 @@ window.STORE_CONFIG = {
   // ───── أول شاشة ─────
   // الروشان: الشباك ينفتح وينزل منه الورد (صور جاهزة في assets/roshan) — false = يرجع فيديو التنسيق HERO_VIDEO
   HERO_ROSHAN: true,
-  HERO_ROSHAN_LABEL: "صورة توضيحية",
+  HERO_ROSHAN_LABEL: "",
   // لما يجهز مقطع الروشان من Google Flow حطي مساره هنا وياخذ مكان الصور لحاله. يشتغل مرة وحدة ويوقف على آخر لقطة
   // مثال: "assets/video/roshan-1080.mp4" و "assets/video/roshan.mp4" (طولي للجوال) و "assets/video/roshan-poster.jpg"
   ROSHAN_VIDEO_WIDE: "",

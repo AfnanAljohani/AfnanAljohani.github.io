@@ -16,7 +16,7 @@ const byId = (arr, id) => arr.find(x => x.id === id);
 const pal = id => byId(K.palettes, id) || K.palettes[0];
 const wrapOf = id => byId(K.wraps, id) || K.wraps[0];
 const money = p => p == null ? 'اطلبي السعر' : Number(p).toLocaleString('ar-SA') + ' ' + C.CURRENCY;
-const kindLabel = k => ({ illustration: 'رسم توضيحي', inspiration: 'صورة إلهام', shop: 'من أعمالنا', ai: 'صورة توضيحية بالذكاء الاصطناعي', 'ai-edit': 'خلفية محسّنة بالذكاء الاصطناعي' }[k] || '');
+const kindLabel = k => ({ illustration: 'رسم توضيحي', inspiration: 'صورة إلهام', shop: 'من أعمالنا', ai: '', 'ai-edit': '' }[k] || ''); // صور الذكاء الاصطناعي بدون وسم على الصورة (ملاحظة صغيرة في صفحة الباقة)
 const dayName = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long' }); };
 const timeTxt = t => { if (!t) return ''; let [h, m] = t.split(':').map(Number); const pm = h >= 12; h = h % 12 || 12; return `${h}:${String(m).padStart(2, '0')} ${pm ? 'مساءً' : 'صباحًا'}`; };
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -355,6 +355,7 @@ function renderBouquet(id) {
     </div>
     <div class="acc">
      <details open><summary>وصف الباقة</summary><div class="acc-b"><p>${esc(b.desc)}</p>
+      ${(b.images || []).some(i => i.kind === 'ai' || i.kind === 'ai-edit') ? '<p class="hint">الصورة للتوضيح، ونجهّز باقتك بنفس الورد والألوان.</p>' : ''}
       <p class="small muted">الألوان: ${esc(pal(b.palette).label)} · الحجم: ${esc(byId(K.sizes, b.size)?.label)} · ${b.wrap === 'vase' ? '' : 'التغليف: '}${esc(wrapOf(b.wrap).label)}</p></div></details>
      ${(b.contents || []).length ? `<details><summary>مكونات الباقة</summary><div class="acc-b"><ul class="contents">${b.contents.map(c => `<li><span>${esc(c.flower)}</span><b>${c.count ? c.count.toLocaleString('ar-SA') : 'العدد يتأكد معك'}</b></li>`).join('')}</ul></div></details>` : ''}
      ${b.artificial || !(KN.care || []).length ? '' : `<details><summary>العناية بالورد</summary><div class="acc-b"><ul class="care">${KN.care.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details>`}
@@ -988,22 +989,23 @@ $('#myBqBar').addEventListener('click', () => {
   if (o) { renderBqPanel(); $('#bqList').scrollIntoView({ block: 'nearest' }); }
 });
 /* الروشان: الشباك ينفتح، والورد ينزل من فوق الدرابزين */
-const FALLS = [[36, 0, 6.4, 'fall-1', 3.4, 200], [43, 1.1, 7.2, 'petal', 2, -260], [39, 2.6, 6.8, 'fall-3', 2.8, -160], [46, 3.4, 7.6, 'fall-4', 2.9, 220], [34, 4.4, 7, 'petal', 1.7, 300], [41, 5.2, 6.6, 'fall-2', 3, -200], [47.5, 6, 7.4, 'petal', 1.8, 240]];
-const FALL_IMG = { 'fall-1': "assets/roshan/fall-1.webp", 'fall-2': "assets/roshan/fall-2.webp", 'fall-3': "assets/roshan/fall-3.webp", 'fall-4': "assets/roshan/fall-4.webp", petal: "assets/roshan/petal.webp" };
+/* الورد الوردي ينزل من الشباك — u: مكانه داخل عرض الشباك (٠ يسار، ١ يمين) */
+const FALLS = [[.12, 0, 6.4, 'fall-1', 3.2, 200], [.55, .7, 7.2, 'petal', 1.8, -260], [.33, 1.5, 6.8, 'fall-3', 2.8, -160], [.8, 2.2, 7.6, 'fall-p4', 2.6, 220], [.22, 3, 7, 'petal', 1.6, 300],
+  [.66, 3.7, 6.6, 'fall-p2', 2.9, -200], [.45, 4.4, 7.4, 'petal', 1.7, 240], [.9, 5.1, 6.9, 'fall-1', 2.6, -180], [.05, 5.8, 7.3, 'fall-p4', 2.3, 260], [.5, 6.5, 6.7, 'fall-3', 2.5, 190]];
+const FALL_IMG = { 'fall-1': "assets/roshan/fall-1.webp", 'fall-3': "assets/roshan/fall-3.webp", 'fall-p2': "assets/roshan/fall-p2.webp", 'fall-p4': "assets/roshan/fall-p4.webp", petal: "assets/roshan/petal-p.webp" };
 function initRoshan() {
   const s1 = $('#s1'), el = $('#roshan'), small = matchMedia('(max-width: 899px)').matches;
+  const win = small ? { l: 12, w: 76, k: 2.6 } : { l: 31, w: 38, k: 1.35 };
   s1.classList.add('has-video', 'has-roshan'); el.hidden = false;
-  el.innerHTML = `<div class="rsh-sc" role="img" aria-label="شباك روشان خشبي في جدار حجر جداوي، ينفتح على باقة ورد وينزل منه الورد">
-    <picture><source media="(max-width: 899px)" srcset="assets/roshan/wall-mobile.webp"><img class="rsh-wall" src="assets/roshan/wall.webp" alt="" fetchpriority="high"></picture>
-    <div class="rsh-open"><img class="rsh-bq" src="assets/roshan/bouquet.webp" alt=""><img class="rsh-d l" src="assets/roshan/door-l.webp" alt=""><img class="rsh-d r" src="assets/roshan/door-r.webp" alt=""></div>
-    <img class="rsh-lat" src="assets/roshan/lattice.webp" alt=""><img class="rsh-spill" src="assets/roshan/spill.webp" alt="">
-    ${RM.matches ? '' : FALLS.map(([x, d, t, k, w, r]) => `<img class="rsh-f" src="${FALL_IMG[k]}" alt="" style="--x:${small ? (x * 3196 / 100 - 647) / 12.8 : x};--w:${small ? w * 2.5 : w};--dl:${d + 2.2}s;--t:${t}s;--r:${r}deg">`).join('')}
+  el.innerHTML = `<div class="rsh-sc" role="img" aria-label="شباك روشان خشبي في جدار حجر جداوي، وينزل منه ورد وردي">
+    <picture><source media="(max-width: 899px)" srcset="assets/roshan/window-mobile.webp"><img class="rsh-wall" src="assets/roshan/window.webp" alt="" fetchpriority="high"></picture>
+    ${RM.matches ? '' : FALLS.map(([u, d, t, k, w, r]) => { const ww = w * win.k; return `<img class="rsh-f" src="${FALL_IMG[k]}" alt="" style="--x:${(win.l + u * win.w - ww / 2).toFixed(2)};--w:${ww.toFixed(2)};--dl:${d * .9}s;--t:${t + 2.5}s;--r:${r}deg">`; }).join('')}
    </div>${C.HERO_ROSHAN_LABEL ? `<span class="vid-label">${esc(C.HERO_ROSHAN_LABEL)}</span>` : ''}
    ${RM.matches ? '' : '<button type="button" class="vid-toggle" id="rshToggle" aria-label="أوقفي الحركة">❚❚</button>'}`;
   if (RM.matches) { el.classList.add('open'); return; }
   const start = () => el.classList.add('open', 'run');
-  const imgs = $$('.rsh-wall, .rsh-d, .rsh-bq, .rsh-spill', el).map(i => i.decode ? i.decode().catch(() => { }) : 0);
-  Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(start, 350));
+  const imgs = $$('.rsh-wall', el).map(i => i.decode ? i.decode().catch(() => { }) : 0);
+  Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(start, 150));
   let paused = false;
   $('#rshToggle').addEventListener('click', e => { paused = !paused; el.classList.toggle('paused', paused); e.currentTarget.textContent = paused ? '▶' : '❚❚'; e.currentTarget.setAttribute('aria-label', paused ? 'شغّلي الحركة' : 'أوقفي الحركة'); });
   if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => el.classList.toggle('off', !en.isIntersecting)).observe(s1);
