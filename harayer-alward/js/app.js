@@ -2,6 +2,7 @@
 {
 const C = window.STORE_CONFIG, K = window.CATALOG, KN = window.KNOWLEDGE, A = window.ART, WA = window.WA;
 const ILLUS = C.SHOW_ILLUSTRATIONS !== false;
+K.bouquets = K.bouquets.filter(b => !b.hidden);
 if (!ILLUS) {
   K.bouquets = K.bouquets.filter(b => b.real);
   const hasCatPhotos = (window.HARAYER_CATALOG || []).some(x => x.img);

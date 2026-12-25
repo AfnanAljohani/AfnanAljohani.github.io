@@ -11,7 +11,7 @@ window.STORE_CONFIG = {
   // اسم المساعدة داخل الموقع
   BOT_NAME: "حريرة",
   // صورة المساعدة: لما تجهز حطيها في assets/photos/ واكتبي "assets/photos/harira.jpg" — فارغ = يظهر الشعار
-  BOT_AVATAR: "",
+  BOT_AVATAR: "assets/photos/harira.jpg",
 
   // عبارة المتجر المعتمدة
   SLOGAN: "نحن نعمل من فرحتك وردًا منسوجًا بالحرير",
