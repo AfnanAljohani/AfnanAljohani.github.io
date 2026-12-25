@@ -119,11 +119,19 @@ function add(who, text, acts, ask) {
 function toggle(open) {
   chat.classList.toggle('on', open); document.body.classList.toggle('chat-open', open);
   fab.setAttribute('aria-expanded', open);
-  if (open) { if (!log.children.length) add('b', KN.answers.greeting.replace('حريرة', C.BOT_NAME)); setTimeout(() => input.focus(), 50); }
+  if (open) {
+    if (!log.children.length) {
+      const w = document.createElement('div'); w.className = 'bot-welcome'; w.setAttribute('aria-hidden', 'true');
+      w.innerHTML = C.BOT_AVATAR ? `<img src="${C.BOT_AVATAR.replace(/"/g, '')}" alt="">` : '<svg style="width:44px;height:62px;--leaf:#6B7F3A"><use href="#logo"/></svg>';
+      log.append(w); add('b', KN.answers.greeting.replace('حريرة', C.BOT_NAME));
+    }
+    setTimeout(() => input.focus(), 50);
+  }
   else fab.focus();
 }
 async function send(text) {
   text = text.trim(); if (!text) return;
+  log.querySelector('.bot-welcome')?.remove();
   add('u', text);
   let r = reply(text);
   if (r.ask && C.BOT_AI_ENDPOINT) { // اختياري: خادم ذكاء اصطناعي خاص بالمتجر
@@ -136,7 +144,7 @@ fab.addEventListener('click', () => toggle(!chat.classList.contains('on')));
 $('#chatClose').addEventListener('click', () => toggle(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && chat.classList.contains('on')) toggle(false); });
 $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; send(v); });
-['أبي ورد تخرج بحدود ٢٠٠', 'توصلون لحيّي؟', 'كيف أطلب تنسيق دبشي؟', 'أبي أنسّق باقتي', 'كم يعيش الورد؟'].forEach(q => {
+['أبي ورد تخرج بحدود ٢٠٠', 'أبي بوكس قهوة للضيافة', 'توصلون لحيّي؟', 'كيف أطلب تنسيق دبشي؟', 'أبي أنسّق باقتي', 'كم يعيش الورد؟'].forEach(q => {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => send(q)); $('#chatQuick').append(b);
 });
 window.BOT = { reply, norm, send, toggle };
