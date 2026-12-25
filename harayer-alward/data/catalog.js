@@ -64,7 +64,7 @@ window.CATALOG = {
     // dims: المقاس بالسنتيمتر — اكتبيه مثل "٣٥ × ٣٠ سم" أو خليه null لين ينقاس
     // price: null لين تعتمد لائحة الأسعار (يظهر «اطلبي السعر»)
     // buyUrl: رابط المنتج في سلة — لما ينحط يطلع زر «ادفعي الآن» (Apple Pay ومدى عبر سلة)
-    { id: "mudhila", code: "HR-001", contents: [{ flower: "بيبي روز فوشي ووردي فاتح", count: null }, { flower: "قرنفل فوشي", count: null }, { flower: "أسترومريا", count: null }, { flower: "أغصان خضراء", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "مذهلة", badge: "جديد", spot: "assets/photos/mudhila-2.jpg", price: null, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "mudhila", code: "HR-001", contents: [{ flower: "بيبي روز فوشي ووردي فاتح", count: null }, { flower: "قرنفل فوشي", count: null }, { flower: "أسترومريا", count: null }, { flower: "أغصان خضراء", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "مذهلة", badge: "جديد", spot: "assets/photos/mudhila-2.jpg", price: 79, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "birthday", "friend", "anniversary"],
       desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
       images: [
@@ -72,7 +72,7 @@ window.CATALOG = {
         { src: "assets/photos/mudhila-3.jpg", kind: "shop" },
         { src: "assets/photos/mudhila-2.jpg", kind: "shop" }
       ] },
-    { id: "nihayat", code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: null, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "nihayat", code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: 89, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["getwell", "success", "friend", "birthday"],
       desc: "جوري برتقالي وبيبي روز أصفر مع أغصان سوليداغو خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير. باقة مبهجة للسلامة والنجاح.",
       images: [
@@ -82,14 +82,14 @@ window.CATALOG = {
       ] },
 
     // الاسم مقترح — غيّريه براحتك
-    { id: "hams", code: "HR-003", contents: [{ flower: "جوري وردي طويل", count: null }, { flower: "سوليداغو", count: null }, { flower: "كرت تهنئة", count: 1 }], name: "همس وردي", badge: "جديد", price: null, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "hams", code: "HR-003", contents: [{ flower: "جوري وردي طويل", count: null }, { flower: "سوليداغو", count: null }, { flower: "كرت تهنئة", count: 1 }], name: "همس وردي", badge: "جديد", price: 99, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["success", "graduation", "friend", "birthday"],
       desc: "جوري وردي طويل مع أغصان سوليداغو خضراء، ملفوف بورق أبيض مطفي، ومعه كرت تهنئة باسم اللي تحبينه.",
       images: [
         { src: "assets/photos/hams-1.jpg", kind: "shop" },
         { src: "assets/photos/hams-2-edit.jpg", kind: "shop" }
       ] },
-    { id: "ghala", code: "HR-004", contents: [{ flower: "جوري أحمر", count: null }, { flower: "سوليداغو", count: null }, { flower: "شريطة عنابية", count: 1 }, { flower: "كرت بعبارتك", count: 1 }], name: "جوري الغلا", badge: "جديد", price: null, palette: "burgundy", wrap: "black", size: "m", real: true, dims: null, buyUrl: "",
+    { id: "ghala", code: "HR-004", contents: [{ flower: "جوري أحمر", count: null }, { flower: "سوليداغو", count: null }, { flower: "شريطة عنابية", count: 1 }, { flower: "كرت بعبارتك", count: 1 }], name: "جوري الغلا", badge: "جديد", price: 119, palette: "burgundy", wrap: "black", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "getwell", "anniversary"],
       desc: "جوري أحمر مع سوليداغو أخضر، ملفوف بورق رمادي داكن وشريطة عنابية، ومعه كرت بعبارتك.",
       images: [
@@ -150,11 +150,53 @@ window.CATALOG = {
     { id: "flowers", icon: "flower", name: "مكتبة ورد حراير", note: "٤٠٠ وردة بأنواع وألوان وأشكال — اختاري وردك ونرتّبه لك", go: "#flowers" },
     { id: "songs", icon: "music", name: "باقات الأغاني", note: "باقات بأسماء أغاني، ونطبع لك الأغنية اللي تبينها — اطلبي قبلها بيومين", go: "" },
     { id: "custom", icon: "vase", name: "صمّمي هديتك", note: "اختاري الفازة ونوع الورد وألوانه بنفسك", go: "#custom" },
-    { id: "vip", icon: "crown", name: "VIP", note: "تنسيقات فخمة وطلبات خاصة لمناسباتك الكبيرة", go: "" },
+    { id: "vip", icon: "crown", name: "باقات VIP", note: "تنسيقات ضخمة وفخمة من ٢٠٠ إلى ١٠٠٠ وردة لمناسباتك الكبيرة", go: "#col-vip" },
     { id: "artificial", icon: "flower", name: "الورد الصناعي", note: "باقات وفازات ورد صناعي تعيش معك طويلًا", go: "" },
-    { id: "rare", icon: "gem", name: "النوادر", note: "قطع مميزة ما فيه زيها — كل قطعة وحدة بس", go: "" },
+    { id: "rare", icon: "gem", name: "الباقات النادرة", note: "صُنعت مرة وحدة بس — كل قطعة ما تتكرر", go: "#col-rare" },
+    { id: "money", icon: "gift", name: "باقات المواجيب", note: "باقة ورد ومعها مبلغ ٢٠٠ أو ٥٠٠ ريال", go: "#col-money" },
     { id: "cars", icon: "car", name: "تزيين سيارات المناسبات", note: "مواليد • أعياد • أفراح • زواج • ملكة • تخرج", go: "" }
   ],
+
+  // ───── المجموعات الخاصة: VIP • النادرة • المواجيب ─────
+  // الأسعار مقترحة (متوسطة إلى رخيصة لسوق جدة) وتحتاج اعتماد مشاعل وندى.
+  // img: حطي مسار صورة حقيقية لما تتصور، مثل "assets/photos/vip-1.jpg" — بدون صورة يظهر كرت أنيق بدون رسم.
+  // sold: true للقطعة النادرة اللي انباعت (تظهر رمادية ومكتوب «انباعت»).
+  collections: {
+    vip: {
+      title: "باقات VIP", icon: "crown",
+      lead: "تنسيقات ضخمة وفخمة للمناسبات الكبيرة: ملكة، زواج، مولود، أو مفاجأة ما تنتسى. نجهزها بالطلب قبل ٤٨ ساعة على الأقل.",
+      badge: "VIP",
+      items: [
+        { id: "vip-malika", name: "الملكة", price: 1490, img: "", desc: "٢٠٠ وردة جوري أحمر في بوكس دائري فاخر بشريطة حرير عنابية.", details: ["٢٠٠ جوري", "بوكس فاخر", "كرت بعبارتك"] },
+        { id: "vip-omr", name: "ليلة العمر", price: 1990, img: "", desc: "٣٠٠ وردة مشكّلة بالأبيض والوردي على ستاند عالي، تنفع للكوشة والاستقبال.", details: ["٣٠٠ وردة", "ستاند عالي", "توصيل وتركيب"] },
+        { id: "vip-qasr", name: "قصر الورد", price: 2990, img: "", desc: "٥٠٠ وردة جوري بلون تختارينه، في تنسيق ضخم يملى المكان.", details: ["٥٠٠ جوري", "لون من اختيارك", "توصيل وتركيب"] },
+        { id: "vip-alf", name: "ألف ليلة", price: 4990, img: "", desc: "١٠٠٠ وردة جوري — أضخم باقة عندنا، للمناسبة اللي تستاهل كل شي.", details: ["١٠٠٠ جوري", "تنسيق خاص", "توصيل وتركيب"] }
+      ],
+      special: "عندك فكرة أكبر؟ اطلبي تنسيق خاص على ذوقك"
+    },
+    rare: {
+      title: "الباقات النادرة", icon: "gem",
+      lead: "كل باقة هنا صُنعت مرة وحدة بس، بفازة أو قطعة ما تتكرر. إذا انباعت ما ترجع.",
+      badge: "قطعة وحدة • ما تتكرر",
+      items: [
+        { id: "rare-roshan", name: "لؤلؤة الروشن", price: 349, img: "", sold: false, desc: "فازة سيراميك منقوشة باليد بنقش الروشن الحجازي، مع أوركيد أبيض.", details: ["فازة منقوشة باليد", "أوركيد أبيض", "قطعة وحدة"] },
+        { id: "rare-ghuroob", name: "حرير الغروب", price: 279, img: "", sold: false, desc: "جوري برتقالي وخوخي في صندوق خشب عتيق من سوق جدة القديم.", details: ["صندوق خشب عتيق", "جوري برتقالي", "قطعة وحدة"] },
+        { id: "rare-hamsa", name: "همسة البلد", price: 229, img: "", sold: false, desc: "فازة زجاج ملوّن قديمة مع ورد مجفف يعيش معك سنين.", details: ["فازة زجاج قديمة", "ورد مجفف", "قطعة وحدة"] }
+      ]
+    },
+    money: {
+      title: "باقات المواجيب", icon: "gift",
+      lead: "باقة ورد ومعها مبلغ المواجيب مرتب داخلها — للعيد، النجاح، المولود، أو العروس. اختاري الباقة والمبلغ ونجهزها لك.",
+      badge: "ورد + مبلغ",
+      amounts: [200, 500],
+      note: "المبلغ يندفع مع الطلب ويتحط داخل الباقة بشكل مرتب. لمبلغ ثاني اكتبيه لنا بالواتساب.",
+      items: [
+        { id: "money-ward", name: "مواجيب الورد", price: 69, img: "", desc: "بوكيه صغير من البيبي روز، والمبلغ مطوي بين الورد.", details: ["بيبي روز", "المبلغ بين الورد", "كرت تهنئة"] },
+        { id: "money-fakhama", name: "مواجيب الفخامة", price: 99, img: "", desc: "بوكيه جوري وسط، والفلوس مطوية على شكل ورد.", details: ["جوري", "الفلوس على شكل ورد", "كرت تهنئة"] },
+        { id: "money-eid", name: "مواجيب العيد", price: 129, img: "", desc: "بوكس ورد فخم، والمبلغ في ظرف حراير الورد داخل البوكس.", details: ["بوكس ورد", "ظرف حراير الورد", "كرت تهنئة"] }
+      ]
+    }
+  },
 
   // ───── إضافات الطلب ─────
   addons: {

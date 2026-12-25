@@ -97,7 +97,7 @@ function applyConfig() {
 }
 
 /* ───── التنقل ───── */
-const VIEWS = ['home', 'reminder', 'roses', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'flowers', 'designs', 'catalog', 'bouquet', 'custom', 'dabsh'];
+const VIEWS = ['home', 'reminder', 'roses', 'collection', 'sections', 'shop', 'search', 'cart', 'favorites', 'finder', 'subscribe', 'flowers', 'designs', 'catalog', 'bouquet', 'custom', 'dabsh'];
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   let view = h, scrollTo = null;
@@ -113,6 +113,7 @@ function route() {
   }
   else if (h === 'subscribe' && !C.SUBSCRIPTIONS) view = 'home';
   else if (h === 'roses' && !ROSES_ON) view = 'home';
+  else if (h.startsWith('col-')) { if ((K.collections || {})[h.slice(4)]) { view = 'collection'; renderCollection(h.slice(4)); } else view = 'home'; }
   else if (!ILLUS && (h === 'designs' || h === 'flowers' || (h === 'catalog' && !document.documentElement.classList.contains('has-cat-photos')))) view = 'home';
   if (!VIEWS.includes(view)) view = 'home';
   $$('section[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === view));
@@ -1324,6 +1325,49 @@ function initVidBanners() {
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { }) : e.target.pause()), { threshold: .2 });
   vids.forEach(v => io.observe(v));
 }
+
+/* المجموعات: VIP • النادرة • المواجيب */
+const mz = { amount: {} };
+function renderCollection(id) {
+  const c = K.collections[id], el = $('#colBox'), isMoney = !!c.amounts;
+  const amt = it => mz.amount[it.id] ?? c.amounts?.[0];
+  const card = it => {
+    const a = isMoney ? amt(it) : 0, total = (it.price || 0) + a;
+    return `<article class="col-card${it.sold ? ' sold' : ''}" id="${esc(it.id)}">
+    ${it.img ? `<div class="col-ph"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy"></div>` : ''}
+    <div class="col-bd">
+     <span class="col-badge">${esc(it.sold ? 'انباعت' : c.badge)}</span>
+     <h2>${esc(it.name)}</h2>
+     <p>${esc(it.desc)}</p>
+     ${(it.details || []).length ? `<ul class="col-det">${it.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+     ${isMoney ? `<div class="col-amt" role="group" aria-label="مبلغ المواجيب">${c.amounts.map(v => `<button type="button" class="chip" data-mz="${esc(it.id)}" data-v="${v}" aria-pressed="${v === a}">${v.toLocaleString('ar-SA')} ريال</button>`).join('')}</div>
+      <p class="col-sum">الباقة ${money(it.price)} + المبلغ ${money(a)} = <b>${money(total)}</b></p>` : `<p class="col-price">${money(it.price)}</p>`}
+     ${it.sold ? '<p class="small muted">هالقطعة انباعت وما تتكرر.</p>' : `<button type="button" class="btn" data-col-order="${esc(id)}:${esc(it.id)}"><svg width="18" height="18"><use href="#i-wa"/></svg>اطلبيها عبر واتساب</button>`}
+    </div></article>`;
+  };
+  el.innerHTML = `<p class="crumb"><a href="#sections">الأقسام</a> ‹ ${esc(c.title)}</p>
+   <h1>${esc(c.title)}</h1><p class="muted lead-p">${esc(c.lead)}</p>
+   ${c.note ? `<p class="col-note">${esc(c.note)}</p>` : ''}
+   <div class="col-grid">${c.items.map(card).join('')}</div>
+   ${c.special ? `<div class="col-special"><p>${esc(c.special)}</p><button type="button" class="btn ghost" data-col-order="${esc(id)}:special">تواصلي معنا</button></div>` : ''}`;
+}
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-mz]');
+  if (m) { mz.amount[m.dataset.mz] = +m.dataset.v; const id = location.hash.slice(5); renderCollection(id); $(`[data-mz="${m.dataset.mz}"][data-v="${m.dataset.v}"]`)?.focus(); return; }
+  const b = e.target.closest('[data-col-order]'); if (!b) return;
+  const [cid, iid] = b.dataset.colOrder.split(':'), c = K.collections[cid], it = c.items.find(x => x.id === iid);
+  let lines;
+  if (!it) lines = [`السلام عليكم، أبي تنسيق خاص من «${c.title}» في ${C.STORE_NAME} 🌷`, 'الفكرة: ', 'المناسبة والتاريخ: '];
+  else {
+    lines = [`*طلب من ${c.title} — ${C.STORE_NAME}* 🌷`, '', `الباقة: ${it.name}`, `سعر الباقة: ${money(it.price)}`];
+    if (c.amounts) { const a = mz.amount[it.id] ?? c.amounts[0]; lines.push(`مبلغ المواجيب: ${money(a)}`, `الإجمالي: ${money(it.price + a)}`); }
+    if (cid === 'rare') lines.push('(قطعة نادرة — صُنعت مرة وحدة)');
+    if (cid === 'vip') lines.push('', 'تاريخ المناسبة: ', 'المكان: ');
+    lines.push('', 'أرجو تأكيد التوفر والموعد.');
+  }
+  const msg = lines.join('\n');
+  if (WA.ready()) window.open(WA.link(msg), '_blank', 'noopener') || (location.href = WA.link(msg)); else toast('التواصل عبر واتساب بيتفعّل قريبًا 🌷');
+});
 
 /* ───── تشغيل ───── */
 document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);

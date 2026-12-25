@@ -841,3 +841,24 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 @media(max-width:760px){.bq-band .vid-banner{min-height:320px}[data-view=custom] .vid-banner.tall{min-height:260px}[data-vid=BUILDER] .vb-media video{object-position:50% 45%}}
 @media(min-width:1100px){.sec:last-child:nth-child(4n+1){grid-column:1/-1}}
 .vid-banner .vid-label{inset-inline-start:auto;inset-inline-end:12px}
+
+/* المجموعات: VIP • النادرة • المواجيب */
+.crumb{font-size:14px;color:var(--muted);margin:0 0 6px}.crumb a{color:var(--burg)}
+.lead-p{max-width:640px;font-size:17px}
+.col-note{display:inline-block;background:var(--blush);border-radius:12px;padding:8px 14px;font-size:15px;margin:4px 0 0}
+.col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:20px}
+.col-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.col-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.col-bd{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.col-bd h2{font-size:24px;margin:0}
+.col-bd p{margin:0}
+.col-badge{align-self:flex-start;background:var(--burg);color:var(--burg-ink,#FBF7F1);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+.col-det{list-style:none;padding:0;margin:2px 0;display:flex;flex-wrap:wrap;gap:6px}
+.col-det li{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;color:var(--olive-ink)}
+.col-price{font:700 24px var(--head);color:var(--burg);margin-top:auto!important}
+.col-amt{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.col-sum{font-size:15px}.col-sum b{font:700 20px var(--head);color:var(--burg)}
+.col-card .btn{align-self:stretch;justify-content:center}
+.col-card.sold{opacity:.6}.col-card.sold .col-badge{background:#6E5A60}
+.col-special{margin-top:22px;padding:18px;border:1.5px dashed var(--burg);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.col-special p{margin:0;font:700 18px var(--head)}
