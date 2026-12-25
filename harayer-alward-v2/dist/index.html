@@ -974,6 +974,42 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 .mo .sec-head.rv.in .eyebrow::after{width:calc(100% - 20px)}
 @media(prefers-reduced-motion:reduce){.mo-bar{display:none}}
 
+/* ═══ النسخة ٢: لمسات Magic UI (مكتوبة بـ CSS بدون مكتبات) ═══ */
+/* Marquee: شريط متحرك تحت أول شاشة */
+.mq-band{background:#7A1F3D;color:#FBF1EA;overflow:hidden;border-block:1px solid #9B3550;position:relative;z-index:2;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq-x 32s linear infinite}
+.mq-band:hover .mq-track,.mq-band:focus-within .mq-track{animation-play-state:paused}
+.mq-grp{display:flex;align-items:center;flex:none}
+.mq-grp a{color:inherit;text-decoration:none;font:600 15px/1 var(--body,inherit);padding:14px 18px;white-space:nowrap}
+.mq-grp a:hover{color:#F6D3DA}
+.mq-grp i{font-style:normal;color:#E8A0B4;font-size:13px}
+@keyframes mq-x{to{transform:translateX(50%)}}
+@media(min-width:900px){.mq-grp a{font-size:17px;padding:16px 22px}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none}}
+/* Aurora / Animated gradient text */
+.aurora{background:linear-gradient(90deg,var(--burg),#C98B95,#B9822E,#5E7B3A,var(--burg));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aur 9s ease-in-out infinite}
+@media(prefers-color-scheme:dark){.aurora{background-image:linear-gradient(90deg,#F6D3DA,#E8A0B4,#E9C46A,#B9C08F,#F6D3DA)}}
+@keyframes aur{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* Shimmer button: لمعة تمشي على الزر */
+.btn.shimmer{position:relative;overflow:hidden;isolation:isolate}
+.btn.shimmer::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;z-index:-1;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shim 3.2s ease-in-out infinite}
+@keyframes shim{0%{left:-60%}55%,100%{left:120%}}
+/* Border Beam: ضوء يلف على حدود أول كرت (قلب الحراير) */
+@property --bb{syntax:'<angle>';initial-value:0deg;inherits:false}
+#featured .card:first-child{position:relative}
+#featured .card:first-child::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:4;pointer-events:none;
+ background:conic-gradient(from var(--bb),transparent 0 70%,#E8A0B4 82%,#7A1F3D 90%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bb 4.5s linear infinite}
+@keyframes bb{to{--bb:360deg}}
+/* Dot pattern خلف «كل باقاتنا» مع تلاشي ناعم */
+#featuredBand{position:relative;isolation:isolate}
+#featuredBand::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(color-mix(in srgb,var(--burg) 28%,transparent) 1.2px,transparent 1.6px);background-size:22px 22px;
+ -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 30%,transparent 75%)}
+@media(prefers-reduced-motion:reduce){.aurora,.btn.shimmer::after,#featured .card:first-child::before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1054,7 +1090,7 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
     <h1 id="s1h" class="words now">من شبّاك حراير… لقلب اللي تحبينه</h1>
     <p class="slogan" data-slogan>نحن نعمل من فرحتك وردًا منسوجًا بالحرير</p>
     <div class="s1-acts">
-     <a class="btn" href="#shop">اطلبي وردك</a>
+     <a class="btn shimmer" href="#shop">اطلبي وردك</a>
      <a class="skip" href="#custom">نسّقي باقتك ‹</a>
     </div>
     <form class="hero-search" id="heroSearch" role="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="heroQ" placeholder="عندك هدية في بالك؟ اكتبي مناسبة أو لون" aria-label="ابحثي عن هدية" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="heroSug" aria-autocomplete="list"><ul class="sug" id="heroSug" role="listbox" hidden></ul></form>
@@ -1064,10 +1100,13 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 
  <div class="campaign" id="campaign" hidden></div>
 
+
+ <!-- v2: شريط متحرك (Magic UI Marquee) -->
+ <div class="mq-band" aria-label="مزايا حراير الورد"><div class="mq-track"><div class="mq-grp"><a href="#shop">توصيل نفس اليوم داخل جدة</a><i aria-hidden="true">✿</i><a href="#shop">تغليف حرير بشعار حراير</a><i aria-hidden="true">✿</i><a href="#shop">كرت إهداء بعبارتك</a><i aria-hidden="true">✿</i><a href="#col-vip">باقات VIP</a><i aria-hidden="true">✿</i><a href="#col-rare">الباقات النادرة</a><i aria-hidden="true">✿</i><a href="#col-money">باقات المواجيب</a><i aria-hidden="true">✿</i><a href="#col-coffee">بوكس القهوة للضيافة</a><i aria-hidden="true">✿</i></div><div class="mq-grp" aria-hidden="true"><a tabindex="-1" href="#shop">توصيل نفس اليوم داخل جدة</a><i aria-hidden="true">✿</i><a tabindex="-1" href="#shop">تغليف حرير بشعار حراير</a><i aria-hidden="true">✿</i><a tabindex="-1" href="#shop">كرت إهداء بعبارتك</a><i aria-hidden="true">✿</i><a tabindex="-1" href="#col-vip">باقات VIP</a><i aria-hidden="true">✿</i><a tabindex="-1" href="#col-rare">الباقات النادرة</a><i aria-hidden="true">✿</i><a tabindex="-1" href="#col-money">باقات المواجيب</a><i aria-hidden="true">✿</i><a tabindex="-1" href="#col-coffee">بوكس القهوة للضيافة</a><i aria-hidden="true">✿</i></div></div></div>
  <!-- v2: كل الباقات تحت بعض، وبعدها الأقسام -->
  <div class="band" id="featuredBand">
   <div class="wrap">
-   <div class="sec-head"><div><span class="eyebrow">باقات حراير</span><h2>كل باقاتنا <small class="cnt" id="allCount"></small></h2><p class="muted" style="margin:0">كل الباقات تحت بعض — اختاري اللي يشبه مناسبتك</p></div><a class="btn ghost" href="#shop">فلترة وترتيب</a></div>
+   <div class="sec-head"><div><span class="eyebrow">باقات حراير</span><h2><span class="aurora">كل باقاتنا</span> <small class="cnt" id="allCount"></small></h2><p class="muted" style="margin:0">كل الباقات تحت بعض — اختاري اللي يشبه مناسبتك</p></div><a class="btn ghost" href="#shop">فلترة وترتيب</a></div>
    <div class="grid" id="featured" style="margin-top:12px"></div>
   </div>
  </div>
@@ -1076,7 +1115,7 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
   <div class="wrap">
    <div class="vid-banner" data-vid="SECTIONS" hidden>
     <div class="vb-media"></div>
-    <div class="vb-t"><h2>تسوّقي حسب القسم</h2><p>باقات، هدايا، توزيعات ودبش العروس، كلها بمكان واحد.</p><a class="btn" href="#sections">كل الأقسام</a></div>
+    <div class="vb-t"><h2><span class="aurora">تسوّقي حسب القسم</span></h2><p>باقات، هدايا، توزيعات ودبش العروس، كلها بمكان واحد.</p><a class="btn" href="#sections">كل الأقسام</a></div>
    </div>
    <div class="sec-head slim vb-alt"><div><span class="eyebrow">الأقسام</span><h2>تسوّقي حسب القسم</h2></div><a class="more" href="#sections">كل الأقسام ‹</a></div>
    <div class="rail cats" id="catRail"></div>
