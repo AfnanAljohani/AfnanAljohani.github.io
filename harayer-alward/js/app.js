@@ -989,22 +989,24 @@ $('#myBqBar').addEventListener('click', () => {
   if (o) { renderBqPanel(); $('#bqList').scrollIntoView({ block: 'nearest' }); }
 });
 /* الروشان: الشباك ينفتح، والورد ينزل من فوق الدرابزين */
-/* الورد الوردي ينزل من الشباك — u: مكانه داخل عرض الشباك (٠ يسار، ١ يمين) */
-const FALLS = [[.12, 0, 6.4, 'fall-1', 3.2, 200], [.55, .7, 7.2, 'petal', 1.8, -260], [.33, 1.5, 6.8, 'fall-3', 2.8, -160], [.8, 2.2, 7.6, 'fall-p4', 2.6, 220], [.22, 3, 7, 'petal', 1.6, 300],
-  [.66, 3.7, 6.6, 'fall-p2', 2.9, -200], [.45, 4.4, 7.4, 'petal', 1.7, 240], [.9, 5.1, 6.9, 'fall-1', 2.6, -180], [.05, 5.8, 7.3, 'fall-p4', 2.3, 260], [.5, 6.5, 6.7, 'fall-3', 2.5, 190]];
+/* الروشن: الباب ينفتح، يطلع منه ورد وردي، وبعدها يطلع الشعار — dx: وين يروح الورد يمين/يسار (cqw) */
+const FALLS = [[-14, 0, 6.6, 'fall-1', 3.2, 220], [9, .2, 7.2, 'petal', 1.8, -260], [-5, .4, 6.8, 'fall-3', 2.8, -160], [16, .55, 7.6, 'fall-p4', 2.6, 240], [-19, .7, 7, 'petal', 1.6, 300],
+  [4, .85, 6.6, 'fall-p2', 2.9, -200], [-9, 1, 7.4, 'petal', 1.7, 260], [13, 1.2, 6.9, 'fall-1', 2.6, -180], [-2, 1.4, 7.3, 'fall-p4', 2.3, 280], [20, 1.6, 6.7, 'fall-3', 2.5, 190],
+  [-16, 1.8, 7.1, 'petal', 1.6, -240], [7, 2, 6.8, 'fall-p2', 2.4, 210]];
 const FALL_IMG = { 'fall-1': "assets/roshan/fall-1.webp", 'fall-3': "assets/roshan/fall-3.webp", 'fall-p2': "assets/roshan/fall-p2.webp", 'fall-p4': "assets/roshan/fall-p4.webp", petal: "assets/roshan/petal-p.webp" };
 function initRoshan() {
   const s1 = $('#s1'), el = $('#roshan'), small = matchMedia('(max-width: 899px)').matches;
-  const win = small ? { l: 12, w: 76, k: 2.6 } : { l: 31, w: 38, k: 1.35 };
+  const cx = small ? 50 : 50.08, k = small ? 2.6 : 1.35;
   s1.classList.add('has-video', 'has-roshan'); el.hidden = false;
-  el.innerHTML = `<div class="rsh-sc" role="img" aria-label="شباك روشان خشبي في جدار حجر جداوي، وينزل منه ورد وردي">
+  el.innerHTML = `<div class="rsh-sc" role="img" aria-label="شباك روشان خشبي في جدار حجر جداوي، ينفتح ويطلع منه ورد وردي وشعار حراير الورد">
     <picture><source media="(max-width: 899px)" srcset="assets/roshan/window-mobile.webp"><img class="rsh-wall" src="assets/roshan/window.webp" alt="" fetchpriority="high"></picture>
-    ${RM.matches ? '' : FALLS.map(([u, d, t, k, w, r]) => { const ww = w * win.k; return `<img class="rsh-f" src="${FALL_IMG[k]}" alt="" style="--x:${(win.l + u * win.w - ww / 2).toFixed(2)};--w:${ww.toFixed(2)};--dl:${d * .9}s;--t:${t + 2.5}s;--r:${r}deg">`; }).join('')}
+    <div class="rsh-door"><div class="rsh-in"><img class="rsh-logo" src="assets/logo/roshan-logo-cream.svg" alt=""></div><img class="rsh-d2 l" src="assets/roshan/door2-l.webp" alt=""><img class="rsh-d2 r" src="assets/roshan/door2-r.webp" alt=""></div>
+    ${RM.matches ? '' : FALLS.map(([dx, d, t, kk, w, r]) => { const ww = w * k; return `<img class="rsh-f" src="${FALL_IMG[kk]}" alt="" style="--x:${(cx - ww / 2).toFixed(2)};--w:${ww.toFixed(2)};--dx:${dx * (small ? 1.6 : 1)}cqw;--dl:${(1.7 + d).toFixed(2)}s;--t:${t}s;--r:${r}deg">`; }).join('')}
    </div>${C.HERO_ROSHAN_LABEL ? `<span class="vid-label">${esc(C.HERO_ROSHAN_LABEL)}</span>` : ''}
    ${RM.matches ? '' : '<button type="button" class="vid-toggle" id="rshToggle" aria-label="أوقفي الحركة">❚❚</button>'}`;
   if (RM.matches) { el.classList.add('open'); return; }
   const start = () => el.classList.add('open', 'run');
-  const imgs = $$('.rsh-wall', el).map(i => i.decode ? i.decode().catch(() => { }) : 0);
+  const imgs = $$('.rsh-wall, .rsh-d2', el).map(i => i.decode ? i.decode().catch(() => { }) : 0);
   Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(start, 150));
   let paused = false;
   $('#rshToggle').addEventListener('click', e => { paused = !paused; el.classList.toggle('paused', paused); e.currentTarget.textContent = paused ? '▶' : '❚❚'; e.currentTarget.setAttribute('aria-label', paused ? 'شغّلي الحركة' : 'أوقفي الحركة'); });
