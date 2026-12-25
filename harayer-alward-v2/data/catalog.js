@@ -59,6 +59,34 @@ window.CATALOG = {
   ],
 
   bouquets: [
+    { id: "qalb-alharayer", code: "HR-030", contents: [{ flower: "جوري أحمر", count: 100 }, { flower: "ورق أسود", count: 1 }, { flower: "شريطة حرير عنابية", count: 1 }], name: "قلب الحراير", badge: "جديد", price: 699, palette: "burgundy", wrap: "black", size: "xl", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "anniversary", "engagement"],
+      desc: "١٠٠ وردة جوري أحمر منسقة على شكل قلب، بورق أسود وشريطة عنابية. للحظات الكبيرة.",
+      cover: "assets/photos/qalb-alharayer.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/qalb-alharayer.jpg", kind: "ai" }
+      ] },
+    { id: "dalal-alzanbaq", code: "HR-031", contents: [{ flower: "زنبق وردي", count: 3 }, { flower: "جوري وردي", count: 7 }, { flower: "جوري خوخي صغير", count: 6 }, { flower: "أقحوان أخضر", count: 6 }, { flower: "ورق عاجي", count: 1 }], name: "دلال الزنبق", badge: "جديد", price: 169, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["birthday", "newborn", "friend"],
+      desc: "زنبق وردي مع جوري وردي وخوخي ولمسة أقحوان أخضر، بورق عاجي وربطة رافيا. ناعمة ومنعشة.",
+      cover: "assets/photos/dalal-alzanbaq.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/dalal-alzanbaq.jpg", kind: "ai" }
+      ] },
+    { id: "mudhila", code: "HR-001", contents: [{ flower: "بيبي روز فوشي ووردي فاتح", count: null }, { flower: "قرنفل فوشي", count: null }, { flower: "أسترومريا", count: null }, { flower: "أغصان خضراء", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "مذهلة", badge: "جديد", price: 79, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["love", "birthday", "friend", "anniversary"],
+      desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
+      cover: "assets/photos/mudhila-s.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/mudhila-s.jpg", kind: "ai" }
+      ] },
+    { id: "nihayat", code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: 89, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
+      occasions: ["getwell", "success", "friend", "birthday"],
+      desc: "جوري برتقالي وبيبي روز أصفر مع أغصان سوليداغو خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير. باقة مبهجة للسلامة والنجاح.",
+      cover: "assets/photos/nihayat-s.jpg", coverKind: "ai",
+      images: [
+        { src: "assets/photos/nihayat-s.jpg", kind: "ai" }
+      ] },
     { id: "shams-jeddah", code: "HR-015", contents: [{ flower: "دوار الشمس", count: 5 }, { flower: "جوري أصفر", count: 9 }, { flower: "كرات خضراء", count: 6 }, { flower: "أوكالبتوس", count: 1 }, { flower: "ورق كرافت", count: 1 }], name: "شمس جدة", badge: "جديد", price: 149, palette: "sunny", wrap: "kraft", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["success", "friend", "graduation"],
       desc: "دوار الشمس مع جوري أصفر وكرات خضراء بورق كرافت. باقة مبهجة للنجاح والصديقة.",
@@ -169,21 +197,6 @@ window.CATALOG = {
     // dims: المقاس بالسنتيمتر — اكتبيه مثل "٣٥ × ٣٠ سم" أو خليه null لين ينقاس
     // price: null لين تعتمد لائحة الأسعار (يظهر «اطلبي السعر»)
     // buyUrl: رابط المنتج في سلة — لما ينحط يطلع زر «ادفعي الآن» (Apple Pay ومدى عبر سلة)
-    { id: "mudhila", hidden: true, code: "HR-001", contents: [{ flower: "بيبي روز فوشي ووردي فاتح", count: null }, { flower: "قرنفل فوشي", count: null }, { flower: "أسترومريا", count: null }, { flower: "أغصان خضراء", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "مذهلة", badge: "جديد", price: 79, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
-      occasions: ["love", "birthday", "friend", "anniversary"],
-      desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
-      cover: "assets/photos/mudhila-w1.jpg", coverKind: "ai-edit",
-      images: [
-        { src: "assets/photos/mudhila-w1.jpg", kind: "ai-edit" },
-        { src: "assets/photos/mudhila-w2.jpg", kind: "ai-edit" }
-      ] },
-    { id: "nihayat", hidden: true, code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: 89, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
-      occasions: ["getwell", "success", "friend", "birthday"],
-      desc: "جوري برتقالي وبيبي روز أصفر مع أغصان سوليداغو خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير. باقة مبهجة للسلامة والنجاح.",
-      cover: "assets/photos/nihayat-w1.jpg", coverKind: "ai-edit",
-      images: [
-        { src: "assets/photos/nihayat-w1.jpg", kind: "ai-edit" }
-      ] },
 
     // الاسم مقترح — غيّريه براحتك
     { hidden: true, id: "hams", code: "HR-003", contents: [{ flower: "جوري وردي طويل", count: null }, { flower: "سوليداغو", count: null }, { flower: "كرت تهنئة", count: 1 }], name: "همس وردي", badge: "جديد", price: 99, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
