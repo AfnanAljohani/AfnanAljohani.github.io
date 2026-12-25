@@ -37,7 +37,7 @@ const priceUI = (b, attr = '') => b.price == null && WA.ready() ? `<a class="ask
 const lineTotal = (b, q) => b.price == null ? 'اطلبي السعر' : money(b.price * q);
 
 function photo(b, cls = 'ph', withBadge = false) { // صورة الباقة: حقيقية لو موجودة، وإلا رسم
-  const img = (cls === 'ph' && b.cover ? { src: b.cover, kind: 'shop' } : null) || (b.images && b.images[0]) || b.image || {};
+  const img = (cls === 'ph' && b.cover ? { src: b.cover, kind: b.coverKind || 'shop' } : null) || (b.images && b.images[0]) || b.image || {};
   const inner = img.src ? `<img class="real" src="${esc(img.src)}" alt="باقة ${esc(b.name)}" loading="lazy">`
     : ILLUS ? A.bouquet({ colors: pal(b.palette).colors, wrap: wrapOf(b.wrap).color, size: b.size, label: 'رسم توضيحي لباقة ' + b.name })
       : `<span class="no-ph">${esc(b.name)}</span>`;

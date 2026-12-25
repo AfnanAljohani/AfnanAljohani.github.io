@@ -67,7 +67,9 @@ window.CATALOG = {
     { id: "mudhila", code: "HR-001", contents: [{ flower: "بيبي روز فوشي ووردي فاتح", count: null }, { flower: "قرنفل فوشي", count: null }, { flower: "أسترومريا", count: null }, { flower: "أغصان خضراء", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "مذهلة", badge: "جديد", spot: "assets/photos/mudhila-2.jpg", price: 79, palette: "fuchsia", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["love", "birthday", "friend", "anniversary"],
       desc: "بيبي روز فوشي ووردي فاتح، مع قرنفل فوشي وأسترومريا وأغصان خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير.",
+      cover: "assets/photos/mudhila-3-bg.jpg", coverKind: "ai-edit",
       images: [
+        { src: "assets/photos/mudhila-3-bg.jpg", kind: "ai-edit" },
         { src: "assets/photos/mudhila-1.jpg", kind: "shop" },
         { src: "assets/photos/mudhila-3.jpg", kind: "shop" },
         { src: "assets/photos/mudhila-2.jpg", kind: "shop" }
@@ -75,7 +77,11 @@ window.CATALOG = {
     { id: "nihayat", code: "HR-002", contents: [{ flower: "جوري برتقالي", count: null }, { flower: "بيبي روز أصفر", count: null }, { flower: "سوليداغو", count: null }, { flower: "فازة سيراميك بيضاء", count: 1 }], name: "النهايات السعيدة", badge: "جديد", price: 89, palette: "sunny", wrap: "vase", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["getwell", "success", "friend", "birthday"],
       desc: "جوري برتقالي وبيبي روز أصفر مع أغصان سوليداغو خضراء، في فازة سيراميك بيضاء مخططة عليها شعار حراير. باقة مبهجة للسلامة والنجاح.",
+      cover: "assets/photos/nihayat-3-bg.jpg", coverKind: "ai-edit",
       images: [
+        { src: "assets/photos/nihayat-3-bg.jpg", kind: "ai-edit" },
+        { src: "assets/photos/nihayat-1-bg.jpg", kind: "ai-edit" },
+        { src: "assets/photos/nihayat-2-bg.jpg", kind: "ai-edit" },
         { src: "assets/photos/nihayat-1.jpg", kind: "shop" },
         { src: "assets/photos/nihayat-2.jpg", kind: "shop" },
         { src: "assets/photos/nihayat-3.jpg", kind: "shop" }
@@ -85,7 +91,9 @@ window.CATALOG = {
     { id: "hams", code: "HR-003", contents: [{ flower: "جوري وردي طويل", count: null }, { flower: "سوليداغو", count: null }, { flower: "كرت تهنئة", count: 1 }], name: "همس وردي", badge: "جديد", price: 99, palette: "blush", wrap: "ivory", size: "m", real: true, dims: null, buyUrl: "",
       occasions: ["success", "graduation", "friend", "birthday"],
       desc: "جوري وردي طويل مع أغصان سوليداغو خضراء، ملفوف بورق أبيض مطفي، ومعه كرت تهنئة باسم اللي تحبينه.",
+      cover: "assets/photos/hams-1-bg.jpg", coverKind: "ai-edit",
       images: [
+        { src: "assets/photos/hams-1-bg.jpg", kind: "ai-edit" },
         { src: "assets/photos/hams-1.jpg", kind: "shop" },
         { src: "assets/photos/hams-2-edit.jpg", kind: "shop" }
       ] },
