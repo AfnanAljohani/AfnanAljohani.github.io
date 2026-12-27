@@ -44,3 +44,16 @@ Set `ANTHROPIC_API_KEY` in the Vercel project's Environment Variables to turn on
 Without it, the chat still shows the matching passages with links to their week and session.
 
 Design by Afnan Aljohani — AI & Data Science Engineer · A personal study initiative, not affiliated with KAUST or InnovatiCS.
+
+## Interviews tab (`#interviews`)
+
+`interviews/ace-the-interview.html` is Dr. Mo Medwani's "Ace the AI & Data Science Interview"
+(© 2026 InnovatiCS AI), published unchanged with his credit. The tab shows what is inside, how to start,
+a full-page link and an embedded copy. To update it, replace the file with the new version as is.
+
+## Athar tab (`#athar`): أثر | Impact AI Community
+
+Data: `data/athar.json`, built by `python3 tools/build_athar.py`.
+- About text, links (Telegram channel, join form, contact) and newsletter issues are at the top of the script.
+- Daily news: copy the new days from the Notion page «أخبار أثر اليومية» into `tools/athar-news.md`
+  (one `## <day> <month> <year>` block per day, one `- <section>: <text> [source](url)` line per item), then rerun the script.

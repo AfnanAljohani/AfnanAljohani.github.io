@@ -18,7 +18,7 @@ const pad = n => String(n).padStart(2, '0');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const API = location.hostname === 'afnan-aljohani.vercel.app' ? '/api/study-chat' : 'https://afnan-aljohani.vercel.app/api/study-chat';
 
-let TR = {}, ORDER = ['kaust', 'innovatics'], cur = null;
+let TR = {}, ORDER = ['kaust', 'innovatics'], cur = null, ATH = null;
 const langHooks = [];
 
 /* ---------- language ---------- */
@@ -64,6 +64,14 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   if (h === 'ask') { view('ask', renderAskPage, () => mountChat($('#chatpage'), true)); return mark('ask'); }
   if (h === 'calendar' && CALD) { view('calendar', renderCalendar, afterCalendar); return mark('calendar'); }
+  if (h === 'interviews') { view('interviews', renderInterviews, afterInterviews); return mark('interviews'); }
+  const am = h.match(/^athar(?:-(.+))?$/);
+  if (am && ATH) {
+    view('athar', renderAthar, afterAthar); mark('athar');
+    const el = am[1] && document.getElementById(h);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }));
+    return;
+  }
   const m = h.match(/^(kaust|innovatics)(?:-(.+))?$/);
   if (!m || !TR[m[1]]) { view('home', renderHome, afterHome); return mark('home'); }
   const tr = TR[m[1]], rest = m[2] || '';
@@ -129,7 +137,7 @@ function renderHome() {
     <div>
       <span class="lbl">00 · study hub</span>
       <h1>${L('مكان واحد لمذاكرة <b>الذكاء الاصطناعي</b>', 'One place to study <b>AI</b>')}</h1>
-      <p class="lead">${L('مسارين: <b>AI KAUST</b> و<b>AI InnovatiCS</b>. ملخص لكل أسبوع، والسلايدات، وأكواد البايثون، وخرائط ذهنية، وأسئلة مع ترجمتها، وشات بوت يجاوب من ملفاتك.', 'Two tracks: <b>AI KAUST</b> and <b>AI InnovatiCS</b>. A summary for every week, the slides, the Python code, mind maps, questions with translation, and a chatbot that answers from your files.')}</p>
+      <p class="lead">${L('مسارين: <b>AI KAUST</b> و<b>AI InnovatiCS</b>. ملخص لكل أسبوع، والسلايدات، وأكواد البايثون، وخرائط ذهنية، وأسئلة مع ترجمتها، وشات بوت يجاوب من ملفاتك. ومعها خانة <b>المقابلات</b> وخانة مجتمع <b>أثر</b>.', 'Two tracks: <b>AI KAUST</b> and <b>AI InnovatiCS</b>. A summary for every week, the slides, the Python code, mind maps, questions with translation, and a chatbot that answers from your files. Plus an <b>Interviews</b> tab and the <b>Athar</b> community.')}</p>
       <div class="srch"><input id="q" type="search" autocomplete="off" data-ph-ar="ابحثي في المسارين: سلايد، كود، مفهوم…" data-ph-en="Search both tracks: slides, code, concepts…" aria-label="Search"><ul class="sres" id="sres"></ul></div>
       <div class="stats"><div><b>2</b><span>${L('مسار', 'tracks')}</span></div><div><b>${nu}</b><span>${L('أسبوع وموضوع', 'weeks & topics')}</span></div><div><b>${nq}</b><span>${L('سؤال تدريب', 'practice questions')}</span></div></div>
     </div>
@@ -137,7 +145,7 @@ function renderHome() {
   </section>
   <section class="band" id="tracks"><span class="lbl">01 · tracks</span>
     <h2>${L('اختاري المسار', 'Pick a track')}</h2>
-    <div class="tracks">${ORDER.map(k => trackCard(TR[k])).join('')}</div>
+    <div class="tracks">${ORDER.map(k => trackCard(TR[k])).join('')}${interviewCard()}${ATH ? atharCard() : ''}</div>
     ${calCard()}
   </section>`;
 }
@@ -937,10 +945,127 @@ function renderAskPage() {
     <section class="chat" id="chatpage"></section></section>`;
 }
 
+
+/* ---------- interviews (Dr. Mo Medwani's tool, published unchanged) ---------- */
+const IVW = { url: 'interviews/ace-the-interview.html', title: 'Ace the AI & Data Science Interview',
+  kpis: [[530, 'سؤال مع إجابته', 'questions with answers'], [64, 'رسمة تفاعلية', 'interactive visuals'], [112, 'سؤال اختبار بدرجة', 'scored quiz items'], [232, 'مسألة برمجة', 'coding problems']] };
+const kpiList = (k, cls = '') => `<ul class="kpis ${cls}">${k.map(([n, ar, en]) => `<li><b>${n}</b><span>${L(ar, en)}</span></li>`).join('')}</ul>`;
+function interviewCard() {
+  return `<article class="trk xtra" style="--acc:#ffc65c">
+    <header><span class="mark">IQ</span><div><h3>${L('المقابلات', 'Interviews')}</h3><p>${IVW.title}</p></div></header>
+    ${kpiList(IVW.kpis)}
+    <p class="by">${L('إعداد د. مو مدواني · InnovatiCS AI', 'Prepared by Dr. Mo Medwani · InnovatiCS AI')}</p>
+    <a class="go open" href="#interviews">${L('افتحي المقابلات', 'Open Interviews')}</a>
+  </article>`;
+}
+function renderInterviews() {
+  const inside = [['٥٣٠ سؤال مقابلة مع إجابات واضحة', '530 interview questions with clear answers'], ['٦٤ رسمة تفاعلية', '64 interactive visuals'],
+    ['تدريب SQL وبطاقات مراجعة واختبارات', 'SQL practice, flashcards and quizzes'], ['مقابلات تجريبية بوقت، وخطة مذاكرة حسب موعد مقابلتك', 'Timed mock interviews and a study plan based on your interview date']];
+  const how = [['ابدئي من تبويب Start', 'Start with the Start tab'], ['اختاري الوظيفة اللي تستهدفينها', 'Choose your target role'],
+    ['تدربي شوي كل يوم', 'Practice a little every day'], ['قولي إجاباتك بصوت عالي', 'Say your answers out loud']];
+  return `<section class="band thead ivw">
+    <nav class="crumbs"><a href="#home">${L('الرئيسية', 'Home')}</a> › <span>${L('المقابلات', 'Interviews')}</span></nav>
+    <span class="lbl">03 · interviews</span>
+    <h1>${L('المقابلات', 'Interviews')}</h1>
+    <p class="lead"><b>${IVW.title}</b>: ${L('أداة د. مو مدواني للاستعداد لمقابلات وظائف الذكاء الاصطناعي وعلم البيانات. شاركها مع الدفعة واحنا نقرب من آخر أسابيع البرنامج.', 'Dr. Mo Medwani\'s tool for AI and data science job interviews, shared with the cohort as the program enters its final weeks.')}</p>
+    ${kpiList(IVW.kpis, 'big')}
+    <div class="two ivtwo">
+      <div class="box"><h3>${L('وش فيها', 'What\'s inside')}</h3><ul>${inside.map(([a, e]) => `<li>${L(a, e)}</li>`).join('')}</ul></div>
+      <div class="box"><h3>${L('كيف تبدين', 'How to start')}</h3><ol>${how.map(([a, e]) => `<li>${L(a, e)}</li>`).join('')}</ol></div>
+    </div>
+    <div class="qnav"><a class="go" href="${IVW.url}" target="_blank" rel="noopener">${L('افتحي الأداة بصفحة كاملة', 'Open the tool full page')} ↗</a><button class="go ghost" type="button" id="ivfull">${L('ملء الشاشة', 'Full screen')}</button></div>
+  </section>
+  <section class="band ivbox">
+    <div class="ivframe"><iframe id="ivf" src="${IVW.url}" title="${IVW.title}" loading="lazy"></iframe></div>
+    <p class="credit"><bdi dir="ltr">© 2026 InnovatiCS AI · Prepared by Dr. Mo Medwani, InnovatiCS AI, Atlanta, USA.</bdi> ${L('الأداة منشورة كما هي بدون أي تعديل، وتقدّمك فيها ينحفظ في متصفحك.', 'The tool is published as is, unchanged; your progress in it is saved in your browser.')}</p>
+  </section>`;
+}
+function afterInterviews() {
+  setLang(lang());
+  $('#ivfull')?.addEventListener('click', () => { const f = $('#ivf'); (f.requestFullscreen || f.webkitRequestFullscreen || (() => window.open(IVW.url, '_blank'))).call(f); });
+}
+
+/* ---------- أثر | Impact AI Community ---------- */
+const AR_MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayL = iso => { const [y, m, d] = iso.split('-').map(Number); return L(`${d} ${AR_MON[m - 1]} ${y}`, `${d} ${EN_MON[m - 1]} ${y}`); };
+function atharLogo(size = 54) {
+  const arc = r => { const k = r * Math.SQRT1_2; return `<path d="M${50 - k} ${64 - k}A${r} ${r} 0 0 1 ${50 + k} ${64 - k}"/>`; };
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Athar logo"><circle cx="50" cy="50" r="48" fill="#22B0AC"/><g fill="none" stroke="#EAF2F4" stroke-width="6.5" stroke-linecap="round">${arc(15)}${arc(26)}${arc(37)}</g><circle cx="50" cy="64" r="7.5" fill="#F26E3C"/></svg>`;
+}
+const athNews = () => ATH.news.reduce((s, d) => s + d.items.length, 0);
+function atharCard() {
+  const last = ATH.issues.find(i => i.status === 'out');
+  return `<article class="trk xtra athc" style="--acc:#22B0AC">
+    <header><span class="alogo">${atharLogo()}</span><div><h3>${L('أثر', 'Athar')}</h3><p>Impact AI Community</p></div></header>
+    <p class="slogan">${esc(ATH.about.slogan.ar)} <span class="mono">· ${esc(ATH.about.slogan.en)}</span></p>
+    ${kpiList([[athNews(), 'خبر في أخبار أثر', 'news items'], [ATH.news.length, 'يوم أخبار', 'days of news'], [last ? last.n : '—', 'آخر عدد من النشرة', 'latest newsletter issue']])}
+    <div class="secLinks"><a href="#athar-news">${L('أخبار أثر اليومية', 'Daily news')}</a><a href="#athar-issues">${L('نشرة أثر', 'Athar newsletter')}</a><a href="${ATH.links.channel}" target="_blank" rel="noopener">${L('قناة التليقرام', 'Telegram channel')}</a></div>
+    <a class="go open" href="#athar">${L('افتحي أثر', 'Open Athar')}</a>
+  </article>`;
+}
+function renderAthar() {
+  const a = ATH.about, lk = ATH.links, secs = ATH.sections, secName = k => secs.find(s => s.k === k) || { ar: k, en: k };
+  const cnt = k => ATH.news.reduce((s, d) => s + d.items.filter(i => k === 'all' || i.sec === k).length, 0);
+  const chips = [{ k: 'all', ar: 'الكل', en: 'All' }, ...secs].filter(s => cnt(s.k)).map(s => `<button class="chip" data-af="${s.k}" aria-pressed="${s.k === 'all'}">${L(s.ar, s.en)}<span class="c">${cnt(s.k)}</span></button>`).join('');
+  const issues = ATH.issues.map(i => `<article class="issue ${i.status}">
+      <span class="no">${L('العدد', 'Issue')} <b>${i.n}</b></span>
+      <h3>${L('نشرة أثر', 'Athar newsletter')}</h3>
+      <p class="dt">${dayL(i.date)}${i.pages ? ` · ${i.pages} ${L('صفحة', 'pages')}` : ''}${i.sections ? ` · ${i.sections} ${L('أقسام', 'sections')}` : ''}</p>
+      <p>${TE(i.note)}</p>
+      ${i.status === 'out' ? `<a class="go" href="${lk.channel}" target="_blank" rel="noopener">${L('حمّليها من القناة', 'Get it in the channel')} ↗</a>` : `<span class="tag">${L('قريبًا', 'Coming soon')}</span>`}
+    </article>`).join('');
+  const days = ATH.news.map(d => `<div class="aday"><h3>${dayL(d.date)}</h3><ul>${d.items.map(i => `<li data-sec="${i.sec}">
+      <span class="tag s-${i.sec}">${L(secName(i.sec).ar, secName(i.sec).en)}</span>
+      <p lang="ar" dir="rtl">${esc(i.text)}</p>
+      ${i.src.length ? `<p class="srcs">${i.src.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(' · ')}</p>` : ''}</li>`).join('')}</ul></div>`).join('');
+  return `<section class="band thead athar">
+    <nav class="crumbs"><a href="#home">${L('الرئيسية', 'Home')}</a> › <span>${L('أثر', 'Athar')}</span></nav>
+    <div class="ahero">
+      <span class="alogo big">${atharLogo(96)}</span>
+      <div>
+        <span class="lbl">04 · athar</span>
+        <h1>${esc(a.name)}</h1>
+        <p class="slogan">${esc(a.slogan.ar)} <span class="mono">· ${esc(a.slogan.en)}</span></p>
+        <p class="lead">${TE(a.intro)}</p>
+      </div>
+    </div>
+    <div class="two ivtwo">
+      <div class="box"><h3>${L('وش تلقى في أثر', 'What you\'ll find in Athar')}</h3><ul>${a.offers.map(o => `<li>${TE(o)}</li>`).join('')}</ul><p class="small">${TE(a.motto)}</p></div>
+      <div class="box ajoin"><h3>${L('انضمي لنا', 'Join us')}</h3>
+        <a class="go" href="${lk.channel}" target="_blank" rel="noopener">${L('قناة أثر على التليقرام', 'Athar Telegram channel')} ↗</a>
+        <a class="go ghost" href="${lk.join}" target="_blank" rel="noopener">${L('نموذج الانضمام', 'Join form')} ↗</a>
+        <p class="small">${L('للاستفسارات:', 'Questions:')} <a href="${lk.contact}" target="_blank" rel="noopener" dir="ltr">${esc(lk.contactHandle)}</a></p></div>
+    </div>
+  </section>
+  <nav class="nav" aria-label="Sections"><div class="in"><a href="#athar-issues">01 ${L('نشرة أثر', 'Newsletter')}</a><a href="#athar-news">02 ${L('أخبار أثر اليومية', 'Daily news')}</a></div></nav>
+  <section class="band" id="athar-issues"><span class="lbl">01 · newsletter</span>
+    <h2>${L('نشرة أثر', 'Athar newsletter')}</h2>
+    <p class="lead">${L('عدد جديد كل خميس، فيه أهم أخبار الذكاء الاصطناعي في الأسبوع، بنسختين: المختصرة والكاملة.', 'A new issue every Thursday with the week\'s top AI news, in two editions: short and full.')}</p>
+    <div class="issues">${issues}</div>
+  </section>
+  <section class="band" id="athar-news"><span class="lbl">02 · daily news</span>
+    <h2>${L('أخبار أثر اليومية', 'Athar daily news')}</h2>
+    <p class="lead">${L('أهم أخبار الذكاء الاصطناعي كل يوم، مقسّمة على أقسام النشرة، ومع كل خبر مصدره.', 'The day\'s top AI news, sorted into the newsletter\'s sections, each with its source.')} <span class="en">${'(The news is written in Arabic.)'}</span></p>
+    <div class="filters" id="athf">${chips}</div>
+    <div class="adays">${days}</div>
+  </section>`;
+}
+function afterAthar() {
+  setLang(lang());
+  $('#athf')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-af]'); if (!b) return;
+    $$('#athf .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    const k = b.dataset.af;
+    $$('.adays li').forEach(li => li.hidden = k !== 'all' && li.dataset.sec !== k);
+    $$('.adays .aday').forEach(d => d.hidden = ![...d.querySelectorAll('li')].some(li => !li.hidden));
+  });
+}
+
 /* ---------- boot ---------- */
 document.addEventListener('click', e => { const b = e.target.closest('#tprac'); if (b) { const m = location.hash.match(/^#(kaust|innovatics)-topic-(.+)$/); if (m) goPractice(TR[m[1]], m[2]); } });
 setLang(store.get('sh_lang', 'ar'));
 Promise.all(ORDER.map(k => fetch(`data/${k}.json`).then(r => { if (!r.ok) throw new Error(k); return r.json(); })))
-  .then(async arr => { arr.forEach(d => TR[d.id] = d); try { const r = await fetch('data/calendar.json'); if (r.ok) CALD = await r.json(); } catch (e) {} buildIndex(); addEventListener('hashchange', route); route(); })
+  .then(async arr => { arr.forEach(d => TR[d.id] = d); try { const r = await fetch('data/calendar.json'); if (r.ok) CALD = await r.json(); } catch (e) {} try { const r = await fetch('data/athar.json'); if (r.ok) ATH = await r.json(); } catch (e) {} buildIndex(); addEventListener('hashchange', route); route(); })
   .catch(() => { $('#app').innerHTML = `<p class="loading">${L('ما قدرت أحمّل البيانات. حدّثي الصفحة.', 'Could not load the data. Please refresh.')}</p>`; });
 }

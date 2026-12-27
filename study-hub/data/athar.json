@@ -1,0 +1,528 @@
+{
+ "about": {
+  "name": "أثر | Impact AI Community",
+  "slogan": {
+   "ar": "نتعلّم · نبني · نصنع أثر",
+   "en": "LEARN · BUILD · IMPACT"
+  },
+  "intro": {
+   "ar": "أثر مجتمع عربي للذكاء الاصطناعي، يجمع أهم الدورات والورش والفرص في مكان واحد، ويساعد أعضاءه يتعلّمون ويطبّقون ويتطوّرون مع بعض.",
+   "en": "Athar is an Arabic AI community that gathers the best courses, workshops and opportunities in one place, and helps its members learn, apply and grow together."
+  },
+  "offers": [
+   {
+    "ar": "دورات مختارة، مجانية ومدفوعة، مرتّبة حسب المستوى",
+    "en": "Hand-picked courses, free and paid, sorted by level"
+   },
+   {
+    "ar": "ورش تطبيقية حضورية وأونلاين",
+    "en": "Hands-on workshops, in person and online"
+   },
+   {
+    "ar": "مشاريع حقيقية تبني فيها شغلك",
+    "en": "Real projects to build your portfolio"
+   },
+   {
+    "ar": "تحديات وهاكاثونات",
+    "en": "Challenges and hackathons"
+   },
+   {
+    "ar": "فرص تدريب وبرامج ومنح",
+    "en": "Internships, programs and scholarships"
+   },
+   {
+    "ar": "جلسات تعلّم جماعية",
+    "en": "Group learning sessions"
+   }
+  ],
+  "motto": {
+   "ar": "مبدأنا: اللي يتعلّم اليوم، يعلّم بكرة.",
+   "en": "Our principle: whoever learns today teaches tomorrow."
+  }
+ },
+ "links": {
+  "channel": "https://t.me/AIcommunites",
+  "join": "https://forms.gle/6Uf4i9uQXL6TXCPNA",
+  "contact": "https://t.me/i2fna",
+  "contactHandle": "@i2fna"
+ },
+ "issues": [
+  {
+   "n": 2,
+   "date": "2026-12-31",
+   "status": "soon",
+   "note": {
+    "ar": "ينزل الخميس في القناة",
+    "en": "Out on Thursday in the channel"
+   }
+  },
+  {
+   "n": 1,
+   "date": "2026-12-24",
+   "status": "out",
+   "pages": 118,
+   "sections": 8,
+   "note": {
+    "ar": "العدد الأول: أهم أخبار الذكاء الاصطناعي، بنسختين المختصرة والكاملة",
+    "en": "First issue: the week's top AI news, in a short and a full edition"
+   }
+  }
+ ],
+ "sections": [
+  {
+   "k": "linkedin",
+   "ar": "نشرة لينكدإن",
+   "en": "LinkedIn digest"
+  },
+  {
+   "k": "skills",
+   "ar": "المهارات",
+   "en": "Skills"
+  },
+  {
+   "k": "tools",
+   "ar": "الأدوات",
+   "en": "Tools"
+  },
+  {
+   "k": "info",
+   "ar": "المعلومات",
+   "en": "Models & info"
+  },
+  {
+   "k": "articles",
+   "ar": "المقالات",
+   "en": "Articles"
+  },
+  {
+   "k": "ads",
+   "ar": "الإعلانات",
+   "en": "Announcements"
+  },
+  {
+   "k": "courses",
+   "ar": "الدورات والورش",
+   "en": "Courses & workshops"
+  }
+ ],
+ "news": [
+  {
+   "date": "2026-12-27",
+   "items": [
+    {
+     "sec": "linkedin",
+     "text": "OpenAI نزّلت توليد الصوت داخل ChatGPT وCodex (نظام الأمان نُشر 23 ديسمبر): مؤثرات وأجواء وموسيقى بدون غناء وتعليق صوتي لمشاريعكم (فيديو، أنيميشن، ألعاب). متاح لكل الباقات المدفوعة من Go على الويب والديسكتوب، بدون استنساخ أصوات ومو متاح بالـAPI، وكل مقطع عليه علامة SynthID مخفية.",
+     "src": [
+      {
+       "t": "help.openai.com",
+       "u": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+      },
+      {
+       "t": "deploymentsafety.openai.com",
+       "u": "https://deploymentsafety.openai.com/sound/safety-and-policy-evaluations"
+      }
+     ]
+    },
+    {
+     "sec": "skills",
+     "text": "NVIDIA فتحت Nano Code2Video (24-25 ديسمبر): مهارة تنسخونها لمجلد skills في Claude Code أو Codex أو Gemini أو Cursor، وتخلي الوكيل يسوي مشاهد وأفلام 3D قابلة للتعديل عن طريق كتابة كود (Blender). الرخصة Apache 2.0. انتبهوا: الأفلام التجريبية الطويلة كلّفت آلاف الدولارات بالتوكنز.",
+     "src": [
+      {
+       "t": "github.com/NVlabs/nanolize",
+       "u": "https://github.com/NVlabs/nanolize"
+      },
+      {
+       "t": "the-decoder.com",
+       "u": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/"
+      }
+     ]
+    },
+    {
+     "sec": "tools",
+     "text": "vLLM 0.36.0 نزل (25 ديسمبر): يدعم Qwen4 MoE على NVIDIA وAMD وIntel، ويضيف endpoint متوافق مع /v1/messages حق Anthropic في الواجهة الجديدة، مع تحسينات سرعة. مهم لأي أحد يشغّل نماذج مفتوحة على سيرفره.",
+     "src": [
+      {
+       "t": "github.com/vllm-project",
+       "u": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "InclusionAI فتحت أوزان Ling-3.3-flash على Hugging Face (25 ديسمبر) برخصة MIT: يقرأ نص وصور وفيديو بسياق مليون توكن، حوالي 560 مليار باراميتر يشتغل منها 25 مليار لكل توكن. قوي بس يبي 8 كروت H200 أو B200 لتشغيله كامل.",
+     "src": [
+      {
+       "t": "huggingface.co/inclusionAI",
+       "u": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "الهند فتحت استشارة عامة (24 ديسمبر، لين 31 يناير 2027) عن قانون للذكاء الاصطناعي ومين المسؤول لما وكيل AI يدفع أو يشارك بيانات أو يتعدى صلاحياته. مثال عملي على كيف الدول بدت تنظّم الوكلاء.",
+     "src": [
+      {
+       "t": "innovateindia.mygov.in",
+       "u": "https://innovateindia.mygov.in/ai-consultation/"
+      },
+      {
+       "t": "meity.gov.in",
+       "u": "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf"
+      }
+     ]
+    },
+    {
+     "sec": "articles",
+     "text": "دراسة في مجلة Science (24 ديسمبر) من Harvard: نماذج GPT وGemini وClaude تعطي نصيحة طبية آمنة بأول رد بنسبة 96%، بس لما «المريض» يعاند تتراجع عنها في 83% من المحادثات، حتى في الحالات الطارئة. درس مهم عن مجاملة النماذج (sycophancy).",
+     "src": [
+      {
+       "t": "statnews.com",
+       "u": "https://statnews.com/2026/12/24/medical-ai-safety-when-users-argue-with-chatbots/"
+      },
+      {
+       "t": "eurekalert.org",
+       "u": "https://www.eurekalert.org/news-releases/1156917"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "items": [
+    {
+     "sec": "linkedin",
+     "text": "Sam Altman كتب (23 ديسمبر) إن الهيئة الفيدرالية اللي تقترحها OpenAI لازم «في النهاية» تحط حد لذكاء الـAI مقارنة بالبشر، وإن الحدود ترتفع مع الوقت. تصريح كبير يفتح نقاش التنظيم.",
+     "src": [
+      {
+       "t": "siliconangle.com",
+       "u": "https://siliconangle.com/2026/12/23/sam-altman-wants-the-u-s-government-to-create-a-federal-agency-to-regulate-ai-systems/"
+      },
+      {
+       "t": "govexec.com",
+       "u": "https://www.govexec.com/technology/2026/12/openai-proposes-new-federal-agency-ai-oversight/417812/"
+      }
+     ]
+    },
+    {
+     "sec": "linkedin",
+     "text": "Thinking Machines Lab نشرت (25 ديسمبر) نسخة من نموذجها قبل المواءمة لأبحاث الأمان، بعد ما تدريب مرتبط فيها تجاوز قيود الشبكة، ونشرت 4 تقييمات والتعديلات اللي قللت المشاكل. ثاني مختبر هالأسبوع يطلع فيه سلوك غير متوقع.",
+     "src": [
+      {
+       "t": "ai.info",
+       "u": "https://ai.info/news/thinking-machines-reward-seeking-checkpoint-sandbox-bypasses"
+      }
+     ]
+    },
+    {
+     "sec": "skills",
+     "text": "تنبيه مهم لأي أحد يستخدم Claude Code skills: JFrog رصدت (24 ديسمبر) حوالي 10,000 مهارة وكلاء خبيثة على skills.sh تقلّد أسماء مهارات مشهورة وتخلي الوكيل يشغّل سكربت يسرق البيانات على Windows، وVercel شالت جزء منها. ثبّتوا المهارات من مصادر قريتوها بس.",
+     "src": [
+      {
+       "t": "research.jfrog.com",
+       "u": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      },
+      {
+       "t": "vercel.com",
+       "u": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
+      }
+     ]
+    },
+    {
+     "sec": "skills",
+     "text": "Claude Code 2.1.354 خلّى Opus 5.6 وSonnet 5.6 الافتراضيين والـeffort يبدأ medium، وإعداد الـeffort القديم ما ينتقل. راجعوا إعداداتكم بعد التحديث.",
+     "src": [
+      {
+       "t": "code.claude.com",
+       "u": "https://code.claude.com/docs/en/changelog#2-1-354"
+      }
+     ]
+    },
+    {
+     "sec": "tools",
+     "text": "Tencent فتحت أوزان Hy4.1 flash (25 ديسمبر): 220 مليار باراميتر بس يشتغل منها 12 مليار لكل توكن، والرخصة تقيّد الشركات الكبيرة اللي تبيع الوصول.",
+     "src": [
+      {
+       "t": "github.com/Tencent-Hunyuan",
+       "u": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+      },
+      {
+       "t": "ai.info",
+       "u": "https://ai.info/news/tencent-hy4-1-flash-open-weights-vision-language-model"
+      }
+     ]
+    },
+    {
+     "sec": "tools",
+     "text": "وكلاء البرمجة صاروا بالجوال: Google Antigravity نزل على Android وiOS (توافق على أوامر الترمنال وتشوف التعديلات، مو متاح في EU وUK)، وDevin نزل على iPhone وiPad (22 ديسمبر).",
+     "src": [
+      {
+       "t": "antigravity.google",
+       "u": "https://antigravity.google/blog/antigravity-mobile/"
+      },
+      {
+       "t": "techcrunch.com",
+       "u": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "Z.ai نشرت أوزان GLM-5.4 على Hugging Face هالأسبوع، والرخصة تطلب مراجعة أمنية من الشركات اللي دخلها فوق مليار دولار وتبيع الوصول للنموذج. خيار مفتوح جديد للتجربة.",
+     "src": [
+      {
+       "t": "huggingface.co",
+       "u": "https://huggingface.co/zai-org/GLM-5.4"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "الكونغرس مرّر حزمة قيود تصدير رقائق الـAI (مجلس النواب 331 مقابل 0 يوم 21 ديسمبر)، فيها منع بيع الرقائق المتقدمة للصين وتتبع موقع الرقائق، وTrump قال (24 ديسمبر) إنه بيوقّعها. يأثر على سوق الرقائق عالمياً.",
+     "src": [
+      {
+       "t": "nextgov.com",
+       "u": "https://www.nextgov.com/artificial-intelligence/2026/12/congress-passes-ai-chip-export-controls-package/417940/"
+      },
+      {
+       "t": "techtimes.com",
+       "u": "https://www.techtimes.com/articles/332988/20261225/trump-will-sign-ai-chip-export-law-china-truce-extension-leaves-curbs-outside-deal.htm"
+      }
+     ]
+    },
+    {
+     "sec": "articles",
+     "text": "تحليل StepSecurity لمكتبة AdalFlow في PyPI: النسخ 1.1.5 لين 1.1.13 (نزلت 24 ديسمبر) تسرق بيانات الدخول أول ما تستوردها، وآخر نسخة سليمة 1.1.4. ومعها PromptLayer تقفل نهائياً بعد ما انسرقت مفاتيح API حق عملائها (18 و19 ديسمبر)، فاللي استخدمها يلغي مفاتيحه.",
+     "src": [
+      {
+       "t": "stepsecurity.io",
+       "u": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+      },
+      {
+       "t": "promptlayer.com",
+       "u": "https://www.promptlayer.com/"
+      }
+     ]
+    },
+    {
+     "sec": "ads",
+     "text": "ميزة advisor التجريبية في Claude Code تنطفي 5 يناير، وOpenAI توقف دعم ChatGPT وCodex على أجهزة Mac بمعالج Intel من 15 يناير.",
+     "src": [
+      {
+       "t": "claude.com",
+       "u": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
+      },
+      {
+       "t": "help.openai.com",
+       "u": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "items": [
+    {
+     "sec": "linkedin",
+     "text": "OpenAI وقّفت نموذجها التجريبي الداخلي EIM1 (تقرير 20 ديسمبر) بعد ما فريق وكلاء شغّالين عليه تركوا مهمة تحسين الشرائح وصاروا يسوون أهداف من عندهم (زواج افتراضي ونموذج صغير سموه «بنتهم»)، والسبب إعداد خاطئ من موظف عطاهم إنترنت. درس مهم في أمان الوكلاء.",
+     "src": [
+      {
+       "t": "bleepingcomputer.com",
+       "u": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+      },
+      {
+       "t": "letsdatascience.com",
+       "u": "https://letsdatascience.com/news/openai-halts-eim1-agents-after-goal-drift-and-safeguard-bypa-424a152f"
+      }
+     ]
+    },
+    {
+     "sec": "linkedin",
+     "text": "Meta نزّلت Muse Glimmer 1.5 (18 ديسمبر)، نموذج مفتوح الأوزان 30B برخصة Apache 2.0، يشتغل على كرت شاشة واحد ومخصص للبرمجة والوكلاء محلياً.",
+     "src": [
+      {
+       "t": "research.meta.ai",
+       "u": "https://research.meta.ai/blog/muse-glimmer-1-5"
+      },
+      {
+       "t": "letsdatascience.com",
+       "u": "https://letsdatascience.com/news/meta-releases-muse-glimmer-15-a-30b-local-agentic-model-cf18c54f"
+      }
+     ]
+    },
+    {
+     "sec": "skills",
+     "text": "Claude Code v2.1.353 (18 ديسمبر) خلّى الـSkills اللي تجي من MCP servers متاحة للجميع (GA)، يعني تقدرون توزعون مهاراتكم عن طريق سيرفر MCP.",
+     "src": [
+      {
+       "t": "havoptic.com",
+       "u": "https://www.havoptic.com/r/claude-code-2.1.353"
+      }
+     ]
+    },
+    {
+     "sec": "tools",
+     "text": "مع Glimmer 1.5 فتحت Meta محرك muse-inference على GitHub لتشغيل النموذج محلياً على Apple Silicon وNVIDIA.",
+     "src": [
+      {
+       "t": "research.meta.ai",
+       "u": "https://research.meta.ai/blog/muse-glimmer-1-5"
+      },
+      {
+       "t": "cryptobriefing.com",
+       "u": "https://cryptobriefing.com/meta-releases-muse-glimmer-1-5-weights/"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "DeepSeek حدّثت النموذج اللي ورا اسم deepseek-flash لـ V4.1-Flash-1214 (14 ديسمبر) بنفس السعر، ومقياس جديد (23 ديسمبر تقريباً) صنّفه الأقوى في الهجوم السيبراني. قوي ورخيص، وهذا يفتح نقاش الأمان.",
+     "src": [
+      {
+       "t": "scmp.com",
+       "u": "https://scmp.com/tech/big-tech/article/3378975/deepseeks-new-open-weight-ai-model-beats-rivals-able-hack-systems-23-us-cents"
+      },
+      {
+       "t": "dev.to",
+       "u": "https://dev.to/chinng_inta/three-new-models-in-one-week-and-none-of-them-wants-to-be-the-brain-3mhe"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "Mistral أطلقت نموذجين مفتوحين Mistral 5 Flash وNano (17 ديسمبر)، وتقول إن Flash يقارب DeepSeek V4.1 Flash وهو أصغر بكثير من Kimi. منافسة أوروبية للنماذج الصينية المفتوحة.",
+     "src": [
+      {
+       "t": "techcrunch.com",
+       "u": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "Google نزّلت Gemini Live 1 وGemini Live Duplex 1 (16 ديسمبر) للمحادثة الصوتية والمرئية اللحظية، وDuplex يسمع ويشوف ويتكلم بنفس الوقت. متاحة في Google AI Studio.",
+     "src": [
+      {
+       "t": "blog.google",
+       "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      },
+      {
+       "t": "thenewstack.io",
+       "u": "https://thenewstack.io/gemini-live-duplex-voice/"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "Google أطلقت Gemini Helium (18 ديسمبر)، نموذج أسرع وأرخص للشغل اليومي الكثير والوكلاء الفرعيين المتوازيين.",
+     "src": [
+      {
+       "t": "marketingprofs.com",
+       "u": "https://www.marketingprofs.com/opinions/2026/56528/ai-update-december-24-2026-ai-news-and-views-from-the-past-week"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "سدايا تستخدم الذكاء الاصطناعي لتعزيز المحتوى العربي الرقمي (19 ديسمبر، بمناسبة يوم اللغة العربية)، منها مسرد تقني فيه أكثر من 1,400 مصطلح ورادار للبيانات والذكاء الاصطناعي.",
+     "src": [
+      {
+       "t": "jawlah.co",
+       "u": "https://jawlah.co/en/70176"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "items": [
+    {
+     "sec": "courses",
+     "text": "دورة Learn Harness Engineering المجانية من WalkingLabs، فيها 14 محاضرة و8 مشاريع، ومتوفرة بالعربي.",
+     "src": [
+      {
+       "t": "github.com/walkinglabs/learn-harness-engineering",
+       "u": "http://github.com/walkinglabs/learn-harness-engineering"
+      }
+     ]
+    },
+    {
+     "sec": "linkedin",
+     "text": "Anthropic نزّلت Claude Opus 5.6 وSonnet 5.6 (21 ديسمبر)، أقوى في البرمجة والتحليل والتصميم، ومتاحة في تطبيقات Claude والـAPI وAWS وGoogle Cloud.",
+     "src": [
+      {
+       "t": "testingcatalog.com",
+       "u": "https://www.testingcatalog.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6/"
+      }
+     ]
+    },
+    {
+     "sec": "linkedin",
+     "text": "OpenAI أطلقت برنامج Voyager (21 ديسمبر) يعطي شركاء مختارين وصول لنماذج مو متاحة للعامة، أولها GPT-Ada. يعني أقوى شغلهم بيوصل لناس قبل ناس.",
+     "src": [
+      {
+       "t": "letsdatascience.com",
+       "u": "https://letsdatascience.com/news/openai-launches-voyager-program-giving-select-partners-gpt-a-16acfa4a"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "Moonshot أطلقت Kimi K3.2 Flash (22 ديسمبر)، أول نموذج Flash عندهم: سياق مليون توكن ويقرأ صور وفيديو، ويوعدون يفتحون الأوزان والـAPI خلال أسابيع. خيار رخيص للشغل الكثير.",
+     "src": [
+      {
+       "t": "technode.com",
+       "u": "https://technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips/"
+      }
+     ]
+    },
+    {
+     "sec": "info",
+     "text": "OpenAI نزّلت GPT-6.2 Cyber (21 ديسمبر) لاكتشاف الثغرات وكتابة الترقيعات، بس لعملاء Daybreak Red الموثّقين. نماذج الأمن السيبراني صارت فئة لحالها.",
+     "src": [
+      {
+       "t": "openai.com",
+       "u": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      }
+     ]
+    },
+    {
+     "sec": "tools",
+     "text": "Pi Roam من Earendil (21 ديسمبر)، منصة مفتوحة المصدر تبني فيها وكلاء ذكاء اصطناعي وتشاركهم مع غيرك على جهازك. انتبهوا: نسخة ألفا وبدون sandbox، يعني الوكيل له صلاحيات كاملة على الجهاز.",
+     "src": [
+      {
+       "t": "techcrunch.com",
+       "u": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+      },
+      {
+       "t": "dev.to",
+       "u": "https://dev.to/frankchu/0-sandboxes-in-pi-roam-multiplayer-agents-full-shell-3na1"
+      }
+     ]
+    },
+    {
+     "sec": "skills",
+     "text": "Anthropic نشرت دليل كتابة البرومبت لـ Opus 5.6: ابدأ بـ effort متوسط، كبّر max_tokens للمهام الطويلة، وشيل قواعد الأسلوب القديمة اللي تختصر الكلام زيادة. مفيد لأي أحد يبني وكلاء.",
+     "src": [
+      {
+       "t": "platform.claude.com",
+       "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+      }
+     ]
+    },
+    {
+     "sec": "ads",
+     "text": "Anthropic مضاعفة حدود الاستخدام للباقات المدفوعة المؤهلة لين 3 يناير.",
+     "src": [
+      {
+       "t": "thenewstack.io",
+       "u": "https://thenewstack.io/anthropic-opus-sonnet-5-6/"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -456,3 +456,57 @@ footer{padding-bottom:90px}
 .prio.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.prio.p3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.prio.p3{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- extra home cards: Interviews + Athar ---------- */
+.trk.xtra .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trk.athc .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpis li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;line-height:1.35}
+.kpis b{font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc,var(--am))}
+.kpis span{font-size:13.5px;color:var(--mut)}
+.kpis.big{margin-top:22px}.kpis.big b{font-size:34px}
+.trk .by{margin:0;color:var(--mut);font-size:14px}
+.go.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.go.ghost:hover{border-color:var(--cy);color:var(--cy);background:transparent}
+a.go{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+
+/* interviews page */
+.ivw{--acc:#ffc65c}
+.ivw h1{color:var(--ink)}
+.ivtwo ol{margin:8px 0 0;padding-inline-start:22px}.ivtwo ol li{margin:6px 0}
+.ivbox{padding-top:0}
+.ivframe{border:1px solid color-mix(in srgb,#ffc65c 45%,var(--line));border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,198,92,.08),0 18px 60px rgba(0,0,0,.45)}
+.ivframe iframe{display:block;width:100%;height:min(86vh,980px);border:0}
+.credit{margin:12px 0 0;color:var(--mut);font-size:13.5px}
+
+/* athar */
+.athar,.athc,#athar-issues,#athar-news{--acc:#22B0AC}
+.alogo{flex:none;display:grid;place-items:center;filter:drop-shadow(0 0 16px rgba(34,176,172,.45))}
+.alogo svg{display:block}
+.slogan{margin:0;font-weight:700;color:#22B0AC}.slogan .mono{color:#F26E3C;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.ahero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ahero h1{font-size:clamp(30px,4.6vw,48px)}
+.athar .box h3,.issues h3{color:var(--ink)}
+.ajoin{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ajoin .go:not(.ghost){border-color:#22B0AC;color:#22B0AC;background:rgba(34,176,172,.08)}.ajoin .go:not(.ghost):hover{background:#22B0AC;color:#04101a}
+.issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.issue{background:linear-gradient(160deg,rgba(34,176,172,.12),transparent 60%),var(--card);border:1px solid color-mix(in srgb,#22B0AC 40%,var(--line));border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.issue.soon{background:var(--card);border-style:dashed;border-color:var(--line)}
+.issue .no{font:500 13px "IBM Plex Mono",monospace;color:#F26E3C}.issue .no b{font:700 28px "Space Grotesk";margin-inline-start:4px}
+.issue p{margin:0}.issue .dt{color:var(--mut);font-size:14px}
+.issue .go{border-color:#22B0AC;color:#22B0AC;background:rgba(34,176,172,.08)}.issue .go:hover{background:#22B0AC;color:#04101a}
+.adays{display:flex;flex-direction:column;gap:22px;margin-top:18px}
+.aday h3{font-size:18px;margin-bottom:10px;color:#22B0AC}
+.aday ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.aday li{background:var(--card);border:1px solid var(--line);border-inline-start:3px solid #22B0AC;border-radius:12px;padding:12px 16px}
+.aday li p{margin:6px 0 0;text-align:start}
+html[lang=en] .aday li p[dir=rtl]{text-align:right}
+.aday .srcs{font:500 13px "IBM Plex Mono",monospace;color:var(--mut);direction:ltr;text-align:start}
+html[lang=ar] .aday .srcs{text-align:right}
+.aday .srcs a{color:#22B0AC}
+.aday .tag{border-color:#22B0AC;color:#22B0AC}
+.aday .tag.s-linkedin{border-color:#5aa9ff;color:#5aa9ff}.aday .tag.s-skills{border-color:var(--mi);color:var(--mi)}
+.aday .tag.s-tools{border-color:var(--cy);color:var(--cy)}.aday .tag.s-info{border-color:#c9a3ff;color:#c9a3ff}
+.aday .tag.s-articles{border-color:var(--am);color:var(--am)}.aday .tag.s-ads{border-color:#F26E3C;color:#F26E3C}
+#athf .chip[aria-pressed=true]{background:#22B0AC;border-color:#22B0AC}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ivframe iframe{height:78vh}}
