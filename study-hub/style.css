@@ -510,3 +510,39 @@ html[lang=ar] .aday .srcs{text-align:right}
 .aday .tag.s-articles{border-color:var(--am);color:var(--am)}.aday .tag.s-ads{border-color:#F26E3C;color:#F26E3C}
 #athf .chip[aria-pressed=true]{background:#22B0AC;border-color:#22B0AC}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ivframe iframe{height:78vh}}
+
+/* ---------- بايثون بالعربي ---------- */
+.pyc,.pyt,.pylist,.nbview{--acc:#ffd43b}
+.pyt h1 small,.pyl h3 small{font:500 .45em "IBM Plex Mono",monospace;color:var(--mut);margin-inline-start:8px}
+.pylist h2 .c{font:500 16px "IBM Plex Mono",monospace;color:#ffd43b;margin-inline-start:8px}
+.pyl{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pyl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.pyl li.done{border-color:color-mix(in srgb,#ffd43b 45%,var(--line))}
+.pyn{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:rgba(255,212,59,.1);border:1px solid rgba(255,212,59,.45);color:#ffd43b;font:700 18px "Space Grotesk";text-decoration:none}
+.pyl li.done .pyn{background:#ffd43b;color:#04101a}
+.pyb h3{font-size:19px}.pyb h3 a{color:var(--ink);text-decoration:none}.pyb h3 a:hover{color:#ffd43b}
+.pyb p{margin:4px 0 0}.pyb .secLinks{margin-top:8px}
+.pya{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.pya .go,.pyt .go{border-color:#ffd43b;color:#ffd43b;background:rgba(255,212,59,.08)}.pya .go:hover,.pyt .go:hover{background:#ffd43b;color:#04101a}
+.pya .go.ghost,.pyt .go.ghost,.pynav .go.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.pyt .go.ghost.on{border-color:#ffd43b;color:#04101a;background:#ffd43b}
+.nbview{padding-top:8px}
+.nbcells{display:flex;flex-direction:column;gap:10px;max-width:980px}
+.nbmd{line-height:1.75;overflow-x:auto}
+.nbmd h1{font-size:28px;margin:18px 0 6px}.nbmd h2{font-size:24px;margin:16px 0 6px;color:#ffd43b}.nbmd h3{font-size:20px;margin:12px 0 4px}.nbmd h4{font-size:17px;margin:10px 0 4px}
+.nbmd p{margin:6px 0}.nbmd ul,.nbmd ol{margin:6px 0;padding-inline-start:22px}
+.nbmd img{max-width:100%;height:auto;background:#fff;border-radius:8px}
+.nbmd table{border-collapse:collapse;margin:8px 0;font-size:15px}
+.nbmd th,.nbmd td{border:1px solid var(--line);padding:6px 12px;text-align:start}
+.nbmd th{background:var(--bg2)}
+.nbmd blockquote{margin:8px 0;padding:8px 14px;border-inline-start:3px solid #ffd43b;background:var(--bg2);border-radius:8px;color:var(--mut)}
+.nbmd code{font-family:"IBM Plex Mono",monospace;background:var(--bg2);padding:1px 5px;border-radius:5px}
+.nbmd div[style] code{background:rgba(0,0,0,.06)}
+.nbcells .cell .code{max-height:none}
+.pynav{justify-content:space-between;max-width:980px;margin-top:22px}
+@media(max-width:760px){.pyl li{grid-template-columns:auto minmax(0,1fr)}.pya{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+.nbcells .code .cmt{color:#8aa0bd;unicode-bidi:plaintext;font-family:"IBM Plex Sans Arabic","IBM Plex Mono",sans-serif}
+/* top bar: keep the brand on one line and let the longer nav scroll instead of wrapping */
+.brand{white-space:nowrap}
+.topbar nav a{padding:8px 10px;font-size:14.5px;white-space:nowrap}
+@media(max-width:1240px){.topbar{flex-wrap:wrap}.topbar nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.topbar nav a{flex:none}}

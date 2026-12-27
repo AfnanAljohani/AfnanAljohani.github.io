@@ -57,3 +57,10 @@ Data: `data/athar.json`, built by `python3 tools/build_athar.py`.
 - About text, links (Telegram channel, join form, contact) and newsletter issues are at the top of the script.
 - Daily news: copy the new days from the Notion page «أخبار أثر اليومية» into `tools/athar-news.md`
   (one `## <day> <month> <year>` block per day, one `- <section>: <text> [source](url)` line per item), then rerun the script.
+
+## بايثون بالعربي track (`#python-ar`)
+
+`python-ar/notebooks/` holds the InnovatiCS Week 2 notebooks 2.0–2.10 (English lessons, Arabic code comments),
+published unchanged for download. `python3 tools/build_python_ar.py` renders them into `data/python-ar.json`
+(lesson index) and `data/python-ar/<n>.json` (cells), which the lesson pages read. To add or replace a lesson,
+drop the notebook in `python-ar/notebooks/` and rerun the script.

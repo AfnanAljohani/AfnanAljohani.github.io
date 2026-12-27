@@ -18,7 +18,7 @@ const pad = n => String(n).padStart(2, '0');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const API = location.hostname === 'afnan-aljohani.vercel.app' ? '/api/study-chat' : 'https://afnan-aljohani.vercel.app/api/study-chat';
 
-let TR = {}, ORDER = ['kaust', 'innovatics'], cur = null, ATH = null;
+let TR = {}, ORDER = ['kaust', 'innovatics'], cur = null, ATH = null, PYAR = null;
 const langHooks = [];
 
 /* ---------- language ---------- */
@@ -64,6 +64,12 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   if (h === 'ask') { view('ask', renderAskPage, () => mountChat($('#chatpage'), true)); return mark('ask'); }
   if (h === 'calendar' && CALD) { view('calendar', renderCalendar, afterCalendar); return mark('calendar'); }
+  const pm = h.match(/^python-ar(?:-(.+))?$/);
+  if (pm && PYAR) {
+    const ls = pm[1] && PYAR.lessons.find(l => l.id === pm[1]);
+    if (ls) { view(h, () => renderPyLesson(ls), () => afterPyLesson(ls)); return mark('python-ar'); }
+    view('python-ar', renderPyTrack, () => setLang(lang())); return mark('python-ar');
+  }
   if (h === 'interviews') { view('interviews', renderInterviews, afterInterviews); return mark('interviews'); }
   const am = h.match(/^athar(?:-(.+))?$/);
   if (am && ATH) {
@@ -137,7 +143,7 @@ function renderHome() {
     <div>
       <span class="lbl">00 · study hub</span>
       <h1>${L('مكان واحد لمذاكرة <b>الذكاء الاصطناعي</b>', 'One place to study <b>AI</b>')}</h1>
-      <p class="lead">${L('مسارين: <b>AI KAUST</b> و<b>AI InnovatiCS</b>. ملخص لكل أسبوع، والسلايدات، وأكواد البايثون، وخرائط ذهنية، وأسئلة مع ترجمتها، وشات بوت يجاوب من ملفاتك. ومعها خانة <b>المقابلات</b> وخانة مجتمع <b>أثر</b>.', 'Two tracks: <b>AI KAUST</b> and <b>AI InnovatiCS</b>. A summary for every week, the slides, the Python code, mind maps, questions with translation, and a chatbot that answers from your files. Plus an <b>Interviews</b> tab and the <b>Athar</b> community.')}</p>
+      <p class="lead">${L('مسارين: <b>AI KAUST</b> و<b>AI InnovatiCS</b>. ملخص لكل أسبوع، والسلايدات، وأكواد البايثون، وخرائط ذهنية، وأسئلة مع ترجمتها، وشات بوت يجاوب من ملفاتك. ومعها مسار <b>بايثون بالعربي</b>، وخانة <b>المقابلات</b>، وخانة مجتمع <b>أثر</b>.', 'Two tracks: <b>AI KAUST</b> and <b>AI InnovatiCS</b>. A summary for every week, the slides, the Python code, mind maps, questions with translation, and a chatbot that answers from your files. Plus <b>Python in Arabic</b>, an <b>Interviews</b> tab and the <b>Athar</b> community.')}</p>
       <div class="srch"><input id="q" type="search" autocomplete="off" data-ph-ar="ابحثي في المسارين: سلايد، كود، مفهوم…" data-ph-en="Search both tracks: slides, code, concepts…" aria-label="Search"><ul class="sres" id="sres"></ul></div>
       <div class="stats"><div><b>2</b><span>${L('مسار', 'tracks')}</span></div><div><b>${nu}</b><span>${L('أسبوع وموضوع', 'weeks & topics')}</span></div><div><b>${nq}</b><span>${L('سؤال تدريب', 'practice questions')}</span></div></div>
     </div>
@@ -145,7 +151,7 @@ function renderHome() {
   </section>
   <section class="band" id="tracks"><span class="lbl">01 · tracks</span>
     <h2>${L('اختاري المسار', 'Pick a track')}</h2>
-    <div class="tracks">${ORDER.map(k => trackCard(TR[k])).join('')}${interviewCard()}${ATH ? atharCard() : ''}</div>
+    <div class="tracks">${ORDER.map(k => trackCard(TR[k])).join('')}${PYAR ? pyCard() : ''}${interviewCard()}${ATH ? atharCard() : ''}</div>
     ${calCard()}
   </section>`;
 }
@@ -946,6 +952,89 @@ function renderAskPage() {
 }
 
 
+
+/* ---------- بايثون بالعربي (InnovatiCS Week 2 notebooks, published unchanged) ---------- */
+const PYNB = 'python-ar/notebooks/';
+const pyDone = () => store.get('sh_pyar_done', []);
+const pyHash = l => `#python-ar-${l.id}`;
+const kb = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1e3) + ' KB';
+function pyCard() {
+  const ls = PYAR.lessons, done = pyDone().filter(id => ls.some(l => l.id === id)).length, next = ls.find(l => !pyDone().includes(l.id)) || ls[0];
+  return `<article class="trk xtra pyc" style="--acc:#ffd43b">
+    <header><span class="mark">Py</span><div><h3>${L('بايثون بالعربي', 'Python in Arabic')}</h3><p>${L('دروس بايثون مع تعليقات عربية على الكود', 'Python lessons with Arabic code comments')}</p></div></header>
+    <div class="mid">${ring(done, ls.length, '#ffd43b')}
+      <dl><dt>${L('دروس', 'Lessons')}</dt><dd>${ls.length}</dd>
+      <dt>${L('خلايا كود', 'Code cells')}</dt><dd>${ls.reduce((s, l) => s + l.code, 0)}</dd>
+      <dt>${L('دفاتر للتحميل', 'Notebooks to download')}</dt><dd>${ls.length}</dd></dl></div>
+    ${next ? `<p class="nx">${L('التالي:', 'Next up:')} <a href="${pyHash(next)}">${esc(next.n)} · ${L(esc(next.title.ar || next.title.en), esc(next.title.en))}</a></p>` : ''}
+    <p class="by">InnovatiCS AI · Educational Material</p>
+    <a class="go open" href="#python-ar">${L('افتحي المسار', 'Open track')}&nbsp;<bdi>${L('بايثون بالعربي', 'Python in Arabic')}</bdi></a>
+  </article>`;
+}
+function renderPyTrack() {
+  const ls = PYAR.lessons, d = pyDone();
+  return `<section class="band thead pyt">
+    <nav class="crumbs"><a href="#home">${L('الرئيسية', 'Home')}</a> › <span>${L('بايثون بالعربي', 'Python in Arabic')}</span></nav>
+    <span class="lbl">track · python-ar</span>
+    <h1>${L('بايثون بالعربي', 'Python in Arabic')}</h1>
+    <p class="lead">${L(`دفاتر الأسبوع 2 من InnovatiCS: ${ls.length} درس بايثون، الشرح بالإنجليزي وكل سطر كود معه تعليق بالعربي. اقرئي الدرس هنا أو حمّلي الدفتر وشغّليه في Jupyter.`, `InnovatiCS Week 2 notebooks: ${ls.length} Python lessons, explained in English with an Arabic comment on every line of code. Read a lesson here, or download the notebook and run it in Jupyter.`)}</p>
+    <p class="credit"><bdi dir="ltr">${esc(PYAR.source)}</bdi> · ${L('الدفاتر منشورة كما هي بدون تعديل.', 'Notebooks published as is, unchanged.')}</p>
+  </section>
+  <section class="band pylist"><span class="lbl">01 · lessons</span>
+    <h2>${L('الدروس', 'Lessons')} <span class="c">${d.filter(id => ls.some(l => l.id === id)).length}/${ls.length}</span></h2>
+    <ol class="pyl">${ls.map(l => `<li class="${d.includes(l.id) ? 'done' : ''}">
+      <a class="pyn" href="${pyHash(l)}">${esc(l.n)}</a>
+      <div class="pyb"><h3><a href="${pyHash(l)}">${L(esc(l.title.ar || l.title.en), esc(l.title.en))}</a> <small dir="ltr">${esc(l.title.en)}</small></h3>
+        ${l.objectives ? `<p lang="ar" dir="rtl">${esc(l.objectives)}</p>` : ''}
+        ${l.journey.length ? `<div class="secLinks">${l.journey.map(j => `<span class="f" dir="ltr">${esc(j)}</span>`).join('')}</div>` : ''}
+        <p class="small">${l.code} ${L('خلية كود', 'code cells')} · ${l.cells} ${L('خلية', 'cells')}${l.inputs ? ` · ${l.inputs} ${L('تطلب إدخال', 'ask for input')}` : ''}</p></div>
+      <div class="pya"><a class="go" href="${pyHash(l)}">${L('اقرئي الدرس', 'Read lesson')}</a><a class="go ghost" href="${PYNB}${encodeURIComponent(l.file)}" download>${L('تحميل', 'Download')} <span class="small"><bdi dir="ltr">.ipynb · ${kb(l.size)}</bdi></span></a></div>
+    </li>`).join('')}</ol>
+  </section>`;
+}
+function renderPyLesson(l) {
+  const ls = PYAR.lessons, i = ls.indexOf(l), prev = ls[i - 1], nxt = ls[i + 1], done = pyDone().includes(l.id);
+  return `<section class="band thead pyt">
+    <nav class="crumbs"><a href="#home">${L('الرئيسية', 'Home')}</a> › <a href="#python-ar">${L('بايثون بالعربي', 'Python in Arabic')}</a> › <span>${esc(l.n)}</span></nav>
+    <span class="lbl">lesson · ${esc(l.n)}</span>
+    <h1>${L(esc(l.title.ar || l.title.en), esc(l.title.en))} <small dir="ltr">${esc(l.n)} ${esc(l.title.en)}</small></h1>
+    ${l.objectives ? `<p class="lead" lang="ar" dir="rtl">${esc(l.objectives)}</p>` : ''}
+    <div class="qnav"><a class="go" href="${PYNB}${encodeURIComponent(l.file)}" download>${L('تحميل الدفتر', 'Download notebook')} <span class="small"><bdi dir="ltr">.ipynb · ${kb(l.size)}</bdi></span></a>
+      <button class="go ghost ${done ? 'on' : ''}" type="button" id="pydone">${done ? L('✓ خلصت الدرس', '✓ Lesson done') : L('علّمي إنه خلص', 'Mark as done')}</button></div>
+    <p class="credit"><bdi dir="ltr">${esc(PYAR.source)}</bdi> · ${L('الدرس معروض كما هو في الدفتر.', 'The lesson is shown exactly as in the notebook.')}</p>
+  </section>
+  <section class="band nbview"><div id="nbcells" class="nbcells"><p class="loading">${L('جاري تحميل الدرس…', 'Loading the lesson…')}</p></div>
+    <div class="qnav pynav">${prev ? `<a class="go ghost" href="${pyHash(prev)}">→ ${esc(prev.n)} ${L(esc(prev.title.ar), esc(prev.title.en))}</a>` : ''}${nxt ? `<a class="go" href="${pyHash(nxt)}">${esc(nxt.n)} ${L(esc(nxt.title.ar), esc(nxt.title.en))} ←</a>` : ''}</div>
+  </section>`;
+}
+// whole-line comments that contain Arabic get their own direction, so the Arabic reads in order
+function pyLines(code) {
+  const raw = code.split('\n'), hl = hlLines(code);
+  return raw.map((ln, i) => {
+    const m = ln.match(/^(\s*)(#.*)$/);
+    if (!(m && /[\u0600-\u06FF]/.test(m[2]))) return hl[i] ?? esc(ln);
+    // keep code names such as type() or set3.add() left-to-right inside the Arabic sentence
+    let out = '', k = 0;
+    m[2].replace(/[A-Za-z_]\w*(?:\([^)]*\)|\[[^\]]*\]|\.[A-Za-z_]\w*)*/g, (t, at) => { out += esc(m[2].slice(k, at)) + `<bdi dir="ltr">${esc(t)}</bdi>`; k = at + t.length; return t; });
+    return `${m[1]}<span class="cmt" dir="auto">${out + esc(m[2].slice(k))}</span>`;
+  });
+}
+function afterPyLesson(l) {
+  setLang(lang());
+  $('#pydone')?.addEventListener('click', e => {
+    const d = new Set(pyDone()); d.has(l.id) ? d.delete(l.id) : d.add(l.id); store.set('sh_pyar_done', [...d]);
+    const on = d.has(l.id); e.currentTarget.classList.toggle('on', on);
+    e.currentTarget.innerHTML = on ? L('✓ خلصت الدرس', '✓ Lesson done') : L('علّمي إنه خلص', 'Mark as done'); setLang(lang());
+  });
+  fetch(`data/python-ar/${encodeURIComponent(l.id)}.json`).then(r => r.json()).then(d => {
+    const box = $('#nbcells'); if (!box) return;
+    let ci = 0;
+    box.innerHTML = d.cells.map(c => c.t === 'm' ? `<div class="nbmd" dir="auto">${c.h}</div>`
+      : `<div class="cell"><span class="small">In [${++ci}]${c.in ? ' · ' + L('تطلب إدخال', 'asks for input') : ''}</span><div class="code">${pyLines(c.s).map((x, i) => `<span class="ln" data-n="${i + 1}">${x}</span>`).join('')}</div></div>`).join('');
+    setLang(lang());
+  }).catch(() => { const box = $('#nbcells'); if (box) box.innerHTML = `<p class="loading">${L('ما قدرت أحمّل الدرس. حدّثي الصفحة.', 'Could not load the lesson. Please refresh.')}</p>`; });
+}
+
 /* ---------- interviews (Dr. Mo Medwani's tool, published unchanged) ---------- */
 const IVW = { url: 'interviews/ace-the-interview.html', title: 'Ace the AI & Data Science Interview',
   kpis: [[530, 'سؤال مع إجابته', 'questions with answers'], [64, 'رسمة تفاعلية', 'interactive visuals'], [112, 'سؤال اختبار بدرجة', 'scored quiz items'], [232, 'مسألة برمجة', 'coding problems']] };
@@ -1066,6 +1155,6 @@ function afterAthar() {
 document.addEventListener('click', e => { const b = e.target.closest('#tprac'); if (b) { const m = location.hash.match(/^#(kaust|innovatics)-topic-(.+)$/); if (m) goPractice(TR[m[1]], m[2]); } });
 setLang(store.get('sh_lang', 'ar'));
 Promise.all(ORDER.map(k => fetch(`data/${k}.json`).then(r => { if (!r.ok) throw new Error(k); return r.json(); })))
-  .then(async arr => { arr.forEach(d => TR[d.id] = d); try { const r = await fetch('data/calendar.json'); if (r.ok) CALD = await r.json(); } catch (e) {} try { const r = await fetch('data/athar.json'); if (r.ok) ATH = await r.json(); } catch (e) {} buildIndex(); addEventListener('hashchange', route); route(); })
+  .then(async arr => { arr.forEach(d => TR[d.id] = d); try { const r = await fetch('data/calendar.json'); if (r.ok) CALD = await r.json(); } catch (e) {} try { const r = await fetch('data/athar.json'); if (r.ok) ATH = await r.json(); } catch (e) {} try { const r = await fetch('data/python-ar.json'); if (r.ok) PYAR = await r.json(); } catch (e) {} buildIndex(); addEventListener('hashchange', route); route(); })
   .catch(() => { $('#app').innerHTML = `<p class="loading">${L('ما قدرت أحمّل البيانات. حدّثي الصفحة.', 'Could not load the data. Please refresh.')}</p>`; });
 }

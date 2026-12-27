@@ -1,0 +1,231 @@
+{
+ "id": "python-ar",
+ "name": {
+  "ar": "بايثون بالعربي",
+  "en": "Python in Arabic"
+ },
+ "source": "InnovatiCS AI | Educational Material · Week 2 · Python Programming",
+ "lessons": [
+  {
+   "n": "2.0",
+   "id": "2.0",
+   "file": "2.0_InnovatiCS_-_Introduction_to_Python_Programming_-_Arabic_Comments.ipynb",
+   "size": 382635,
+   "title": {
+    "en": "Introduction to Python Programming",
+    "ar": "مقدمة شاملة في برمجة بايثون"
+   },
+   "objectives": "أنواع البيانات، العمليات، تراكيب البيانات، التحكم، الدوال والمكتبات",
+   "journey": [
+    "Python foundations & types",
+    "Text and data structures",
+    "Operators and control flow",
+    "Functions and functional tools",
+    "NumPy and pandas"
+   ],
+   "cells": 778,
+   "code": 274,
+   "inputs": 0
+  },
+  {
+   "n": "2.1",
+   "id": "2.1",
+   "file": "2.1_InnovatiCS_-_Python_Fundamentals_-_Arabic_Comments.ipynb",
+   "size": 50842,
+   "title": {
+    "en": "Python Fundamentals",
+    "ar": "أساسيات بايثون"
+   },
+   "objectives": "الطباعة والتعليقات والمتغيرات والأنواع والتحويل",
+   "journey": [
+    "First code & errors",
+    "Native data types",
+    "Type conversion & expressions",
+    "Variables and environment"
+   ],
+   "cells": 92,
+   "code": 42,
+   "inputs": 0
+  },
+  {
+   "n": "2.2",
+   "id": "2.2",
+   "file": "2.2_InnovatiCS_-_Strings_-_Arabic_Comments.ipynb",
+   "size": 54441,
+   "title": {
+    "en": "Strings",
+    "ar": "السلاسل النصية"
+   },
+   "objectives": "الفهرسة والتقطيع وطرق معالجة النصوص والإدخال",
+   "journey": [
+    "Create strings",
+    "Indexing, slicing and striding",
+    "Concatenation and escape sequences",
+    "String methods and user input"
+   ],
+   "cells": 107,
+   "code": 55,
+   "inputs": 2
+  },
+  {
+   "n": "2.3",
+   "id": "2.3",
+   "file": "2.3_InnovatiCS_-_Lists_-_Arabic_Comments.ipynb",
+   "size": 86679,
+   "title": {
+    "en": "Lists",
+    "ar": "القوائم"
+   },
+   "objectives": "إنشاء القوائم وتعديلها ونسخها والعمليات",
+   "journey": [
+    "Create lists & index items",
+    "Modify, append and extend",
+    "Copy, clone and concatenate",
+    "Input, formatting and operators"
+   ],
+   "cells": 170,
+   "code": 55,
+   "inputs": 6
+  },
+  {
+   "n": "2.4",
+   "id": "2.4",
+   "file": "2.4_InnovatiCS_-_Tuples_-_Arabic_Comments.ipynb",
+   "size": 57126,
+   "title": {
+    "en": "Tuples",
+    "ar": "الصفوف غير القابلة للتعديل"
+   },
+   "objectives": "الفهرسة والتقطيع وعدم قابلية التعديل",
+   "journey": [
+    "Create and index tuples",
+    "Tuple operations",
+    "Immutability and deletion",
+    "Methods and one-element tuples"
+   ],
+   "cells": 113,
+   "code": 27,
+   "inputs": 0
+  },
+  {
+   "n": "2.5",
+   "id": "2.5",
+   "file": "2.5_InnovatiCS_-_Sets_-_Arabic_Comments.ipynb",
+   "size": 58573,
+   "title": {
+    "en": "Sets",
+    "ar": "المجموعات"
+   },
+   "objectives": "العناصر الفريدة، الاتحاد والتقاطع والفرق",
+   "journey": [
+    "Create and convert sets",
+    "Add and remove items",
+    "Set operations and comparisons",
+    "Copy and clear sets"
+   ],
+   "cells": 123,
+   "code": 29,
+   "inputs": 0
+  },
+  {
+   "n": "2.6",
+   "id": "2.6",
+   "file": "2.6_InnovatiCS_-_Dictionaries_-_Arabic_Comments.ipynb",
+   "size": 56857,
+   "title": {
+    "en": "Dictionaries",
+    "ar": "القواميس"
+   },
+   "objectives": "المفاتيح والقيم والإضافة والحذف والتكرار",
+   "journey": [
+    "Create key–value pairs",
+    "Add, remove and retrieve items",
+    "Dictionary methods",
+    "Iterate over a dictionary"
+   ],
+   "cells": 111,
+   "code": 30,
+   "inputs": 0
+  },
+  {
+   "n": "2.7",
+   "id": "2.7",
+   "file": "2.7_InnovatiCS_-_Conditions_-_Arabic_Comments.ipynb",
+   "size": 49402,
+   "title": {
+    "en": "Conditions",
+    "ar": "الجمل الشرطية"
+   },
+   "objectives": "المقارنات و if و elif و else والمنطق",
+   "journey": [
+    "Comparison operators",
+    "Branching with if/elif/else",
+    "Logical operators",
+    "Conditional examples"
+   ],
+   "cells": 80,
+   "code": 26,
+   "inputs": 6
+  },
+  {
+   "n": "2.8",
+   "id": "2.8",
+   "file": "2.8_InnovatiCS_-_Loops_-_Arabic_Comments.ipynb",
+   "size": 51120,
+   "title": {
+    "en": "Loops",
+    "ar": "الحلقات التكرارية"
+   },
+   "objectives": "range و for و while والتحكم في التكرار",
+   "journey": [
+    "range and for",
+    "Nested loops and flow control",
+    "while and termination",
+    "Practice"
+   ],
+   "cells": 93,
+   "code": 33,
+   "inputs": 3
+  },
+  {
+   "n": "2.9",
+   "id": "2.9",
+   "file": "2.9_InnovatiCS_-_Comprehensions_-_Arabic_Comments.ipynb",
+   "size": 68183,
+   "title": {
+    "en": "Comprehensions",
+    "ar": "التعبيرات الاستيعابية"
+   },
+   "objectives": "القوائم والقواميس والمجموعات والمولدات",
+   "journey": [
+    "List comprehensions",
+    "Nested comprehensions & walrus operator",
+    "Dictionary and set comprehensions",
+    "Generator expressions"
+   ],
+   "cells": 144,
+   "code": 79,
+   "inputs": 0
+  },
+  {
+   "n": "2.10",
+   "id": "2.10",
+   "file": "2.10_InnovatiCS_-_Functional_Programming_-_Arabic_Comments.ipynb",
+   "size": 249690,
+   "title": {
+    "en": "Functional Programming",
+    "ar": "البرمجة الوظيفية"
+   },
+   "objectives": "lambda و map و filter و reduce وتركيب الدوال",
+   "journey": [
+    "Lambda expressions",
+    "map and filter",
+    "reduce and functional patterns",
+    "Practice and performance"
+   ],
+   "cells": 493,
+   "code": 268,
+   "inputs": 0
+  }
+ ]
+}
