@@ -1,0 +1,1193 @@
+{
+ "week": 13,
+ "title": {
+  "en": "Model Evaluation, Explainability & Optimization",
+  "ar": "تقييم النماذج وتفسيرها وتحسينها (Evaluation, Explainability & Optimization)"
+ },
+ "bigIdea": {
+  "en": "A model is ready only when it has been judged on unseen data with metrics that match the real cost of each error, explained in a way people can check, and tuned with cross-validation without touching the test set; XGBoost brings these steps together.",
+  "ar": "لا يكون النموذج جاهزًا إلا إذا قُيِّم على بيانات لم يرها بمقاييس تعكس الكلفة الفعلية لكل نوع من الأخطاء، وفُسِّرت قراراته بطريقة يمكن التحقق منها، وضُبطت معاملاته الفائقة بالتحقق المتقاطع دون لمس مجموعة الاختبار؛ ويجمع XGBoost هذه الخطوات كلها."
+ },
+ "sessions": [
+  {
+   "id": "13.1",
+   "title": {
+    "en": "Model Generalization – Assessing Predictive Accuracy",
+    "ar": "تعميم النموذج – تقييم دقة التنبؤ (Model Generalization)"
+   },
+   "summary": {
+    "en": "An algorithm optimizes a technical score, but the business cares about cost, profit and false alarms, so the assessment metric must follow how the model will be used. For classification, the confusion matrix gives TP, TN, FP and FN, and from them accuracy (PCC), precision, recall, specificity and F1; ROC and AUC judge the model across all thresholds, and gain and lift judge how well it ranks cases. For regression, R², MAE, MSE and RMSE measure the errors.",
+    "ar": "الخوارزمية تُحسِّن مقياسًا رياضيًا، أما المؤسسة فيهمها الكلفة والربح وعدد الإنذارات الكاذبة، لذا يجب أن يتبع مقياس التقييم طريقة استخدام النموذج فعليًا. في التصنيف تعطينا مصفوفة الالتباس (Confusion Matrix) القيم TP وTN وFP وFN، ومنها نحسب الدقة الكلية (PCC) والدقة الإيجابية (Precision) والاستدعاء (Recall) والنوعية (Specificity) وF1، ويقيّم منحنى ROC ومساحة AUC النموذج عبر جميع العتبات، بينما يقيس الكسب والرفع (Gain & Lift) جودة ترتيبه للحالات. وفي الانحدار نقيس الأخطاء بمقاييس R² وMAE وMSE وRMSE."
+   },
+   "points": [
+    {
+     "en": "Model objective ≠ business objective: linear regression minimizes squared error, CART maximizes Gini split quality and SVM maximizes the margin, while the business wants ROI or fewer false alarms. Pick metrics and thresholds that reflect that goal.",
+     "ar": "هدف النموذج ≠ هدف العمل: الانحدار الخطي يقلّل مربع الخطأ، وCART يعظّم جودة التقسيم وفق Gini، وSVM يعظّم الهامش، بينما تريد المؤسسة عائدًا على الاستثمار (ROI) أو إنذارات كاذبة أقل؛ فاختر المقاييس والعتبات التي تعكس هذا الهدف."
+    },
+    {
+     "en": "Judge the model on test data, which simulates new cases; training scores look unrealistically good. Batch metrics (accuracy, F1, MSE) score every record equally, while rank-ordered metrics (gain, lift, AUC) judge how well cases are prioritized.",
+     "ar": "قيّم النموذج على بيانات الاختبار لأنها تحاكي حالات جديدة، فنتائج التدريب تبدو أفضل من الواقع. المقاييس الدفعية (Batch) مثل الدقة وF1 وMSE تعطي كل سجل الوزن نفسه، أما المقاييس المرتّبة (Rank-ordered) مثل الكسب والرفع وAUC فتقيس جودة ترتيب الحالات حسب الأولوية."
+    },
+    {
+     "en": "Confusion matrix: TN and TP are correct; FP is a false alarm (a legitimate claim flagged) and FN is a false dismissal (a missed fraud). Accuracy (PCC) hides which error was made, and it can mislead on imbalanced classes.",
+     "ar": "مصفوفة الالتباس: TN وTP قرارات صحيحة، وFP إنذار كاذب (مطالبة سليمة صُنّفت احتيالًا)، وFN إغفال (احتيال لم يُكتشف). الدقة الكلية (PCC) لا تُظهر نوع الخطأ، وقد تكون مضللة عندما تكون الفئات غير متوازنة."
+    },
+    {
+     "en": "Precision = TP / (TP + FP) controls false alarms; recall (sensitivity, TPR) = TP / (TP + FN) controls missed fraud; specificity = TN / (TN + FP) measures how many legitimate cases are cleared; F1 is the harmonic mean of precision and recall and is high only when both are high.",
+     "ar": "الدقة الإيجابية Precision = TP / (TP + FP) تضبط الإنذارات الكاذبة، والاستدعاء Recall (الحساسية Sensitivity أو TPR) = TP / (TP + FN) يضبط حالات الاحتيال الفائتة، والنوعية Specificity = TN / (TN + FP) تقيس عدد الحالات السليمة التي بُرِّئت، وF1 هو المتوسط التوافقي للدقة والاستدعاء ولا يرتفع إلا إذا ارتفع كلاهما."
+    },
+    {
+     "en": "The 0.5 threshold is only a default. ROC plots TPR against FPR for every threshold, and AUC sums it up: 0.5 is random, 1.0 is perfect separation, and a value near 0 means the scores are reversed. Gain and lift fit cases where only the top part of the list is targeted.",
+     "ar": "العتبة 0.5 مجرد قيمة افتراضية. منحنى ROC يرسم TPR مقابل FPR لكل عتبة، وAUC يلخّصه في رقم واحد: 0.5 تعني تخمينًا عشوائيًا، و1.0 فصلًا تامًا، وقيمة قريبة من 0 تعني أن الدرجات معكوسة. ويناسب الكسب والرفع الحالات التي نستهدف فيها الجزء الأعلى من القائمة فقط."
+    },
+    {
+     "en": "Regression: R² = 1 − residual variance / target variance; MAE is the average absolute error, MSE squares the errors (sensitive to outliers), RMSE brings them back to the target's units, and adjusted R² penalizes variables that add nothing.",
+     "ar": "في الانحدار: R² = 1 − تباين البواقي ÷ تباين الهدف؛ وMAE متوسط الأخطاء المطلقة، وMSE يربّع الأخطاء فيتأثر بالقيم الشاذة، وRMSE يعيدها إلى وحدة الهدف، وR² المعدَّل (Adjusted R²) يعاقب إضافة متغيرات لا تفيد."
+    }
+   ],
+   "deck": "1 - InnovatiCS - Model Generalization – Assessing Predictive Accuracy.pdf"
+  },
+  {
+   "id": "13.2",
+   "title": {
+    "en": "Evaluation of Classification & Regression Models",
+    "ar": "تقييم نماذج التصنيف والانحدار (Classification & Regression Evaluation)"
+   },
+   "summary": {
+    "en": "This session is about splitting data so that the reported score reflects performance on unseen data. A single 80/20 holdout is fast but depends on one random split, so K-fold cross-validation rotates the validation fold and averages K scores. Stratified K-fold keeps the class mix in every fold, Leave-P-Out tests every combination, and special schemes handle time order, grouped records and tuning.",
+    "ar": "تركّز هذه الجلسة على طريقة تقسيم البيانات بحيث تعكس النتيجة المعلنة أداء النموذج على بيانات لم يرها. التقسيم الواحد 80/20 (Holdout) سريع لكنه يعتمد على تقسيم عشوائي واحد، لذلك يدوّر التحقق المتقاطع بـ K طيّة (K-Fold Cross-Validation) طيّة التحقق ويحسب متوسط K نتائج. ويحافظ K-Fold الطبقي (Stratified) على نسب الفئات في كل طيّة، ويجرّب Leave-P-Out كل التوافيق الممكنة، وتوجد طرق خاصة للبيانات المرتبة زمنيًا والسجلات المجمّعة ولضبط المعاملات."
+   },
+   "points": [
+    {
+     "en": "Holdout (train/test split): shuffle, put 80% in training and 20% in testing, train once and test once on the untouched 20%. It is simple and cheap, but the score can change with the random split.",
+     "ar": "طريقة الحجز (Holdout): نخلط البيانات، ونضع 80% للتدريب و20% للاختبار، وندرّب مرة واحدة ونختبر مرة واحدة على الـ20% التي لم تُلمس. طريقة بسيطة وقليلة الكلفة، لكن النتيجة قد تتغير بتغير التقسيم العشوائي."
+    },
+    {
+     "en": "K-fold: split the data into K roughly equal folds, train on K−1 and validate on the remaining one, repeat K times and average. Each record is used for training and is validated exactly once; the cost is K model fits.",
+     "ar": "K-Fold: نقسم البيانات إلى K طيّات متساوية تقريبًا، وندرّب على K−1 منها ونتحقق على الطيّة الباقية، ونكرر ذلك K مرات ثم نحسب المتوسط. كل سجل يُستخدم في التدريب ويُتحقق منه مرة واحدة بالضبط، والكلفة K عمليات تدريب."
+    },
+    {
+     "en": "Example from the slides: 200 records with K = 5 gives 5 folds of 40 records and 5 learning experiments, each with a different fold as the validation fold.",
+     "ar": "مثال من الشرائح: 200 سجل مع K = 5 يعطي 5 طيّات في كل منها 40 سجلًا، و5 تجارب تعلّم تكون في كل منها طيّة مختلفة هي طيّة التحقق."
+    },
+    {
+     "en": "Stratified K-fold keeps about the same class proportions in every fold, which matters for imbalanced classification such as fraud. It preserves class ratios, not the distribution of every feature.",
+     "ar": "K-Fold الطبقي (Stratified) يحافظ على نسب الفئات نفسها تقريبًا في كل طيّة، وهذا مهم في التصنيف غير المتوازن مثل كشف الاحتيال. لكنه يحافظ على نسب الفئات فقط، لا على توزيع كل خاصية."
+    },
+    {
+     "en": "Leave-P-Out holds out P records and tries all C(N, P) combinations, so it is thorough but quickly becomes infeasible; LOOCV (one record out at a time) suits very small datasets.",
+     "ar": "Leave-P-Out يحجز P سجلات ويجرّب كل التوافيق C(N, P)، فهو شامل لكنه يصبح غير عملي بسرعة؛ أما LOOCV (استبعاد سجل واحد في كل مرة) فيناسب البيانات الصغيرة جدًا."
+    },
+    {
+     "en": "Pick the scheme for the data: walk-forward or rolling windows for time series (no shuffling), Group K-fold so all records of one customer or patient stay in one fold, and nested CV when tuning hyperparameters.",
+     "ar": "اختر الطريقة حسب طبيعة البيانات: التحقق المتقدّم مع الزمن (Walk-Forward) أو النوافذ المتدحرجة للسلاسل الزمنية دون خلط، وGroup K-Fold لكي تبقى كل سجلات العميل أو المريض نفسه في طيّة واحدة، والتحقق المتقاطع المتداخل (Nested CV) عند ضبط المعاملات الفائقة."
+    }
+   ],
+   "deck": "2 - InnovatiCS - Evaluation of Classification & Regression Models.pdf"
+  },
+  {
+   "id": "13.3",
+   "title": {
+    "en": "Model Explainability and Interpretability",
+    "ar": "قابلية تفسير النماذج وشرح قراراتها (Explainability & Interpretability)"
+   },
+   "summary": {
+    "en": "Interpretability means a person can follow the model's logic directly; explainability means getting a trustworthy account of one prediction, usually with a separate tool. Methods are sorted as intrinsic or post-hoc and as global or local: coefficients, trees and GAMs explain themselves, permutation importance, PDP/ICE, ALE and surrogates describe a black box globally, and LIME, SHAP, anchors and counterfactuals explain one prediction. Every explanation is a hypothesis to check, not proof of cause.",
+    "ar": "قابلية التفسير (Interpretability) تعني أن الإنسان يستطيع تتبّع منطق النموذج مباشرة، أما قابلية الشرح (Explainability) فتعني الحصول على تفسير موثوق لتنبؤ واحد، غالبًا بأداة منفصلة. تُصنَّف الطرق إلى جوهرية (Intrinsic) أو لاحقة (Post-hoc)، وإلى شاملة (Global) أو محلية (Local): المعاملات والأشجار ونماذج GAM تشرح نفسها، وأهمية التبديل (Permutation Importance) وPDP/ICE وALE والنماذج البديلة تصف الصندوق الأسود بشكل شامل، بينما تشرح LIME وSHAP والمرساة (Anchors) والأمثلة المضادة (Counterfactuals) تنبؤًا واحدًا. وكل تفسير فرضية تحتاج إلى تحقق، لا دليل على السببية."
+   },
+   "points": [
+    {
+     "en": "Explanations build trust, expose spurious correlations, data leaks and broken features before production, support regulations on automated decisions, and let us check fairness.",
+     "ar": "التفسيرات تبني الثقة، وتكشف الارتباطات الزائفة وتسرّب البيانات والخصائص المعطوبة قبل الإنتاج، وتدعم الالتزام بالأنظمة الخاصة بالقرارات الآلية، وتتيح فحص العدالة."
+    },
+    {
+     "en": "Intrinsic models: in linear regression βᵢ is the change in ŷ for a one-unit rise in xᵢ with the others fixed; in logistic regression exp(βᵢ) is an odds ratio (above 1 pushes toward the positive class); a tree's path explains one prediction; GAMs and EBMs plot one shape function per feature.",
+     "ar": "النماذج القابلة للتفسير بطبيعتها: في الانحدار الخطي βᵢ هو مقدار تغيّر ŷ عند زيادة xᵢ وحدة واحدة مع ثبات البقية؛ وفي الانحدار اللوجستي exp(βᵢ) نسبة أرجحية (Odds Ratio) إذا تجاوزت 1 دفعت نحو الفئة الموجبة؛ ومسار الشجرة يشرح تنبؤًا واحدًا؛ ونماذج GAM وEBM ترسم دالة شكل لكل خاصية."
+    },
+    {
+     "en": "Global, model-agnostic tools: permutation importance (shuffle one feature and measure the score drop), PDP (average effect) with ICE (one curve per instance), ALE (safer with correlated features) and a global surrogate whose fidelity must be checked.",
+     "ar": "أدوات شاملة لا ترتبط بنوع النموذج: أهمية التبديل (نخلط خاصية واحدة ونقيس انخفاض النتيجة)، وPDP (التأثير المتوسط) مع ICE (منحنى لكل حالة)، وALE (أكثر أمانًا مع الخصائص المترابطة)، والنموذج البديل الشامل (Global Surrogate) الذي يجب فحص مدى مطابقته (Fidelity)."
+    },
+    {
+     "en": "LIME perturbs one input, gives nearby samples more weight and fits a simple local model; SHAP gives each feature its Shapley value so the values sum to prediction minus baseline. LIME is fast but can change between runs; SHAP is consistent, and TreeSHAP is exact and fast for tree ensembles.",
+     "ar": "LIME يغيّر مدخلًا واحدًا تغييرات صغيرة، ويعطي العينات القريبة وزنًا أكبر، ثم يلائم نموذجًا محليًا بسيطًا؛ أما SHAP فيعطي كل خاصية قيمة Shapley بحيث يكون مجموع القيم = التنبؤ − القيمة الأساسية. LIME سريع لكن نتائجه قد تختلف بين التشغيلات، وSHAP متّسق، وTreeSHAP دقيق وسريع لمجموعات الأشجار."
+    },
+    {
+     "en": "Deep models have their own methods: saliency maps, SmoothGrad, Integrated Gradients, Grad-CAM heatmaps for CNNs, DeepLIFT and LRP. Attention weights show what a transformer looks at, not necessarily why it decided.",
+     "ar": "للنماذج العميقة طرقها الخاصة: خرائط البروز (Saliency Maps) وSmoothGrad والتدرجات المتكاملة (Integrated Gradients) وخرائط Grad-CAM الحرارية للشبكات الالتفافية وDeepLIFT وLRP. أما أوزان الانتباه (Attention) فتبيّن ما ينظر إليه المحوّل (Transformer)، لا بالضرورة سبب قراره."
+    },
+    {
+     "en": "Methods can disagree, confuse correlation with causation, or be gamed, so triangulate, check with domain experts and document what you ran. GDPR and the EU AI Act increasingly require meaningful explanations of automated decisions.",
+     "ar": "قد تختلف الطرق فيما بينها، أو تخلط بين الارتباط والسببية، أو يُتلاعب بها؛ لذلك قارن بين أكثر من طريقة، وتحقق مع خبراء المجال، ووثّق ما استخدمته. وتشترط اللائحة الأوروبية GDPR وقانون الذكاء الاصطناعي الأوروبي (EU AI Act) بشكل متزايد تقديم تفسير مفهوم للقرارات الآلية."
+    }
+   ],
+   "deck": "3 - InnovatiCS - Model Explainability and Interpretability.pdf"
+  },
+  {
+   "id": "13.4",
+   "title": {
+    "en": "Model Optimization through Parameter Tuning",
+    "ar": "تحسين النموذج بضبط المعاملات (Parameter Tuning)"
+   },
+   "summary": {
+    "en": "Hyperparameters such as n_estimators, max_depth and learning_rate are set before training, and tuning searches for the values that minimize validation error, not training error. The workflow is baseline, search space, strategy (grid, random, Bayesian or evolutionary), cross-validation and a final holdout check. Feature importance, regularization, early stopping and nested CV support the process, while tuning on the test set is the classic leak.",
+    "ar": "المعاملات الفائقة (Hyperparameters) مثل n_estimators وmax_depth وlearning_rate تُحدَّد قبل التدريب، والضبط يبحث عن القيم التي تقلّل خطأ التحقق لا خطأ التدريب. وسير العمل: نموذج مرجعي، ثم فضاء بحث، ثم استراتيجية (شبكية أو عشوائية أو بايزية أو تطورية)، ثم تحقق متقاطع، ثم فحص نهائي على بيانات محجوزة. وتدعم هذه العملية أهميةُ الخصائص والتنظيم (Regularization) والإيقاف المبكر (Early Stopping) والتحقق المتقاطع المتداخل، أما الضبط على مجموعة الاختبار فهو التسرّب التقليدي."
+   },
+   "points": [
+    {
+     "en": "Feature importance: Random Forest averages impurity reduction (MDI, Gini importance); boosting libraries offer gain, cover or SHAP; permutation importance works for any model; for stacking, importance comes from the base models or from SHAP.",
+     "ar": "أهمية الخصائص: الغابة العشوائية تحسب متوسط تقليل الشوائب (MDI أو أهمية Gini)، ومكتبات التعزيز توفر gain وcover أو SHAP، وأهمية التبديل تصلح لأي نموذج، وفي التكديس (Stacking) تأتي الأهمية من النماذج الأساسية أو من SHAP."
+    },
+    {
+     "en": "Hyperparameters are settings, not learned values: n_estimators, max_depth, min_samples_split, max_features and bootstrap for forests; learning_rate, subsample, colsample_bytree and gamma for boosting.",
+     "ar": "المعاملات الفائقة إعدادات وليست قيمًا متعلَّمة: n_estimators وmax_depth وmin_samples_split وmax_features وbootstrap للغابات، وlearning_rate وsubsample وcolsample_bytree وgamma للتعزيز."
+    },
+    {
+     "en": "Underfitting = too simple, high bias, poor on both training and validation data; overfitting = too complex, high variance, memorizes the training data. Optimization targets the lowest validation error.",
+     "ar": "نقص الملاءمة (Underfitting) = نموذج بسيط جدًا وانحياز عالٍ وأداء ضعيف في التدريب والتحقق معًا؛ وفرط الملاءمة (Overfitting) = نموذج معقد جدًا وتباين عالٍ يحفظ بيانات التدريب. والتحسين يستهدف أقل خطأ تحقق."
+    },
+    {
+     "en": "Grid search tries every combination (its cost grows exponentially with each added hyperparameter); random search samples combinations and covers large spaces better for the same budget; Bayesian optimization (Optuna, TPE) uses a surrogate model and an acquisition function to pick the next trial.",
+     "ar": "البحث الشبكي (Grid Search) يجرّب كل التوليفات وتتضاعف كلفته أسيًا مع كل معامل جديد؛ والبحث العشوائي (Random Search) يأخذ عينات من التوليفات ويغطي الفضاءات الكبيرة أفضل بالميزانية نفسها؛ والتحسين البايزي (Bayesian Optimization) مثل Optuna وTPE يستخدم نموذجًا بديلًا ودالة اكتساب لاختيار التجربة التالية."
+    },
+    {
+     "en": "Successive halving and Hyperband start many candidates on a small budget, drop the weakest and give the survivors more; early stopping halts training once validation stops improving, which saves compute and reduces overfitting.",
+     "ar": "التنصيف المتتالي (Successive Halving) وHyperband يبدآن بمرشحين كثيرين بميزانية صغيرة، ويستبعدان الأضعف، ويمنحان الباقين ميزانية أكبر؛ والإيقاف المبكر يوقف التدريب عندما يتوقف تحسن أداء التحقق، فيوفّر الحوسبة ويقلل فرط الملاءمة."
+    },
+    {
+     "en": "Best practice: start with a baseline, use nested or repeated CV, fix a budget and random seeds, and log every trial. In the slides' illustrative case study, tuning raised F1 from 0.71 to 0.86 (+21% relative) after 100 Optuna trials.",
+     "ar": "أفضل الممارسات: ابدأ بنموذج مرجعي، واستخدم تحققًا متقاطعًا متداخلًا أو متكررًا، وحدد ميزانية وبذورًا عشوائية ثابتة، وسجّل كل تجربة. وفي دراسة الحالة التوضيحية في الشرائح رفع الضبط قيمة F1 من 0.71 إلى 0.86 (تحسن نسبي 21%) بعد 100 تجربة في Optuna."
+    }
+   ],
+   "deck": "5 - InnovatiCS - Model Optimization.pdf"
+  },
+  {
+   "id": "13.5",
+   "title": {
+    "en": "XGBoost",
+    "ar": "XGBoost (التعزيز المتدرّج المحسَّن Extreme Gradient Boosting)"
+   },
+   "summary": {
+    "en": "Ensembles combine many models: bagging trains them in parallel to reduce variance (Random Forest), and boosting trains them in sequence to reduce bias (AdaBoost, gradient boosting). XGBoost is an optimized, regularized gradient boosting: each tree fits the gradients and Hessians of the loss, the objective adds a penalty Ω for complex trees, and a learning rate shrinks each step. With careful tuning, imbalance handling and metrics beyond accuracy, it is a strong choice for tabular data such as insurance fraud.",
+    "ar": "المجموعات (Ensembles) تجمع نماذج كثيرة: التجميع (Bagging) يدرّبها بالتوازي ليقلل التباين (مثل الغابة العشوائية)، والتعزيز (Boosting) يدرّبها بالتتابع ليقلل الانحياز (مثل AdaBoost والتعزيز المتدرّج). وXGBoost تطبيق محسَّن ومنظَّم للتعزيز المتدرّج: كل شجرة تلائم التدرجات (Gradients) والمشتقات الثانية (Hessians) لدالة الخسارة، وتضيف دالة الهدف عقوبة Ω للأشجار المعقدة، ويقلّص معدّل التعلّم (Learning Rate) كل خطوة. ومع الضبط الجيد ومعالجة عدم التوازن واستخدام مقاييس أبعد من الدقة يصبح خيارًا قويًا للبيانات الجدولية مثل كشف احتيال التأمين."
+   },
+   "points": [
+    {
+     "en": "Bagging: independent trees on bootstrap samples, combined by vote or average, to reduce variance; Random Forest adds a random feature subset at each split so the trees are less correlated. Boosting: each new model corrects the current ensemble's errors, and the models are combined as a weighted sum.",
+     "ar": "التجميع (Bagging): أشجار مستقلة تُدرَّب على عينات Bootstrap وتُجمع بالتصويت أو المتوسط لتقليل التباين، وتضيف الغابة العشوائية مجموعة خصائص عشوائية عند كل تقسيم ليقل الارتباط بين الأشجار. أما التعزيز (Boosting) فكل نموذج جديد يصحح أخطاء المجموعة الحالية، وتُجمع النماذج بمجموع موزون."
+    },
+    {
+     "en": "AdaBoost increases the weight of misclassified examples and gives each classifier a vote α = ½ ln((1 − error) / error). Gradient boosting keeps the rows unweighted and fits each tree to the current residual (the negative gradient of the loss).",
+     "ar": "AdaBoost يزيد وزن الأمثلة المصنفة خطأً، ويعطي كل مصنّف قوة تصويت α = ½ ln((1 − error) / error). أما التعزيز المتدرّج فلا يغيّر أوزان الصفوف، بل يلائم كل شجرة على الباقي الحالي (سالب تدرّج دالة الخسارة)."
+    },
+    {
+     "en": "XGBoost adds L1/L2 regularization, parallel split-finding inside each tree, row and column subsampling, built-in missing-value handling, max-depth-first pruning and histogram-based split search. The boosting rounds themselves stay sequential.",
+     "ar": "يضيف XGBoost التنظيم L1/L2، والبحث المتوازي عن التقسيمات داخل الشجرة الواحدة، وأخذ عينات من الصفوف والأعمدة، والتعامل التلقائي مع القيم المفقودة، والتقليم بعد النمو إلى أقصى عمق، والبحث عن التقسيم بالمدرجات التكرارية (Histogram). لكن جولات التعزيز نفسها تبقى متتابعة."
+    },
+    {
+     "en": "Objective = loss L + regularization Ω, with Ω = γT + ½λΣw²; the gradients gᵢ and Hessians hᵢ (second-order information) let each tree take a better-sized step.",
+     "ar": "دالة الهدف = الخسارة L + التنظيم Ω، حيث Ω = γT + ½λΣw²؛ والتدرجات gᵢ والمشتقات الثانية hᵢ (معلومات الرتبة الثانية) تتيح لكل شجرة خطوة بحجم أنسب."
+    },
+    {
+     "en": "Tuning order: fix a low learning_rate (0.05–0.1) with many trees and let early_stopping_rounds choose n_estimators, then tune max_depth (3–10, start near 6), min_child_weight and gamma, then subsample and colsample_bytree (0.6–1.0), and add reg_alpha / reg_lambda last.",
+     "ar": "ترتيب الضبط: ثبّت learning_rate منخفضًا (0.05–0.1) مع عدد كبير من الأشجار ودع early_stopping_rounds يختار n_estimators، ثم اضبط max_depth (من 3 إلى 10 وابدأ قرب 6) وmin_child_weight وgamma، ثم subsample وcolsample_bytree (من 0.6 إلى 1.0)، وأضف reg_alpha وreg_lambda في النهاية."
+    },
+    {
+     "en": "Imbalance: set scale_pos_weight ≈ negatives / positives, resample only the training split, and tune the threshold. With 2% fraud, always predicting 'not fraud' scores 98% accuracy and catches nothing, so report precision, recall, F1 and PR-AUC.",
+     "ar": "عدم التوازن: اجعل scale_pos_weight ≈ عدد السالبة ÷ عدد الموجبة، وأعد أخذ العينات على جزء التدريب فقط، واضبط العتبة. فإذا كانت نسبة الاحتيال 2% فإن نموذجًا يتنبأ دائمًا بـ«غير احتيال» يحقق دقة 98% دون أن يكتشف أي حالة، لذا اعرض Precision وRecall وF1 وPR-AUC."
+    }
+   ],
+   "deck": "4 - InnovatiCS -Model Comparison - XGBoost.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "confusion-matrix-metrics",
+   "type": "formula",
+   "session": "13.1",
+   "slide": 57,
+   "name": {
+    "en": "Metrics from the confusion matrix",
+    "ar": "المقاييس المشتقة من مصفوفة الالتباس (Confusion Matrix)"
+   },
+   "text": {
+    "en": "Every classification metric comes from the four counts TP, TN, FP and FN. Precision asks how many flagged cases were truly positive (use it when false alarms are costly), recall asks how many real positives were found (use it when misses are costly), specificity asks how many negatives were cleared, and F1 balances precision and recall with a harmonic mean, so one weak value pulls it down.",
+    "ar": "كل مقاييس التصنيف تأتي من الأعداد الأربعة TP وTN وFP وFN. الدقة الإيجابية (Precision) تسأل: كم من الحالات التي رُصدت كانت موجبة فعلًا؟ (استخدمها عندما تكون الإنذارات الكاذبة مكلفة)، والاستدعاء (Recall) يسأل: كم وجدنا من الحالات الموجبة الحقيقية؟ (استخدمه عندما يكون الإغفال مكلفًا)، والنوعية (Specificity) تسأل: كم برّأنا من الحالات السالبة؟ أما F1 فيوازن بين Precision وRecall بالمتوسط التوافقي، فتنخفض قيمته إذا ضعف أحدهما."
+   },
+   "formula": "Accuracy (PCC) = (TP + TN) / (TP + TN + FP + FN) ; Precision = TP / (TP + FP) ; Recall = TPR = TP / (TP + FN) ; Specificity = TN / (TN + FP) ; F1 = 2·P·R / (P + R)"
+  },
+  {
+   "id": "roc-auc-threshold",
+   "type": "definition",
+   "session": "13.1",
+   "slide": 70,
+   "name": {
+    "en": "ROC curve, AUC and the decision threshold",
+    "ar": "منحنى ROC ومساحة AUC وعتبة القرار (Threshold)"
+   },
+   "text": {
+    "en": "A threshold turns a predicted probability into a class, and 0.5 is only a default. Lowering it catches more positives (TPR rises) but raises false alarms (FPR rises), so choose it from the business cost of FP versus FN. ROC plots TPR against FPR for every threshold, and AUC is the area under it: 0.5 is random guessing, 0.7 fair, 0.8 good, 0.9+ excellent and 1.0 perfect. An AUC near 0 means the ranking is reversed; flipping the scores would make the model strong.",
+    "ar": "العتبة تحوّل الاحتمال المتوقَّع إلى فئة، والقيمة 0.5 مجرد افتراض. خفض العتبة يكشف حالات موجبة أكثر (يرتفع TPR) لكنه يزيد الإنذارات الكاذبة (يرتفع FPR)، لذا اخترها بناءً على كلفة FP مقارنة بكلفة FN في العمل. منحنى ROC يرسم TPR مقابل FPR لكل عتبة، وAUC هي المساحة تحته: 0.5 تخمين عشوائي، و0.7 مقبول، و0.8 جيد، و0.9 فأكثر ممتاز، و1.0 مثالي. وقيمة AUC القريبة من 0 تعني أن الترتيب معكوس، وعكس الدرجات يجعل النموذج قويًا."
+   },
+   "formula": "TPR = TP / (TP + FN) ; FPR = FP / (FP + TN) = 1 − Specificity"
+  },
+  {
+   "id": "regression-metrics",
+   "type": "formula",
+   "session": "13.1",
+   "slide": 112,
+   "name": {
+    "en": "Regression metrics: R², MAE, MSE, RMSE",
+    "ar": "مقاييس الانحدار: R² وMAE وMSE وRMSE"
+   },
+   "text": {
+    "en": "R² is the share of the target's variance that the model explains, from 0 (none) to 1 (perfect fit); what counts as good depends on the field (0.3 can be excellent in social science, while scientific work may need 0.7 or more). MAE is the average absolute error, MSE averages the squared errors and grows sharply with outliers, and RMSE is the square root of MSE, in the target's units. Plain R² never decreases when variables are added, so adjusted R² penalizes predictors that add nothing. Do not choose a model on R² alone.",
+    "ar": "R² هي نسبة تباين الهدف التي يفسرها النموذج، من 0 (لا شيء) إلى 1 (ملاءمة تامة)، والقيمة الجيدة تختلف حسب المجال (0.3 قد تكون ممتازة في العلوم الاجتماعية، بينما قد تحتاج التطبيقات العلمية 0.7 فأكثر). MAE متوسط الأخطاء المطلقة، وMSE متوسط مربعات الأخطاء ويكبر بشدة مع القيم الشاذة، وRMSE هو الجذر التربيعي لـ MSE بوحدة الهدف نفسها. وR² العادية لا تنخفض أبدًا عند إضافة متغيرات، لذلك تعاقب R² المعدَّلة المتغيرات التي لا تضيف شيئًا. ولا تختر نموذجًا بناءً على R² وحدها."
+   },
+   "formula": "R² = 1 − Var(residuals) / Var(y) ; MAE = Σ|yᵢ − ŷᵢ| / n ; MSE = Σ(yᵢ − ŷᵢ)² / n ; RMSE = √MSE"
+  },
+  {
+   "id": "k-fold-cross-validation",
+   "type": "definition",
+   "session": "13.2",
+   "slide": 12,
+   "name": {
+    "en": "K-fold cross-validation",
+    "ar": "التحقق المتقاطع بـ K طيّة (K-Fold Cross-Validation)"
+   },
+   "text": {
+    "en": "A single holdout split forces a trade-off: more test data means less training data. K-fold removes it: split the data into K roughly equal folds, train on K−1 folds, validate on the remaining one, rotate K times and average the K scores. Every record is validated exactly once, the estimate depends less on one lucky or unlucky split, and the price is training K models. Use the stratified version for imbalanced classes and avoid ordinary K-fold on time-ordered data.",
+    "ar": "التقسيم الواحد (Holdout) يفرض مفاضلة: كلما زادت بيانات الاختبار قلّت بيانات التدريب. ويحل K-Fold هذه المشكلة: نقسم البيانات إلى K طيّات متساوية تقريبًا، وندرّب على K−1 منها ونتحقق على الطيّة الباقية، وندوّر ذلك K مرات ثم نحسب متوسط النتائج. كل سجل يُتحقق منه مرة واحدة بالضبط، ويقل اعتماد التقدير على تقسيم محظوظ أو سيئ، والثمن هو تدريب K نماذج. استخدم النسخة الطبقية (Stratified) للفئات غير المتوازنة، وتجنّب K-Fold العادي مع البيانات المرتبة زمنيًا."
+   },
+   "formula": "fold size ≈ N / K ; training size per run ≈ N·(K − 1) / K ; CV score = mean of the K fold scores"
+  },
+  {
+   "id": "choose-validation-scheme",
+   "type": "tip",
+   "session": "13.2",
+   "slide": 20,
+   "name": {
+    "en": "Match the validation scheme to the data",
+    "ar": "اختر طريقة التحقق المناسبة لبياناتك"
+   },
+   "text": {
+    "en": "Imbalanced classes: Stratified K-fold, or repeated stratified K-fold for a steadier estimate. Very small data: LOOCV, or bootstrap / out-of-bag validation. Time series: walk-forward or rolling/expanding windows that train on the past and validate on the future without shuffling. Several records per customer, patient or device: Group K-fold (or Stratified Group K-fold). Hyperparameter tuning: nested CV, with an inner loop to tune and an outer loop to estimate performance.",
+    "ar": "الفئات غير المتوازنة: K-Fold الطبقي، أو K-Fold الطبقي المتكرر لتقدير أكثر ثباتًا. البيانات الصغيرة جدًا: LOOCV أو التحقق بـ Bootstrap وعينات خارج الحقيبة (OOB). السلاسل الزمنية: التحقق المتقدّم مع الزمن (Walk-Forward) أو النوافذ المتدحرجة/المتوسعة التي تتدرب على الماضي وتتحقق على المستقبل دون خلط. عدة سجلات للعميل أو المريض أو الجهاز نفسه: Group K-Fold (أو Stratified Group K-Fold). ضبط المعاملات الفائقة: التحقق المتقاطع المتداخل (Nested CV)، بحلقة داخلية للضبط وحلقة خارجية لتقدير الأداء."
+   }
+  },
+  {
+   "id": "explanation-taxonomy",
+   "type": "definition",
+   "session": "13.3",
+   "slide": 7,
+   "name": {
+    "en": "Intrinsic vs post-hoc, global vs local",
+    "ar": "جوهري أم لاحق، شامل أم محلي (Intrinsic/Post-hoc, Global/Local)"
+   },
+   "text": {
+    "en": "Two axes place every explanation method. Intrinsic methods use the model itself (linear coefficients, a tree's branches, GAM shape functions); post-hoc methods are applied after training. Global methods describe the whole model (permutation importance, PDP/ALE, a global surrogate); local methods explain one prediction (one tree path, LIME, SHAP, anchors, counterfactuals). A third distinction: model-agnostic methods need only inputs and outputs, while model-specific ones (TreeSHAP, Grad-CAM) use a model's internal structure.",
+    "ar": "يتحدد موقع كل طريقة تفسير على محورين. الطرق الجوهرية (Intrinsic) تستخدم النموذج نفسه (معاملات النموذج الخطي، وفروع الشجرة، ودوال الشكل في GAM)، والطرق اللاحقة (Post-hoc) تُطبَّق بعد التدريب. والطرق الشاملة (Global) تصف النموذج كله (أهمية التبديل، وPDP/ALE، والنموذج البديل الشامل)، والطرق المحلية (Local) تشرح تنبؤًا واحدًا (مسار شجرة واحد، وLIME، وSHAP، والمرساة، والأمثلة المضادة). وهناك تمييز ثالث: الطرق المستقلة عن النموذج (Model-agnostic) تحتاج المدخلات والمخرجات فقط، أما الطرق الخاصة بالنموذج (Model-specific) مثل TreeSHAP وGrad-CAM فتستخدم بنيته الداخلية."
+   }
+  },
+  {
+   "id": "shap-vs-lime",
+   "type": "formula",
+   "session": "13.3",
+   "slide": 21,
+   "name": {
+    "en": "SHAP and LIME",
+    "ar": "SHAP وLIME"
+   },
+   "text": {
+    "en": "SHAP borrows Shapley values from cooperative game theory: each feature is a player, and its value is its average marginal contribution over every order in which features could be added. The values add up exactly to the prediction minus the baseline. Exact computation is exponential, so variants are used: KernelSHAP (any model), TreeSHAP (exact and fast for forests and boosting), DeepSHAP and LinearSHAP. LIME instead fits a weighted simple model on perturbed samples around one input; it is fast but has no consistency guarantee. Many teams use LIME as a quick check and SHAP for the report.",
+    "ar": "يستعير SHAP قيم Shapley من نظرية الألعاب التعاونية: كل خاصية لاعب، وقيمتها متوسط مساهمتها الحدّية عبر كل ترتيب ممكن لإضافة الخصائص، ومجموع القيم يساوي بالضبط التنبؤ ناقص القيمة الأساسية. الحساب الدقيق أُسّي الكلفة، لذلك نستخدم نسخًا مثل KernelSHAP (لأي نموذج) وTreeSHAP (دقيق وسريع للغابات والتعزيز) وDeepSHAP وLinearSHAP. أما LIME فيلائم نموذجًا بسيطًا موزونًا على عينات مُغيَّرة حول مدخل واحد، وهو سريع لكن بلا ضمان للاتساق. وكثير من الفرق تستخدم LIME للفحص السريع وSHAP للتقرير."
+   },
+   "formula": "prediction = baseline value + Σ (SHAP value of each feature)"
+  },
+  {
+   "id": "explanation-not-causation",
+   "type": "watch",
+   "session": "13.3",
+   "slide": 47,
+   "name": {
+    "en": "An explanation is not a cause",
+    "ar": "التفسير ليس سببًا"
+   },
+   "text": {
+    "en": "A high SHAP value means the model relied on a feature, not that changing it in the real world would change the outcome. A model can learn a proxy, such as a zip code standing in for a protected attribute, and the explainer will faithfully call it important. Models can even be built to show harmless-looking LIME or SHAP output while relying on biased features. Treat every explanation as a hypothesis to test with domain knowledge, causal analysis or experiments.",
+    "ar": "قيمة SHAP المرتفعة تعني أن النموذج اعتمد على الخاصية، لا أن تغييرها في الواقع سيغيّر النتيجة. قد يتعلم النموذج متغيرًا بديلًا (Proxy)، مثل الرمز البريدي الذي يحل محل صفة محمية، وستصفه أداة التفسير بأمانة بأنه مهم. بل يمكن بناء نموذج يُظهر تفسيرات LIME أو SHAP تبدو بريئة بينما يعتمد على خصائص متحيزة. لذا تعامل مع كل تفسير على أنه فرضية تُختبر بمعرفة المجال أو بالتحليل السببي أو بالتجارب."
+   }
+  },
+  {
+   "id": "grid-vs-random-search",
+   "type": "code",
+   "session": "13.4",
+   "slide": 14,
+   "name": {
+    "en": "Grid search vs random search in scikit-learn",
+    "ar": "البحث الشبكي مقابل البحث العشوائي في scikit-learn"
+   },
+   "text": {
+    "en": "GridSearchCV tries every combination in param_grid, so it is guaranteed to find the best point inside the grid, but its cost grows exponentially with each added hyperparameter. RandomizedSearchCV samples n_iter combinations from param_distributions; with the same budget it covers high-dimensional spaces better and is a strong default when it is unclear which parameters matter. Both score each candidate with cv folds, never on the test set.",
+    "ar": "يجرّب GridSearchCV كل توليفة في param_grid، فيضمن إيجاد أفضل نقطة داخل الشبكة، لكن كلفته تتضاعف أسيًا مع كل معامل فائق يُضاف. أما RandomizedSearchCV فيأخذ n_iter توليفة عشوائية من param_distributions، ويغطي الفضاءات كثيرة الأبعاد أفضل بالميزانية نفسها، وهو خيار افتراضي قوي عندما لا نعرف أي المعاملات أهم. وكلاهما يقيّم كل مرشح بطيّات cv، وليس على مجموعة الاختبار أبدًا."
+   },
+   "formula": "GridSearchCV(estimator=model, param_grid=grid, cv=5, scoring='f1') ; RandomizedSearchCV(estimator=model, param_distributions=dist, n_iter=50, cv=5)"
+  },
+  {
+   "id": "tuning-leakage",
+   "type": "watch",
+   "session": "13.4",
+   "slide": 21,
+   "name": {
+    "en": "Never tune on the test set",
+    "ar": "لا تضبط المعاملات على مجموعة الاختبار أبدًا"
+   },
+   "text": {
+    "en": "Choosing hyperparameters by their test-set score is data leakage: the test set stops being unseen and the reported score becomes optimistic. Tune with cross-validation on the training data, use nested CV when you also need an unbiased estimate, and touch the test set once at the end. Also look at the spread across folds (a 'best' score can be noise) and fix random seeds so runs can be reproduced.",
+    "ar": "اختيار المعاملات الفائقة بناءً على نتيجتها في مجموعة الاختبار تسرّب للبيانات (Data Leakage): تفقد مجموعة الاختبار صفة «غير المرئية» وتصبح النتيجة المعلنة متفائلة. اضبط بالتحقق المتقاطع على بيانات التدريب، واستخدم التحقق المتقاطع المتداخل إذا احتجت أيضًا تقديرًا غير متحيز، ولا تستخدم مجموعة الاختبار إلا مرة واحدة في النهاية. وانتبه كذلك لتشتت النتائج بين الطيّات (فقد تكون «أفضل» نتيجة مجرد ضجيج)، وثبّت البذور العشوائية لتتمكن من إعادة التجارب."
+   }
+  },
+  {
+   "id": "xgboost-objective",
+   "type": "formula",
+   "session": "13.5",
+   "slide": 22,
+   "name": {
+    "en": "XGBoost's regularized objective",
+    "ar": "دالة الهدف المنظَّمة في XGBoost"
+   },
+   "text": {
+    "en": "XGBoost minimizes Obj = L + Ω. The loss L measures how wrong the predictions are (logloss for binary classification, squared error for regression), and Ω penalizes complex trees. In Ω, T is the number of leaves and w the leaf weights: γ (gamma) is the minimum gain needed for a new split, λ (reg_lambda) is an L2 penalty that shrinks leaf weights smoothly, and α (reg_alpha) is an L1 penalty that can push some weights to exactly zero. Raise them when training scores are far better than validation scores.",
+    "ar": "يقلّل XGBoost دالة الهدف Obj = L + Ω. الخسارة L تقيس مقدار خطأ التنبؤات (logloss للتصنيف الثنائي، ومربع الخطأ للانحدار)، وΩ تعاقب الأشجار المعقدة. في Ω يمثل T عدد الأوراق وw أوزانها: γ (gamma) هو أقل مكسب مطلوب لإضافة تقسيم جديد، وλ (reg_lambda) عقوبة L2 تقلّص أوزان الأوراق بسلاسة، وα (reg_alpha) عقوبة L1 قد تجعل بعض الأوزان صفرًا تمامًا. ارفع قيمها عندما يكون أداء التدريب أفضل بكثير من أداء التحقق."
+   },
+   "formula": "Obj(θ) = L(θ) + Ω(θ) ; Ω(f) = γT + ½λΣw² (α adds an L1 penalty on the leaf weights)"
+  },
+  {
+   "id": "xgboost-learning-rate",
+   "type": "formula",
+   "session": "13.5",
+   "slide": 23,
+   "name": {
+    "en": "Learning rate (eta) and the number of trees",
+    "ar": "معدّل التعلّم (eta) وعدد الأشجار"
+   },
+   "text": {
+    "en": "Each new tree's output is scaled by η before it is added. A high η overcorrects, can oscillate and overfits quickly; a low η takes small, careful steps and needs more trees (n_estimators). The standard recipe is a low learning rate (common range 0.01–0.3, often 0.05–0.1) with many trees, plus early_stopping_rounds on a validation set to decide when to stop. Example from the slides: start at 50 with an actual value of 70 and η = 0.1, and the prediction moves 50 → 52.0 → 53.8.",
+    "ar": "يُضرب ناتج كل شجرة جديدة في η قبل إضافته. القيمة العالية لـ η تبالغ في التصحيح وقد تتذبذب وتسبب فرط الملاءمة بسرعة، والقيمة المنخفضة تخطو خطوات صغيرة حذرة وتحتاج أشجارًا أكثر (n_estimators). والوصفة المعتادة معدّل تعلّم منخفض (المدى الشائع 0.01–0.3، وغالبًا 0.05–0.1) مع أشجار كثيرة، إضافة إلى early_stopping_rounds على مجموعة تحقق لتحديد وقت التوقف. مثال من الشرائح: نبدأ من 50 والقيمة الفعلية 70 وη = 0.1، فيتحرك التنبؤ من 50 إلى 52.0 ثم إلى 53.8."
+   },
+   "formula": "New prediction = Old prediction + η × (new tree's output)"
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "confusion-matrix-metrics",
+   "file": "13_1_Metrics.ipynb",
+   "session": "13.1",
+   "text": {
+    "en": "The metrics notebook uses the V5 auto-insurance data (target fraud_reported, 80/20 split with random_state = 13) and, after every classifier, prints the confusion table with precision, recall, F1, accuracy (PCC) and MCC through one reusable helper.",
+    "ar": "يستخدم دفتر المقاييس بيانات التأمين V5 (الهدف fraud_reported، وتقسيم 80/20 مع random_state = 13)، ويعرض بعد كل مصنّف جدول الالتباس مع Precision وRecall وF1 والدقة الكلية (PCC) وMCC عبر دالة مساعدة واحدة يُعاد استخدامها."
+   },
+   "snippet": "from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score, matthews_corrcoef\n\ndef report(model):\n    pred = model.fit(training_features, training_target).predict(test_features)\n    tn, fp, fn, tp = confusion_matrix(test_target, pred).ravel()\n    print('TN, FP, FN, TP:', tn, fp, fn, tp)\n    print('Precision:', precision_score(test_target, pred), 'Recall:', recall_score(test_target, pred))\n    print('Specificity:', tn / (tn + fp), 'F1:', f1_score(test_target, pred), 'MCC:', matthews_corrcoef(test_target, pred))"
+  },
+  {
+   "concept": "explanation-taxonomy",
+   "file": "13.3 Explanation.ipynb",
+   "session": "13.3",
+   "text": {
+    "en": "The explanation notebook trains one Random Forest (100 trees, max_depth = 9) on a stratified 80/20 split and moves from global explanations of the whole model to local explanations of one claim; SHAP, LIME and Anchors are installed later, only when they are needed.",
+    "ar": "يدرّب دفتر التفسير غابة عشوائية واحدة (100 شجرة وmax_depth = 9) على تقسيم طبقي 80/20، ثم ينتقل من التفسيرات الشاملة للنموذج كله إلى التفسيرات المحلية لمطالبة واحدة، ولا تُثبَّت SHAP وLIME وAnchors إلا لاحقًا عند الحاجة إليها."
+   },
+   "snippet": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\n\nrf = RandomForestClassifier(n_estimators=100, max_depth=9, random_state=13)\nrf.fit(training_features, training_target)\n# Global view: how much does test accuracy drop when one column is shuffled?\nimp = permutation_importance(rf, test_features, test_target, n_repeats=10, random_state=13)\nprint(pd.Series(imp.importances_mean, index=test_features.columns).sort_values(ascending=False).head(5))"
+  },
+  {
+   "concept": "tuning-leakage",
+   "file": "13.5 Auto Insurance - Fair Comparison.ipynb",
+   "session": "13.4",
+   "text": {
+    "en": "The fair-comparison notebook gives every algorithm its own RandomizedSearchCV (30 iterations, stratified 5-fold CV on the training data only, scored on accuracy) and uses the untouched test set once at the end, so a tuned SVM is never compared with default settings of the other models.",
+    "ar": "يمنح دفتر المقارنة العادلة كل خوارزمية بحثًا عشوائيًا خاصًا بها RandomizedSearchCV (30 تكرارًا، وتحقق متقاطع طبقي بخمس طيّات على بيانات التدريب فقط، ومعيار الدقة)، ويستخدم مجموعة الاختبار غير الملموسة مرة واحدة في النهاية، حتى لا يُقارن SVM مضبوط بالإعدادات الافتراضية للنماذج الأخرى."
+   },
+   "snippet": "from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV\n\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=13)\nsearch = RandomizedSearchCV(RandomForestClassifier(random_state=13), rf_params,\n                            n_iter=30, scoring='accuracy', cv=cv, random_state=13, n_jobs=-1)\nsearch.fit(training_features, training_target)   # tuning sees training data only\nprint(search.best_params_)\nprint('Test accuracy (used once):', search.best_estimator_.score(test_features, test_target))"
+  },
+  {
+   "concept": "xgboost-learning-rate",
+   "file": "13.5 Auto Insurance_SVM_RF_XGBoost_Grid_Random_Comparison.ipynb",
+   "session": "13.5",
+   "text": {
+    "en": "The comparison notebook evaluates an RBF SVM, a Random Forest and XGBoost in default, random-search and grid-search forms on a stratified split, and reports accuracy, precision, recall, F1, ROC-AUC, false positives and false negatives, because a fraud model can be accurate while missing many frauds.",
+    "ar": "يقيّم دفتر المقارنة نماذج RBF SVM والغابة العشوائية وXGBoost بإعداداتها الافتراضية وبعد البحث العشوائي والبحث الشبكي على تقسيم طبقي، ويعرض الدقة وPrecision وRecall وF1 وROC-AUC وعدد الإيجابيات الكاذبة والسلبيات الكاذبة، لأن نموذج الاحتيال قد يكون دقيقًا وهو يفوّت كثيرًا من حالات الاحتيال."
+   },
+   "snippet": "from xgboost import XGBClassifier\nfrom sklearn.metrics import confusion_matrix, recall_score, roc_auc_score\n\nspw = (y_train == 0).sum() / (y_train == 1).sum()   # negatives / positives\nxgb = XGBClassifier(n_estimators=500, learning_rate=0.05, max_depth=6, subsample=0.8,\n                    colsample_bytree=0.8, scale_pos_weight=spw, eval_metric='logloss')\nxgb.fit(X_train, y_train)\npred, score = xgb.predict(X_test), xgb.predict_proba(X_test)[:, 1]\ntn, fp, fn, tp = confusion_matrix(y_test, pred).ravel()\nprint('FN:', fn, 'Recall:', recall_score(y_test, pred), 'AUC:', roc_auc_score(y_test, score))"
+  }
+ ],
+ "mistakes": [
+  {
+   "session": "13.1",
+   "slide": 83,
+   "text": {
+    "en": "Slide error in the ROC worked example: it computes TPR = 3 / (3 + 1) = 0.75 and FPR = 2 / (2 + 4) = 0.33. With the matrix on slide 80 (3 men predicted as men, 2 men as women, 1 woman as a man, 4 women as women, men = positive) we have TP = 3, FN = 2, FP = 1 and TN = 4, so TPR = 3 / (3 + 2) = 0.6 and FPR = 1 / (1 + 4) = 0.2. The 0.75 is actually the precision. For TPR and FPR, always divide by the actual-class totals.",
+    "ar": "خطأ في مثال ROC المحلول: تحسب الشريحة TPR = 3 / (3 + 1) = 0.75 وFPR = 2 / (2 + 4) = 0.33. لكن وفق المصفوفة في الشريحة 80 (3 رجال صُنّفوا رجالًا، و2 رجال صُنّفوا نساءً، وامرأة واحدة صُنّفت رجلًا، و4 نساء صُنّفن نساءً، والرجال هم الفئة الموجبة) يكون TP = 3 وFN = 2 وFP = 1 وTN = 4، إذن TPR = 3 / (3 + 2) = 0.6 وFPR = 1 / (1 + 4) = 0.2. أما 0.75 فهي في الحقيقة قيمة Precision. في TPR وFPR نقسم دائمًا على مجموع الفئة الفعلية."
+   }
+  },
+  {
+   "session": "13.1",
+   "slide": 57,
+   "text": {
+    "en": "Mixing up error-rate denominators. Slide 57 divides Type I and Type II errors by all examples, while slide 58 sets Type II error equal to the false dismissal rate FN / (TP + FN); these are different numbers. As rates, Type I matches the false alarm rate FP / (FP + TN) = 1 − specificity and Type II matches the false dismissal rate FN / (TP + FN) = 1 − recall. Always state which denominator you used.",
+    "ar": "الخلط بين مقامات معدلات الخطأ. تقسم الشريحة 57 خطأ النوع الأول وخطأ النوع الثاني على جميع الأمثلة، بينما تجعل الشريحة 58 خطأ النوع الثاني مساويًا لمعدل الإغفال FN / (TP + FN)، وهما رقمان مختلفان. وكمعدلات، يقابل النوع الأول معدل الإنذار الكاذب FP / (FP + TN) = 1 − Specificity، ويقابل النوع الثاني معدل الإغفال FN / (TP + FN) = 1 − Recall. فاذكر دائمًا المقام الذي استخدمته."
+   }
+  },
+  {
+   "session": "13.2",
+   "slide": 12,
+   "text": {
+    "en": "Running ordinary, shuffled K-fold on time-ordered data. The validation folds then contain records from before the training records, so the model is judged on a past it learned about from the future, and the estimate looks better than real use. Use walk-forward or rolling/expanding windows: train on the past and validate on the future.",
+    "ar": "استخدام K-Fold العادي مع الخلط على بيانات مرتبة زمنيًا. عندها تحتوي طيّات التحقق على سجلات أقدم من سجلات التدريب، فيُقيَّم النموذج على ماضٍ تعلّم عنه من المستقبل، ويبدو التقدير أفضل من الاستخدام الحقيقي. استخدم التحقق المتقدّم مع الزمن (Walk-Forward) أو النوافذ المتدحرجة/المتوسعة: درّب على الماضي وتحقق على المستقبل."
+   }
+  },
+  {
+   "session": "13.3",
+   "slide": 18,
+   "text": {
+    "en": "Reading a global surrogate without checking its fidelity. A shallow tree trained on the black box's predictions is only an approximation; if it matches those predictions poorly (for example, a low R² against them), it explains its own approximation, not the real model. Measure fidelity first, then read its branches.",
+    "ar": "قراءة النموذج البديل الشامل (Global Surrogate) دون فحص مدى مطابقته. الشجرة الضحلة المدرَّبة على تنبؤات الصندوق الأسود مجرد تقريب، فإذا كانت مطابقتها لتلك التنبؤات ضعيفة (مثل R² منخفضة مقارنة بها) فهي تشرح تقريبها الخاص لا النموذج الحقيقي. قِس المطابقة أولًا ثم اقرأ فروعها."
+   }
+  },
+  {
+   "session": "13.4",
+   "slide": 4,
+   "text": {
+    "en": "Slide error: the feature-importance table says boosting's 'Cover' is the number of splits. In the explainability deck (slide 30) and the XGBoost deck (slide 31), the split count is called 'weight', and cover is the average number of training examples affected by splits on that feature. Gain, the average loss reduction from those splits, is usually the most informative of the three.",
+    "ar": "خطأ في الشريحة: يذكر جدول أهمية الخصائص أن «Cover» في التعزيز تعني عدد التقسيمات. لكن في عرض التفسير (الشريحة 30) وعرض XGBoost (الشريحة 31) يُسمّى عدد التقسيمات «weight»، أما cover فهي متوسط عدد أمثلة التدريب التي تتأثر بالتقسيمات على تلك الخاصية. وGain، أي متوسط تقليل الخسارة الناتج عن تلك التقسيمات، هو غالبًا الأكثر فائدة بين الثلاثة."
+   }
+  },
+  {
+   "session": "13.5",
+   "slide": 15,
+   "text": {
+    "en": "Thinking XGBoost builds all its trees in parallel. Boosting rounds stay strictly sequential, because tree N + 1 needs the errors left by tree N. The parallelism is inside one tree, when candidate splits are evaluated across CPU cores. Only bagging methods such as Random Forest can train their trees at the same time.",
+    "ar": "الاعتقاد بأن XGBoost يبني كل أشجاره بالتوازي. جولات التعزيز تبقى متتابعة تمامًا، لأن الشجرة N + 1 تحتاج الأخطاء التي تركتها الشجرة N. والتوازي يحدث داخل الشجرة الواحدة عند تقييم التقسيمات المرشحة على أنوية المعالج. أما طرق التجميع (Bagging) مثل الغابة العشوائية فهي وحدها التي تستطيع تدريب أشجارها في الوقت نفسه."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "session": "13.1",
+   "slide": 51,
+   "q": {
+    "en": "A baseline fraud model scores 75% accuracy and the best model 89.5%. What is the absolute improvement, and what is the lift?",
+    "ar": "حقق النموذج المرجعي لكشف الاحتيال دقة 75% وحقق أفضل نموذج 89.5%. ما التحسن المطلق؟ وما قيمة الرفع (Lift)؟"
+   },
+   "a": {
+    "en": "+14.5 percentage points absolute; lift = 89.5 ÷ 75 ≈ 1.19×, which is a 19.3% relative improvement over the baseline.",
+    "ar": "التحسن المطلق 14.5 نقطة مئوية، والرفع = 89.5 ÷ 75 ≈ 1.19 مرة، أي تحسن نسبي قدره 19.3% مقارنة بالنموذج المرجعي."
+   }
+  },
+  {
+   "session": "13.2",
+   "slide": 9,
+   "q": {
+    "en": "With 200 records and 5-fold cross-validation, how many records are in each fold, and how many times is each record used for validation?",
+    "ar": "لديك 200 سجل وتستخدم تحققًا متقاطعًا بخمس طيّات. كم سجلًا في كل طيّة؟ وكم مرة يُستخدم كل سجل للتحقق؟"
+   },
+   "a": {
+    "en": "40 records per fold; each record is validated exactly once and used for training in the other 4 runs.",
+    "ar": "40 سجلًا في كل طيّة، ويُستخدم كل سجل للتحقق مرة واحدة بالضبط، وللتدريب في التجارب الأربع الأخرى."
+   }
+  },
+  {
+   "session": "13.3",
+   "slide": 4,
+   "q": {
+    "en": "What is the difference between interpretability and explainability?",
+    "ar": "ما الفرق بين قابلية التفسير (Interpretability) وقابلية الشرح (Explainability)؟"
+   },
+   "a": {
+    "en": "Interpretability is a property of the model: a person can follow its logic directly, like a small decision tree. Explainability is a property of a method added afterwards (such as LIME or SHAP) that accounts for one specific prediction, even from a black box.",
+    "ar": "قابلية التفسير خاصية في النموذج نفسه: يستطيع الإنسان تتبّع منطقه مباشرة مثل شجرة قرار صغيرة. أما قابلية الشرح فخاصية لطريقة تُضاف لاحقًا (مثل LIME أو SHAP) تفسّر تنبؤًا محددًا حتى لو كان النموذج صندوقًا أسود."
+   }
+  },
+  {
+   "session": "13.4",
+   "slide": 17,
+   "q": {
+    "en": "Why use nested cross-validation when tuning hyperparameters?",
+    "ar": "لماذا نستخدم التحقق المتقاطع المتداخل (Nested CV) عند ضبط المعاملات الفائقة؟"
+   },
+   "a": {
+    "en": "The inner loop searches the hyperparameters and the outer loop estimates generalization error on data the search never saw, which removes the optimistic bias of tuning and evaluating on the same data.",
+    "ar": "لأن الحلقة الداخلية تبحث عن المعاملات الفائقة، والحلقة الخارجية تقدّر خطأ التعميم على بيانات لم يرها البحث، فيزول التحيز المتفائل الناتج عن الضبط والتقييم على البيانات نفسها."
+   }
+  },
+  {
+   "session": "13.5",
+   "slide": 30,
+   "q": {
+    "en": "What is a common starting value for XGBoost's scale_pos_weight, and what does it do?",
+    "ar": "ما القيمة الابتدائية الشائعة للمعامل scale_pos_weight في XGBoost؟ وما وظيفته؟"
+   },
+   "a": {
+    "en": "The number of negative examples ÷ the number of positive examples. It gives the minority (positive) class more weight in the loss without changing the dataset.",
+    "ar": "عدد الأمثلة السالبة ÷ عدد الأمثلة الموجبة. وهو يعطي الفئة الأقلية (الموجبة) وزنًا أكبر في دالة الخسارة دون تغيير البيانات نفسها."
+   }
+  }
+ ],
+ "map": {
+  "root": {
+   "en": "Week 13: evaluate, explain, optimize",
+   "ar": "الأسبوع 13: التقييم والتفسير والتحسين"
+  },
+  "branches": [
+   {
+    "id": "b1",
+    "session": "13.1",
+    "label": {
+     "en": "Assessing predictions",
+     "ar": "تقييم التنبؤات"
+    },
+    "def": {
+     "en": "Metrics that match how the model will be used.",
+     "ar": "مقاييس تناسب طريقة استخدام النموذج."
+    },
+    "children": [
+     {
+      "id": "b1-1",
+      "session": "13.1",
+      "slide": 52,
+      "label": {
+       "en": "Confusion matrix",
+       "ar": "مصفوفة الالتباس"
+      },
+      "def": {
+       "en": "TN, FP, FN, TP: two correct outcomes, two errors.",
+       "ar": "TN وFP وFN وTP: نتيجتان صحيحتان وخطآن."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "13.1",
+      "slide": 61,
+      "label": {
+       "en": "Precision vs recall",
+       "ar": "Precision مقابل Recall"
+      },
+      "def": {
+       "en": "Fewer false alarms vs fewer missed positives.",
+       "ar": "إنذارات كاذبة أقل مقابل حالات موجبة فائتة أقل."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "13.1",
+      "slide": 70,
+      "label": {
+       "en": "ROC & AUC",
+       "ar": "ROC وAUC"
+      },
+      "def": {
+       "en": "TPR vs FPR over all thresholds; 0.5 = random.",
+       "ar": "TPR مقابل FPR عبر كل العتبات؛ 0.5 = عشوائي."
+      }
+     },
+     {
+      "id": "b1-4",
+      "session": "13.1",
+      "slide": 112,
+      "label": {
+       "en": "Regression metrics",
+       "ar": "مقاييس الانحدار"
+      },
+      "def": {
+       "en": "R², MAE, MSE and RMSE.",
+       "ar": "R² وMAE وMSE وRMSE."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "13.2",
+    "label": {
+     "en": "Validation schemes",
+     "ar": "طرق التحقق"
+    },
+    "def": {
+     "en": "Split the data so the score reflects unseen data.",
+     "ar": "تقسيم البيانات بحيث تعكس النتيجة الأداء على بيانات جديدة."
+    },
+    "children": [
+     {
+      "id": "b2-1",
+      "session": "13.2",
+      "slide": 4,
+      "label": {
+       "en": "Holdout 80/20",
+       "ar": "الحجز 80/20"
+      },
+      "def": {
+       "en": "Train once, test once on untouched data.",
+       "ar": "تدريب مرة واختبار مرة على بيانات لم تُلمس."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "13.2",
+      "slide": 12,
+      "label": {
+       "en": "K-fold CV",
+       "ar": "التحقق بـ K طيّة"
+      },
+      "def": {
+       "en": "Rotate the validation fold K times and average.",
+       "ar": "تدوير طيّة التحقق K مرات وحساب المتوسط."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "13.2",
+      "slide": 16,
+      "label": {
+       "en": "Stratified K-fold",
+       "ar": "K-Fold الطبقي"
+      },
+      "def": {
+       "en": "The same class mix in every fold.",
+       "ar": "نسب الفئات نفسها في كل طيّة."
+      }
+     },
+     {
+      "id": "b2-4",
+      "session": "13.2",
+      "slide": 18,
+      "label": {
+       "en": "Leave-P-Out",
+       "ar": "Leave-P-Out"
+      },
+      "def": {
+       "en": "All C(N, P) hold-out combinations.",
+       "ar": "كل توافيق الحجز C(N, P)."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "13.3",
+    "label": {
+     "en": "Explainability",
+     "ar": "التفسير"
+    },
+    "def": {
+     "en": "Understand the model and justify its decisions.",
+     "ar": "فهم النموذج وتبرير قراراته."
+    },
+    "children": [
+     {
+      "id": "b3-1",
+      "session": "13.3",
+      "slide": 7,
+      "label": {
+       "en": "Taxonomy",
+       "ar": "تصنيف الطرق"
+      },
+      "def": {
+       "en": "Intrinsic vs post-hoc, global vs local.",
+       "ar": "جوهري أم لاحق، شامل أم محلي."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "13.3",
+      "slide": 15,
+      "label": {
+       "en": "Permutation importance",
+       "ar": "أهمية التبديل"
+      },
+      "def": {
+       "en": "Shuffle a feature and measure the score drop.",
+       "ar": "خلط خاصية وقياس انخفاض النتيجة."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "13.3",
+      "slide": 20,
+      "label": {
+       "en": "LIME",
+       "ar": "LIME"
+      },
+      "def": {
+       "en": "A weighted local surrogate around one input.",
+       "ar": "نموذج بديل محلي موزون حول مدخل واحد."
+      }
+     },
+     {
+      "id": "b3-4",
+      "session": "13.3",
+      "slide": 21,
+      "label": {
+       "en": "SHAP",
+       "ar": "SHAP"
+      },
+      "def": {
+       "en": "Shapley values that sum to prediction − baseline.",
+       "ar": "قيم Shapley مجموعها = التنبؤ − القيمة الأساسية."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "13.4",
+    "label": {
+     "en": "Hyperparameter tuning",
+     "ar": "ضبط المعاملات الفائقة"
+    },
+    "def": {
+     "en": "Search settings for the lowest validation error.",
+     "ar": "البحث عن إعدادات تعطي أقل خطأ تحقق."
+    },
+    "children": [
+     {
+      "id": "b4-1",
+      "session": "13.4",
+      "slide": 7,
+      "label": {
+       "en": "Hyperparameters",
+       "ar": "المعاملات الفائقة"
+      },
+      "def": {
+       "en": "Settings fixed before training.",
+       "ar": "إعدادات تُحدَّد قبل التدريب."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "13.4",
+      "slide": 14,
+      "label": {
+       "en": "Grid vs random search",
+       "ar": "البحث الشبكي مقابل العشوائي"
+      },
+      "def": {
+       "en": "Exhaustive grid vs sampled combinations.",
+       "ar": "شبكة شاملة مقابل توليفات عشوائية."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "13.4",
+      "slide": 15,
+      "label": {
+       "en": "Bayesian optimization",
+       "ar": "التحسين البايزي"
+      },
+      "def": {
+       "en": "Surrogate model + acquisition function (Optuna, TPE).",
+       "ar": "نموذج بديل مع دالة اكتساب (Optuna وTPE)."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "13.4",
+      "slide": 18,
+      "label": {
+       "en": "Regularization & early stopping",
+       "ar": "التنظيم والإيقاف المبكر"
+      },
+      "def": {
+       "en": "Limit complexity; stop when validation stops improving.",
+       "ar": "تقييد التعقيد والتوقف عندما يتوقف تحسن التحقق."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "13.5",
+    "label": {
+     "en": "XGBoost",
+     "ar": "XGBoost"
+    },
+    "def": {
+     "en": "Regularized, optimized gradient boosting.",
+     "ar": "تعزيز متدرّج منظَّم ومحسَّن."
+    },
+    "children": [
+     {
+      "id": "b5-1",
+      "session": "13.5",
+      "slide": 6,
+      "label": {
+       "en": "Bagging vs boosting",
+       "ar": "التجميع مقابل التعزيز"
+      },
+      "def": {
+       "en": "Parallel to cut variance vs sequential to cut bias.",
+       "ar": "بالتوازي لتقليل التباين مقابل بالتتابع لتقليل الانحياز."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "13.5",
+      "slide": 22,
+      "label": {
+       "en": "Regularized objective",
+       "ar": "دالة الهدف المنظَّمة"
+      },
+      "def": {
+       "en": "Loss + γT + ½λΣw².",
+       "ar": "الخسارة + γT + ½λΣw²."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "13.5",
+      "slide": 23,
+      "label": {
+       "en": "Learning rate",
+       "ar": "معدّل التعلّم"
+      },
+      "def": {
+       "en": "A low η with more trees generalizes better.",
+       "ar": "η منخفض مع أشجار أكثر يعمّم أفضل."
+      }
+     },
+     {
+      "id": "b5-4",
+      "session": "13.5",
+      "slide": 30,
+      "label": {
+       "en": "Imbalanced data",
+       "ar": "البيانات غير المتوازنة"
+      },
+      "def": {
+       "en": "scale_pos_weight, training-only resampling, a tuned threshold.",
+       "ar": "scale_pos_weight وإعادة أخذ العينات على التدريب فقط وضبط العتبة."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "starters": {
+  "en": [
+   "When should I trust recall more than precision?",
+   "How do I choose between grid search, random search and Optuna?",
+   "What's the difference between SHAP and LIME, and which one should I show my manager?"
+  ],
+  "ar": [
+   "متى أهتم بالـ Recall أكثر من الـ Precision؟",
+   "كيف أختار بين Grid Search وRandom Search وOptuna؟",
+   "وش الفرق بين SHAP وLIME، وأيهم أعرضه على مديري؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "13.1",
+   "slide": 61,
+   "q": "In fraud detection, which metric answers: 'Of all the claims that really are fraud, how many did the model catch?'",
+   "tq": "في كشف الاحتيال، أي مقياس يجيب عن السؤال: «من بين كل المطالبات الاحتيالية فعلًا، كم منها اكتشف النموذج؟»",
+   "o": [
+    "Precision",
+    "Recall",
+    "Specificity",
+    "Accuracy (PCC)"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    "الدقة الكلية (PCC)"
+   ],
+   "a": 1,
+   "e": {
+    "en": "Recall = TP / (TP + FN) looks at the actual fraud cases. Precision looks at the claims the model flagged, and specificity at the legitimate claims.",
+    "ar": "Recall = TP / (TP + FN) ينظر إلى حالات الاحتيال الفعلية، أما Precision فينظر إلى المطالبات التي رصدها النموذج، وSpecificity إلى المطالبات السليمة."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "13.1",
+   "slide": 35,
+   "q": "You lower the classification threshold from 0.50 to 0.30. What usually happens?",
+   "tq": "خفّضت عتبة التصنيف من 0.50 إلى 0.30. ماذا يحدث عادةً؟",
+   "o": [
+    "False negatives rise and false positives fall",
+    "AUC rises because the model has improved",
+    "Precision and recall both rise",
+    "More positives are caught (FN ↓) but false alarms rise (FP ↑)"
+   ],
+   "to": [
+    "تزيد السلبيات الكاذبة وتقل الإيجابيات الكاذبة",
+    "ترتفع AUC لأن النموذج تحسّن",
+    "يرتفع Precision وRecall معًا",
+    "تُكتشف حالات موجبة أكثر (FN ↓) لكن تزيد الإنذارات الكاذبة (FP ↑)"
+   ],
+   "a": 3,
+   "e": {
+    "en": "A lower cutoff labels more cases as positive: fewer misses, more false alarms. AUC does not change, because it already covers all thresholds.",
+    "ar": "العتبة الأقل تصنّف حالات أكثر على أنها موجبة: إغفال أقل وإنذارات كاذبة أكثر. ولا تتغير AUC لأنها تغطي جميع العتبات أصلًا."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "13.1",
+   "slide": 53,
+   "q": "A fire-alarm model has TP = 40, FN = 5, FP = 10 and TN = 95. What is its precision?",
+   "tq": "نموذج إنذار حريق لديه TP = 40 وFN = 5 وFP = 10 وTN = 95. كم قيمة Precision؟",
+   "o": [
+    "0.889",
+    "0.900",
+    "0.800",
+    "0.905"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "Precision = TP / (TP + FP) = 40 / 50 = 0.80. The other options are recall (40/45 = 0.889), accuracy (135/150 = 0.90) and specificity (95/105 = 0.905).",
+    "ar": "Precision = TP / (TP + FP) = 40 / 50 = 0.80. أما الخيارات الأخرى فهي Recall (40/45 = 0.889) والدقة الكلية (135/150 = 0.90) وSpecificity (95/105 = 0.905)."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "13.2",
+   "slide": 18,
+   "q": "Leave-P-Out cross-validation with N = 10 records and P = 2 needs how many model fits?",
+   "tq": "كم عملية تدريب يحتاجها التحقق Leave-P-Out عندما يكون N = 10 سجلات وP = 2؟",
+   "o": [
+    "45",
+    "10",
+    "20",
+    "90"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 0,
+   "e": {
+    "en": "It tries every combination: C(10, 2) = (10 × 9) / 2 = 45. This combinatorial growth is why Leave-P-Out suits only small datasets and small P.",
+    "ar": "يجرّب كل التوافيق: C(10, 2) = (10 × 9) ÷ 2 = 45. وهذا النمو التوافقي هو سبب صلاحية Leave-P-Out للبيانات الصغيرة وقيم P الصغيرة فقط."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "13.3",
+   "slide": 20,
+   "q": "Which step belongs to LIME?",
+   "tq": "أي خطوة تنتمي إلى طريقة LIME؟",
+   "o": [
+    "Average a feature's marginal contribution over every order of adding features",
+    "Shuffle one column and measure the drop in the score",
+    "Integrate gradients along a path from a baseline input",
+    "Fit a weighted simple model on perturbed samples around one input"
+   ],
+   "to": [
+    "حساب متوسط المساهمة الحدّية للخاصية عبر كل ترتيب لإضافة الخصائص",
+    "خلط عمود واحد وقياس انخفاض النتيجة",
+    "تكامل التدرجات على مسار يبدأ من مدخل أساسي",
+    "ملاءمة نموذج بسيط موزون على عينات مُغيَّرة حول مدخل واحد"
+   ],
+   "a": 3,
+   "e": {
+    "en": "LIME perturbs one input, weights the samples by closeness and reads a simple local model. The other options describe SHAP, permutation importance and Integrated Gradients.",
+    "ar": "LIME يغيّر مدخلًا واحدًا ويزن العينات حسب قربها ثم يقرأ نموذجًا محليًا بسيطًا. أما الخيارات الأخرى فتصف SHAP وأهمية التبديل والتدرجات المتكاملة."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "13.3",
+   "slide": 21,
+   "q": "For one claim, the model's baseline (average) prediction is 0.20, and the SHAP values of its three features are +0.30, −0.05 and +0.10. What does the model predict for this claim?",
+   "tq": "لمطالبة واحدة، القيمة الأساسية (المتوسطة) لتنبؤ النموذج 0.20، وقيم SHAP لخصائصها الثلاث هي (+0.30) و(−0.05) و(+0.10). ما تنبؤ النموذج لهذه المطالبة؟",
+   "o": [
+    "0.35",
+    "0.55",
+    "0.65",
+    "0.45"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "SHAP is additive: prediction = baseline + ΣSHAP = 0.20 + 0.30 − 0.05 + 0.10 = 0.55. 0.65 ignores the minus sign, and 0.35 forgets the baseline.",
+    "ar": "SHAP جمعي: التنبؤ = القيمة الأساسية + مجموع قيم SHAP = 0.20 + 0.30 − 0.05 + 0.10 = 0.55. القيمة 0.65 تتجاهل إشارة السالب، و0.35 تنسى القيمة الأساسية."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "13.4",
+   "slide": 7,
+   "q": "Which statement best describes a hyperparameter?",
+   "tq": "أي عبارة تصف المعامل الفائق (Hyperparameter) بشكل أدق؟",
+   "o": [
+    "A setting chosen before training, such as max_depth or learning_rate",
+    "A coefficient the model learns from the data during training",
+    "The model's predicted probability for a new record",
+    "The final score on the test set"
+   ],
+   "to": [
+    "إعداد يُحدَّد قبل التدريب مثل max_depth أو learning_rate",
+    "معامل يتعلمه النموذج من البيانات أثناء التدريب",
+    "الاحتمال الذي يتنبأ به النموذج لسجل جديد",
+    "النتيجة النهائية على مجموعة الاختبار"
+   ],
+   "a": 0,
+   "e": {
+    "en": "Hyperparameters are not learned from the data; they are set before training and tuned with grid, random or Bayesian search.",
+    "ar": "المعاملات الفائقة لا تُتعلَّم من البيانات، بل تُحدَّد قبل التدريب وتُضبط بالبحث الشبكي أو العشوائي أو البايزي."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "13.4",
+   "slide": 14,
+   "q": "With the same compute budget, why is random search often preferred over grid search?",
+   "tq": "لماذا يُفضَّل البحث العشوائي غالبًا على البحث الشبكي بالميزانية الحسابية نفسها؟",
+   "o": [
+    "It is guaranteed to find the best point in the grid",
+    "It builds a surrogate model of the objective",
+    "It covers high-dimensional spaces better and often gets near-optimal results in fewer iterations",
+    "It never needs cross-validation"
+   ],
+   "to": [
+    "لأنه يضمن إيجاد أفضل نقطة في الشبكة",
+    "لأنه يبني نموذجًا بديلًا لدالة الهدف",
+    "لأنه يغطي الفضاءات كثيرة الأبعاد أفضل ويصل غالبًا إلى نتائج قريبة من المثلى بتكرارات أقل",
+    "لأنه لا يحتاج إلى تحقق متقاطع أبدًا"
+   ],
+   "a": 2,
+   "e": {
+    "en": "The guarantee belongs to grid search (inside its grid) and the surrogate to Bayesian optimization. Random search still scores its candidates with CV.",
+    "ar": "الضمان من خصائص البحث الشبكي (داخل شبكته)، والنموذج البديل من خصائص التحسين البايزي، والبحث العشوائي يقيّم مرشحيه بالتحقق المتقاطع أيضًا."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "13.5",
+   "slide": 22,
+   "q": "In XGBoost's penalty Ω(f) = γT + ½λΣw², what happens when you raise γ (gamma)?",
+   "tq": "في عقوبة XGBoost Ω(f) = γT + ½λΣw²، ماذا يحدث عند رفع γ (gamma)؟",
+   "o": [
+    "Leaf weights are allowed to grow larger",
+    "A split needs more gain, so trees get fewer, more conservative splits",
+    "The learning rate increases",
+    "Missing values must be imputed first"
+   ],
+   "to": [
+    "يُسمح لأوزان الأوراق بأن تكبر",
+    "يحتاج التقسيم إلى مكسب أكبر، فتقل التقسيمات وتصبح الأشجار أكثر تحفظًا",
+    "يرتفع معدّل التعلّم",
+    "يجب تعويض القيم المفقودة أولًا"
+   ],
+   "a": 1,
+   "e": {
+    "en": "γ is the minimum gain needed to add a split, a cost per leaf. A higher γ prunes more and gives simpler trees; λ and α act on the leaf weights.",
+    "ar": "γ هو أقل مكسب مطلوب لإضافة تقسيم، أي كلفة لكل ورقة؛ ورفعه يقلّم أكثر ويعطي أشجارًا أبسط، أما λ وα فتؤثران في أوزان الأوراق."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "13.5",
+   "slide": 11,
+   "q": "Gradient boosting starts from a baseline prediction of 50 for a record whose actual value is 70. Each tree predicts the current residual, and the learning rate is 0.1. What is the prediction after two trees?",
+   "tq": "يبدأ التعزيز المتدرّج بتنبؤ أساسي قدره 50 لسجل قيمته الفعلية 70. كل شجرة تتنبأ بالباقي الحالي، ومعدّل التعلّم 0.1. ما التنبؤ بعد شجرتين؟",
+   "o": [
+    "54.0",
+    "52.0",
+    "70.0",
+    "53.8"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 3,
+   "e": {
+    "en": "Tree 1: 50 + 0.1 × 20 = 52.0, leaving a residual of 18. Tree 2: 52.0 + 0.1 × 18 = 53.8. 54.0 wrongly reuses the first residual, and 70 would need a learning rate of 1.",
+    "ar": "الشجرة الأولى: 50 + 0.1 × 20 = 52.0 ويبقى باقٍ قدره 18. الشجرة الثانية: 52.0 + 0.1 × 18 = 53.8. القيمة 54.0 تكرر الباقي الأول خطأً، والوصول إلى 70 يحتاج معدّل تعلّم يساوي 1."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "13.1",
+   "q": "A model has precision 0.8 and recall 0.5. What is its F1 score?",
+   "tq": "نموذج قيمة Precision له 0.8 وقيمة Recall 0.5. كم قيمة F1؟",
+   "o": [
+    "0.65",
+    "0.40",
+    "0.62",
+    "0.50"
+   ],
+   "a": 2,
+   "f": {
+    "en": "F1 = 2PR / (P + R) = 2 × 0.4 / 1.3 = 0.8 / 1.3 ≈ 0.62. The plain average (0.65) is higher, because the harmonic mean is pulled toward the weaker value.",
+    "ar": "F1 = 2PR ÷ (P + R) = 2 × 0.4 ÷ 1.3 = 0.8 ÷ 1.3 ≈ 0.62. المتوسط العادي (0.65) أعلى، لأن المتوسط التوافقي ينجذب نحو القيمة الأضعف."
+   }
+  },
+  {
+   "session": "13.2",
+   "q": "You run 10-fold cross-validation on 1,000 records. How many records are used for training and for validation in each run?",
+   "tq": "تطبّق تحققًا متقاطعًا بعشر طيّات على 1,000 سجل. كم سجلًا يُستخدم للتدريب وكم للتحقق في كل تجربة؟",
+   "o": [
+    "900 train / 100 validate",
+    "800 train / 200 validate",
+    "990 train / 10 validate",
+    "500 train / 500 validate"
+   ],
+   "a": 0,
+   "f": {
+    "en": "Fold size = 1,000 / 10 = 100 for validation; the other 9 folds (900 records) train the model.",
+    "ar": "حجم الطيّة = 1,000 ÷ 10 = 100 للتحقق، والطيّات التسع الأخرى (900 سجل) لتدريب النموذج."
+   }
+  },
+  {
+   "session": "13.4",
+   "q": "Tuning raised a model's F1 from 0.71 to 0.86. What is the relative improvement?",
+   "tq": "رفع الضبط قيمة F1 لنموذج من 0.71 إلى 0.86. كم نسبة التحسن النسبي؟",
+   "o": [
+    "15%",
+    "21%",
+    "17%",
+    "86%"
+   ],
+   "a": 1,
+   "f": {
+    "en": "(0.86 − 0.71) / 0.71 = 0.15 / 0.71 ≈ 21%. Divide by the old value: 15 is the gain in percentage points, and 17% comes from dividing by the new value.",
+    "ar": "(0.86 − 0.71) ÷ 0.71 = 0.15 ÷ 0.71 ≈ 21%. نقسم على القيمة القديمة: فـ15 هي الزيادة بالنقاط المئوية، و17% ناتجة عن القسمة على القيمة الجديدة."
+   }
+  },
+  {
+   "session": "13.5",
+   "q": "A training split has 900 legitimate claims and 100 fraudulent claims. What starting value of scale_pos_weight do the slides suggest?",
+   "tq": "يحتوي جزء التدريب على 900 مطالبة سليمة و100 مطالبة احتيالية. ما القيمة الابتدائية لـ scale_pos_weight التي تقترحها الشرائح؟",
+   "o": [
+    "0.11",
+    "10",
+    "1",
+    "9"
+   ],
+   "a": 3,
+   "f": {
+    "en": "Negatives / positives = 900 / 100 = 9. 0.11 is the ratio flipped, and 10 divides the total by the positives.",
+    "ar": "السالبة ÷ الموجبة = 900 ÷ 100 = 9. القيمة 0.11 هي النسبة مقلوبة، و10 ناتجة عن قسمة المجموع على الموجبة."
+   }
+  }
+ ]
+}

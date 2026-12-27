@@ -1,0 +1,1173 @@
+{
+ "week": 12,
+ "title": {
+  "en": "Ensemble Methods & Class Imbalance",
+  "ar": "طرق التجميع (Ensemble Methods) ومعالجة عدم توازن الفئات"
+ },
+ "bigIdea": {
+  "en": "Weak or unstable models, combined well, beat a single model: bagging and Random Forest average independent trees to cut variance, boosting adds trees one at a time to fix the remaining errors and cut bias, and stacking lets a meta-model blend different learners; when the class you care about is rare, rebalance or reweight it and judge models by recall, precision, F1 and cost, not accuracy alone.",
+  "ar": "النماذج الضعيفة أو غير المستقرة إذا جُمعت بذكاء تتفوق على النموذج الواحد: Bagging والغابة العشوائية يأخذان متوسط أشجار مستقلة لتقليل التباين، وBoosting يضيف الأشجار واحدة تلو الأخرى لإصلاح الأخطاء المتبقية وتقليل التحيّز، وStacking يترك لنموذج أعلى مهمة دمج نماذج مختلفة؛ وعندما تكون الفئة المهمة نادرة نعيد موازنتها أو وزنها، ونحكم على النماذج بـ Recall وPrecision وF1 والتكلفة، لا بالدقة (Accuracy) وحدها."
+ },
+ "sessions": [
+  {
+   "id": "12.1",
+   "title": {
+    "en": "Random Forest, Voting & Averaging",
+    "ar": "الغابة العشوائية (Random Forest): التصويت والمتوسط"
+   },
+   "summary": {
+    "en": "An ensemble trains many models and combines their predictions to reduce the errors that come from noise, bias and variance. A Random Forest grows hundreds of deep, unpruned trees, each on a bootstrap sample of the rows and with a random subset of features tried at every split, then takes a majority vote (classification) or an average (regression). The rows left out of each bootstrap sample (out-of-bag) give a built-in error estimate. The session's notebooks also compare Random Forest with TabFM, a pretrained tabular foundation model, on the auto-insurance fraud data.",
+    "ar": "التجميع (Ensemble) يدرّب عدة نماذج ويدمج تنبؤاتها لتقليل الأخطاء الناتجة عن الضجيج والتحيّز والتباين. والغابة العشوائية تبني مئات الأشجار العميقة غير المقلّمة، كل شجرة على عيّنة Bootstrap من الصفوف، مع تجربة مجموعة عشوائية من المتغيرات عند كل تقسيم، ثم تأخذ تصويت الأغلبية في التصنيف أو المتوسط في الانحدار. والصفوف التي لم تدخل عيّنة الشجرة (Out-of-Bag) تعطي تقديرًا مدمجًا للخطأ. وتقارن دفاتر الجلسة أيضًا بين الغابة العشوائية وTabFM، وهو نموذج أساس مدرَّب مسبقًا للبيانات الجدولية، على بيانات احتيال تأمين السيارات."
+   },
+   "points": [
+    {
+     "en": "Ensemble types: change the data distribution (bagging, boosting), change the input features (random forests) or change the class labels (error-correcting output coding).",
+     "ar": "أنواع التجميع: تغيير توزيع البيانات (Bagging وBoosting)، أو تغيير المتغيرات المدخلة (Random Forest)، أو تغيير تسميات الفئات (Error-Correcting Output Coding)."
+    },
+    {
+     "en": "Random Forest = Breiman's bagging + random feature selection: each tree sees its own bootstrap sample, and each node searches only m of the M features.",
+     "ar": "الغابة العشوائية = فكرة Bagging عند Breiman + الاختيار العشوائي للمتغيرات: كل شجرة ترى عيّنة Bootstrap خاصة بها، وكل عقدة تبحث في m متغيرًا فقط من أصل M."
+    },
+    {
+     "en": "Random feature choice decorrelates the trees, so averaging them cuts variance more than plain bagging, and weaker 'local' predictors also get a chance to define a split.",
+     "ar": "الاختيار العشوائي للمتغيرات يقلّل الارتباط بين الأشجار، فيصبح متوسطها أقل تباينًا من Bagging العادي، وتحصل المتغيرات الأضعف («المحلية») أيضًا على فرصة لتكون متغير التقسيم."
+    },
+    {
+     "en": "Prediction: each tree votes and the most common class wins, or the trees' class probabilities are averaged; a regression forest averages the trees' numbers.",
+     "ar": "التنبؤ: كل شجرة تصوّت والفئة الأكثر أصواتًا تفوز، أو نأخذ متوسط احتمالات الأشجار للفئات؛ وغابة الانحدار تأخذ متوسط قيم الأشجار."
+    },
+    {
+     "en": "Main tuning knobs: number of trees (about 500 is a common choice), node size, and the number of features tried at each split.",
+     "ar": "أهم معاملات الضبط: عدد الأشجار (حوالي 500 خيار شائع)، وحجم العقدة، وعدد المتغيرات التي تُجرَّب عند كل تقسيم."
+    },
+    {
+     "en": "Limits: a black box, can still overfit very noisy data, its importance scores favour categorical features with many levels, and in regression it cannot predict beyond the range seen in training.",
+     "ar": "القيود: نموذج صندوق أسود، وقد يفرط في التخصيص على البيانات كثيرة الضجيج، وتنحاز درجات أهمية المتغيرات فيه للمتغيرات الفئوية كثيرة المستويات، ولا يتنبأ في الانحدار خارج المدى الذي رآه في التدريب."
+    }
+   ],
+   "deck": "1 - InnovatiCS Random Forest.pdf"
+  },
+  {
+   "id": "12.2",
+   "title": {
+    "en": "Bagging and Boosting Models",
+    "ar": "نماذج Bagging وBoosting"
+   },
+   "summary": {
+    "en": "Bagging (bootstrap aggregating) fits the same learner on many bootstrap samples drawn with replacement and averages or votes their outputs; the models are independent, so training is parallel and the main effect is lower variance. Boosting trains learners one after another: misclassified records get heavier weights so the next learner focuses on them, and the final answer is a weighted vote, which mainly lowers bias. A 1-D example with decision stumps shows ten bagged stumps classifying a pattern that no single stump can.",
+    "ar": "Bagging (التجميع بالإقلاع Bootstrap Aggregating) يدرّب النموذج نفسه على عيّنات Bootstrap كثيرة مسحوبة مع الإرجاع، ثم يأخذ متوسط مخرجاتها أو تصويتها؛ والنماذج مستقلة، لذلك يكون التدريب متوازيًا وأثره الأساسي تقليل التباين. أما Boosting فيدرّب النماذج واحدًا بعد الآخر: تزداد أوزان السجلات المصنّفة خطأً ليركّز عليها النموذج التالي، ويكون الناتج النهائي تصويتًا مرجّحًا، فيقلّل التحيّز بالدرجة الأولى. ومثال أحادي البعد بجذوع القرار (Decision Stumps) يوضح كيف تصنّف عشرة جذوع مجمّعة نمطًا لا يستطيع أي جذع وحده تصنيفه."
+   },
+   "points": [
+    {
+     "en": "Bootstrap sample: draw n rows at random with replacement, so some rows repeat and others are left out.",
+     "ar": "عيّنة Bootstrap: نسحب n صفًا عشوائيًا مع الإرجاع، فيتكرر بعض الصفوف ويغيب بعضها."
+    },
+    {
+     "en": "Bagging: fit a model on each sample, then average (regression) or take the majority vote (classification); it helps most with high-variance learners such as unpruned trees.",
+     "ar": "Bagging: ندرّب نموذجًا على كل عيّنة، ثم نأخذ المتوسط في الانحدار أو تصويت الأغلبية في التصنيف؛ وفائدته الكبرى مع النماذج عالية التباين مثل الأشجار غير المقلّمة."
+    },
+    {
+     "en": "Feature bagging (the random subspace method) samples columns instead of rows; Random Forest adds this randomness on top of bagging.",
+     "ar": "Feature Bagging (طريقة الفضاء الجزئي العشوائي Random Subspace) يسحب أعمدة بدل الصفوف، والغابة العشوائية تضيف هذه العشوائية فوق Bagging."
+    },
+    {
+     "en": "Boosting: all records start with equal weight; after each round, wrong ones gain weight and right ones lose weight, so hard cases are picked more often.",
+     "ar": "Boosting: تبدأ كل السجلات بأوزان متساوية، وبعد كل جولة يزيد وزن السجلات الخاطئة ويقل وزن الصحيحة، فتُختار الحالات الصعبة أكثر."
+    },
+    {
+     "en": "Bagging vs boosting: parallel vs sequential, equal vs weighted final average, variance vs bias; bagging fights overfitting while boosting can increase it.",
+     "ar": "Bagging مقابل Boosting: متوازٍ مقابل تسلسلي، ومتوسط متساوٍ مقابل متوسط مرجّح، وتقليل التباين مقابل تقليل التحيّز؛ Bagging يحارب فرط التخصيص بينما قد يزيده Boosting."
+    },
+    {
+     "en": "Boosting struggles when data is scarce, the base learner is too weak or too strong, or the labels are noisy.",
+     "ar": "يتعثر Boosting عندما تكون البيانات قليلة، أو يكون النموذج الأساسي ضعيفًا جدًا أو قويًا جدًا، أو تكون التسميات كثيرة الضجيج."
+    }
+   ],
+   "deck": "2 - InnovatiCS Bagging - Boosting  Models.pdf"
+  },
+  {
+   "id": "12.3",
+   "title": {
+    "en": "Gradient Boosting",
+    "ar": "التعزيز التدرّجي (Gradient Boosting)"
+   },
+   "summary": {
+    "en": "Gradient Boosting builds one strong model from many small trees added one at a time, each trained on the errors (residuals) that the trees before it left behind. It has three parts: a loss function to minimize, a weak learner (a shallow tree) and an additive model that keeps adding learners, with a learning rate that shrinks each tree's step. It grew out of AdaBoost when boosting was recast as an optimization problem, and it powers XGBoost, LightGBM and CatBoost. Compared with Random Forest it often reaches higher accuracy but overfits more easily and needs careful tuning.",
+    "ar": "التعزيز التدرّجي يبني نموذجًا قويًا واحدًا من أشجار صغيرة كثيرة تُضاف واحدة تلو الأخرى، وكل شجرة تتدرب على الأخطاء (البواقي Residuals) التي تركتها الأشجار السابقة. ويتكون من ثلاثة أجزاء: دالة خسارة (Loss Function) نريد تقليلها، ومتعلّم ضعيف (Weak Learner) هو شجرة ضحلة، ونموذج تجميعي (Additive Model) يضيف المتعلمين باستمرار، مع معدّل تعلّم (Learning Rate) يصغّر خطوة كل شجرة. وقد نشأ من AdaBoost عندما أُعيدت صياغة Boosting كمسألة تحسين، وهو أساس مكتبات XGBoost وLightGBM وCatBoost. ومقارنةً بالغابة العشوائية يصل غالبًا إلى دقة أعلى، لكنه أسرع إلى فرط التخصيص ويحتاج ضبطًا دقيقًا."
+   },
+   "points": [
+    {
+     "en": "A weak learner only has to beat chance (error rate below 1/2); boosting combines many of them into one strong learner.",
+     "ar": "المتعلّم الضعيف يكفي أن يتفوّق على التخمين العشوائي (معدل خطأ أقل من 1/2)، وBoosting يجمع كثيرًا منها في متعلّم قوي واحد."
+    },
+    {
+     "en": "Each new tree is fit to the residuals of the current model, not to y, and is then added to the model to update the residuals.",
+     "ar": "كل شجرة جديدة تُلاءَم على بواقي النموذج الحالي وليس على y مباشرة، ثم تُضاف إلى النموذج لتحديث البواقي."
+    },
+    {
+     "en": "'Gradient' means using calculus to find the direction that lowers the error fastest; the loss can be MSE for regression or cross-entropy for classification.",
+     "ar": "كلمة «Gradient» تعني استخدام التفاضل لإيجاد الاتجاه الذي يخفّض الخطأ بأسرع ما يمكن؛ والخسارة قد تكون MSE في الانحدار أو Cross-Entropy في التصنيف."
+    },
+    {
+     "en": "Random Forest vs Gradient Boosting: independent parallel trees that add diversity vs sequential trees that target leftover errors; RF is the stable baseline, GB has higher peak accuracy but a higher overfitting risk.",
+     "ar": "الغابة العشوائية مقابل Gradient Boosting: أشجار مستقلة متوازية تضيف تنوعًا، مقابل أشجار متتابعة تستهدف الأخطاء المتبقية؛ الغابة خط أساس مستقر، وGB يصل إلى دقة قصوى أعلى لكن خطر فرط التخصيص فيه أكبر."
+    },
+    {
+     "en": "Production libraries: XGBoost (the most widely adopted), LightGBM (Microsoft, fast and histogram-based, built for large data) and CatBoost (Yandex, native support for categorical features).",
+     "ar": "مكتبات الإنتاج: XGBoost (الأكثر انتشارًا)، وLightGBM من Microsoft (سريعة وتعتمد على المدرّجات Histogram وتناسب البيانات الضخمة)، وCatBoost من Yandex (تدعم المتغيرات الفئوية مباشرة)."
+    }
+   ],
+   "deck": "3 - InnovatiCS Bagging -Gradient Boosting.pdf"
+  },
+  {
+   "id": "12.4",
+   "title": {
+    "en": "AdaBoost and Stacking",
+    "ar": "AdaBoost والتكديس (Stacking)"
+   },
+   "summary": {
+    "en": "AdaBoost (adaptive boosting) chains decision stumps, trees with a single split. It picks the stump with the lowest Gini index, gives it an 'amount of say' from its total error, raises the weights of the samples it got wrong, lowers the rest, normalizes and repeats; the final class is the sign of the say-weighted vote. Stacking feeds the predictions of several level-0 models into a meta-model, and voting classifiers combine labels (hard) or probabilities (soft). The deck closes with feature importance, the main ensemble hyperparameters and TabFM, a foundation model that predicts new rows from labeled examples given as context.",
+    "ar": "AdaBoost (التعزيز التكيّفي) يربط سلسلة من جذوع القرار، أي أشجار بتقسيم واحد. يختار الجذع ذا أقل مؤشر Gini، ويعطيه «مقدار تأثير» (Amount of Say) محسوبًا من خطئه الكلي، ثم يرفع أوزان العيّنات التي أخطأ فيها ويخفض البقية، ويعيد التطبيع ويكرر؛ والفئة النهائية هي إشارة التصويت المرجّح بمقدار التأثير. أما التكديس (Stacking) فيمرّر تنبؤات عدة نماذج من المستوى صفر (Level-0) إلى نموذج أعلى (Meta-Model)، ومصنّفات التصويت تدمج التسميات (Hard Voting) أو الاحتمالات (Soft Voting). وتُختم الشرائح بأهمية المتغيرات وأهم المعاملات الفائقة للتجميع وTabFM، وهو نموذج أساس يتنبأ بالصفوف الجديدة من أمثلة معنونة تُعطى له كسياق."
+   },
+   "points": [
+    {
+     "en": "Start: every sample gets weight 1/N; build one stump per feature and keep the one with the lowest weighted Gini index.",
+     "ar": "البداية: كل عيّنة وزنها 1/N، ونبني جذعًا لكل متغير ونختار صاحب أقل مؤشر Gini مرجّح."
+    },
+    {
+     "en": "Total error = sum of the weights of the misclassified samples; amount of say α = ½·ln((1 − TE)/TE), so a more accurate stump gets more say.",
+     "ar": "الخطأ الكلي = مجموع أوزان العيّنات المصنّفة خطأً؛ ومقدار التأثير α = ½·ln((1 − TE)/TE)، فالجذع الأدق يحصل على تأثير أكبر."
+    },
+    {
+     "en": "Re-weight: wrong samples × e^α, right samples × e^(−α), then divide by the sum so the weights add up to 1; these weights shape the next stump.",
+     "ar": "إعادة الوزن: العيّنات الخاطئة × e^α، والصحيحة × e^(−α)، ثم نقسم على المجموع ليصبح مجموع الأوزان 1؛ وهذه الأوزان توجّه الجذع التالي."
+    },
+    {
+     "en": "Stacking: base (level-0) models are trained, and their predictions become the input features of a meta-model (level-1) that makes the final prediction.",
+     "ar": "التكديس: ندرّب النماذج الأساسية (Level-0)، وتصبح تنبؤاتها متغيرات مدخلة لنموذج أعلى (Level-1) يعطي التنبؤ النهائي."
+    },
+    {
+     "en": "Hard voting counts class labels; soft voting averages predicted probabilities and is often more accurate when those probabilities are reliable.",
+     "ar": "التصويت الصلب (Hard Voting) يعدّ تسميات الفئات، والتصويت الناعم (Soft Voting) يأخذ متوسط الاحتمالات المتوقعة، وغالبًا يكون أدق إذا كانت الاحتمالات موثوقة."
+    },
+    {
+     "en": "Feature importance: average impurity reduction (MDI) for Random Forest, gain, cover or SHAP for boosting, and permutation importance as a general method; stacking and voting have no direct importance of their own.",
+     "ar": "أهمية المتغيرات: متوسط انخفاض الشوائب (MDI) في الغابة العشوائية، وGain أو Cover أو SHAP في Boosting، وأهمية التبديل (Permutation Importance) كطريقة عامة؛ أما Stacking والتصويت فليست لهما أهمية مباشرة خاصة بهما."
+    }
+   ],
+   "deck": "4 - InnovatiCS AdaBoost - Stacking.pdf"
+  },
+  {
+   "id": "12.5",
+   "title": {
+    "en": "Class Imbalanced Problem",
+    "ar": "مشكلة عدم توازن الفئات (Class Imbalance)"
+   },
+   "summary": {
+    "en": "In imbalanced data one class vastly outnumbers the other: phishing e-mails, card fraud, network intrusions, rare diseases, paper sheet-breaks in manufacturing. Standard learners minimize the overall error, so they lean toward the majority, and accuracy looks excellent even when every rare case is missed. Fixes work at the data level (random over- and under-sampling, SMOTE, ADASYN), at the algorithm level (cost-sensitive learning, class weights) or through ensembles built for imbalance. Models are judged with the confusion matrix, precision, recall, F1, specificity, ROC-AUC and the business cost of FN versus FP, and the decision threshold is chosen from that cost.",
+    "ar": "في البيانات غير المتوازنة تفوق فئةٌ الأخرى عددًا بفارق كبير، مثل رسائل التصيّد، واحتيال البطاقات، واختراق الشبكات، والأمراض النادرة، وانقطاع ورق الطباعة في التصنيع. والنماذج المعتادة تقلّل الخطأ الكلي فتميل إلى فئة الأغلبية، وتبدو الدقة (Accuracy) ممتازة حتى لو فاتت كل الحالات النادرة. والحلول تكون على مستوى البيانات (Over-Sampling وUnder-Sampling العشوائيين وSMOTE وADASYN)، أو على مستوى الخوارزمية (التعلّم الحسّاس للتكلفة وأوزان الفئات)، أو بنماذج تجميع مصممة لعدم التوازن. ونقيّم النماذج بمصفوفة الالتباس (Confusion Matrix) وPrecision وRecall وF1 وSpecificity وROC-AUC وتكلفة FN مقابل FP على العمل، ونختار عتبة القرار بناءً على تلك التكلفة."
+   },
+   "points": [
+    {
+     "en": "The classic trap: 99.997% of e-mails are not phishing, so a model that always says 'not phishing' scores 99.997% accuracy and catches nothing.",
+     "ar": "الفخ الكلاسيكي: 99.997% من الرسائل ليست تصيّدًا، فالنموذج الذي يقول دائمًا «ليست تصيّدًا» يحقق دقة 99.997% ولا يكتشف شيئًا."
+    },
+    {
+     "en": "Data level: random over-sampling duplicates minority rows, random under-sampling drops majority rows, SMOTE creates synthetic minority points from nearest neighbours, and ADASYN creates more of them where the minority is hardest to learn.",
+     "ar": "على مستوى البيانات: Over-Sampling العشوائي يكرر صفوف الأقلية، وUnder-Sampling العشوائي يحذف من صفوف الأغلبية، وSMOTE ينشئ نقاطًا اصطناعية للأقلية من الجيران الأقرب، وADASYN ينشئ منها أكثر حيث يصعب تعلّم الأقلية."
+    },
+    {
+     "en": "Algorithm level: keep the data but make errors on the rare class more expensive (cost matrix, class_weight='balanced'); Balanced Random Forest and EasyEnsemble are ensembles designed for imbalance.",
+     "ar": "على مستوى الخوارزمية: نُبقي البيانات كما هي ونجعل أخطاء الفئة النادرة أغلى (مصفوفة التكلفة، class_weight='balanced')؛ وBalanced Random Forest وEasyEnsemble نماذج تجميع مصممة لعدم التوازن."
+    },
+    {
+     "en": "Split first, then resample only the training set; the test set stays untouched and identical for every method.",
+     "ar": "نقسّم البيانات أولًا ثم نعيد أخذ العيّنات من مجموعة التدريب فقط؛ وتبقى مجموعة الاختبار دون تعديل ومتطابقة لكل الطرق."
+    },
+    {
+     "en": "ROC plots TPR against FPR across all thresholds; AUC = 1 is perfect separation, about 0.5 is random, about 0 is a reversed ranking.",
+     "ar": "منحنى ROC يرسم TPR مقابل FPR عبر كل العتبات؛ وAUC = 1 يعني فصلًا تامًا، ونحو 0.5 يعني أداءً عشوائيًا، ونحو 0 يعني ترتيبًا معكوسًا."
+    },
+    {
+     "en": "0.5 is only a default threshold: lowering it catches more failures (FN ↓) but raises false alarms (FP ↑); choose it from the cost of each error.",
+     "ar": "العتبة 0.5 مجرد قيمة افتراضية: خفضها يكتشف أعطالًا أكثر (FN ↓) لكنه يزيد الإنذارات الكاذبة (FP ↑)؛ ونختارها حسب تكلفة كل نوع من الخطأ."
+    }
+   ],
+   "deck": "5 - InnovatiCS Imbalanced Problem.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "ensemble-learning",
+   "type": "definition",
+   "session": "12.1",
+   "slide": 50,
+   "name": {
+    "en": "Ensemble methods",
+    "ar": "طرق التجميع (Ensemble Methods)"
+   },
+   "text": {
+    "en": "Train a set of learners on the training data and predict new records by aggregating their predictions. Combining many classifiers lowers variance, especially for unstable ones such as trees, and gives more stable and accurate results. Bagging and boosting usually repeat one base learner (for example, a pool of trees), while hybrid methods such as stacking mix different learning algorithms.",
+    "ar": "ندرّب مجموعة من النماذج على بيانات التدريب، ونتنبأ بالسجلات الجديدة بدمج تنبؤاتها. والجمع بين مصنّفات كثيرة يقلّل التباين، خاصة للنماذج غير المستقرة مثل الأشجار، فتصبح النتائج أكثر ثباتًا ودقة. وغالبًا يكرر Bagging وBoosting نموذجًا أساسيًا واحدًا (مثل مجموعة من الأشجار)، أما الطرق الهجينة مثل Stacking فتمزج خوارزميات تعلّم مختلفة."
+   }
+  },
+  {
+   "id": "random-forest",
+   "type": "definition",
+   "session": "12.1",
+   "slide": 56,
+   "name": {
+    "en": "Random Forest",
+    "ar": "الغابة العشوائية (Random Forest)"
+   },
+   "text": {
+    "en": "Grow many trees (500 is a common default). Each tree is trained on its own bootstrap sample, and at every node only m features, chosen at random out of all M, are searched for the best split. Trees are grown deep and not pruned. Classification takes the majority vote (the mode of the trees' classes); regression takes the average. Note: the slides say that re-running bagging on similar samples makes the trees correlated and 'biased'; more precisely, correlated trees limit how much averaging can reduce variance, and the random feature choice is what fixes this.",
+    "ar": "نبني أشجارًا كثيرة (500 قيمة افتراضية شائعة). كل شجرة تتدرب على عيّنة Bootstrap خاصة بها، وعند كل عقدة نبحث عن أفضل تقسيم بين m متغيرًا فقط نختارها عشوائيًا من أصل M. وتُترك الأشجار تنمو عميقة دون تقليم. وفي التصنيف نأخذ تصويت الأغلبية (الفئة الأكثر تكرارًا بين الأشجار)، وفي الانحدار نأخذ المتوسط. ملاحظة: تقول الشرائح إن تكرار Bagging على عيّنات متشابهة يجعل الأشجار مترابطة و«متحيّزة»؛ والأدق أن ترابط الأشجار يحدّ من قدرة المتوسط على تقليل التباين، والاختيار العشوائي للمتغيرات هو ما يعالج ذلك."
+   }
+  },
+  {
+   "id": "rf-defaults",
+   "type": "formula",
+   "session": "12.1",
+   "slide": 68,
+   "name": {
+    "en": "Random Forest defaults (m and node size)",
+    "ar": "القيم الافتراضية للغابة العشوائية (m وحجم العقدة)"
+   },
+   "text": {
+    "en": "The inventors' starting values for m, the number of features tried at each split: √p for classification with a minimum node size of 1, and p/3 for regression with a minimum node size of 5 (p = number of features). Treat them as tuning parameters. Because the OOB error is computed while the forest grows, you can stop adding trees once it levels off.",
+    "ar": "القيم التي اقترحها مبتكرو الطريقة كبداية لـ m (عدد المتغيرات التي تُجرَّب عند كل تقسيم): √p في التصنيف مع حجم عقدة أدنى 1، وp/3 في الانحدار مع حجم عقدة أدنى 5 (حيث p عدد المتغيرات). ونعاملها كمعاملات ضبط. ولأن خطأ OOB يُحسب أثناء نمو الغابة، يمكن التوقف عن إضافة الأشجار عندما يستقر."
+   },
+   "formula": "classification: m = √p, min node size = 1 ;  regression: m = p/3, min node size = 5"
+  },
+  {
+   "id": "bootstrap-oob",
+   "type": "formula",
+   "session": "12.2",
+   "slide": 37,
+   "name": {
+    "en": "Bootstrap sample & out-of-bag rows",
+    "ar": "عيّنة Bootstrap والصفوف خارج الحقيبة (Out-of-Bag)"
+   },
+   "text": {
+    "en": "A bootstrap sample draws n rows with replacement. The chance that a given row is never drawn is (1 − 1/n)ⁿ ≈ 0.368, so about a third of the rows are out-of-bag (OOB) for each tree and about 63% are used. Predicting each row only with the trees that did not see it gives the OOB error, a built-in validation estimate. Correction: the slide calls (1 − 1/n)ⁿ the probability of being selected; it is the probability of NOT being selected.",
+    "ar": "عيّنة Bootstrap تسحب n صفًا مع الإرجاع. واحتمال ألا يُسحب صف معيّن أبدًا هو (1 − 1/n)ⁿ ≈ 0.368، أي أن نحو ثلث الصفوف يكون خارج الحقيبة (OOB) لكل شجرة، ويُستخدم نحو 63% منها. وعندما نتنبأ بكل صف بالأشجار التي لم تره فقط نحصل على خطأ OOB، وهو تقدير تحقق مدمج. تصحيح: تصف الشريحة (1 − 1/n)ⁿ بأنه احتمال الاختيار، والصحيح أنه احتمال عدم الاختيار."
+   },
+   "formula": "P(row not drawn) = (1 − 1/n)ⁿ ≈ 0.368 ;  P(row drawn) ≈ 0.632"
+  },
+  {
+   "id": "bagging-vs-boosting",
+   "type": "definition",
+   "session": "12.2",
+   "slide": 52,
+   "name": {
+    "en": "Bagging vs boosting",
+    "ar": "Bagging مقابل Boosting"
+   },
+   "text": {
+    "en": "Bagging trains models independently (in parallel) on bootstrap samples, where every row has the same chance to appear, and combines them with an equal-weight average or a majority vote; it mainly reduces variance and helps against overfitting. Boosting trains models in sequence on re-weighted data, so each new model focuses on the cases the previous ones got wrong, and combines them with a weighted average that favours the better learners; it mainly reduces bias and can increase overfitting.",
+    "ar": "Bagging يدرّب النماذج باستقلالية (بالتوازي) على عيّنات Bootstrap، ولكل صف الفرصة نفسها للظهور، ثم يدمجها بمتوسط متساوي الأوزان أو بتصويت الأغلبية؛ وأثره الأساسي تقليل التباين والمساعدة ضد فرط التخصيص. أما Boosting فيدرّب النماذج بالتتابع على بيانات مُعاد وزنها، فيركّز كل نموذج جديد على الحالات التي أخطأ فيها من قبله، ثم يدمجها بمتوسط مرجّح يعطي وزنًا أكبر للنماذج الأفضل؛ وأثره الأساسي تقليل التحيّز، وقد يزيد فرط التخصيص."
+   }
+  },
+  {
+   "id": "gradient-boosting",
+   "type": "formula",
+   "session": "12.3",
+   "slide": 50,
+   "name": {
+    "en": "Gradient boosting",
+    "ar": "التعزيز التدرّجي (Gradient Boosting)"
+   },
+   "text": {
+    "en": "Three parts: a loss function to minimize (MSE for regression, cross-entropy for classification), a weak learner (a shallow tree) and an additive model. Each round fits a new tree hₘ to the residuals of the current model and adds a shrunken copy of it; the learning rate η controls how big each step is. Some slides call gradient boosting a regression-only method, but the same decks list cross-entropy for classification and describe it for both tasks: it handles both.",
+    "ar": "ثلاثة أجزاء: دالة خسارة نريد تقليلها (MSE في الانحدار، وCross-Entropy في التصنيف)، ومتعلّم ضعيف (شجرة ضحلة)، ونموذج تجميعي. في كل جولة نلائم شجرة جديدة hₘ على بواقي النموذج الحالي ونضيف نسخة مصغّرة منها، ومعدّل التعلّم η يتحكم في حجم كل خطوة. بعض الشرائح تصف Gradient Boosting بأنه للانحدار فقط، لكن الشرائح نفسها تذكر Cross-Entropy للتصنيف وتصفه للمهمتين، فهو يصلح للاثنتين."
+   },
+   "formula": "Fₘ(x) = Fₘ₋₁(x) + η · hₘ(x),  where hₘ is fit to the residuals y − Fₘ₋₁(x)"
+  },
+  {
+   "id": "adaboost-amount-of-say",
+   "type": "formula",
+   "session": "12.4",
+   "slide": 51,
+   "name": {
+    "en": "AdaBoost: amount of say & new weights",
+    "ar": "AdaBoost: مقدار التأثير والأوزان الجديدة"
+   },
+   "text": {
+    "en": "Total error (TE) is the sum of the weights of the samples the stump got wrong. Its amount of say is α = ½·ln((1 − TE)/TE): close to 0 when TE ≈ 0.5 and large when TE is small. In the slides' example, 8 samples start at 1/8 each and the chosen stump misses 2, so TE = 0.25 and α ≈ 0.55; each wrong sample goes up to about 0.22 and each right one down to about 0.07, before normalizing so all weights sum to 1. The final class is the sign of Σ αₜ·hₜ(x).",
+    "ar": "الخطأ الكلي (TE) هو مجموع أوزان العيّنات التي أخطأ فيها الجذع. ومقدار تأثيره α = ½·ln((1 − TE)/TE): يقترب من 0 عندما TE ≈ 0.5، ويكبر عندما يصغر TE. وفي مثال الشرائح تبدأ 8 عيّنات بوزن 1/8 لكل منها، ويخطئ الجذع المختار في عيّنتين، فيكون TE = 0.25 وα ≈ 0.55؛ ويرتفع وزن كل عيّنة خاطئة إلى نحو 0.22 وينخفض وزن كل عيّنة صحيحة إلى نحو 0.07، ثم نطبّع الأوزان ليصبح مجموعها 1. والفئة النهائية هي إشارة Σ αₜ·hₜ(x)."
+   },
+   "formula": "α = ½·ln((1 − TE) / TE) ;  w_wrong ← w·e^α ,  w_right ← w·e^(−α) ;  then w ← w / Σw ;  final class = sign(Σ αₜ·hₜ(x))"
+  },
+  {
+   "id": "stacking-and-voting",
+   "type": "definition",
+   "session": "12.4",
+   "slide": 65,
+   "name": {
+    "en": "Stacking & voting classifiers",
+    "ar": "التكديس (Stacking) ومصنّفات التصويت"
+   },
+   "text": {
+    "en": "Stacking (stacked generalization) trains several base models (level-0), uses their predictions as new features, and trains a meta-model (level-1) on them to make the final prediction, for example Linear Regression, Random Forest and Gradient Boosting feeding one combiner. Voting is simpler: hard voting takes the majority class label, while soft voting averages the predicted probabilities and picks the highest, which suits models with well-calibrated probabilities.",
+    "ar": "التكديس (Stacked Generalization) يدرّب عدة نماذج أساسية (Level-0)، ويستخدم تنبؤاتها كمتغيرات جديدة، ثم يدرّب عليها نموذجًا أعلى (Meta-Model من المستوى Level-1) ليعطي التنبؤ النهائي، مثل Linear Regression وRandom Forest وGradient Boosting تغذّي نموذج دمج واحدًا. أما التصويت فأبسط: التصويت الصلب يأخذ الفئة الأكثر أصواتًا، والتصويت الناعم يأخذ متوسط الاحتمالات المتوقعة ويختار أعلاها، وهو مناسب للنماذج ذات الاحتمالات المعايَرة جيدًا."
+   }
+  },
+  {
+   "id": "tabfm",
+   "type": "definition",
+   "session": "12.4",
+   "slide": 78,
+   "name": {
+    "en": "TabFM (tabular foundation model)",
+    "ar": "TabFM (نموذج أساس للبيانات الجدولية)"
+   },
+   "text": {
+    "en": "Traditional ML picks an algorithm, trains it on this dataset only, then tunes and evaluates it. TabFM starts from a model pretrained across many tables: you show it labeled rows as context and it predicts the new rows (in-context learning), with no per-dataset training loop. It looks across columns and across rows, then a Transformer reasons over the whole context. It handles classification and regression and gives a fast start, but it is not a guaranteed winner: in the slides' illustrative fraud example a well-tuned Random Forest edges it out, so always compare on the same test set and run the notebook for real numbers.",
+    "ar": "التعلّم الآلي التقليدي يختار خوارزمية ويدرّبها على هذه البيانات فقط ثم يضبطها ويقيّمها. أما TabFM فيبدأ من نموذج مدرَّب مسبقًا على جداول كثيرة: نعرض عليه صفوفًا معنونة كسياق فيتنبأ بالصفوف الجديدة (التعلّم داخل السياق In-Context Learning) دون حلقة تدريب خاصة بكل مجموعة بيانات. ينظر عبر الأعمدة وعبر الصفوف، ثم يستدل Transformer على السياق كله. يصلح للتصنيف والانحدار ويعطي بداية سريعة، لكنه ليس فائزًا مضمونًا: في مثال الاحتيال التوضيحي في الشرائح تتفوق عليه غابة عشوائية مضبوطة جيدًا، لذلك نقارن دائمًا على مجموعة الاختبار نفسها ونشغّل الدفتر للحصول على الأرقام الفعلية."
+   }
+  },
+  {
+   "id": "accuracy-paradox",
+   "type": "watch",
+   "session": "12.5",
+   "slide": 94,
+   "name": {
+    "en": "Accuracy is misleading on imbalanced data",
+    "ar": "الدقة (Accuracy) مضلِّلة مع البيانات غير المتوازنة"
+   },
+   "text": {
+    "en": "With 990 normal records and 10 failures, a model that predicts 'normal' for everything gets 990/1,000 = 99% accuracy, while TP = 0, FN = 10 and recall = 0%: it misses every case you care about. Always pair accuracy with the confusion matrix, recall, precision, F1 and ROC-AUC. Correction: an earlier slide uses 9,990 vs 10 records but computes 990/1,000; with those counts the all-'No' model scores 9,990/10,000 = 99.9%.",
+    "ar": "مع 990 سجلًا طبيعيًا و10 أعطال، يحقق النموذج الذي يتنبأ بـ«طبيعي» لكل السجلات دقة 990/1,000 = 99%، بينما TP = 0 وFN = 10 وRecall = 0%: فاتته كل الحالات التي تهمنا. لذلك نقرن الدقة دائمًا بمصفوفة الالتباس وRecall وPrecision وF1 وROC-AUC. تصحيح: إحدى الشرائح السابقة تستخدم 9,990 مقابل 10 سجلات لكنها تحسب 990/1,000؛ ومع هذه الأعداد تكون دقة النموذج الذي يقول «لا» دائمًا 9,990/10,000 = 99.9%."
+   }
+  },
+  {
+   "id": "imbalance-metrics",
+   "type": "formula",
+   "session": "12.5",
+   "slide": 91,
+   "name": {
+    "en": "Precision, recall, specificity & F1",
+    "ar": "Precision وRecall وSpecificity وF1"
+   },
+   "text": {
+    "en": "Precision asks: of the predicted positives, how many were right? Recall (sensitivity, TPR) asks: of the actual positives, how many did we find? Specificity asks the same about the negatives, and FPR = 1 − specificity is the false-alarm rate. F1 is the harmonic mean of precision and recall, so it drops when either one is low (one slide calls it a 'weighted average'; the formula is the harmonic mean).",
+    "ar": "Precision (الضبط) يسأل: من بين ما توقعناه موجبًا، كم كان صحيحًا؟ وRecall (الاستدعاء، ويسمى Sensitivity أو TPR) يسأل: من بين الموجبات الفعلية، كم اكتشفنا؟ وSpecificity (النوعية) يسأل السؤال نفسه عن السالبات، وFPR = 1 − Specificity هو معدل الإنذارات الكاذبة. أما F1 فهو الوسط التوافقي (Harmonic Mean) لـ Precision وRecall، فينخفض إذا انخفض أيٌّ منهما (تسميه إحدى الشرائح «متوسطًا مرجّحًا»، والصيغة الصحيحة هي الوسط التوافقي)."
+   },
+   "formula": "Precision = TP/(TP+FP) ;  Recall = TPR = TP/(TP+FN) ;  Specificity = TN/(TN+FP) ;  FPR = FP/(FP+TN) ;  F1 = 2·P·R/(P+R)"
+  },
+  {
+   "id": "imbalance-solutions",
+   "type": "tip",
+   "session": "12.5",
+   "slide": 22,
+   "name": {
+    "en": "Three ways to handle imbalance",
+    "ar": "ثلاث طرق للتعامل مع عدم التوازن"
+   },
+   "text": {
+    "en": "1) Sampling: rebalance the training data (over-sample the minority, e.g. with SMOTE, or under-sample the majority). 2) Cost-sensitive: keep the data and give mistakes on the rare class a bigger penalty, e.g. class_weight='balanced'. 3) Algorithm-level: shift the decision boundary, or use active learning to label the most informative borderline cases. Whatever you choose, resample only the training set after the split, and remember that a 50/50 balance is not automatically optimal. On class weights: the slide's weight is total samples ÷ samples in the class; scikit-learn's 'balanced' also divides by the number of classes, which keeps the same ratio between the classes.",
+    "ar": "1) أخذ العيّنات: نعيد موازنة بيانات التدريب (زيادة الأقلية مثل SMOTE، أو تقليل الأغلبية). 2) الحساسية للتكلفة: نُبقي البيانات ونعطي أخطاء الفئة النادرة عقوبة أكبر، مثل class_weight='balanced'. 3) على مستوى الخوارزمية: نحرّك حدّ القرار، أو نستخدم التعلّم النشط (Active Learning) لاختيار الحالات الحدّية الأكثر فائدة لتسميتها. وأيًّا كان الخيار، نعيد أخذ العيّنات من مجموعة التدريب فقط بعد التقسيم، ونتذكر أن التوازن 50/50 ليس الأفضل تلقائيًا. وعن أوزان الفئات: الوزن في الشريحة هو إجمالي العيّنات ÷ عيّنات الفئة، وخيار 'balanced' في scikit-learn يقسم أيضًا على عدد الفئات، فتبقى النسبة بين الفئات كما هي."
+   }
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "tabfm",
+   "file": "Auto_Insurance_TabFM_Classification_Regression_Model_Comparison.ipynb",
+   "session": "12.1",
+   "text": {
+    "en": "This notebook compares TabFM with traditional models for fraud detection (classification) and salary prediction (regression). It uses one stratified 80/20 split, so every model, TabFM included, is scored on the same test rows with the same class proportions; this sketch shows that fair-comparison loop for the classic models.",
+    "ar": "يقارن هذا الدفتر بين TabFM والنماذج التقليدية في كشف الاحتيال (تصنيف) والتنبؤ بالراتب (انحدار). ويستخدم تقسيمًا طبقيًا (Stratified) واحدًا بنسبة 80/20، فيُقيَّم كل نموذج، ومنها TabFM، على صفوف الاختبار نفسها وبنسب الفئات نفسها؛ ويوضح هذا المثال حلقة المقارنة العادلة للنماذج التقليدية."
+   },
+   "snippet": "from sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, f1_score\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.20, random_state=13, stratify=y)\nfor name, model in models.items():  # e.g. Logistic Regression, Decision Tree, Random Forest\n    pred = model.fit(X_train, y_train).predict(X_test)\n    print(name, accuracy_score(y_test, pred), f1_score(y_test, pred, pos_label=\"Y\"))"
+  },
+  {
+   "concept": "bagging-vs-boosting",
+   "file": "12.2 - Auto_Insurance_Classification_Bagging_Boosting.ipynb",
+   "session": "12.2",
+   "text": {
+    "en": "The fraud notebook loads insurance_claimsV5.csv, sets a DummyClassifier baseline and keeps one 80/20 split (random_state=13), so a bagged model and a boosted model are compared on the same test set.",
+    "ar": "يحمّل دفتر الاحتيال الملف insurance_claimsV5.csv، ويضع نموذجًا مرجعيًا DummyClassifier، ويحافظ على تقسيم واحد 80/20 (random_state=13)، فتُقارن نماذج Bagging وBoosting على مجموعة الاختبار نفسها."
+   },
+   "snippet": "from sklearn.ensemble import BaggingClassifier, AdaBoostClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\nmodels = {\"Bagging\": BaggingClassifier(DecisionTreeClassifier(), n_estimators=100, random_state=13),\n          \"AdaBoost\": AdaBoostClassifier(n_estimators=100, random_state=13)}\nfor name, model in models.items():\n    model.fit(training_features, training_target)\n    print(name, model.score(test_features, test_target))"
+  },
+  {
+   "concept": "rf-defaults",
+   "file": "12.6 Auto Insurance Classification 39 Models.ipynb",
+   "session": "12.4",
+   "text": {
+    "en": "The 39-model notebook registers a Random Forest with 800 trees and max_features='sqrt' (m = √p) next to the other classifiers, and stores each model's accuracy and confusion-matrix counts for one final comparison.",
+    "ar": "يسجّل دفتر النماذج الـ39 غابة عشوائية من 800 شجرة مع max_features='sqrt' (أي m = √p) إلى جانب المصنّفات الأخرى، ويحفظ دقة كل نموذج وأعداد مصفوفة الالتباس الخاصة به لمقارنة نهائية واحدة."
+   },
+   "snippet": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import confusion_matrix\n\nrf = RandomForestClassifier(n_estimators=800, max_features=\"sqrt\", random_state=13, n_jobs=-1)\nrf.fit(training_features, training_target)\ntn, fp, fn, tp = confusion_matrix(test_target, rf.predict(test_features)).ravel()\nprint(\"Accuracy:\", (tp + tn) / len(test_target), \"FN:\", fn)"
+  },
+  {
+   "concept": "imbalance-solutions",
+   "file": "12.5 - Rare event - Failures in Manufacturing Classification.ipynb",
+   "session": "12.5",
+   "text": {
+    "en": "The sheet-break notebook drops DateTime, makes a stratified 80/20 split before any resampling, and reports accuracy together with FP and FN for every method, so a model that predicts 'no failure' everywhere is exposed. Here class weighting is applied to a Random Forest.",
+    "ar": "يحذف دفتر انقطاع الورق العمود DateTime، ويقسّم البيانات تقسيمًا طبقيًا 80/20 قبل أي إعادة لأخذ العيّنات، ويعرض الدقة مع FP وFN لكل طريقة، فينكشف النموذج الذي يتنبأ بـ«لا عطل» في كل مكان. وهنا نطبّق أوزان الفئات على غابة عشوائية."
+   },
+   "snippet": "from sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import confusion_matrix\nX, y = df.drop(columns=[\"SheetBreak\", \"DateTime\"]), df[\"SheetBreak\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, stratify=y, random_state=13)\nmodel = RandomForestClassifier(class_weight=\"balanced\", random_state=13).fit(X_train, y_train)\ntn, fp, fn, tp = confusion_matrix(y_test, model.predict(X_test)).ravel()\nprint(\"Accuracy:\", (tp + tn) / len(y_test), \"FP:\", fp, \"FN:\", fn)"
+  }
+ ],
+ "mistakes": [
+  {
+   "session": "12.1",
+   "slide": 70,
+   "text": {
+    "en": "Expecting a Random Forest regressor to extrapolate. Its prediction is an average of training targets, so it cannot predict beyond the range seen in training, and it can still overfit very noisy data.",
+    "ar": "توقّع أن تستقرئ غابة الانحدار العشوائية خارج نطاق البيانات. تنبؤها متوسط لقيم أهداف التدريب، فلا يمكنها التنبؤ خارج المدى الذي رأته في التدريب، وقد تفرط في التخصيص على البيانات كثيرة الضجيج."
+   }
+  },
+  {
+   "session": "12.2",
+   "slide": 37,
+   "text": {
+    "en": "Reading (1 − 1/n)ⁿ as the chance that a row IS picked for a bootstrap sample. The slide words it that way, but (1 − 1/n)ⁿ ≈ 0.368 is the chance a row is NOT picked, which is why about a third of the rows are out-of-bag. A row is picked with probability about 0.632.",
+    "ar": "قراءة (1 − 1/n)ⁿ على أنه احتمال أن يُختار الصف في عيّنة Bootstrap. هكذا صاغتها الشريحة، لكن (1 − 1/n)ⁿ ≈ 0.368 هو احتمال ألا يُختار الصف، ولهذا يكون نحو ثلث الصفوف خارج الحقيبة. أما احتمال اختيار الصف فهو نحو 0.632."
+   }
+  },
+  {
+   "session": "12.3",
+   "slide": 45,
+   "text": {
+    "en": "Believing boosting cannot overfit. One slide calls it 'remarkably resistant to over-fitting', but the comparison slides say it can increase overfitting and rate its risk higher than Random Forest's. Noisy labels and too many rounds make it overfit, so tune it (learning rate, number of trees) and check on held-out data.",
+    "ar": "الاعتقاد بأن Boosting لا يفرط في التخصيص. إحدى الشرائح تصفه بأنه «مقاوم جدًا لفرط التخصيص»، لكن شرائح المقارنة تقول إنه قد يزيد فرط التخصيص وتضع خطره أعلى من خطر الغابة العشوائية. التسميات كثيرة الضجيج والجولات الكثيرة تجعله يفرط في التخصيص، لذلك نضبطه (معدّل التعلّم وعدد الأشجار) ونتحقق على بيانات منفصلة."
+   }
+  },
+  {
+   "session": "12.4",
+   "slide": 48,
+   "text": {
+    "en": "Copying the Gini example as written: '(4/8)·0.375 + (4/2)·0.375 = 0.375' has a typo. Both leaves hold 4 of the 8 samples, so it is (4/8)·0.375 + (4/8)·0.375 = 0.375. A stump's Gini is the average of its leaves' Gini values, weighted by the share of samples in each leaf.",
+    "ar": "نسخ مثال Gini كما هو مكتوب: «(4/8)·0.375 + (4/2)·0.375 = 0.375» فيه خطأ مطبعي. كل ورقة تحتوي 4 من 8 عيّنات، فالصحيح (4/8)·0.375 + (4/8)·0.375 = 0.375. ومؤشر Gini للجذع هو متوسط قيم Gini لأوراقه، مرجّحًا بنسبة العيّنات في كل ورقة."
+   }
+  },
+  {
+   "session": "12.4",
+   "slide": 66,
+   "text": {
+    "en": "Using Logistic Regression as the meta-model for a numeric target. The stacking slide predicts house prices, a regression problem, with a Logistic Regression meta-model; for a continuous target the meta-model should be a regressor such as Linear Regression. The K-Means sentence on that slide is unrelated to stacking.",
+    "ar": "استخدام Logistic Regression كنموذج أعلى (Meta-Model) لهدف رقمي. شريحة التكديس تتنبأ بأسعار المنازل، وهي مسألة انحدار، بنموذج أعلى من نوع Logistic Regression؛ والصحيح مع الهدف المتصل أن يكون النموذج الأعلى نموذج انحدار مثل Linear Regression. والجملة عن K-Means في تلك الشريحة لا علاقة لها بالتكديس."
+   }
+  },
+  {
+   "session": "12.5",
+   "slide": 27,
+   "text": {
+    "en": "Mixing up the pros and cons of the two sampling methods; the slides swap them. Under-sampling gives a smaller, faster training set but throws away majority data. Over-sampling keeps all the data but costs more training time and, because it duplicates rows, can overfit.",
+    "ar": "الخلط بين مزايا وعيوب طريقتي أخذ العيّنات، فالشرائح تبدّلهما. Under-Sampling يعطي مجموعة تدريب أصغر وأسرع لكنه يتخلّص من بيانات الأغلبية. أما Over-Sampling فيُبقي كل البيانات لكنه يتطلب وقت تدريب أطول، وقد يسبب فرط التخصيص لأنه يكرر الصفوف."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "session": "12.1",
+   "slide": 71,
+   "q": {
+    "en": "How can a Random Forest estimate its test error without separate cross-validation?",
+    "ar": "كيف تقدّر الغابة العشوائية خطأ الاختبار دون تحقق متقاطع منفصل؟"
+   },
+   "a": {
+    "en": "With out-of-bag (OOB) samples: each row is predicted only by the trees whose bootstrap sample left it out (about a third of the rows per tree), giving an OOB error or OOB MSE.",
+    "ar": "بالعيّنات خارج الحقيبة (OOB): يُتنبأ بكل صف فقط بالأشجار التي لم تدخله عيّنتها (نحو ثلث الصفوف لكل شجرة)، فنحصل على خطأ OOB أو MSE لـ OOB."
+   }
+  },
+  {
+   "session": "12.2",
+   "slide": 52,
+   "q": {
+    "en": "Give two differences between bagging and boosting.",
+    "ar": "اذكر فرقين بين Bagging وBoosting."
+   },
+   "a": {
+    "en": "Bagging trains in parallel on bootstrap samples and averages with equal weights (reduces variance); boosting trains sequentially on re-weighted data and uses a weighted vote (reduces bias).",
+    "ar": "Bagging يدرّب بالتوازي على عيّنات Bootstrap ويأخذ متوسطًا متساوي الأوزان (يقلّل التباين)؛ وBoosting يدرّب بالتتابع على بيانات مُعاد وزنها ويستخدم تصويتًا مرجّحًا (يقلّل التحيّز)."
+   }
+  },
+  {
+   "session": "12.3",
+   "slide": 50,
+   "q": {
+    "en": "In gradient boosting, what does each new tree learn?",
+    "ar": "في Gradient Boosting، ماذا تتعلم كل شجرة جديدة؟"
+   },
+   "a": {
+    "en": "The residual errors left by all the trees before it, not y itself; it is then added to the model, scaled by the learning rate.",
+    "ar": "الأخطاء المتبقية (البواقي) التي تركتها كل الأشجار السابقة، وليس y نفسه؛ ثم تُضاف إلى النموذج مصغّرة بمعدّل التعلّم."
+   }
+  },
+  {
+   "session": "12.4",
+   "slide": 65,
+   "q": {
+    "en": "In stacking, what does the meta-model use as its input?",
+    "ar": "في التكديس (Stacking)، ما مدخلات النموذج الأعلى (Meta-Model)؟"
+   },
+   "a": {
+    "en": "The predictions of the level-0 base models, used as new features.",
+    "ar": "تنبؤات النماذج الأساسية من المستوى Level-0، مستخدمةً كمتغيرات جديدة."
+   }
+  },
+  {
+   "session": "12.5",
+   "slide": 63,
+   "q": {
+    "en": "What happens to FN and FP if you lower the classification threshold from 0.5 to 0.3?",
+    "ar": "ماذا يحدث لـ FN وFP إذا خفّضنا عتبة التصنيف من 0.5 إلى 0.3؟"
+   },
+   "a": {
+    "en": "More records are predicted positive, so FN goes down (more failures caught) and FP goes up (more false alarms).",
+    "ar": "تُصنَّف سجلات أكثر على أنها موجبة، فينخفض FN (نكتشف أعطالًا أكثر) ويرتفع FP (إنذارات كاذبة أكثر)."
+   }
+  }
+ ],
+ "map": {
+  "root": {
+   "en": "Ensemble Methods & Class Imbalance",
+   "ar": "طرق التجميع وعدم توازن الفئات"
+  },
+  "branches": [
+   {
+    "id": "b1",
+    "session": "12.1",
+    "label": {
+     "en": "Random Forest",
+     "ar": "الغابة العشوائية"
+    },
+    "def": {
+     "en": "Many decorrelated trees that vote or average.",
+     "ar": "أشجار كثيرة قليلة الترابط تصوّت أو يؤخذ متوسطها."
+    },
+    "children": [
+     {
+      "id": "b1-1",
+      "session": "12.1",
+      "slide": 56,
+      "label": {
+       "en": "Bootstrap + random features",
+       "ar": "Bootstrap + متغيرات عشوائية"
+      },
+      "def": {
+       "en": "Each tree: its own bootstrap sample; each split: m random features.",
+       "ar": "كل شجرة: عيّنة Bootstrap خاصة؛ وكل تقسيم: m متغيرًا عشوائيًا."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "12.1",
+      "slide": 66,
+      "label": {
+       "en": "Vote / average",
+       "ar": "التصويت / المتوسط"
+      },
+      "def": {
+       "en": "Majority class or mean probability; mean value for regression.",
+       "ar": "الفئة الأكثر أصواتًا أو متوسط الاحتمال؛ ومتوسط القيم في الانحدار."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "12.1",
+      "slide": 71,
+      "label": {
+       "en": "Out-of-bag error",
+       "ar": "خطأ خارج الحقيبة (OOB)"
+      },
+      "def": {
+       "en": "About a third of the rows, unseen by each tree, give a free error estimate.",
+       "ar": "نحو ثلث الصفوف لا تراه كل شجرة، فيعطي تقديرًا مجانيًا للخطأ."
+      }
+     },
+     {
+      "id": "b1-4",
+      "session": "12.1",
+      "slide": 68,
+      "label": {
+       "en": "Tuning defaults",
+       "ar": "القيم الافتراضية للضبط"
+      },
+      "def": {
+       "en": "m = √p (classification), p/3 (regression); about 500 trees.",
+       "ar": "m = √p في التصنيف، وp/3 في الانحدار؛ ونحو 500 شجرة."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "12.2",
+    "label": {
+     "en": "Bagging & boosting",
+     "ar": "Bagging وBoosting"
+    },
+    "def": {
+     "en": "Parallel averaging vs sequential correction.",
+     "ar": "متوسط متوازٍ مقابل تصحيح متتابع."
+    },
+    "children": [
+     {
+      "id": "b2-1",
+      "session": "12.2",
+      "slide": 28,
+      "label": {
+       "en": "Bagging",
+       "ar": "Bagging"
+      },
+      "def": {
+       "en": "Bootstrap aggregation: averages many models to cut variance.",
+       "ar": "التجميع بالإقلاع: متوسط نماذج كثيرة لتقليل التباين."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "12.2",
+      "slide": 45,
+      "label": {
+       "en": "Boosting",
+       "ar": "Boosting"
+      },
+      "def": {
+       "en": "Re-weights misclassified records each round to cut bias.",
+       "ar": "يعيد وزن السجلات الخاطئة في كل جولة لتقليل التحيّز."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "12.2",
+      "slide": 43,
+      "label": {
+       "en": "Stump voting example",
+       "ar": "مثال تصويت الجذوع"
+      },
+      "def": {
+       "en": "Ten bagged stumps solve a pattern no single stump can.",
+       "ar": "عشرة جذوع مجمّعة تحل نمطًا لا يحله جذع واحد."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "12.3",
+    "label": {
+     "en": "Gradient boosting",
+     "ar": "التعزيز التدرّجي"
+    },
+    "def": {
+     "en": "Add small trees that fit the leftover errors.",
+     "ar": "إضافة أشجار صغيرة تلائم الأخطاء المتبقية."
+    },
+    "children": [
+     {
+      "id": "b3-1",
+      "session": "12.3",
+      "slide": 42,
+      "label": {
+       "en": "Weak learner",
+       "ar": "المتعلّم الضعيف"
+      },
+      "def": {
+       "en": "Better than chance: error rate below 1/2.",
+       "ar": "أفضل من التخمين: معدل خطأ أقل من 1/2."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "12.3",
+      "slide": 50,
+      "label": {
+       "en": "Three elements",
+       "ar": "العناصر الثلاثة"
+      },
+      "def": {
+       "en": "Loss function, weak learner, additive model.",
+       "ar": "دالة الخسارة، والمتعلّم الضعيف، والنموذج التجميعي."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "12.3",
+      "slide": 45,
+      "label": {
+       "en": "GB vs Random Forest",
+       "ar": "GB مقابل الغابة العشوائية"
+      },
+      "def": {
+       "en": "Higher peak accuracy, higher overfitting risk.",
+       "ar": "دقة قصوى أعلى وخطر أكبر لفرط التخصيص."
+      }
+     },
+     {
+      "id": "b3-4",
+      "session": "12.3",
+      "slide": 51,
+      "label": {
+       "en": "XGBoost · LightGBM · CatBoost",
+       "ar": "XGBoost · LightGBM · CatBoost"
+      },
+      "def": {
+       "en": "Gradient-boosting libraries used in production.",
+       "ar": "مكتبات Gradient Boosting المستخدمة في الإنتاج."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "12.4",
+    "label": {
+     "en": "AdaBoost & stacking",
+     "ar": "AdaBoost والتكديس"
+    },
+    "def": {
+     "en": "Weighted stumps, meta-models and votes.",
+     "ar": "جذوع مرجّحة ونماذج أعلى وتصويت."
+    },
+    "children": [
+     {
+      "id": "b4-1",
+      "session": "12.4",
+      "slide": 51,
+      "label": {
+       "en": "Amount of say",
+       "ar": "مقدار التأثير"
+      },
+      "def": {
+       "en": "α = ½·ln((1 − TE)/TE) for each stump.",
+       "ar": "α = ½·ln((1 − TE)/TE) لكل جذع."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "12.4",
+      "slide": 65,
+      "label": {
+       "en": "Stacking",
+       "ar": "التكديس (Stacking)"
+      },
+      "def": {
+       "en": "Base-model predictions feed a meta-model.",
+       "ar": "تنبؤات النماذج الأساسية تغذّي نموذجًا أعلى."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "12.4",
+      "slide": 68,
+      "label": {
+       "en": "Hard vs soft voting",
+       "ar": "التصويت الصلب مقابل الناعم"
+      },
+      "def": {
+       "en": "Majority of labels vs average of probabilities.",
+       "ar": "أغلبية التسميات مقابل متوسط الاحتمالات."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "12.4",
+      "slide": 78,
+      "label": {
+       "en": "TabFM",
+       "ar": "TabFM"
+      },
+      "def": {
+       "en": "A pretrained model that predicts from examples in context.",
+       "ar": "نموذج مدرَّب مسبقًا يتنبأ من أمثلة في السياق."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "12.5",
+    "label": {
+     "en": "Class imbalance",
+     "ar": "عدم توازن الفئات"
+    },
+    "def": {
+     "en": "When the class you care about is rare.",
+     "ar": "عندما تكون الفئة المهمة نادرة."
+    },
+    "children": [
+     {
+      "id": "b5-1",
+      "session": "12.5",
+      "slide": 94,
+      "label": {
+       "en": "Accuracy trap",
+       "ar": "فخ الدقة"
+      },
+      "def": {
+       "en": "99% accuracy with 0% recall.",
+       "ar": "دقة 99% مع Recall يساوي 0%."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "12.5",
+      "slide": 23,
+      "label": {
+       "en": "Resampling",
+       "ar": "إعادة أخذ العيّنات"
+      },
+      "def": {
+       "en": "Over-sampling, under-sampling, SMOTE, ADASYN, on training data only.",
+       "ar": "Over-Sampling وUnder-Sampling وSMOTE وADASYN، على بيانات التدريب فقط."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "12.5",
+      "slide": 37,
+      "label": {
+       "en": "Cost-sensitive learning",
+       "ar": "التعلّم الحسّاس للتكلفة"
+      },
+      "def": {
+       "en": "Make minority-class errors more expensive.",
+       "ar": "جعل أخطاء فئة الأقلية أغلى."
+      }
+     },
+     {
+      "id": "b5-4",
+      "session": "12.5",
+      "slide": 65,
+      "label": {
+       "en": "ROC & AUC",
+       "ar": "ROC وAUC"
+      },
+      "def": {
+       "en": "TPR vs FPR across thresholds; 1 is perfect, 0.5 is random.",
+       "ar": "TPR مقابل FPR عبر العتبات؛ 1 مثالي و0.5 عشوائي."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "starters": {
+  "en": [
+   "When should I pick Random Forest over Gradient Boosting?",
+   "Why does my model show 99% accuracy but still miss the fraud cases?",
+   "Should I use SMOTE or class weights for my imbalanced data?"
+  ],
+  "ar": [
+   "متى أختار Random Forest بدل Gradient Boosting؟",
+   "ليش الموديل حقي يطلع دقته 99% وهو ما يمسك حالات الاحتيال؟",
+   "أستخدم SMOTE ولا class weights لبياناتي اللي مو متوازنة؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "12.1",
+   "slide": 66,
+   "q": "How does a Random Forest classifier turn its trees' outputs into one prediction?",
+   "tq": "كيف تحوّل الغابة العشوائية في التصنيف مخرجات أشجارها إلى تنبؤ واحد؟",
+   "o": [
+    "It keeps only the tree with the best training accuracy",
+    "A majority vote of the trees, or the average of their class probabilities",
+    "It multiplies the probabilities from all trees",
+    "It uses the deepest tree in the forest"
+   ],
+   "to": [
+    "تحتفظ فقط بالشجرة ذات أعلى دقة تدريب",
+    "تصويت أغلبية الأشجار، أو متوسط احتمالاتها للفئات",
+    "تضرب احتمالات كل الأشجار في بعضها",
+    "تستخدم أعمق شجرة في الغابة"
+   ],
+   "a": 1,
+   "e": {
+    "en": "Each tree has a 'winner class'; the forest takes the class that wins most often or averages the probabilities. A regression forest averages the trees' numbers.",
+    "ar": "لكل شجرة «فئة فائزة»، والغابة تأخذ الفئة الأكثر فوزًا أو متوسط الاحتمالات. وغابة الانحدار تأخذ متوسط قيم الأشجار."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "12.2",
+   "slide": 31,
+   "q": "In bagging for a regression problem, how is the final prediction made?",
+   "tq": "في Bagging لمسألة انحدار، كيف يُحسب التنبؤ النهائي؟",
+   "o": [
+    "A majority vote of the models",
+    "The prediction of the last model trained",
+    "The average of the models' predictions",
+    "A sum weighted by each model's training error"
+   ],
+   "to": [
+    "تصويت أغلبية النماذج",
+    "تنبؤ آخر نموذج تم تدريبه",
+    "متوسط تنبؤات النماذج",
+    "مجموع مرجّح بخطأ تدريب كل نموذج"
+   ],
+   "a": 2,
+   "e": {
+    "en": "Bagging averages the outcomes for regression and takes the majority vote for classification, always with equal weights. A weighted combination is a feature of boosting.",
+    "ar": "Bagging يأخذ متوسط المخرجات في الانحدار وتصويت الأغلبية في التصنيف، وبأوزان متساوية دائمًا. أما الدمج المرجّح فمن سمات Boosting."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "12.4",
+   "slide": 78,
+   "q": "How does TabFM make predictions for a new table?",
+   "tq": "كيف يتنبأ TabFM لجدول جديد؟",
+   "o": [
+    "A pretrained model uses labeled example rows as context (in-context learning)",
+    "It runs a new training loop on that dataset only",
+    "It averages trees grown on bootstrap samples",
+    "It trains a meta-model on base-model predictions"
+   ],
+   "to": [
+    "نموذج مدرَّب مسبقًا يستخدم صفوفًا معنونة كسياق (التعلّم داخل السياق)",
+    "يشغّل حلقة تدريب جديدة على هذه البيانات فقط",
+    "يأخذ متوسط أشجار مبنية على عيّنات Bootstrap",
+    "يدرّب نموذجًا أعلى على تنبؤات النماذج الأساسية"
+   ],
+   "a": 0,
+   "e": {
+    "en": "TabFM starts pretrained across many tables; you show it rows with known answers and it predicts the new rows, with no per-dataset training loop. The other options describe classic training, bagging and stacking.",
+    "ar": "يبدأ TabFM مدرَّبًا مسبقًا على جداول كثيرة؛ نعرض عليه صفوفًا معروفة الإجابة فيتنبأ بالصفوف الجديدة دون حلقة تدريب خاصة بالبيانات. والخيارات الأخرى تصف التدريب التقليدي وBagging وStacking."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "12.1",
+   "slide": 68,
+   "q": "A Random Forest classifier is trained on 36 features. Using the recommended default, how many features are tried at each split?",
+   "tq": "غابة عشوائية للتصنيف تُدرَّب على 36 متغيرًا. حسب القيمة الافتراضية الموصى بها، كم متغيرًا يُجرَّب عند كل تقسيم؟",
+   "o": [
+    "12",
+    "36",
+    "18",
+    "6"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 3,
+   "e": {
+    "en": "For classification the default is m = √p = √36 = 6. 12 would be the regression default p/3, and 36 means every feature, which is plain bagging.",
+    "ar": "في التصنيف القيمة الافتراضية m = √p = √36 = 6. والقيمة 12 هي الافتراضية للانحدار p/3، و36 تعني كل المتغيرات، وهذا Bagging عادي."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "12.2",
+   "slide": 52,
+   "q": "Which statement about bagging and boosting is correct?",
+   "tq": "أيّ عبارة عن Bagging وBoosting صحيحة؟",
+   "o": [
+    "Bagging mainly reduces bias and boosting mainly reduces variance",
+    "Bagging trains its models one after another",
+    "Boosting trains models sequentially and mainly reduces bias",
+    "Boosting gives every model an equal vote"
+   ],
+   "to": [
+    "Bagging يقلّل التحيّز أساسًا وBoosting يقلّل التباين أساسًا",
+    "Bagging يدرّب نماذجه واحدًا بعد الآخر",
+    "Boosting يدرّب النماذج بالتتابع ويقلّل التحيّز أساسًا",
+    "Boosting يعطي كل نموذج صوتًا متساويًا"
+   ],
+   "a": 2,
+   "e": {
+    "en": "Boosting is sequential, re-weights hard cases and uses a weighted vote, which lowers bias. Bagging is parallel with equal votes and lowers variance.",
+    "ar": "Boosting تسلسلي، يعيد وزن الحالات الصعبة ويستخدم تصويتًا مرجّحًا فيقلّل التحيّز. أما Bagging فمتوازٍ بأصوات متساوية ويقلّل التباين."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "12.4",
+   "slide": 68,
+   "q": "Three classifiers give P(fraud) = 0.90, 0.40 and 0.40 for one claim (threshold 0.5). What do hard and soft voting predict?",
+   "tq": "ثلاثة مصنّفات تعطي P(احتيال) = 0.90 و0.40 و0.40 لمطالبة واحدة (العتبة 0.5). بماذا يتنبأ التصويت الصلب والتصويت الناعم؟",
+   "o": [
+    "Both predict fraud",
+    "Hard: not fraud; soft: fraud",
+    "Hard: fraud; soft: not fraud",
+    "Both predict not fraud"
+   ],
+   "to": [
+    "كلاهما يتنبأ باحتيال",
+    "الصلب: ليس احتيالًا؛ الناعم: احتيال",
+    "الصلب: احتيال؛ الناعم: ليس احتيالًا",
+    "كلاهما يتنبأ بأنه ليس احتيالًا"
+   ],
+   "a": 1,
+   "e": {
+    "en": "Hard voting counts labels: fraud, not, not, so not fraud (2 of 3). Soft voting averages probabilities: (0.90 + 0.40 + 0.40)/3 ≈ 0.57 ≥ 0.5, so fraud. One confident model can swing a soft vote.",
+    "ar": "التصويت الصلب يعدّ التسميات: احتيال، لا، لا، فالنتيجة ليس احتيالًا (2 من 3). والتصويت الناعم يأخذ متوسط الاحتمالات: (0.90 + 0.40 + 0.40) ÷ 3 ≈ 0.57 ≥ 0.5، فالنتيجة احتيال. فنموذج واحد واثق قد يغيّر نتيجة التصويت الناعم."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "12.3",
+   "slide": 50,
+   "q": "Which of these is NOT one of the three elements of gradient boosting?",
+   "tq": "أيّ مما يلي ليس من العناصر الثلاثة للتعزيز التدرّجي (Gradient Boosting)؟",
+   "o": [
+    "A loss function to minimize",
+    "A weak learner such as a shallow tree",
+    "An additive model that keeps adding learners",
+    "Independent trees trained in parallel and averaged"
+   ],
+   "to": [
+    "دالة خسارة نريد تقليلها",
+    "متعلّم ضعيف مثل شجرة ضحلة",
+    "نموذج تجميعي يستمر في إضافة المتعلمين",
+    "أشجار مستقلة تُدرَّب بالتوازي ثم يؤخذ متوسطها"
+   ],
+   "a": 3,
+   "e": {
+    "en": "Independent parallel trees that are averaged describe bagging and Random Forest. Gradient boosting adds trees sequentially, each aimed at the error the loss function still measures.",
+    "ar": "الأشجار المستقلة المتوازية التي يؤخذ متوسطها تصف Bagging والغابة العشوائية. أما Gradient Boosting فيضيف الأشجار بالتتابع، وكل شجرة تستهدف الخطأ الذي ما زالت دالة الخسارة تقيسه."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "12.5",
+   "slide": 37,
+   "q": "Which approach leaves the training data unchanged but makes mistakes on the minority class more expensive?",
+   "tq": "أيّ طريقة تُبقي بيانات التدريب كما هي لكنها تجعل أخطاء فئة الأقلية أغلى؟",
+   "o": [
+    "Cost-sensitive learning / class weighting",
+    "Random under-sampling",
+    "SMOTE",
+    "Random over-sampling"
+   ],
+   "to": [
+    "التعلّم الحسّاس للتكلفة / أوزان الفئات",
+    "Under-Sampling العشوائي",
+    null,
+    "Over-Sampling العشوائي"
+   ],
+   "a": 0,
+   "e": {
+    "en": "Cost-sensitive methods change the penalty, not the data, for example a 5× cost for a missed fraud or class_weight='balanced'. The other three rebalance the training data itself.",
+    "ar": "الطرق الحساسة للتكلفة تغيّر العقوبة لا البيانات، مثل جعل تكلفة الاحتيال الفائت 5 أضعاف أو استخدام class_weight='balanced'. أما الخيارات الثلاثة الأخرى فتعيد موازنة بيانات التدريب نفسها."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "12.4",
+   "slide": 52,
+   "q": "AdaBoost starts 8 samples at weight 1/8, and the chosen stump misclassifies 2 of them. With α = ½·ln((1 − TE)/TE), what is the new (not yet normalized) weight of each misclassified sample?",
+   "tq": "يبدأ AdaBoost بـ 8 عيّنات وزن كل منها 1/8، ويخطئ الجذع المختار في 2 منها. باستخدام α = ½·ln((1 − TE)/TE)، كم يصبح الوزن الجديد (قبل التطبيع) لكل عيّنة مصنّفة خطأً؟",
+   "o": [
+    "0.07",
+    "0.125",
+    "0.22",
+    "0.25"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "TE = 2 × 1/8 = 0.25, so α = ½·ln(0.75/0.25) = ½·ln 3 ≈ 0.55. New weight = 0.125 × e^0.55 ≈ 0.125 × 1.73 ≈ 0.22. 0.07 is the new weight of a correctly classified sample (0.125 × e^−0.55).",
+    "ar": "TE = 2 × 1/8 = 0.25، إذن α = ½·ln(0.75/0.25) = ½·ln 3 ≈ 0.55. الوزن الجديد = 0.125 × e^0.55 ≈ 0.125 × 1.73 ≈ 0.22. والقيمة 0.07 هي الوزن الجديد لعيّنة صُنّفت صحيحًا (0.125 × e^−0.55)."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "12.5",
+   "slide": 80,
+   "q": "Cost matrix: a missed positive (FN) costs 100, a false alarm (FP) costs 1, a TP costs −1 and a TN costs 0. Model M1 (TP 150, FN 40, FP 60, TN 250) has 80% accuracy; M2 (TP 250, FN 45, FP 5, TN 200) has 90%. Which model is cheaper?",
+   "tq": "مصفوفة التكلفة: الموجب الفائت (FN) تكلفته 100، والإنذار الكاذب (FP) تكلفته 1، وTP تكلفته −1، وTN تكلفته 0. النموذج M1 (TP 150، FN 40، FP 60، TN 250) دقته 80%، والنموذج M2 (TP 250، FN 45، FP 5، TN 200) دقته 90%. أيّ النموذجين أقل تكلفة؟",
+   "o": [
+    "M2, because higher accuracy always means lower cost",
+    "M1: cost 3,910 vs 4,255 for M2",
+    "M2: cost 3,910 vs 4,255 for M1",
+    "They cost the same"
+   ],
+   "to": [
+    "M2، لأن الدقة الأعلى تعني دائمًا تكلفة أقل",
+    "M1: تكلفته 3,910 مقابل 4,255 لـ M2",
+    "M2: تكلفته 3,910 مقابل 4,255 لـ M1",
+    "تكلفتهما متساوية"
+   ],
+   "a": 1,
+   "e": {
+    "en": "M1: 150(−1) + 40(100) + 60(1) + 250(0) = 3,910. M2: 250(−1) + 45(100) + 5(1) + 200(0) = 4,255. M2 is more accurate but misses more of the costly positives, so M1 is the better business choice.",
+    "ar": "M1: 150(−1) + 40(100) + 60(1) + 250(0) = 3,910. وM2: 250(−1) + 45(100) + 5(1) + 200(0) = 4,255. النموذج M2 أدق، لكنه يُفلت عددًا أكبر من الموجبات المكلفة، لذلك M1 هو الخيار الأفضل للعمل."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "12.5",
+   "q": "TP = 10, FN = 0, FP = 10, TN = 980. What is F1?",
+   "tq": "TP = 10 وFN = 0 وFP = 10 وTN = 980. كم قيمة F1؟",
+   "o": [
+    "0.5",
+    "0.67",
+    "0.75",
+    "1.0"
+   ],
+   "a": 1,
+   "f": {
+    "en": "Precision = 10/20 = 0.5 and recall = 10/10 = 1, so F1 = 2·0.5·1/(0.5 + 1) = 1/1.5 ≈ 0.67.",
+    "ar": "Precision = 10/20 = 0.5 وRecall = 10/10 = 1، إذن F1 = 2·0.5·1 ÷ (0.5 + 1) = 1 ÷ 1.5 ≈ 0.67."
+   }
+  },
+  {
+   "session": "12.4",
+   "q": "Three AdaBoost stumps with α = 1.74, 2.78 and 4.12 predict +1, +1 and −1 for a point. What is the final class?",
+   "tq": "ثلاثة جذوع في AdaBoost قيم α لها 1.74 و2.78 و4.12، وتتنبأ لنقطة ما بـ +1 و+1 و−1. ما الفئة النهائية؟",
+   "o": [
+    "+1",
+    "−1",
+    "0 (a tie)",
+    "Cannot tell without the data"
+   ],
+   "a": 0,
+   "f": {
+    "en": "Take the sign of the weighted sum: 1.74 + 2.78 − 4.12 = 0.40 > 0, so +1. The third stump's large α almost outweighs the other two.",
+    "ar": "نأخذ إشارة المجموع المرجّح: 1.74 + 2.78 − 4.12 = 0.40 > 0، إذن +1. وقيمة α الكبيرة للجذع الثالث كادت تتغلب على الجذعين الآخرين."
+   }
+  },
+  {
+   "session": "12.2",
+   "q": "For a large bootstrap sample (n rows drawn with replacement), about what share of the rows is left out-of-bag?",
+   "tq": "في عيّنة Bootstrap كبيرة (n صفًا مسحوبة مع الإرجاع)، ما النسبة التقريبية للصفوف التي تبقى خارج الحقيبة (OOB)؟",
+   "o": [
+    "0.5",
+    "About 0.632",
+    "0.1",
+    "About 0.368"
+   ],
+   "a": 3,
+   "f": {
+    "en": "(1 − 1/n)ⁿ approaches about 0.368, roughly the 'one third' on the slides; 0.632 is the share that does get drawn.",
+    "ar": "(1 − 1/n)ⁿ يقترب من 0.368 تقريبًا، أي «الثلث» الذي تذكره الشرائح؛ و0.632 هي نسبة الصفوف التي تُسحب فعلًا."
+   }
+  },
+  {
+   "session": "12.3",
+   "q": "A gradient-boosting model currently predicts 50. The next tree predicts a residual of +10 and the learning rate is 0.1. What is the updated prediction?",
+   "tq": "نموذج Gradient Boosting يتنبأ حاليًا بـ 50، والشجرة التالية تتنبأ بباقٍ قدره +10، ومعدّل التعلّم 0.1. كم يصبح التنبؤ بعد التحديث؟",
+   "o": [
+    "60",
+    "50.1",
+    "51",
+    "5"
+   ],
+   "a": 2,
+   "f": {
+    "en": "Fₘ = Fₘ₋₁ + η·h = 50 + 0.1 × 10 = 51. Without the learning-rate shrinkage it would jump straight to 60.",
+    "ar": "Fₘ = Fₘ₋₁ + η·h = 50 + 0.1 × 10 = 51. ولولا التصغير بمعدّل التعلّم لقفز مباشرة إلى 60."
+   }
+  }
+ ]
+}

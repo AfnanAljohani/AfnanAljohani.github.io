@@ -1,0 +1,1165 @@
+{
+ "week": 14,
+ "title": {
+  "en": "Unsupervised Learning: Clustering",
+  "ar": "التعلّم غير الموجَّه: التجميع (Clustering)"
+ },
+ "bigIdea": {
+  "en": "Clustering finds natural groups in unlabeled data: K-Means places centers, hierarchical clustering merges points into a tree, DBSCAN and Mean Shift follow density, GMM gives soft probabilities, and a result is trusted only after scaling, several validity checks and a business sanity test.",
+  "ar": "التجميع يكتشف المجموعات الطبيعية في بيانات بلا تسميات: K-Means تضع مراكز، والتجميع الهرمي يدمج النقاط في شجرة، وDBSCAN وMean Shift تتبعان الكثافة، وGMM يعطي احتمالات مرنة، ولا نثق بالنتيجة إلا بعد توحيد المقاييس وعدة فحوص للصلاحية واختبار معناها التجاري."
+ },
+ "sessions": [
+  {
+   "id": "14.1",
+   "title": {
+    "en": "K-Means Clustering",
+    "ar": "التجميع بخوارزمية K-Means (K-Means Clustering)"
+   },
+   "summary": {
+    "en": "Unsupervised learning works on data with no target, and clustering groups observations so they are similar inside a group and different across groups, with 'similar' defined by a distance measure. K-Means picks K centroids, assigns each point to the nearest one, moves each centroid to the mean of its points and repeats until nothing changes, minimizing the within-cluster sum of squares (SSE/WCSS). K is chosen with several criteria, and the method works best on scaled, compact, round clusters.",
+    "ar": "التعلّم غير الموجَّه يعمل على بيانات بلا متغير هدف، والتجميع يقسّم المشاهدات بحيث تتشابه داخل المجموعة الواحدة وتختلف بين المجموعات، ويُحدَّد «التشابه» بمقياس مسافة. خوارزمية K-Means تختار K مراكز، وتُسند كل نقطة إلى أقرب مركز، ثم تنقل كل مركز إلى متوسط نقاطه وتكرر حتى يثبت كل شيء، فتقلّل مجموع المربعات داخل العناقيد (SSE/WCSS). ونختار K بأكثر من معيار، وتعمل الطريقة أفضل ما يكون على بيانات موحّدة المقياس وعناقيد متماسكة دائرية الشكل."
+   },
+   "points": [
+    {
+     "en": "No target variable means unsupervised learning; its three approaches are clustering, association rules and dimensionality reduction, used for customer segmentation, cybersecurity, healthcare and marketing.",
+     "ar": "غياب المتغير الهدف يعني تعلّمًا غير موجَّه، وأساليبه الثلاثة: التجميع (Clustering) وقواعد الارتباط (Association Rules) وتقليل الأبعاد (Dimensionality Reduction)، ومن تطبيقاته تقسيم العملاء والأمن السيبراني والرعاية الصحية والتسويق."
+    },
+    {
+     "en": "A good clustering has high similarity inside each cluster and low similarity between clusters; the result is subjective and depends on the chosen distance function.",
+     "ar": "التجميع الجيد يعني تشابهًا عاليًا داخل كل عنقود وتشابهًا منخفضًا بين العناقيد، والنتيجة ذاتية وتعتمد على دالة المسافة المختارة."
+    },
+    {
+     "en": "Four families of methods: partitioning (k-means, k-medoids, CLARANS), hierarchical (DIANA, AGNES, BIRCH, CHAMELEON), density-based (DBSCAN, OPTICS, DENCLUE) and grid-based (STING, WaveCluster, CLIQUE).",
+     "ar": "أربع عائلات من الطرق: التقسيمية (k-means وk-medoids وCLARANS)، والهرمية (DIANA وAGNES وBIRCH وCHAMELEON)، والقائمة على الكثافة (DBSCAN وOPTICS وDENCLUE)، والقائمة على الشبكة (STING وWaveCluster وCLIQUE)."
+    },
+    {
+     "en": "The K-Means loop: choose K, place K centroids, assign each point to the nearest centroid, recompute each centroid as the mean, and repeat until assignments stop changing; the cost is about O(n·K·I·d).",
+     "ar": "حلقة K-Means: اختر K، وضع K مراكز، وأسند كل نقطة إلى أقرب مركز، وأعد حساب كل مركز كمتوسط لنقاطه، وكرر حتى تتوقف الإسنادات عن التغيّر؛ والتكلفة تقريبًا O(n·K·I·d)."
+    },
+    {
+     "en": "Pick K with the empirical rule √(n/2) as a start, then the elbow on WCSS, the silhouette score and cluster stability.",
+     "ar": "اختر K بالقاعدة التجريبية √(n/2) كبداية، ثم بنقطة الكوع (Elbow) على منحنى WCSS، ومعامل السيلويت (Silhouette)، وثبات العناقيد."
+    },
+    {
+     "en": "Prepare the data: normalize or standardize, remove outliers and encode categories without imposing a fake order; for mixed numeric and categorical data use Gower distance or K-Prototypes.",
+     "ar": "جهّز البيانات: وحّد المقاييس (Normalize/Standardize)، واستبعد القيم الشاذة، وحوّل الفئات دون فرض ترتيب وهمي؛ وللبيانات المختلطة بين رقمية وفئوية استخدم مسافة Gower أو خوارزمية K-Prototypes."
+    }
+   ],
+   "deck": "1 - InnovatiCS Clustering Analysis - KMeans.pdf"
+  },
+  {
+   "id": "14.2",
+   "title": {
+    "en": "Agglomerative Hierarchical Clustering",
+    "ar": "التجميع الهرمي التجميعي (Agglomerative Hierarchical Clustering)"
+   },
+   "summary": {
+    "en": "Hierarchical clustering builds a tree of nested clusters. The agglomerative (bottom-up) version starts with every point as its own cluster and keeps merging the two closest clusters until one remains; the divisive (top-down) version splits instead. The linkage rule decides which clusters are 'closest', and the dendrogram records every merge and its height, so K is chosen afterwards by cutting the tree.",
+    "ar": "التجميع الهرمي يبني شجرة من العناقيد المتداخلة. النسخة التجميعية (من الأسفل إلى الأعلى) تبدأ بكل نقطة كعنقود مستقل وتدمج أقرب عنقودين مرة بعد مرة حتى يبقى عنقود واحد، أما النسخة التقسيمية (من الأعلى إلى الأسفل) فتقسّم بدل أن تدمج. وقاعدة الربط (Linkage) تحدد أي العناقيد «أقرب»، والمخطط الشجري (Dendrogram) يسجّل كل دمج وارتفاعه، فنختار K لاحقًا بقطع الشجرة."
+   },
+   "points": [
+    {
+     "en": "Algorithm: compute the proximity matrix, treat each point as a cluster, merge the two closest clusters, update the matrix, and repeat until a single cluster is left (N, then N−1, then N−2 clusters …).",
+     "ar": "الخوارزمية: احسب مصفوفة القرب (Proximity Matrix)، واعتبر كل نقطة عنقودًا، وادمج أقرب عنقودين، وحدّث المصفوفة، وكرر حتى يبقى عنقود واحد (N ثم N−1 ثم N−2 عنقودًا …)."
+    },
+    {
+     "en": "Linkage options: single (closest pair, can chain), complete (farthest pair, compact), average (all pairs), centroid (between centroids) and Ward (smallest increase in within-cluster variation).",
+     "ar": "خيارات الربط: المفرد Single (أقرب زوج، وقد يسبب التسلسل)، والكامل Complete (أبعد زوج، وعناقيد متماسكة)، والمتوسط Average (كل الأزواج)، والمركزي Centroid (بين المراكز)، وWard (أقل زيادة في التباين داخل العنقود)."
+    },
+    {
+     "en": "Reading a dendrogram: leaves are observations, a join is a merge and the join height is the distance; where you cut sets the number of clusters.",
+     "ar": "قراءة المخطط الشجري: الأوراق هي المشاهدات، وكل التقاء يمثّل دمجًا، وارتفاع الالتقاء هو المسافة؛ ومكان القطع يحدد عدد العناقيد."
+    },
+    {
+     "en": "Compared with K-Means: no K in advance, no centroids, merges are irreversible and no global objective is minimized; it is very interpretable but costly on large datasets.",
+     "ar": "مقارنةً بـ K-Means: لا يحتاج K مسبقًا ولا مراكز، والدمج لا يمكن التراجع عنه، ولا يقلّل دالة هدف عامة؛ وهو سهل التفسير جدًا لكنه مكلف على البيانات الكبيرة."
+    },
+    {
+     "en": "Use it when the hierarchy itself is useful, such as biological taxonomies or customer sub-segments; K-Means suits large data with compact, similar-sized clusters.",
+     "ar": "استخدمه عندما تكون الهرمية نفسها مفيدة، مثل التصنيفات الحيوية أو الشرائح الفرعية للعملاء؛ أما K-Means فيناسب البيانات الكبيرة ذات العناقيد المتماسكة المتقاربة في الحجم."
+    },
+    {
+     "en": "Common mistakes: not scaling, assuming clusters always exist, ignoring outliers, distance or linkage choice, treating clusters as ground truth and cutting the dendrogram without justification.",
+     "ar": "أخطاء شائعة: عدم توحيد المقاييس، وافتراض أن العناقيد موجودة دائمًا، وتجاهل القيم الشاذة أو اختيار المسافة أو الربط، واعتبار العناقيد حقيقة مطلقة، وقطع المخطط الشجري دون مبرر."
+    }
+   ],
+   "deck": "2 - InnovatiCS Clustering Analysis - HCA.pdf"
+  },
+  {
+   "id": "14.3",
+   "title": {
+    "en": "DBSCAN and Mean Shift",
+    "ar": "خوارزميتا DBSCAN وMean Shift"
+   },
+   "summary": {
+    "en": "Density-based methods see a cluster as a crowded region separated from others by sparse areas. DBSCAN uses a radius ε and a minimum count MinPts to label points as core, border or noise; it finds clusters of any shape, flags outliers and needs no K, but a single global ε struggles when clusters differ in density. Mean Shift moves each point uphill toward the densest nearby area; the peaks (modes) become the clusters, and the bandwidth controls how many appear.",
+    "ar": "الطرق القائمة على الكثافة ترى العنقود منطقةً مزدحمة تفصلها عن غيرها مناطق متفرقة. خوارزمية DBSCAN تستخدم نصف قطر ε وحدًّا أدنى من النقاط MinPts لتصنيف النقاط إلى مركزية (Core) وحدّية (Border) وضوضاء (Noise)؛ فتكتشف عناقيد بأي شكل وتحدد القيم الشاذة ولا تحتاج K، لكن قيمة ε واحدة تتعثر عندما تختلف كثافة العناقيد. أما Mean Shift فتحرّك كل نقطة صعودًا نحو أكثف منطقة قريبة، فتصبح القمم (Modes) هي العناقيد، ويتحكم عرض النطاق (Bandwidth) في عددها."
+   },
+   "points": [
+    {
+     "en": "DBSCAN stands for Density-Based Spatial Clustering of Applications with Noise: a core point has at least MinPts neighbors within ε, a border point is in a cluster but not core, and noise gets label −1.",
+     "ar": "اسم DBSCAN اختصار لـ Density-Based Spatial Clustering of Applications with Noise: النقطة المركزية لها MinPts جارًا على الأقل ضمن ε، والنقطة الحدّية داخل عنقود لكنها ليست مركزية، والضوضاء تأخذ التسمية −1."
+    },
+    {
+     "en": "Choose ε at the knee of the sorted k-distance plot; MinPts usually comes from domain knowledge and is often at least the number of dimensions + 1.",
+     "ar": "اختر ε عند «الركبة» في منحنى مسافات الجار رقم k المرتّبة (k-distance)؛ أما MinPts فيأتي عادةً من معرفة المجال، وغالبًا لا يقل عن عدد الأبعاد + 1."
+    },
+    {
+     "en": "DBSCAN strengths: arbitrary shapes (two concentric rings that K-Means cuts with a straight line), no K and explicit noise; weaknesses: varying densities, high dimensions and sensitivity to ε, MinPts and scaling.",
+     "ar": "نقاط قوة DBSCAN: أشكال عشوائية (مثل حلقتين متحدتي المركز يقطعهما K-Means بخط مستقيم)، ولا تحتاج K، وتعزل الضوضاء صراحة؛ ونقاط ضعفها: اختلاف الكثافات، والأبعاد العالية، والحساسية لقيم ε وMinPts ولتوحيد المقاييس."
+    },
+    {
+     "en": "Mean Shift is mode-seeking: each point steps toward the mean of its neighbors until it reaches a density peak, and the number of clusters equals the number of peaks.",
+     "ar": "خوارزمية Mean Shift تبحث عن القمم (Mode-Seeking): كل نقطة تخطو نحو متوسط جيرانها حتى تبلغ قمة كثافة، وعدد العناقيد يساوي عدد القمم."
+    },
+    {
+     "en": "Bandwidth is Mean Shift's key parameter: too small gives many clusters, too large merges groups; the method is slow on large or high-dimensional data.",
+     "ar": "عرض النطاق (Bandwidth) هو المعامل الأساسي في Mean Shift: الصغير جدًا يعطي عناقيد كثيرة، والكبير جدًا يدمج المجموعات؛ والطريقة بطيئة على البيانات الكبيرة أو عالية الأبعاد."
+    },
+    {
+     "en": "Decision guide: you know K and expect round clusters → K-Means; you want a dendrogram → agglomerative or divisive; irregular shapes with outliers → DBSCAN; density peaks with no K at all → Mean Shift.",
+     "ar": "دليل الاختيار: تعرف K وتتوقع عناقيد دائرية ← K-Means؛ تريد مخططًا شجريًا ← التجميعي أو التقسيمي؛ أشكال غير منتظمة مع قيم شاذة ← DBSCAN؛ قمم كثافة دون أي K ← Mean Shift."
+    }
+   ],
+   "deck": "3 - InnovatiCS Clustering Analysis - DBSCAN & Meani Shift.pdf"
+  },
+  {
+   "id": "14.4",
+   "title": {
+    "en": "Gaussian Mixture Models & Fuzzy C-Means",
+    "ar": "نماذج المزيج الغاوسي (GMM) وخوارزمية Fuzzy C-Means"
+   },
+   "summary": {
+    "en": "A Gaussian Mixture Model treats the data as a mix of several Gaussian (bell-shaped) components, each with its own mean, spread and orientation, estimated with Expectation–Maximization (EM). Unlike the hard labels of K-Means, GMM gives soft clustering: every point gets a probability of belonging to each cluster. BIC and AIC help choose the number of components. The session also introduces Spectral clustering, BIRCH, OPTICS, Affinity Propagation and Fuzzy C-Means.",
+    "ar": "نموذج المزيج الغاوسي يعامل البيانات كخليط من عدة مكوّنات غاوسية (على شكل جرس)، لكل منها متوسط وانتشار واتجاه خاص، وتُقدَّر بخوارزمية التوقع والتعظيم (Expectation–Maximization). وبخلاف التسميات الصارمة في K-Means، يقدّم GMM تجميعًا مرنًا (Soft Clustering): كل نقطة تحصل على احتمال انتمائها إلى كل عنقود. ويساعد المعياران BIC وAIC في اختيار عدد المكوّنات. وتعرّف الجلسة أيضًا بخوارزميات Spectral وBIRCH وOPTICS وAffinity Propagation وFuzzy C-Means."
+   },
+   "points": [
+    {
+     "en": "Hard vs soft: K-Means gives each customer one cluster, while GMM's predict_proba gives a probability per cluster that adds up to 1 (for example 90% cluster 2 and 10% cluster 4).",
+     "ar": "الصارم مقابل المرن: K-Means يعطي كل عميل عنقودًا واحدًا، أما predict_proba في GMM فيعطي احتمالًا لكل عنقود مجموعها 1 (مثلًا 90% للعنقود 2 و10% للعنقود 4)."
+    },
+    {
+     "en": "Full covariance lets each component stretch and rotate, so GMM fits tilted, elliptical clusters that K-Means splits wrongly; with spherical, equal covariance it behaves almost like K-Means.",
+     "ar": "التغاير الكامل (Full Covariance) يسمح لكل مكوّن بأن يتمدد ويدور، فيلائم GMM العناقيد المائلة الإهليلجية التي يقسمها K-Means خطأً؛ ومع تغاير كروي متساوٍ يتصرف تقريبًا مثل K-Means."
+    },
+    {
+     "en": "Log-likelihood always improves as components are added, so use BIC (lowest wins; it balances fit and complexity); AIC tends to keep favoring more components.",
+     "ar": "الأرجحية اللوغاريتمية (Log-Likelihood) تتحسن دائمًا بزيادة المكوّنات، لذا نستخدم BIC (الأقل هو الأفضل، ويوازن بين الملاءمة والتعقيد)، بينما يميل AIC إلى تفضيل مكوّنات أكثر."
+    },
+    {
+     "en": "Limits: K must still be chosen, results depend on initialization (use n_init), crescents and rings are modeled poorly, full covariance can overfit small samples and EM is slower than K-Means.",
+     "ar": "القيود: ما زال علينا اختيار K، والنتائج تتأثر بالتهيئة الأولى (استخدم n_init)، والأشكال الهلالية والحلقية تُنمذَج بشكل ضعيف، والتغاير الكامل قد يسبب فرط التخصيص على العينات الصغيرة، وخوارزمية EM أبطأ من K-Means."
+    },
+    {
+     "en": "In fuzzy clustering each point belongs to every cluster with a weight between 0 and 1, and the weights sum to 1; Fuzzy C-Means does this with K and a fuzziness parameter m.",
+     "ar": "في التجميع الضبابي (Fuzzy Clustering) تنتمي كل نقطة إلى كل العناقيد بوزن بين 0 و1، ومجموع الأوزان 1؛ وFuzzy C-Means تطبّق ذلك باستخدام K ومعامل الضبابية m."
+    },
+    {
+     "en": "Other models to recognize: Spectral (eigenvectors of a similarity graph), BIRCH (CF-tree, scales well), OPTICS (reachability plot for varying density) and Affinity Propagation (points exchange messages to pick exemplars).",
+     "ar": "نماذج أخرى يجب التعرف عليها: Spectral (المتجهات الذاتية لرسم بياني للتشابه)، وBIRCH (شجرة CF وقابلية توسّع عالية)، وOPTICS (مخطط قابلية الوصول للكثافات المختلفة)، وAffinity Propagation (تتبادل النقاط رسائل لاختيار نقاط نموذجية Exemplars)."
+    }
+   ],
+   "deck": "4 - InnovatiCS Clustering Analysis - Clustering Validity.pdf"
+  },
+  {
+   "id": "14.5",
+   "title": {
+    "en": "Clustering Models Evaluation",
+    "ar": "تقييم نماذج التجميع (Clustering Evaluation)"
+   },
+   "summary": {
+    "en": "Cluster validity asks whether a clustering is real, meaningful and reliable. Internal indices use only the data (Silhouette, Davies–Bouldin, Calinski–Harabasz, Dunn, WCSS); external indices compare clusters with known labels (ARI, NMI, purity, entropy, F-measure, V-measure, Fowlkes–Mallows). Clustering tendency, weighted overall similarity, correlation with the distance matrix and stability complete the picture, because no single score picks the best solution.",
+    "ar": "صلاحية العناقيد (Cluster Validity) تسأل: هل التجميع حقيقي وذو معنى ويُعتمد عليه؟ المؤشرات الداخلية تستخدم البيانات وحدها (Silhouette وDavies–Bouldin وCalinski–Harabasz وDunn وWCSS)، والمؤشرات الخارجية تقارن العناقيد بتسميات معروفة (ARI وNMI وPurity وEntropy وF-Measure وV-Measure وFowlkes–Mallows). وتكتمل الصورة بنزعة التجميع (Clustering Tendency) والتشابه الكلي الموزون والارتباط مع مصفوفة المسافات والثبات، لأنه لا يوجد مقياس واحد يحدد الحل الأفضل."
+   },
+   "points": [
+    {
+     "en": "Internal validation needs no labels and judges cohesion and separation; external validation needs ground-truth labels and measures agreement with them.",
+     "ar": "التقييم الداخلي لا يحتاج تسميات ويقيس التماسك والانفصال؛ والتقييم الخارجي يحتاج تسميات حقيقية ويقيس مدى الاتفاق معها."
+    },
+    {
+     "en": "Directions: Silhouette (−1 to +1), Calinski–Harabasz and Dunn are better when higher; Davies–Bouldin is better when lower; WCSS is read with the elbow.",
+     "ar": "الاتجاهات: Silhouette (من −1 إلى +1) وCalinski–Harabasz وDunn أفضل كلما ارتفعت، وDavies–Bouldin أفضل كلما انخفض، وWCSS يُقرأ بطريقة الكوع."
+    },
+    {
+     "en": "ARI corrects the Rand Index for chance (1 = perfect, ≈ 0 = random) and AMI does the same for NMI; purity grows with K, so pair it with a metric that punishes over-splitting.",
+     "ar": "مؤشر ARI يصحّح مؤشر Rand من أثر الصدفة (1 = تطابق تام، و≈ 0 = عشوائي)، وAMI يفعل الشيء نفسه مع NMI؛ والنقاء (Purity) يرتفع مع زيادة K، لذا نقرنه بمقياس يعاقب التقسيم الزائد."
+    },
+    {
+     "en": "Relative weight wₖ = nₖ / n and overall similarity Q = Σ wₖSₖ combine cluster-level cohesion by cluster size; correlating the distance matrix with the same-cluster matrix checks agreement with the data's structure.",
+     "ar": "الوزن النسبي wₖ = nₖ / n والتشابه الكلي Q = Σ wₖSₖ يجمعان تماسك العناقيد حسب حجم كل عنقود، وحساب الارتباط بين مصفوفة المسافات ومصفوفة الانتماء لنفس العنقود يفحص اتفاق التجميع مع بنية البيانات."
+    },
+    {
+     "en": "For hierarchical models, the cophenetic correlation coefficient shows how faithfully the dendrogram keeps the real pairwise distances and helps compare linkage methods.",
+     "ar": "في النماذج الهرمية، يبيّن معامل الارتباط الكوفينيتي (Cophenetic Correlation) مدى محافظة المخطط الشجري على المسافات الحقيقية بين النقاط، ويساعد في مقارنة طرق الربط."
+    },
+    {
+     "en": "Pick a champion model with metrics plus stability, visual checks (PCA), cluster sizes, noise and business meaning, never with one score alone.",
+     "ar": "اختر النموذج البطل (Champion) بالمقاييس مع الثبات والفحص البصري (PCA) وأحجام العناقيد والضوضاء والمعنى التجاري، ولا تعتمد على مقياس واحد أبدًا."
+    }
+   ],
+   "deck": "4 - InnovatiCS Clustering Analysis - Clustering Validity.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "distance-measures",
+   "type": "formula",
+   "session": "14.1",
+   "slide": 42,
+   "name": {
+    "en": "Distance metrics and their properties",
+    "ar": "مقاييس المسافة وخصائصها (Distance Metrics)"
+   },
+   "text": {
+    "en": "Clustering needs a distance to define 'similar'. A true metric is symmetric, never negative (zero only for identical points) and obeys the triangle inequality. Euclidean (L2) is the straight-line distance used by K-Means; Manhattan (L1) adds absolute gaps and is more robust to outliers; Minkowski generalizes both (p = 1 is Manhattan, p = 2 is Euclidean); Chebyshev keeps only the largest gap. Cosine compares direction (text, embeddings) and Gower handles mixed numeric and categorical data. When similarity is bounded between 0 and 1, distance = 1 − similarity.",
+    "ar": "يحتاج التجميع إلى مسافة تحدد معنى «التشابه». المقياس الحقيقي متماثل، ولا يكون سالبًا أبدًا (ويساوي صفرًا فقط للنقاط المتطابقة)، ويحقق متباينة المثلث. المسافة الإقليدية (L2) هي الخط المستقيم وتستخدمها K-Means؛ ومسافة Manhattan (L1) تجمع الفروق المطلقة وهي أكثر تحملًا للقيم الشاذة؛ وMinkowski تعمّمهما (p = 1 هي Manhattan وp = 2 هي الإقليدية)؛ وChebyshev تأخذ أكبر فرق فقط. أما Cosine فيقارن الاتجاه (النصوص والتضمينات Embeddings)، وGower يتعامل مع بيانات رقمية وفئوية مختلطة. وعندما يكون التشابه محصورًا بين 0 و1 فإن المسافة = 1 − التشابه."
+   },
+   "formula": "d(x,y) = d(y,x);  d(x,y) ≥ 0 and d(x,y) = 0 ⇔ x = y;  d(x,y) ≤ d(x,z) + d(z,y);  Euclidean = √Σ(xᵢ − yᵢ)²;  Manhattan = Σ|xᵢ − yᵢ|"
+  },
+  {
+   "id": "kmeans-algorithm",
+   "type": "definition",
+   "session": "14.1",
+   "slide": 83,
+   "name": {
+    "en": "The K-Means algorithm",
+    "ar": "خوارزمية K-Means"
+   },
+   "text": {
+    "en": "K-Means is a partitioning method: (1) choose K, (2) pick K starting centroids, (3) assign every point to its nearest centroid, (4) move each centroid to the mean of its points, (5) repeat until no point changes cluster or the centroids stop moving. The cost is about O(n·K·I·d) (points, clusters, iterations, features), and most of the improvement happens in the first few iterations.",
+    "ar": "K-Means طريقة تقسيمية: (1) اختر K، (2) اختر K مراكز بداية، (3) أسند كل نقطة إلى أقرب مركز، (4) انقل كل مركز إلى متوسط نقاطه، (5) كرر حتى لا تغيّر أي نقطة عنقودها أو تتوقف المراكز عن الحركة. التكلفة تقريبًا O(n·K·I·d) (عدد النقاط والعناقيد والتكرارات والخصائص)، ومعظم التحسن يحدث في التكرارات الأولى."
+   }
+  },
+  {
+   "id": "kmeans-sse",
+   "type": "formula",
+   "session": "14.1",
+   "slide": 96,
+   "name": {
+    "en": "SSE / WCSS (inertia)",
+    "ar": "مجموع مربعات الأخطاء داخل العناقيد (SSE / WCSS / Inertia)"
+   },
+   "text": {
+    "en": "K-Means minimizes the sum of squared distances from each point to its own centroid, called SSE, WCSS or inertia; smaller means tighter clusters. The slide labels the cluster Ci while the sum runs over j; read it as cluster Cj with centroid mj. A very small drop in SSE between iterations is also used as a stopping rule.",
+    "ar": "K-Means تقلّل مجموع مربعات المسافات بين كل نقطة ومركز عنقودها، ويُسمى SSE أو WCSS أو Inertia؛ وكلما صغر كانت العناقيد أكثر تماسكًا. تكتب الشريحة العنقود Ci بينما يجري المجموع على j، والصحيح قراءته العنقود Cj ومركزه mj. كما يُستخدم الانخفاض الضئيل جدًا في SSE بين التكرارات شرطًا للتوقف."
+   },
+   "formula": "SSE = Σⱼ₌₁ᵏ Σ(x ∈ Cⱼ) dist(x, mⱼ)²,  where mⱼ = mean of the points in Cⱼ"
+  },
+  {
+   "id": "choosing-k",
+   "type": "tip",
+   "session": "14.1",
+   "slide": 63,
+   "name": {
+    "en": "Choosing the number of clusters K",
+    "ar": "اختيار عدد العناقيد K"
+   },
+   "text": {
+    "en": "Use several criteria, not one. The empirical rule k ≈ √(n/2) only gives a starting value (n = 200 → about 10). The elbow method plots WCSS against K and picks the bend after which extra clusters add little. The silhouette score (−1 to +1, higher is better) compares candidate K values, and stability checks whether the clusters repeat on resampled data. Finish with business interpretability.",
+    "ar": "استخدم أكثر من معيار. القاعدة التجريبية k ≈ √(n/2) تعطي قيمة بداية فقط (n = 200 ← نحو 10). وطريقة الكوع (Elbow) ترسم WCSS مقابل K وتختار الانحناء الذي تقل بعده فائدة إضافة عناقيد. ومعامل السيلويت (من −1 إلى +1، والأعلى أفضل) يقارن قيم K المرشحة، والثبات (Stability) يفحص هل تتكرر العناقيد على بيانات مُعاد أخذ عيناتها. واختم بقابلية التفسير التجاري."
+   },
+   "formula": "k ≈ √(n / 2)"
+  },
+  {
+   "id": "kmeans-limitations",
+   "type": "watch",
+   "session": "14.1",
+   "slide": 104,
+   "name": {
+    "en": "Where K-Means breaks",
+    "ar": "متى تتعثر K-Means"
+   },
+   "text": {
+    "en": "K-Means assumes compact, roughly round clusters of similar size. It struggles with different sizes, densities and non-globular shapes; outliers pull centroids away; it needs numeric features with a meaningful mean (use K-Modes for categorical data); K must be set in advance; and different starting centroids can give different answers or a local optimum. K-Means++ and several random starts (n_init) reduce the risk, and features should be scaled first.",
+    "ar": "تفترض K-Means عناقيد متماسكة دائرية تقريبًا ومتقاربة الحجم. فهي تتعثر مع اختلاف الأحجام والكثافات والأشكال غير الكروية، والقيم الشاذة تسحب المراكز بعيدًا، وتحتاج خصائص رقمية لها متوسط ذو معنى (استخدم K-Modes للبيانات الفئوية)، ويجب تحديد K مسبقًا، والمراكز الأولية المختلفة قد تعطي نتائج مختلفة أو حلًا محليًا (Local Optimum). وتقلل K-Means++ والبدايات العشوائية المتعددة (n_init) هذا الخطر، ويجب توحيد مقاييس الخصائص أولًا."
+   }
+  },
+  {
+   "id": "linkage-methods",
+   "type": "definition",
+   "session": "14.2",
+   "slide": 61,
+   "name": {
+    "en": "Linkage: the distance between clusters",
+    "ar": "طرق الربط: المسافة بين العناقيد (Linkage)"
+   },
+   "text": {
+    "en": "Agglomerative clustering merges the two closest clusters at every step, so it needs a rule for the distance between groups. Single linkage uses the closest pair of points (finds irregular shapes but chains); complete linkage uses the farthest pair (compact groups, sensitive to outliers); average linkage uses the mean of all pairwise distances (a middle ground); centroid linkage uses the distance between centroids; Ward merges the pair that adds the least within-cluster variation, which is close to the K-Means objective.",
+    "ar": "التجميع التجميعي يدمج أقرب عنقودين في كل خطوة، فيحتاج قاعدة لقياس المسافة بين المجموعات. الربط المفرد (Single) يستخدم أقرب زوج من النقاط (يكتشف الأشكال غير المنتظمة لكنه يسبب التسلسل)، والكامل (Complete) يستخدم أبعد زوج (عناقيد متماسكة لكنه حساس للقيم الشاذة)، والمتوسط (Average) يستخدم متوسط كل المسافات الزوجية (حل وسط)، والمركزي (Centroid) يستخدم المسافة بين المراكز، وWard يدمج الزوج الذي يضيف أقل تباين داخل العنقود، وهو قريب من هدف K-Means."
+   }
+  },
+  {
+   "id": "dendrogram",
+   "type": "definition",
+   "session": "14.2",
+   "slide": 54,
+   "name": {
+    "en": "Dendrogram: read it, then cut it",
+    "ar": "المخطط الشجري: اقرأه ثم اقطعه (Dendrogram)"
+   },
+   "text": {
+    "en": "A dendrogram is the tree of merges: the leaves are observations, each join is a merge, and the height of a join is the distance at which the two groups merged. Cutting the tree at a height, or asking for a number of clusters, gives the final clusters, so K can be picked after fitting. Merges cannot be undone, and the cut should be justified rather than arbitrary.",
+    "ar": "المخطط الشجري هو شجرة عمليات الدمج: الأوراق هي المشاهدات، وكل التقاء هو عملية دمج، وارتفاع الالتقاء هو المسافة التي اندمجت عندها المجموعتان. وقطع الشجرة عند ارتفاع معيّن، أو طلب عدد محدد من العناقيد، يعطي العناقيد النهائية، فيمكن اختيار K بعد بناء النموذج. والدمج لا يمكن التراجع عنه، ويجب أن يكون للقطع مبرر لا أن يكون عشوائيًا."
+   }
+  },
+  {
+   "id": "dbscan-core-border-noise",
+   "type": "definition",
+   "session": "14.3",
+   "slide": 26,
+   "name": {
+    "en": "DBSCAN: ε, MinPts, core, border and noise",
+    "ar": "خوارزمية DBSCAN: ε وMinPts والنقاط المركزية والحدّية والضوضاء"
+   },
+   "text": {
+    "en": "DBSCAN has two parameters: ε, the neighborhood radius, and MinPts (min_samples), the number of points needed inside ε. A core point has at least MinPts neighbors within ε; a border point sits inside a cluster but is not core; a noise point belongs to no dense region and gets label −1. Clusters grow by chaining core points, so they can take any shape and the number of clusters is an output, not an input. Choose ε at the knee of the sorted k-distance plot; MinPts is often at least the number of dimensions + 1.",
+    "ar": "لخوارزمية DBSCAN معاملان: ε وهو نصف قطر الجوار، وMinPts (min_samples) وهو عدد النقاط المطلوب داخل ε. النقطة المركزية (Core) لها MinPts جارًا على الأقل ضمن ε، والنقطة الحدّية (Border) داخل عنقود لكنها ليست مركزية، ونقطة الضوضاء (Noise) لا تنتمي إلى أي منطقة كثيفة وتأخذ التسمية −1. تنمو العناقيد بتسلسل النقاط المركزية، فتأخذ أي شكل، ويكون عدد العناقيد مُخرجًا لا مُدخلًا. اختر ε عند ركبة منحنى k-distance المرتّب، وMinPts غالبًا لا يقل عن عدد الأبعاد + 1."
+   }
+  },
+  {
+   "id": "mean-shift-bandwidth",
+   "type": "watch",
+   "session": "14.3",
+   "slide": 37,
+   "name": {
+    "en": "Mean Shift and its bandwidth",
+    "ar": "خوارزمية Mean Shift وعرض النطاق (Bandwidth)"
+   },
+   "text": {
+    "en": "Mean Shift moves every point, step by step, toward the average of its neighbors, uphill on the density surface, until it reaches a peak (mode); points that reach the same peak form one cluster, so K is never set. Bandwidth is the one key parameter: too small creates many tiny clusters, too large merges distinct groups. It is also slow on large or high-dimensional data and needs scaled features; scikit-learn's estimate_bandwidth gives a starting value.",
+    "ar": "تحرّك Mean Shift كل نقطة خطوة بخطوة نحو متوسط جيرانها، صعودًا على سطح الكثافة، حتى تبلغ قمة (Mode)؛ والنقاط التي تصل إلى القمة نفسها تشكّل عنقودًا واحدًا، فلا نحدد K أبدًا. وعرض النطاق هو المعامل الأساسي الوحيد: الصغير جدًا يصنع عناقيد صغيرة كثيرة، والكبير جدًا يدمج مجموعات مختلفة. كما أنها بطيئة على البيانات الكبيرة أو عالية الأبعاد وتحتاج خصائص موحّدة المقياس، والدالة estimate_bandwidth في scikit-learn تعطي قيمة بداية."
+   }
+  },
+  {
+   "id": "gmm-soft-clustering",
+   "type": "definition",
+   "session": "14.4",
+   "slide": 28,
+   "name": {
+    "en": "GMM: soft, probabilistic clustering",
+    "ar": "نموذج GMM: تجميع مرن احتمالي"
+   },
+   "text": {
+    "en": "A Gaussian Mixture Model assumes the data come from several Gaussian (bell-shaped) components, each with its own mean, spread and orientation, fitted with Expectation–Maximization (EM). It gives soft clustering: every point gets a probability for each component (predict_proba, each row sums to 1), while K-Means gives one hard label. Full covariance allows tilted, elliptical clusters. Choose the number of components with BIC (lowest wins); AIC tends to keep favoring more components. Weak spots: K is still needed, results depend on initialization, crescents and rings fit poorly, and full covariance can overfit.",
+    "ar": "يفترض نموذج المزيج الغاوسي أن البيانات تأتي من عدة مكوّنات غاوسية (على شكل جرس)، لكل منها متوسط وانتشار واتجاه، وتُقدَّر بخوارزمية التوقع والتعظيم (EM). وهو تجميع مرن: كل نقطة تحصل على احتمال لكل مكوّن (predict_proba، ومجموع كل صف 1)، بينما يعطي K-Means تسمية صارمة واحدة. والتغاير الكامل يسمح بعناقيد مائلة إهليلجية. نختار عدد المكوّنات بمعيار BIC (الأقل هو الأفضل)، بينما يميل AIC إلى تفضيل مكوّنات أكثر. ونقاط ضعفه: ما زال يحتاج K، ويتأثر بالتهيئة، ويضعف مع الأشكال الهلالية والحلقية، وقد يسبب التغاير الكامل فرط التخصيص."
+   }
+  },
+  {
+   "id": "internal-indices",
+   "type": "formula",
+   "session": "14.5",
+   "slide": 28,
+   "name": {
+    "en": "Internal validity indices",
+    "ar": "مؤشرات الصلاحية الداخلية (Internal Indices)"
+   },
+   "text": {
+    "en": "Internal indices judge clusters using only the data. Silhouette (−1 to +1, higher is better) compares how well a point fits its own cluster with how well it would fit the nearest other one. Davies–Bouldin compares cluster size with the distance between clusters, so lower is better. Calinski–Harabasz (variance ratio criterion) divides between-cluster by within-cluster dispersion: higher is better, and it favors convex, similar-sized clusters. Dunn divides the smallest gap between clusters by the largest cluster diameter: higher is better, but one stretched cluster or an outlier can sink it. WCSS feeds the elbow plot.",
+    "ar": "المؤشرات الداخلية تحكم على العناقيد باستخدام البيانات وحدها. Silhouette (من −1 إلى +1، والأعلى أفضل) يقارن مدى ملاءمة النقطة لعنقودها بمدى ملاءمتها لأقرب عنقود آخر. وDavies–Bouldin يقارن حجم العناقيد بالمسافة بينها، فالأقل أفضل. وCalinski–Harabasz (معيار نسبة التباين) يقسم التشتت بين العناقيد على التشتت داخلها: الأعلى أفضل، ويميل إلى العناقيد المحدبة المتقاربة الحجم. وDunn يقسم أصغر مسافة بين العناقيد على أكبر قطر لعنقود: الأعلى أفضل، لكن عنقودًا واحدًا ممتدًا أو قيمة شاذة قد تُسقطه. أما WCSS فيُستخدم في منحنى الكوع."
+   },
+   "formula": "Dunn = min inter-cluster distance / max intra-cluster diameter;  CH = between-cluster dispersion / within-cluster dispersion"
+  },
+  {
+   "id": "external-indices",
+   "type": "formula",
+   "session": "14.5",
+   "slide": 14,
+   "name": {
+    "en": "External validity indices",
+    "ar": "مؤشرات الصلاحية الخارجية (External Indices)"
+   },
+   "text": {
+    "en": "External indices need known reference labels. A cluster's entropy measures class mixing: 0 means pure, higher means mixed. The F-measure balances precision and recall. ARI corrects the Rand Index for chance (1 = perfect, about 0 = random); NMI and AMI measure shared information on a 0–1 scale. Homogeneity means one class per cluster and completeness one cluster per class; the V-measure combines them (it is their harmonic mean, although the slide just says 'mean'). Purity is simple but rises as K grows, so pair it with a metric that punishes over-splitting.",
+    "ar": "المؤشرات الخارجية تحتاج تسميات مرجعية معروفة. إنتروبيا العنقود (Entropy) تقيس اختلاط الفئات فيه: 0 يعني نقيًا، والقيمة الأعلى تعني مختلطًا. ومقياس F يوازن بين الدقة (Precision) والاستدعاء (Recall). ومؤشر ARI يصحّح مؤشر Rand من أثر الصدفة (1 = تطابق تام، ونحو 0 = عشوائي)، وNMI وAMI يقيسان المعلومات المشتركة على مقياس من 0 إلى 1. والتجانس (Homogeneity) يعني فئة واحدة في كل عنقود، والاكتمال (Completeness) يعني عنقودًا واحدًا لكل فئة، ومقياس V يجمعهما (وهو متوسطهما التوافقي، مع أن الشريحة تقول «متوسط» فقط). أما النقاء (Purity) فبسيط لكنه يرتفع مع زيادة K، لذا نقرنه بمقياس يعاقب التقسيم الزائد."
+   },
+   "formula": "H(Cᵢ) = − Σⱼ pᵢⱼ log₂(pᵢⱼ);  F1 = 2 × (Precision × Recall) / (Precision + Recall)"
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "choosing-k",
+   "file": "14.1 - Clustering Analysis - KMeans.ipynb",
+   "session": "14.1",
+   "text": {
+    "en": "The Mall Customers notebook clusters customers on annual income and spending score: it standardizes the two features, fits K-Means for a range of K, and compares the elbow (inertia) with silhouette, Davies–Bouldin and Calinski–Harabasz scores before fitting the final model and profiling each segment.",
+    "ar": "يجمّع دفتر عملاء المول (Mall Customers) العملاء حسب الدخل السنوي ودرجة الإنفاق: يوحّد مقياس الخاصيتين، ويبني K-Means لمدى من قيم K، ويقارن منحنى الكوع (Inertia) مع مقاييس Silhouette وDavies–Bouldin وCalinski–Harabasz قبل بناء النموذج النهائي ووصف كل شريحة."
+   },
+   "snippet": "from sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX = StandardScaler().fit_transform(df[[\"annual_income_k\", \"spending_score_1_100\"]])\nfor k in range(2, 11):\n    km = KMeans(n_clusters=k, n_init=10, random_state=42).fit(X)\n    print(k, round(km.inertia_, 1), round(silhouette_score(X, km.labels_), 3))"
+  },
+  {
+   "concept": "dendrogram",
+   "file": "14.2 - HCA Cluster.ipynb",
+   "session": "14.2",
+   "text": {
+    "en": "The HCA notebook segments the same mall customers bottom-up: it compares linkage methods, reads the dendrogram to choose K, and checks the candidate cuts with silhouette, Davies–Bouldin and Calinski–Harabasz scores.",
+    "ar": "يقسّم دفتر HCA عملاء المول أنفسهم من الأسفل إلى الأعلى: يقارن طرق الربط، ويقرأ المخطط الشجري لاختيار K، ويفحص القطع المرشحة بمقاييس Silhouette وDavies–Bouldin وCalinski–Harabasz."
+   },
+   "snippet": "from scipy.cluster.hierarchy import linkage, dendrogram, fcluster\nfrom sklearn.metrics import silhouette_score, davies_bouldin_score\n\nZ = linkage(X_scaled, method=\"ward\")           # try \"single\", \"complete\", \"average\"\ndendrogram(Z)                                  # join height = merge distance\nlabels = fcluster(Z, 5, criterion=\"maxclust\")  # cut the tree into 5 clusters\nprint(silhouette_score(X_scaled, labels), davies_bouldin_score(X_scaled, labels))"
+  },
+  {
+   "concept": "dbscan-core-border-noise",
+   "file": "14.3 DBSCAN & Mean Shift.ipynb",
+   "session": "14.3",
+   "text": {
+    "en": "The lab standardizes age, income and spending score, draws a k-distance plot with NearestNeighbors to pick eps, interprets core, border and noise points, and lets estimate_bandwidth suggest a bandwidth for Mean Shift; PCA is used only to draw the result in two dimensions.",
+    "ar": "يوحّد المعمل مقاييس العمر والدخل ودرجة الإنفاق، ويرسم منحنى k-distance باستخدام NearestNeighbors لاختيار eps، ويفسّر النقاط المركزية والحدّية والضوضاء، ويترك estimate_bandwidth تقترح عرض النطاق لـ Mean Shift؛ ويُستخدم PCA فقط لرسم النتيجة في بُعدين."
+   },
+   "snippet": "import numpy as np\nfrom sklearn.neighbors import NearestNeighbors\nfrom sklearn.cluster import DBSCAN, MeanShift, estimate_bandwidth\n\nd, _ = NearestNeighbors(n_neighbors=5).fit(X_scaled).kneighbors(X_scaled)\nk_dist = np.sort(d[:, -1])        # plot it and read eps at the knee\neps = 0.5                         # replace with the knee value from your plot\ndb = DBSCAN(eps=eps, min_samples=5).fit(X_scaled)\nprint(\"noise points:\", (db.labels_ == -1).sum())\nms = MeanShift(bandwidth=estimate_bandwidth(X_scaled)).fit(X_scaled)\nprint(\"Mean Shift clusters:\", len(np.unique(ms.labels_)))"
+  },
+  {
+   "concept": "gmm-soft-clustering",
+   "file": "14.4 Gaussian Mixture and Advanced Clustering.ipynb",
+   "session": "14.4",
+   "text": {
+    "en": "The notebook fits a five-component GMM on standardized income and spending score, plots the Gaussian means, reads membership probabilities with predict_proba (plus a histogram of each customer's highest probability), and compares AIC and BIC across numbers of components.",
+    "ar": "يبني الدفتر نموذج GMM بخمسة مكوّنات على الدخل ودرجة الإنفاق بعد توحيد مقياسهما، ويرسم متوسطات المكوّنات، ويقرأ احتمالات الانتماء بـ predict_proba (مع مدرج تكراري لأعلى احتمال لكل عميل)، ويقارن AIC وBIC عبر أعداد مختلفة من المكوّنات."
+   },
+   "snippet": "from sklearn.mixture import GaussianMixture\n\ngmm = GaussianMixture(n_components=5, random_state=42).fit(X_scaled)\nproba = gmm.predict_proba(X_scaled)   # one column per component, each row sums to 1\nprint(proba[:3].round(2), proba.max(axis=1)[:3])\nfor k in range(1, 9):\n    g = GaussianMixture(n_components=k, random_state=42).fit(X_scaled)\n    print(k, round(g.bic(X_scaled), 1), round(g.aic(X_scaled), 1))"
+  }
+ ],
+ "mistakes": [
+  {
+   "session": "14.1",
+   "slide": 98,
+   "text": {
+    "en": "Choosing K by the lowest SSE. SSE keeps dropping as K grows, because adding clusters is an easy way to reduce it, and a good clustering with a smaller K can even beat a poor one with a larger K. Look for the elbow and confirm with silhouette and stability.",
+    "ar": "اختيار K على أساس أقل قيمة لـ SSE. ينخفض SSE باستمرار كلما زادت K، لأن إضافة عناقيد طريقة سهلة لتقليله، بل قد يتفوق تجميع جيد بـ K أصغر على تجميع ضعيف بـ K أكبر. ابحث عن نقطة الكوع وأكّد بالسيلويت والثبات."
+   }
+  },
+  {
+   "session": "14.2",
+   "slide": 69,
+   "text": {
+    "en": "Clustering raw, unscaled features. K-Means, HCA, DBSCAN and Mean Shift all rely on distances, so a feature with a large range, such as income, drowns out one with a small range. Standardize first with StandardScaler, as every notebook this week does.",
+    "ar": "تجميع الخصائص الخام دون توحيد مقاييسها. تعتمد K-Means وHCA وDBSCAN وMean Shift كلها على المسافات، فالخاصية ذات المدى الكبير مثل الدخل تطغى على ذات المدى الصغير. وحّد المقاييس أولًا بـ StandardScaler كما تفعل كل دفاتر هذا الأسبوع."
+   }
+  },
+  {
+   "session": "14.1",
+   "slide": 55,
+   "text": {
+    "en": "Believing DBSCAN breaks down with noise. A slide in the K-Means deck says these algorithms are 'severely affected' by noise and outliers, but the DBSCAN deck shows the opposite: DBSCAN marks points in sparse regions as noise (label −1) instead of forcing them into a cluster. It is K-Means whose centroids get pulled by outliers.",
+    "ar": "الاعتقاد بأن DBSCAN تنهار بسبب الضوضاء. تقول شريحة في عرض K-Means إن هذه الخوارزميات «تتأثر بشدة» بالضوضاء والقيم الشاذة، لكن عرض DBSCAN يبيّن العكس: DBSCAN تصنّف النقاط في المناطق المتفرقة ضوضاءً (التسمية −1) بدل أن تجبرها على دخول عنقود. وK-Means هي التي تنسحب مراكزها نحو القيم الشاذة."
+   }
+  },
+  {
+   "session": "14.2",
+   "slide": 39,
+   "text": {
+    "en": "Describing hierarchical clustering in K-Means terms. The 'Hierarchical Clustering' slide repeats the K-Means definition (K clusters, distance to centroids). HCA builds a tree of nested clusters from distances and a linkage rule; it needs no centroids and no K up front, and you choose K by cutting the dendrogram.",
+    "ar": "وصف التجميع الهرمي بمصطلحات K-Means. تكرر شريحة «Hierarchical Clustering» تعريف K-Means (عدد K من العناقيد والمسافة إلى المراكز). أما HCA فيبني شجرة عناقيد متداخلة من المسافات وقاعدة ربط، ولا يحتاج مراكز ولا K مسبقًا، ونختار K بقطع المخطط الشجري."
+   }
+  },
+  {
+   "session": "14.5",
+   "slide": 34,
+   "text": {
+    "en": "Mixing up homogeneity and completeness. Splitting one class across several clusters (over-splitting) hurts completeness; merging different classes into one cluster (over-merging) hurts homogeneity. The slide's 'under-merging hurts homogeneity' should read 'over-merging', since under-merging is the same thing as over-splitting.",
+    "ar": "الخلط بين التجانس والاكتمال. تقسيم فئة واحدة على عدة عناقيد (التقسيم الزائد) يضر بالاكتمال، ودمج فئات مختلفة في عنقود واحد (الدمج الزائد) يضر بالتجانس. وعبارة الشريحة «under-merging يضر بالتجانس» صوابها «over-merging»، لأن قلة الدمج هي نفسها التقسيم الزائد."
+   }
+  },
+  {
+   "session": "14.3",
+   "slide": 26,
+   "text": {
+    "en": "Counting DBSCAN's noise as a cluster, or comparing label numbers. Noise is labeled −1, so drop it when you count clusters. Cluster numbers are arbitrary in every algorithm (SciPy starts at 1, scikit-learn at 0), so compare which points ended up together, never the label values.",
+    "ar": "حساب ضوضاء DBSCAN كعنقود، أو مقارنة أرقام التسميات. الضوضاء تأخذ −1، فاستبعدها عند عدّ العناقيد. وأرقام العناقيد اعتباطية في كل الخوارزميات (SciPy تبدأ من 1 وscikit-learn من 0)، فقارن أي النقاط اجتمعت معًا، لا قيم التسميات."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "session": "14.1",
+   "slide": 63,
+   "q": {
+    "en": "What is the empirical rule for K, and how should you use it?",
+    "ar": "ما القاعدة التجريبية لاختيار K، وكيف تستخدمها؟"
+   },
+   "a": {
+    "en": "k ≈ √(n/2); for example n = 200 gives about 10. Use it only as a starting point, then confirm K with the elbow, silhouette, stability and business meaning.",
+    "ar": "k ≈ √(n/2)، فمثلًا n = 200 تعطي نحو 10. استخدمها نقطة بداية فقط، ثم أكّد K بطريقة الكوع والسيلويت والثبات والمعنى التجاري."
+   }
+  },
+  {
+   "session": "14.2",
+   "slide": 50,
+   "q": {
+    "en": "Why can single linkage give poor clusters?",
+    "ar": "لماذا قد يعطي الربط المفرد (Single Linkage) عناقيد ضعيفة؟"
+   },
+   "a": {
+    "en": "It measures the distance between clusters by their closest pair of points, so a chain of nearby points can join distant groups into long, thin clusters (the chaining effect).",
+    "ar": "لأنه يقيس المسافة بين العناقيد بأقرب زوج من النقاط، فسلسلة من النقاط المتقاربة قد تربط مجموعات متباعدة في عناقيد طويلة رفيعة (أثر التسلسل)."
+   }
+  },
+  {
+   "session": "14.3",
+   "slide": 26,
+   "q": {
+    "en": "In DBSCAN, what is the difference between a core point, a border point and a noise point?",
+    "ar": "في DBSCAN، ما الفرق بين النقطة المركزية والنقطة الحدّية ونقطة الضوضاء؟"
+   },
+   "a": {
+    "en": "A core point has at least MinPts points within ε; a border point is within ε of a core point but is not core itself; a noise point is neither and gets label −1.",
+    "ar": "النقطة المركزية لها MinPts نقطة على الأقل ضمن ε؛ والحدّية تقع ضمن ε من نقطة مركزية لكنها ليست مركزية؛ ونقطة الضوضاء ليست هذه ولا تلك وتأخذ التسمية −1."
+   }
+  },
+  {
+   "session": "14.4",
+   "slide": 24,
+   "q": {
+    "en": "How does soft clustering in GMM differ from hard clustering in K-Means?",
+    "ar": "كيف يختلف التجميع المرن في GMM عن التجميع الصارم في K-Means؟"
+   },
+   "a": {
+    "en": "K-Means gives each point exactly one cluster; GMM gives each point a probability for every cluster, and these probabilities add up to 1.",
+    "ar": "K-Means يعطي كل نقطة عنقودًا واحدًا فقط، أما GMM فيعطي كل نقطة احتمالًا لكل عنقود، ومجموع هذه الاحتمالات 1."
+   }
+  },
+  {
+   "session": "14.5",
+   "slide": 13,
+   "q": {
+    "en": "What is the difference between internal and external cluster validation? Give one example of each.",
+    "ar": "ما الفرق بين التقييم الداخلي والخارجي للعناقيد؟ اذكر مثالًا لكل منهما."
+   },
+   "a": {
+    "en": "Internal validation uses only the data to judge cohesion and separation (e.g. Silhouette, Davies–Bouldin); external validation compares the clusters with known labels (e.g. ARI, NMI).",
+    "ar": "التقييم الداخلي يستخدم البيانات وحدها للحكم على التماسك والانفصال (مثل Silhouette وDavies–Bouldin)، والتقييم الخارجي يقارن العناقيد بتسميات معروفة (مثل ARI وNMI)."
+   }
+  }
+ ],
+ "map": {
+  "root": {
+   "en": "Clustering (Week 14)",
+   "ar": "التجميع (الأسبوع 14)"
+  },
+  "branches": [
+   {
+    "id": "b1",
+    "session": "14.1",
+    "label": {
+     "en": "K-Means & distance",
+     "ar": "K-Means والمسافة"
+    },
+    "def": {
+     "en": "Partition the data around K centroids using a distance measure.",
+     "ar": "تقسيم البيانات حول K مراكز باستخدام مقياس مسافة."
+    },
+    "children": [
+     {
+      "id": "b1-1",
+      "session": "14.1",
+      "slide": 15,
+      "label": {
+       "en": "Unsupervised learning",
+       "ar": "التعلّم غير الموجَّه"
+      },
+      "def": {
+       "en": "Find structure in data with no target.",
+       "ar": "اكتشاف البنية في بيانات بلا متغير هدف."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "14.1",
+      "slide": 42,
+      "label": {
+       "en": "Distance metrics",
+       "ar": "مقاييس المسافة"
+      },
+      "def": {
+       "en": "Symmetry, non-negativity, triangle inequality.",
+       "ar": "التماثل وعدم السالبية ومتباينة المثلث."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "14.1",
+      "slide": 83,
+      "label": {
+       "en": "K-Means loop",
+       "ar": "حلقة K-Means"
+      },
+      "def": {
+       "en": "Assign to the nearest centroid, recompute means, repeat.",
+       "ar": "الإسناد لأقرب مركز ثم إعادة حساب المتوسطات والتكرار."
+      }
+     },
+     {
+      "id": "b1-4",
+      "session": "14.1",
+      "slide": 63,
+      "label": {
+       "en": "Choosing K",
+       "ar": "اختيار K"
+      },
+      "def": {
+       "en": "Start with √(n/2), then elbow, silhouette, stability.",
+       "ar": "البداية بـ √(n/2) ثم الكوع والسيلويت والثبات."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "14.2",
+    "label": {
+     "en": "Hierarchical clustering",
+     "ar": "التجميع الهرمي"
+    },
+    "def": {
+     "en": "Build a tree of nested clusters by merging or splitting.",
+     "ar": "بناء شجرة عناقيد متداخلة بالدمج أو التقسيم."
+    },
+    "children": [
+     {
+      "id": "b2-1",
+      "session": "14.2",
+      "slide": 40,
+      "label": {
+       "en": "Agglomerative vs divisive",
+       "ar": "التجميعي مقابل التقسيمي"
+      },
+      "def": {
+       "en": "Bottom-up merging versus top-down splitting.",
+       "ar": "دمج من الأسفل مقابل تقسيم من الأعلى."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "14.2",
+      "slide": 61,
+      "label": {
+       "en": "Linkage",
+       "ar": "طرق الربط (Linkage)"
+      },
+      "def": {
+       "en": "Single, complete, average, centroid, Ward.",
+       "ar": "المفرد والكامل والمتوسط والمركزي وWard."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "14.2",
+      "slide": 54,
+      "label": {
+       "en": "Dendrogram",
+       "ar": "المخطط الشجري (Dendrogram)"
+      },
+      "def": {
+       "en": "Merge heights; cut the tree to get K.",
+       "ar": "ارتفاعات الدمج، ونقطع الشجرة لنحصل على K."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "14.3",
+    "label": {
+     "en": "Density-based clustering",
+     "ar": "التجميع القائم على الكثافة"
+    },
+    "def": {
+     "en": "Clusters are dense regions separated by sparse ones.",
+     "ar": "العناقيد مناطق كثيفة تفصلها مناطق متفرقة."
+    },
+    "children": [
+     {
+      "id": "b3-1",
+      "session": "14.3",
+      "slide": 25,
+      "label": {
+       "en": "DBSCAN",
+       "ar": "خوارزمية DBSCAN"
+      },
+      "def": {
+       "en": "Core, border and noise points from ε and MinPts.",
+       "ar": "نقاط مركزية وحدّية وضوضاء بحسب ε وMinPts."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "14.3",
+      "slide": 28,
+      "label": {
+       "en": "k-distance plot",
+       "ar": "منحنى k-distance"
+      },
+      "def": {
+       "en": "Pick ε at the knee of the sorted curve.",
+       "ar": "اختيار ε عند ركبة المنحنى المرتّب."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "14.3",
+      "slide": 32,
+      "label": {
+       "en": "Mean Shift",
+       "ar": "خوارزمية Mean Shift"
+      },
+      "def": {
+       "en": "Points climb to density peaks; bandwidth sets the scale.",
+       "ar": "النقاط تصعد إلى قمم الكثافة، وعرض النطاق يحدد المقياس."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "14.4",
+    "label": {
+     "en": "Probabilistic & soft clustering",
+     "ar": "التجميع الاحتمالي والمرن"
+    },
+    "def": {
+     "en": "Points get membership probabilities or weights instead of one label.",
+     "ar": "النقاط تحصل على احتمالات أو أوزان انتماء بدل تسمية واحدة."
+    },
+    "children": [
+     {
+      "id": "b4-1",
+      "session": "14.4",
+      "slide": 23,
+      "label": {
+       "en": "Gaussian Mixture Model",
+       "ar": "نموذج المزيج الغاوسي (GMM)"
+      },
+      "def": {
+       "en": "Data as a mix of Gaussian components fitted by EM.",
+       "ar": "البيانات خليط من مكوّنات غاوسية تُقدَّر بخوارزمية EM."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "14.4",
+      "slide": 24,
+      "label": {
+       "en": "Soft clustering",
+       "ar": "التجميع المرن (Soft Clustering)"
+      },
+      "def": {
+       "en": "A probability per cluster instead of a single label.",
+       "ar": "احتمال لكل عنقود بدل تسمية واحدة."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "14.4",
+      "slide": 29,
+      "label": {
+       "en": "BIC & AIC",
+       "ar": "معيارا BIC وAIC"
+      },
+      "def": {
+       "en": "Choose the number of components; lowest BIC wins.",
+       "ar": "اختيار عدد المكوّنات، وأقل BIC هو الأفضل."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "14.4",
+      "slide": 33,
+      "label": {
+       "en": "Other models",
+       "ar": "نماذج أخرى"
+      },
+      "def": {
+       "en": "Spectral, BIRCH, OPTICS, Affinity Propagation, Fuzzy C-Means.",
+       "ar": "Spectral وBIRCH وOPTICS وAffinity Propagation وFuzzy C-Means."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "14.5",
+    "label": {
+     "en": "Cluster validity",
+     "ar": "صلاحية العناقيد (Cluster Validity)"
+    },
+    "def": {
+     "en": "Check that clusters are meaningful, separated and stable.",
+     "ar": "التحقق من أن العناقيد ذات معنى ومنفصلة وثابتة."
+    },
+    "children": [
+     {
+      "id": "b5-1",
+      "session": "14.5",
+      "slide": 13,
+      "label": {
+       "en": "Internal indices",
+       "ar": "المؤشرات الداخلية"
+      },
+      "def": {
+       "en": "Silhouette, Davies–Bouldin, Calinski–Harabasz, Dunn.",
+       "ar": "Silhouette وDavies–Bouldin وCalinski–Harabasz وDunn."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "14.5",
+      "slide": 32,
+      "label": {
+       "en": "External indices",
+       "ar": "المؤشرات الخارجية"
+      },
+      "def": {
+       "en": "ARI, NMI, purity, entropy, V-measure; they need true labels.",
+       "ar": "ARI وNMI والنقاء والإنتروبيا وV-Measure، وتحتاج تسميات حقيقية."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "14.5",
+      "slide": 16,
+      "label": {
+       "en": "Overall similarity",
+       "ar": "التشابه الكلي"
+      },
+      "def": {
+       "en": "Q = Σ wₖSₖ with wₖ = nₖ / n.",
+       "ar": "Q = Σ wₖSₖ حيث wₖ = nₖ / n."
+      }
+     },
+     {
+      "id": "b5-4",
+      "session": "14.5",
+      "slide": 22,
+      "label": {
+       "en": "No single metric",
+       "ar": "لا يكفي مقياس واحد"
+      },
+      "def": {
+       "en": "Combine metrics, stability, visuals and business meaning.",
+       "ar": "ادمج المقاييس والثبات والتصوير والمعنى التجاري."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "starters": {
+  "en": [
+   "How do I know which clustering algorithm fits my data?",
+   "Why do I have to scale the features before K-Means or DBSCAN?",
+   "If there are no labels, how can I tell whether my clusters are any good?"
+  ],
+  "ar": [
+   "كيف أعرف أي خوارزمية تجميع تناسب بياناتي؟",
+   "ليش لازم أوحّد مقاييس الخصائص (Scaling) قبل K-Means أو DBSCAN؟",
+   "إذا ما عندي تسميات (Labels)، كيف أعرف إن العناقيد اللي طلعت لي زينة؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "14.1",
+   "slide": 12,
+   "q": "A retailer has customer purchase data but no column saying which segment each customer belongs to. Which approach fits?",
+   "tq": "لدى متجر بيانات مشتريات العملاء، لكن لا يوجد عمود يبيّن الشريحة التي ينتمي إليها كل عميل. أي أسلوب يناسب؟",
+   "o": [
+    "Supervised regression",
+    "Reinforcement learning",
+    "Unsupervised learning (clustering)",
+    "Supervised classification"
+   ],
+   "to": [
+    "الانحدار الموجَّه",
+    "التعلّم المعزَّز",
+    "التعلّم غير الموجَّه (التجميع)",
+    "التصنيف الموجَّه"
+   ],
+   "a": 2,
+   "e": {
+    "en": "Data is available but there is no target variable, so the decision framework points to unsupervised learning such as clustering.",
+    "ar": "البيانات متوفرة لكن لا يوجد متغير هدف، فإطار الاختيار يقود إلى التعلّم غير الموجَّه مثل التجميع."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "14.2",
+   "slide": 40,
+   "q": "Agglomerative hierarchical clustering starts with…",
+   "tq": "يبدأ التجميع الهرمي التجميعي بـ…",
+   "o": [
+    "Every observation as its own cluster",
+    "All observations in one cluster",
+    "K randomly placed centroids",
+    "A neighborhood radius ε"
+   ],
+   "to": [
+    "كل مشاهدة كعنقود مستقل",
+    "كل المشاهدات في عنقود واحد",
+    "عدد K من المراكز الموضوعة عشوائيًا",
+    "نصف قطر جوار ε"
+   ],
+   "a": 0,
+   "e": {
+    "en": "It is bottom-up: N single-point clusters are merged step by step. Starting from one big cluster is the divisive (top-down) version.",
+    "ar": "هو من الأسفل إلى الأعلى: يبدأ بـ N عنقودًا كل منها نقطة واحدة ثم يدمجها خطوة بخطوة. أما البدء بعنقود واحد كبير فهو النسخة التقسيمية (من الأعلى إلى الأسفل)."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "14.3",
+   "slide": 26,
+   "q": "In scikit-learn's DBSCAN, which label marks a noise point?",
+   "tq": "في DBSCAN بمكتبة scikit-learn، ما التسمية التي تميّز نقطة الضوضاء؟",
+   "o": [
+    "0",
+    "-1",
+    "The label of the nearest cluster",
+    "NaN"
+   ],
+   "to": [
+    null,
+    null,
+    "تسمية أقرب عنقود",
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "Noise points belong to no dense region and receive −1; real clusters are numbered from 0.",
+    "ar": "نقاط الضوضاء لا تنتمي إلى أي منطقة كثيفة وتأخذ −1، أما العناقيد الحقيقية فتُرقَّم من 0."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "14.1",
+   "slide": 98,
+   "q": "Why can't you simply choose K as the value with the lowest SSE?",
+   "tq": "لماذا لا يمكن ببساطة اختيار K على أنها القيمة ذات أقل SSE؟",
+   "o": [
+    "SSE only applies to hierarchical clustering",
+    "SSE grows as K grows",
+    "SSE cannot be computed on standardized data",
+    "SSE keeps falling as K grows, so the lowest value just favors more clusters"
+   ],
+   "to": [
+    "لأن SSE يخص التجميع الهرمي فقط",
+    "لأن SSE يزداد بزيادة K",
+    "لأن SSE لا يُحسب على بيانات موحّدة المقياس",
+    "لأن SSE يستمر في الانخفاض بزيادة K، فأقل قيمة تميل فقط إلى عناقيد أكثر"
+   ],
+   "a": 3,
+   "e": {
+    "en": "Increasing K is an easy way to lower SSE, so its minimum is not a fair choice; look for the elbow and confirm with silhouette and stability.",
+    "ar": "زيادة K طريقة سهلة لتقليل SSE، فأقل قيمة له ليست اختيارًا عادلًا؛ ابحث عن نقطة الكوع وأكّد بالسيلويت والثبات."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "14.2",
+   "slide": 50,
+   "q": "Which linkage is most likely to produce long, thin, snake-like clusters (the chaining effect)?",
+   "tq": "أي طريقة ربط هي الأكثر عرضة لإنتاج عناقيد طويلة رفيعة تشبه الأفعى (أثر التسلسل)؟",
+   "o": [
+    "Complete linkage",
+    "Ward linkage",
+    "Single linkage",
+    "Average linkage"
+   ],
+   "to": [
+    "الربط الكامل (Complete)",
+    "ربط Ward",
+    "الربط المفرد (Single)",
+    "الربط المتوسط (Average)"
+   ],
+   "a": 2,
+   "e": {
+    "en": "Single linkage joins clusters through their closest pair of points, so a chain of near neighbors can link far-apart groups.",
+    "ar": "الربط المفرد يدمج العناقيد عبر أقرب زوج من النقاط، فسلسلة من الجيران المتقاربين قد تربط مجموعات متباعدة."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "14.3",
+   "slide": 37,
+   "q": "In Mean Shift, what is the usual result of a bandwidth that is too small?",
+   "tq": "في Mean Shift، ما النتيجة المعتادة لعرض نطاق (Bandwidth) صغير جدًا؟",
+   "o": [
+    "Distinct groups merge into one cluster",
+    "Many small clusters appear",
+    "You must specify K first",
+    "Every point is labeled −1"
+   ],
+   "to": [
+    "تندمج المجموعات المختلفة في عنقود واحد",
+    "تظهر عناقيد صغيرة كثيرة",
+    "يجب تحديد K أولًا",
+    "تُوسَم كل النقاط بالتسمية −1"
+   ],
+   "a": 1,
+   "e": {
+    "en": "A small bandwidth creates many small density hills, so many peaks become clusters; a large one smooths them out and merges groups.",
+    "ar": "عرض النطاق الصغير يصنع تلالًا صغيرة كثيرة للكثافة، فتتحول قمم كثيرة إلى عناقيد، أما الكبير فينعّمها ويدمج المجموعات."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "14.4",
+   "slide": 31,
+   "q": "Which statement about Gaussian Mixture Models is TRUE?",
+   "tq": "أي العبارات التالية عن نماذج المزيج الغاوسي صحيحة؟",
+   "o": [
+    "Each point gets a probability of belonging to every component",
+    "The number of components never has to be chosen",
+    "Crescent and ring shapes are modeled very well",
+    "It is faster than K-Means per iteration"
+   ],
+   "to": [
+    "كل نقطة تحصل على احتمال انتماء لكل مكوّن",
+    "لا حاجة أبدًا لاختيار عدد المكوّنات",
+    "الأشكال الهلالية والحلقية تُنمذَج بشكل ممتاز",
+    "أسرع من K-Means في كل تكرار"
+   ],
+   "a": 0,
+   "e": {
+    "en": "GMM is soft clustering. It still needs K (or a BIC search), assumes elliptical Gaussian shapes, and its EM steps are slower than K-Means.",
+    "ar": "GMM تجميع مرن. وما زال يحتاج K (أو بحثًا بمعيار BIC)، ويفترض أشكالًا غاوسية إهليلجية، وخطوات EM فيه أبطأ من K-Means."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "14.5",
+   "slide": 24,
+   "q": "For which internal index is a LOWER value better?",
+   "tq": "في أي مؤشر داخلي تكون القيمة الأقل هي الأفضل؟",
+   "o": [
+    "Silhouette score",
+    "Calinski–Harabasz index",
+    "Dunn index",
+    "Davies–Bouldin index"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 3,
+   "e": {
+    "en": "Davies–Bouldin is low when clusters are compact and far apart and high when they overlap; the other three are better when higher.",
+    "ar": "مؤشر Davies–Bouldin ينخفض عندما تكون العناقيد متماسكة ومتباعدة ويرتفع عندما تتداخل، أما الثلاثة الأخرى فأفضل كلما ارتفعت."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "14.5",
+   "slide": 36,
+   "q": "A model puts every observation into its own cluster. Compared with the true labels, which external metric would look perfect even though the result is useless?",
+   "tq": "نموذج وضع كل مشاهدة في عنقود مستقل. عند المقارنة بالتسميات الحقيقية، أي مقياس خارجي سيبدو مثاليًا رغم أن النتيجة عديمة الفائدة؟",
+   "o": [
+    "Adjusted Rand Index",
+    "Purity",
+    "Completeness",
+    "Fowlkes–Mallows index"
+   ],
+   "to": [
+    null,
+    "النقاء (Purity)",
+    "الاكتمال (Completeness)",
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "Each one-point cluster is trivially pure, so purity reaches 1; that is why purity is biased toward large K. Completeness drops, because every class is spread over many clusters.",
+    "ar": "كل عنقود من نقطة واحدة نقي بطبيعته، فيصل النقاء إلى 1؛ ولهذا يميل النقاء إلى قيم K الكبيرة. أما الاكتمال فينخفض، لأن كل فئة موزعة على عناقيد كثيرة."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "14.3",
+   "slide": 28,
+   "q": "DBSCAN with min_samples = 3. The sorted k-distances (largest first) are 3.35, 3.0, 1.41, 1.0, 1.0, …, 1.0, 0.71, 0.71. Following the knee rule, which eps keeps the dense points together and leaves the two far-away points as noise?",
+   "tq": "خوارزمية DBSCAN مع min_samples = 3. مسافات k المرتّبة (من الأكبر) هي 3.35 و3.0 و1.41 و1.0 و1.0 … 1.0 و0.71 و0.71. وفق قاعدة الركبة، أي قيمة eps تُبقي النقاط الكثيفة معًا وتترك النقطتين البعيدتين ضوضاء؟",
+   "o": [
+    "0.5",
+    "3.2",
+    "1.2",
+    "5.0"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 2,
+   "e": {
+    "en": "The two tall values (3.35 and 3.0) belong to the isolated points; the rest are 1.41 or less, mostly 1.0, and the course notebook puts eps in the gap just above 1.0: 1.2. With 0.5 every point is below its k-distance, so everything becomes noise; 3.2 or 5.0 would pull isolated points into clusters.",
+    "ar": "القيمتان الكبيرتان (3.35 و3.0) تخصان النقطتين المعزولتين، وبقية القيم 1.41 أو أقل ومعظمها 1.0، ودفتر المقرر يضع eps في الفجوة فوق 1.0 مباشرة: 1.2. ومع 0.5 تكون كل النقاط تحت مسافة k الخاصة بها فتصبح كلها ضوضاء، أما 3.2 أو 5.0 فتسحبان نقاطًا معزولة إلى العناقيد."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "14.1",
+   "q": "What is the Euclidean distance between (1, 1) and (4, 5)?",
+   "tq": "ما المسافة الإقليدية بين (1, 1) و(4, 5)؟",
+   "o": [
+    "7",
+    "5",
+    "25",
+    "4"
+   ],
+   "a": 1,
+   "f": {
+    "en": "Gaps 3 and 4 → √(9 + 16) = √25 = 5 (a 3-4-5 triangle). 7 is the Manhattan distance, 25 the squared distance and 4 the Chebyshev distance.",
+    "ar": "الفرقان 3 و4 ← √(9 + 16) = √25 = 5 (مثلث 3-4-5). و7 هي مسافة Manhattan، و25 هي المسافة المربعة، و4 هي مسافة Chebyshev."
+   }
+  },
+  {
+   "session": "14.1",
+   "q": "Empirical rule for K: how many clusters would you start with for n = 98 observations?",
+   "tq": "القاعدة التجريبية لـ K: بكم عنقود تبدأ إذا كان عدد المشاهدات n = 98؟",
+   "o": [
+    "49",
+    "10",
+    "7",
+    "14"
+   ],
+   "a": 2,
+   "f": {
+    "en": "k ≈ √(n / 2) = √(98 / 2) = √49 = 7, and it is only a starting point.",
+    "ar": "k ≈ √(n / 2) = √(98 / 2) = √49 = 7، وهي نقطة بداية فقط."
+   }
+  },
+  {
+   "session": "14.3",
+   "q": "What does this code print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "labels = [0, 0, 1, 1, 1, -1, 2, -1]\nn_clusters = len(set(labels)) - (1 if -1 in labels else 0)\nprint(n_clusters, labels.count(-1))",
+   "o": [
+    "3 2",
+    "4 2",
+    "2 2",
+    "3 0"
+   ],
+   "a": 0,
+   "f": {
+    "en": "set(labels) = {0, 1, 2, −1} has 4 values; subtract 1 for the noise label → 3 clusters, and −1 appears twice → 2 noise points.",
+    "ar": "المجموعة set(labels) = {0, 1, 2, −1} فيها 4 قيم؛ نطرح 1 لتسمية الضوضاء ← 3 عناقيد، و−1 تظهر مرتين ← نقطتا ضوضاء."
+   }
+  },
+  {
+   "session": "14.5",
+   "q": "Three clusters have sizes 50, 30 and 20 and intra-cluster similarities 0.8, 0.6 and 0.9. What is the overall similarity Q = Σ wₖSₖ?",
+   "tq": "ثلاثة عناقيد أحجامها 50 و30 و20، وتشابهها الداخلي 0.8 و0.6 و0.9. كم يساوي التشابه الكلي Q = Σ wₖSₖ؟",
+   "o": [
+    "0.77",
+    "2.30",
+    "0.70",
+    "0.76"
+   ],
+   "a": 3,
+   "f": {
+    "en": "Weights wₖ = nₖ / n = 0.5, 0.3, 0.2 → 0.40 + 0.18 + 0.18 = 0.76. 0.77 is the plain, unweighted average.",
+    "ar": "الأوزان wₖ = nₖ / n = 0.5 و0.3 و0.2 ← 0.40 + 0.18 + 0.18 = 0.76. أما 0.77 فهو المتوسط البسيط غير الموزون."
+   }
+  }
+ ]
+}

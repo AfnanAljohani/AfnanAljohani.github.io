@@ -1,0 +1,501 @@
+{
+ "week": 17,
+ "title": {"en": "Advanced Python for Deep Learning", "ar": "بايثون المتقدّمة للتعلّم العميق (Advanced Python for Deep Learning)"},
+ "bigIdea": {
+  "en": "This week builds a complete Python toolkit for AI: collect web data with Requests and Beautiful Soup, turn measurements into evidence and decisions with SciPy, train neural networks with TensorFlow/Keras and PyTorch, and connect LLMs to prompts, data and tools with LangChain.",
+  "ar": "يبني هذا الأسبوع عُدّة بايثون متكاملة للذكاء الاصطناعي: نجمع بيانات الويب بـ Requests وBeautiful Soup، ونحوّل القياسات إلى أدلة وقرارات بـ SciPy، وندرّب الشبكات العصبية بـ TensorFlow/Keras وPyTorch، ثم نربط النماذج اللغوية الكبيرة بالتعليمات والبيانات والأدوات عبر LangChain."
+ },
+ "sessions": [
+  {
+   "id": "17.1",
+   "title": {"en": "Web Scraping with Beautiful Soup", "ar": "استخراج بيانات الويب باستخدام Beautiful Soup (Web Scraping)"},
+   "summary": {
+    "en": "Web scraping automates copying information from web pages into rows and columns. Requests downloads the HTML, Beautiful Soup turns it into a searchable tree, and you locate the data by tags, classes, IDs and CSS selectors before cleaning it with pandas. Scraping is a data-acquisition step, and it has to respect site rules, request limits and the difference between static pages and pages built by JavaScript.",
+    "ar": "استخراج بيانات الويب (Web Scraping) يؤتمت نسخ المعلومات من صفحات الويب إلى صفوف وأعمدة. تنزّل مكتبة Requests كود HTML، وتحوّله Beautiful Soup إلى شجرة قابلة للبحث، ثم نحدد البيانات بالوسوم (Tags) والأصناف (Classes) والمعرّفات (IDs) ومحددات CSS قبل تنظيفها بـ pandas. والاستخراج خطوة لجمع البيانات، ويجب أن يحترم شروط الموقع وحدود عدد الطلبات والفرق بين الصفحات الثابتة والصفحات التي تبنيها JavaScript."
+   },
+   "points": [
+    {"en": "HTML is the page skeleton: elements (opening tag, content, closing tag) carry attributes such as class, id and href, and nest inside each other to form a document tree. CSS is a separate language that styles HTML.",
+     "ar": "HTML هو هيكل الصفحة: العناصر (وسم افتتاحي ومحتوى ووسم إغلاق) تحمل خصائص (Attributes) مثل class وid وhref، وتتداخل داخل بعضها لتكوّن شجرة المستند. أما CSS فلغة مستقلة لتنسيق HTML."},
+    {"en": "Workflow: GET → PARSE → FIND → EXTRACT → CLEAN → STORE. Call requests.get(url, timeout=10), then raise_for_status(), then BeautifulSoup(response.text, 'html.parser'). Beautiful Soup does not download pages by itself.",
+     "ar": "سير العمل: GET → PARSE → FIND → EXTRACT → CLEAN → STORE. نستدعي requests.get(url, timeout=10) ثم raise_for_status() ثم BeautifulSoup(response.text, 'html.parser'). ومكتبة Beautiful Soup لا تنزّل الصفحات بنفسها."},
+    {"en": "find() returns the first match (or None), find_all() returns every match as a ResultSet, and select() / select_one() take CSS selectors such as .product, #main, div.product, .product .price and a[href].",
+     "ar": "تُرجع find() أول تطابق (أو None)، وتُرجع find_all() كل التطابقات في ResultSet، أما select() وselect_one() فتستقبلان محددات CSS مثل .product و#main وdiv.product و.product .price وa[href]."},
+    {"en": "Extract text with get_text(strip=True) and attributes with .get('href'); build full links with urljoin() instead of gluing strings together, and append one dictionary per repeated card to build a table.",
+     "ar": "نستخرج النص بـ get_text(strip=True) والخصائص بـ .get('href')، ونبني الروابط الكاملة بـ urljoin() بدل لصق النصوص يدويًا، ونضيف قاموسًا (Dictionary) لكل بطاقة متكررة لنبني جدولًا."},
+    {"en": "If data you can see in the browser is missing from response.text, JavaScript probably loads it later: use an official API, browser automation (Selenium) or another approved method.",
+     "ar": "إذا كانت البيانات تظهر في المتصفح لكنها غير موجودة في response.text، فالأرجح أن JavaScript تحمّلها لاحقًا: استخدم واجهة برمجية رسمية (API) أو أتمتة المتصفح (Selenium) أو طريقة معتمدة أخرى."},
+    {"en": "Scrape responsibly: check the Terms of Use and robots guidance, collect only what you need, slow down, handle 403, 404, 429 and timeouts, and for logins use requests.Session() with credentials read from environment variables, never hard-coded.",
+     "ar": "استخرج بمسؤولية: راجع شروط الاستخدام وتوجيهات robots، واجمع ما تحتاجه فقط، وخفّف سرعة الطلبات، وتعامل مع الأخطاء 403 و404 و429 وانتهاء المهلة، وعند تسجيل الدخول استخدم requests.Session() مع بيانات دخول تُقرأ من متغيرات البيئة، ولا تكتبها داخل الكود أبدًا."}
+   ],
+   "deck": "1 - Innovatics Web Scraping.pdf"
+  },
+  {
+   "id": "17.2",
+   "title": {"en": "SciPy for Scientific Computing", "ar": "مكتبة SciPy للحوسبة العلمية"},
+   "summary": {
+    "en": "SciPy (Scientific Python) is an open-source library built on NumPy arrays that adds ready-made scientific algorithms. The session follows Sara, an engineer at a desalination plant, as she picks the right module for each question: stats to test whether a change is real, optimize to find the best setpoint, integrate for totals, interpolate for gaps and signal for noisy sensors.",
+    "ar": "مكتبة SciPy (Scientific Python) مكتبة مفتوحة المصدر مبنية على مصفوفات NumPy، وتضيف خوارزميات علمية جاهزة. وتتابع الجلسة قصة سارة، المهندسة في محطة تحلية، وهي تختار الوحدة المناسبة لكل سؤال: stats لاختبار ما إذا كان التغيّر حقيقيًا، وoptimize لإيجاد أفضل نقطة تشغيل، وintegrate للمجاميع، وinterpolate لسدّ الفجوات، وsignal للحساسات المشوّشة."
+   },
+   "points": [
+    {"en": "NumPy holds the numbers (arrays, vectorized math, basic linear algebra); SciPy solves the scientific problem (statistics, optimization, integration, interpolation, signals). Pandas handles tables and scikit-learn handles predictive ML.",
+     "ar": "NumPy يحمل الأرقام (مصفوفات وعمليات متجهة وجبر خطي أساسي)، وSciPy يحل المسألة العلمية (إحصاء وتحسين وتكامل واستيفاء وإشارات). أما pandas فللجداول، وscikit-learn للتعلّم الآلي التنبؤي."},
+    {"en": "Hypothesis testing puts a claim on trial: start from H₀ 'nothing changed', choose a test that fits the question (t-test, Mann–Whitney, chi-square, ANOVA), and read the p-value together with effect size and engineering judgment.",
+     "ar": "اختبار الفرضيات يضع الادعاء في محاكمة: نبدأ من الفرضية الصفرية H₀ «لم يتغير شيء»، ونختار اختبارًا يناسب السؤال (t-test أو Mann–Whitney أو كاي تربيع Chi-square أو ANOVA)، ثم نقرأ قيمة p مع حجم الأثر (Effect Size) والحكم الهندسي."},
+    {"en": "Optimization has three parts: decision variables (what we can change), an objective (what to minimize or maximize) and constraints (what must stay true). Tools include minimize_scalar, minimize, least_squares, curve_fit, root_scalar / root and linprog / milp.",
+     "ar": "للتحسين (Optimization) ثلاثة عناصر: متغيرات القرار (ما يمكننا تغييره)، ودالة الهدف (ما نريد تقليله أو تعظيمه)، والقيود (ما يجب أن يبقى صحيحًا). ومن أدواته minimize_scalar وminimize وleast_squares وcurve_fit وroot_scalar / root وlinprog / milp."},
+    {"en": "Integration turns a rate into a total (quad), and solve_ivp approximates how a system described by a differential equation evolves. Interpolation (linear, cubic spline, nearest) estimates values only between known points.",
+     "ar": "التكامل يحوّل المعدّل إلى مجموع كلي (quad)، وتقرّب solve_ivp تطوّر نظام تصفه معادلة تفاضلية عبر الزمن. أما الاستيفاء (Interpolation) بأنواعه (الخطي وCubic Spline والأقرب Nearest) فيقدّر القيم بين النقاط المعروفة فقط."},
+    {"en": "signal filters and smooths noise, find_peaks() flags events by height, prominence and distance, and FFT reveals hidden frequencies. A detected peak is a mathematical event, not automatically a failure.",
+     "ar": "وحدة signal ترشّح الضوضاء وتنعّم الإشارة، وتكشف find_peaks() الأحداث حسب الارتفاع والبروز (Prominence) والمسافة، ويكشف FFT الترددات المخفية. والقمة المكتشفة حدث رياضي وليست عطلًا بالضرورة."},
+    {"en": "Other modules: linalg solves Ax = b and runs decompositions (LU, QR, SVD, eigenvalues), sparse stores mostly-zero matrices, spatial finds distances and nearest neighbours, and ndimage processes scientific images.",
+     "ar": "وحدات أخرى: linalg تحل Ax = b وتنفّذ التفكيكات (LU وQR وSVD والقيم الذاتية)، وsparse تخزّن المصفوفات التي أغلبها أصفار، وspatial تحسب المسافات وأقرب الجيران، وndimage تعالج الصور العلمية."}
+   ],
+   "deck": "2 - Innovatics SciPy.pdf"
+  },
+  {
+   "id": "17.3",
+   "title": {"en": "Deep Learning with TensorFlow & Keras", "ar": "التعلّم العميق باستخدام TensorFlow وKeras"},
+   "summary": {
+    "en": "TensorFlow, an open-source framework developed by Google, is the engine: tensors, automatic differentiation and CPU/GPU/TPU execution. Keras (tf.keras) is the high-level API you actually touch: layers, compile(), fit(), evaluate() and predict(). Through Omar's pump-failure story, the session shows how a network learns by predicting, measuring the loss, back-propagating gradients and adjusting its weights, and how to stop it from overfitting.",
+    "ar": "TensorFlow، وهو إطار مفتوح المصدر طوّرته Google، هو المحرّك: الموترات (Tensors) والاشتقاق التلقائي والتشغيل على CPU وGPU وTPU. أما Keras (tf.keras) فهي الواجهة عالية المستوى التي نتعامل معها فعليًا: الطبقات وcompile() وfit() وevaluate() وpredict(). ومن خلال قصة عمر وأعطال المضخة، توضح الجلسة كيف تتعلم الشبكة بالتنبؤ ثم قياس الخسارة ثم نشر التدرجات عكسيًا ثم تعديل الأوزان، وكيف نمنعها من فرط التخصيص."
+   },
+   "points": [
+    {"en": "A tensor is a multidimensional array with a shape and a rank: scalar (rank 0), vector (1), matrix (2), RGB image (3), batch of images (4). tf.constant is fixed, while tf.Variable holds trainable state that assign(), assign_add() and optimizers update.",
+     "ar": "الموتر (Tensor) مصفوفة متعددة الأبعاد لها شكل (Shape) ورتبة (Rank): عدد مفرد (رتبة 0)، ومتجه (1)، ومصفوفة (2)، وصورة RGB (3)، ودفعة صور (4). tf.constant ثابت، أما tf.Variable فيحمل حالة قابلة للتدريب تحدّثها assign() وassign_add() والمحسِّنات."},
+    {"en": "Broadcasting compares shapes from right to left: dimensions fit when they are equal, one of them is 1, or one is missing. (3, 4) with (4,) works; (3, 4) with (3,) fails.",
+     "ar": "البث (Broadcasting) يقارن الأشكال من اليمين إلى اليسار: تتوافق الأبعاد إذا تساوت أو كان أحدها 1 أو كان أحدها غير موجود. فالشكل (3, 4) مع (4,) يعمل، أما (3, 4) مع (3,) فيفشل."},
+    {"en": "A neuron computes z = Σ(w·x) + b and then applies an activation: ReLU for hidden layers, sigmoid for a binary output, softmax for multiclass and linear for regression.",
+     "ar": "الخلية العصبية تحسب z = Σ(w·x) + b ثم تطبّق دالة تنشيط: ReLU للطبقات المخفية، وSigmoid للمخرج الثنائي، وSoftmax لتعدد الفئات، والدالة الخطية للانحدار."},
+    {"en": "Keras offers three API styles: Sequential (a straight stack of layers), Functional (branches, multiple inputs or outputs, shared layers, residual connections) and Model Subclassing (your own forward pass, for research and custom layers).",
+     "ar": "تقدّم Keras ثلاثة أساليب لبناء النماذج: Sequential (طبقات متتالية في خط واحد)، وFunctional (تفرعات ومدخلات أو مخرجات متعددة وطبقات مشتركة ووصلات متبقية)، وModel Subclassing (تمرير أمامي تكتبه بنفسك للأبحاث والطبقات المخصصة)."},
+    {"en": "compile() picks the loss (MSE or MAE for regression, binary cross-entropy for two classes), the optimizer (Adam, SGD, RMSprop) and the metrics. fit() trains over batches and epochs; keep the training, validation and test sets separate.",
+     "ar": "تحدد compile() دالة الخسارة (MSE أو MAE للانحدار، وBinary Cross-Entropy لفئتين)، والمحسِّن (Adam أو SGD أو RMSprop)، والمقاييس. وتدرّب fit() النموذج على دفعات (Batches) وعصور (Epochs)، مع إبقاء مجموعات التدريب والتحقق والاختبار منفصلة."},
+    {"en": "Overfitting shows when training loss keeps falling but validation stops improving; fight it with EarlyStopping, Dropout, L2 regularization and more or better data. CNNs (Conv2D + pooling) handle images, LSTM/GRU handle sequences, and transfer learning reuses a pretrained network.",
+     "ar": "يظهر فرط التخصيص (Overfitting) عندما تستمر خسارة التدريب في الانخفاض بينما يتوقف أداء التحقق عن التحسن، ونقاومه بـ EarlyStopping وDropout والتنظيم L2 وبيانات أكثر أو أفضل. وتعالج شبكات CNN (Conv2D مع التجميع Pooling) الصور، وتعالج LSTM/GRU التسلسلات، ويعيد التعلّم بالنقل (Transfer Learning) استخدام شبكة مدرّبة مسبقًا."}
+   ],
+   "deck": "3 - Innovatics Tensorflow-keras.pdf"
+  },
+  {
+   "id": "17.4",
+   "title": {"en": "Deep Learning with PyTorch", "ar": "التعلّم العميق باستخدام PyTorch"},
+   "summary": {
+    "en": "PyTorch is a Python-first framework built on tensors that run on CPUs or GPUs, an autograd engine that computes gradients automatically, and torch.nn modules for building networks. The session goes from computing gradients by hand to the standard five-step training loop, then to a complete MNIST CNN with Dataset, DataLoader, evaluation, pretrained models, learning-rate schedulers and hooks.",
+    "ar": "PyTorch إطار عمل يضع بايثون أولًا، ويقوم على موترات تعمل على CPU أو GPU، ومحرّك autograd الذي يحسب التدرجات تلقائيًا، ووحدات torch.nn لبناء الشبكات. وتنتقل الجلسة من حساب التدرجات يدويًا إلى حلقة التدريب القياسية ذات الخطوات الخمس، ثم إلى شبكة CNN كاملة على بيانات MNIST مع Dataset وDataLoader والتقييم والنماذج المدرّبة مسبقًا ومجدولات معدّل التعلّم والخطافات (Hooks)."
+   },
+   "points": [
+    {"en": "Choose the device once, device = 'cuda' if torch.cuda.is_available() else 'cpu', and move tensors and the model with .to(device) instead of hard-coding .cuda().",
+     "ar": "اختر الجهاز مرة واحدة: device = 'cuda' if torch.cuda.is_available() else 'cpu'، ثم انقل الموترات والنموذج بـ .to(device) بدل كتابة .cuda() مباشرة في الكود."},
+    {"en": "Autograd: operations on a tensor with requires_grad=True are tracked, PyTorch builds the computational graph dynamically during the forward pass, and loss.backward() applies the chain rule and stores the gradients in .grad. Gradients accumulate, so clear them every step.",
+     "ar": "محرّك autograd: تُتتبَّع العمليات على الموتر الذي فيه requires_grad=True، ويبني PyTorch الرسم البياني الحسابي ديناميكيًا أثناء التمرير الأمامي، ثم تطبّق loss.backward() قاعدة السلسلة وتخزّن التدرجات في .grad. والتدرجات تتراكم، لذلك نصفّرها في كل خطوة."},
+    {"en": "nn.Module is the base class: define the layers in __init__() and the data flow in forward(); calling model(x) runs forward(x). Modules nest, so a residual block, or a whole ResNet or VGG, is itself a module.",
+     "ar": "nn.Module هو الصنف الأساسي: نعرّف الطبقات في __init__() ومسار البيانات في forward()، واستدعاء model(x) يشغّل forward(x). والوحدات تتداخل، فالكتلة المتبقية (Residual Block) أو شبكة ResNet أو VGG كاملة هي نفسها وحدة."},
+    {"en": "Training loop: optimizer.zero_grad() → prediction = model(x) → loss = criterion(prediction, y) → loss.backward() → optimizer.step(). For evaluation use model.eval() and torch.no_grad(); evaluation never updates the weights.",
+     "ar": "حلقة التدريب: optimizer.zero_grad() ثم prediction = model(x) ثم loss = criterion(prediction, y) ثم loss.backward() ثم optimizer.step(). وللتقييم نستخدم model.eval() وtorch.no_grad()، والتقييم لا يحدّث الأوزان أبدًا."},
+    {"en": "A custom Dataset defines __init__, __len__ and __getitem__; DataLoader adds batching, shuffling, num_workers and pin_memory. Iterations per epoch ≈ training samples ÷ batch size.",
+     "ar": "يعرّف الـ Dataset المخصص الدوال __init__ و__len__ و__getitem__، ويضيف DataLoader التقسيم إلى دفعات والخلط وnum_workers وpin_memory. وعدد التكرارات في العصر الواحد ≈ عدد عينات التدريب ÷ حجم الدفعة."},
+    {"en": "Modern practice: Variable is obsolete because tensors support autograd, pretrained weights load through enums such as ResNet18_Weights.DEFAULT, you save and load the state_dict, schedulers such as ReduceLROnPlateau adjust the learning rate, and hooks let you inspect layers.",
+     "ar": "الممارسة الحديثة: لم يعد Variable مستخدمًا لأن الموترات تدعم autograd، ونحمّل الأوزان المدرّبة مسبقًا بقيم مثل ResNet18_Weights.DEFAULT، ونحفظ ونحمّل state_dict، وتعدّل المجدولات مثل ReduceLROnPlateau معدّل التعلّم، وتتيح الخطافات (Hooks) فحص الطبقات."}
+   ],
+   "deck": "4 - Innovatics PyTorch Toturial.pdf"
+  },
+  {
+   "id": "17.5",
+   "title": {"en": "Building LLM Applications with LangChain", "ar": "بناء تطبيقات النماذج اللغوية الكبيرة باستخدام LangChain"},
+   "summary": {
+    "en": "An LLM alone does not know your private data, cannot reliably call business systems and needs orchestration for multi-step work. LangChain is the orchestration layer that connects models to prompts, output parsers, retrievers, tools and agents through reusable components. The session covers chains, memory, the RAG pipeline, tool-using agents, LangGraph for stateful workflows, and when LangChain is simply overkill.",
+    "ar": "النموذج اللغوي الكبير (LLM) وحده لا يعرف بياناتك الخاصة، ولا يستطيع استدعاء أنظمة العمل بموثوقية، ويحتاج إلى تنسيق للمهام متعددة الخطوات. وLangChain هي طبقة التنسيق (Orchestration) التي تربط النموذج بالتعليمات (Prompts) ومحلّلات المخرجات والمسترجِعات (Retrievers) والأدوات والوكلاء (Agents) عبر مكوّنات قابلة لإعادة الاستخدام. وتغطي الجلسة السلاسل والذاكرة وخط RAG والوكلاء الذين يستخدمون الأدوات، وLangGraph لسير العمل الذي يحفظ الحالة، ومتى تكون LangChain مبالغة لا داعي لها."
+   },
+   "points": [
+    {"en": "Core building blocks: models (chat models), prompt templates, output parsers, retrievers, tools, and agents or workflows.",
+     "ar": "المكوّنات الأساسية: النماذج (Chat Models)، وقوالب التعليمات (Prompt Templates)، ومحلّلات المخرجات (Output Parsers)، والمسترجِعات، والأدوات، والوكلاء أو سير العمل."},
+    {"en": "A chain links fixed application logic with model calls: input → prompt template → chat model → parser → business logic → output, for example turning a customer question into a structured CRM answer.",
+     "ar": "السلسلة (Chain) تربط منطق التطبيق الثابت باستدعاءات النموذج: المدخل → قالب التعليمات → النموذج → المحلّل → منطق العمل → المخرج، مثل تحويل سؤال عميل إلى إجابة منظَّمة في نظام CRM."},
+    {"en": "Memory keeps conversational state so a later turn can use an earlier one: tell it your name, then ask for it.",
+     "ar": "الذاكرة (Memory) تحفظ حالة المحادثة حتى يستفيد الطلب اللاحق مما سبقه: تخبره باسمك ثم تسأله عنه فيتذكره."},
+    {"en": "RAG grounds answers in external knowledge at query time, without retraining: load → split → embed → store → retrieve, then add the retrieved chunks to the prompt. Common vector stores: FAISS, Chroma, Weaviate, Pinecone.",
+     "ar": "تقنية RAG تؤسس الإجابات على معرفة خارجية وقت السؤال دون إعادة تدريب النموذج: تحميل → تقسيم → تضمين (Embed) → تخزين → استرجاع، ثم نضيف المقاطع المسترجعة إلى التعليمات. ومن مخازن المتجهات الشائعة FAISS وChroma وWeaviate وPinecone."},
+    {"en": "A tool is a controlled function (search, database, calculator, email/API, Python) that the model can request. An agent loops: reason → choose a tool → act → observe → finish or continue, coordinated by an agent executor.",
+     "ar": "الأداة (Tool) دالة مضبوطة (بحث، قاعدة بيانات، آلة حاسبة، بريد أو API، بايثون) يمكن للنموذج طلبها. والوكيل (Agent) يعمل في حلقة: يفكّر → يختار أداة → ينفّذ → يلاحظ النتيجة → ينهي أو يكمل، وينسّق ذلك منفّذ الوكيل (Agent Executor)."},
+    {"en": "LangChain is the component layer; LangGraph adds graph-based, stateful workflows (nodes, edges, loops, human-in-the-loop). For one simple model call or a tiny script LangChain may be overkill, so start simple.",
+     "ar": "LangChain هي طبقة المكوّنات، وتضيف LangGraph سير عمل قائمًا على الرسوم البيانية مع حفظ الحالة (عُقد وحواف وحلقات ومشاركة الإنسان Human-in-the-loop). أما لاستدعاء واحد بسيط للنموذج أو سكربت صغير فقد تكون LangChain مبالغة، لذا ابدأ ببساطة."}
+   ],
+   "deck": "5 - Innovatics Langchain.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "find-vs-select", "type": "code", "session": "17.1", "slide": 25,
+   "name": {"en": "find(), find_all(), select() and select_one()", "ar": "الدوال find() وfind_all() وselect() وselect_one()"},
+   "text": {
+    "en": "find() returns the first matching tag or None; find_all() returns every match as a ResultSet you can loop over. select() returns all elements that match a CSS selector, and select_one() returns the first. Because class is a reserved word in Python, filter with class_='price' or {'class': 'price'}. Read text with get_text(strip=True) and attributes with .get('href'), which returns None when the attribute is missing, while tag['href'] raises an error.",
+    "ar": "تُرجع find() أول وسم مطابق أو None، وتُرجع find_all() كل التطابقات في ResultSet يمكن المرور عليها بحلقة. أما select() فتُرجع كل العناصر المطابقة لمحدد CSS، وتُرجع select_one() أولها. ولأن class كلمة محجوزة في بايثون، نصفّي بـ class_='price' أو {'class': 'price'}. ثم نقرأ النص بـ get_text(strip=True) والخصائص بـ .get('href') التي تُرجع None إذا لم توجد الخاصية، بينما يُطلق tag['href'] خطأ."
+   },
+   "formula": "soup.find('h2') · soup.find_all('div', class_='product') · soup.select('.product .price') · soup.select_one('#main')"
+  },
+  {
+   "id": "static-vs-dynamic", "type": "watch", "session": "17.1", "slide": 28,
+   "name": {"en": "Static vs dynamic pages", "ar": "الصفحات الثابتة مقابل الديناميكية (Static vs Dynamic)"},
+   "text": {
+    "en": "Beautiful Soup only sees the HTML the server returned, not the page the browser finally shows. On a static page the data is already inside that HTML, so Requests + Beautiful Soup works. On a dynamic page JavaScript fetches or builds the data later, so find() may return nothing. First diagnostic question: is the data actually in response.text? If not, use an official API, browser automation such as Selenium, or another approved method.",
+    "ar": "لا ترى Beautiful Soup إلا كود HTML الذي أعاده الخادم، وليس الصفحة التي يعرضها المتصفح في النهاية. في الصفحة الثابتة تكون البيانات موجودة داخل هذا الكود، فتنجح Requests مع Beautiful Soup. أما في الصفحة الديناميكية فتجلب JavaScript البيانات أو تبنيها لاحقًا، فقد لا تجد find() شيئًا. وأول سؤال تشخيصي: هل البيانات موجودة فعلًا في response.text؟ إن لم تكن، فاستخدم واجهة API رسمية، أو أتمتة المتصفح مثل Selenium، أو طريقة معتمدة أخرى."
+   }
+  },
+  {
+   "id": "scipy-question-to-module", "type": "definition", "session": "17.2", "slide": 36,
+   "name": {"en": "Pick the SciPy module by the question", "ar": "اختر وحدة SciPy حسب السؤال"},
+   "text": {
+    "en": "SciPy is organised into subpackages, and each answers one kind of question: stats (is the difference real?), optimize (which setting is best?), integrate (what is the accumulated total?), interpolate (what lies between measurements?), signal (how do I clean or analyse a signal?), fft (which frequencies are hidden?), linalg (solve matrix systems), sparse (mostly-zero matrices), spatial (who is nearest?) and ndimage (scientific images). The coding pattern stays the same: import the area, then call the algorithm.",
+    "ar": "تنقسم SciPy إلى حزم فرعية، تجيب كل منها عن نوع من الأسئلة: stats (هل الفرق حقيقي؟)، وoptimize (ما أفضل إعداد؟)، وintegrate (ما المجموع التراكمي؟)، وinterpolate (ماذا يوجد بين القياسات؟)، وsignal (كيف أنظّف الإشارة أو أحللها؟)، وfft (ما الترددات المخفية؟)، وlinalg (حل أنظمة المصفوفات)، وsparse (المصفوفات التي أغلبها أصفار)، وspatial (من الأقرب؟)، وndimage (الصور العلمية). ونمط الكود ثابت: استورد المجال ثم استدعِ الخوارزمية."
+   },
+   "formula": "stats.ttest_ind(a, b) · optimize.minimize(objective, x0) · signal.find_peaks(x) · integrate.quad(f, a, b)"
+  },
+  {
+   "id": "ttest-ind", "type": "code", "session": "17.2", "slide": 15,
+   "name": {"en": "Comparing two groups with ttest_ind", "ar": "مقارنة مجموعتين بـ ttest_ind"},
+   "text": {
+    "en": "To check whether the plant's specific energy consumption (SEC) really dropped after a change, start from H₀: nothing changed. stats.ttest_ind(before, after, equal_var=False) compares two independent groups without assuming equal variances and returns a statistic and a p-value. A p-value below α (for example 0.05) is evidence against H₀, but it says nothing about business importance, so pair it with effect size and engineering judgment.",
+    "ar": "للتحقق من أن استهلاك الطاقة النوعي (SEC) في المحطة انخفض فعلًا بعد تغيير ما، نبدأ من H₀: لم يتغير شيء. تقارن stats.ttest_ind(before, after, equal_var=False) بين مجموعتين مستقلتين دون افتراض تساوي التباين، وتُرجع قيمة الإحصاءة وقيمة p. والقيمة p الأصغر من α (مثل 0.05) دليل ضد H₀، لكنها لا تقول شيئًا عن الأهمية العملية، لذلك نقرنها بحجم الأثر والحكم الهندسي."
+   },
+   "formula": "result = stats.ttest_ind(before, after, equal_var=False) → result.statistic, result.pvalue ; reject H₀ if p < α"
+  },
+  {
+   "id": "interpolation-inside-range", "type": "watch", "session": "17.2", "slide": 21,
+   "name": {"en": "Interpolation is not forecasting", "ar": "الاستيفاء ليس تنبؤًا (Interpolation)"},
+   "text": {
+    "en": "Interpolation estimates missing values inside the range of known observations, such as a sensor reading lost between two measurements. Choosing a method means choosing an assumption: linear connects the dots with straight lines, cubic spline draws a smoother curve, and nearest copies the closest known value. Stretching an interpolation far beyond the observed data is extrapolation, one of the deck's five classic mistakes.",
+    "ar": "الاستيفاء يقدّر القيم المفقودة داخل نطاق المشاهدات المعروفة، مثل قراءة حساس ضاعت بين قياسين. واختيار الطريقة هو اختيار لافتراض: الخطي يصل النقاط بخطوط مستقيمة، وCubic Spline يرسم منحنى أنعم، وNearest ينسخ أقرب قيمة معروفة. أما مدّ الاستيفاء بعيدًا خارج البيانات المرصودة فهو استقراء (Extrapolation)، وهو أحد الأخطاء الخمسة الشائعة في العرض."
+   }
+  },
+  {
+   "id": "dense-layer-parameters", "type": "formula", "session": "17.3", "slide": 39,
+   "name": {"en": "Counting Dense-layer parameters", "ar": "حساب معاملات الطبقة الكثيفة (Dense)"},
+   "text": {
+    "en": "Each Dense neuron has one weight per input plus one bias, so a layer has inputs × neurons weights and one bias per neuron. In the notebook model Input(4) → Dense(8) → Dense(4) → Dense(1), the layers hold 4×8+8 = 40, 8×4+4 = 36 and 4×1+1 = 5 parameters, 81 in total. model.summary() and layer.count_params() confirm the count.",
+    "ar": "لكل خلية في طبقة Dense وزن لكل مدخل بالإضافة إلى انحياز (Bias) واحد، فيكون في الطبقة (عدد المدخلات × عدد الخلايا) وزنًا وانحياز لكل خلية. وفي نموذج الدفتر Input(4) → Dense(8) → Dense(4) → Dense(1) تحتوي الطبقات على 4×8+8 = 40 و8×4+4 = 36 و4×1+1 = 5 معاملات، أي 81 معاملًا إجمالًا. ويؤكد model.summary() وlayer.count_params() هذا العدد."
+   },
+   "formula": "parameters = inputs × neurons + neurons"
+  },
+  {
+   "id": "compile-loss-optimizer", "type": "definition", "session": "17.3", "slide": 40,
+   "name": {"en": "compile(): loss, optimizer, metrics", "ar": "الدالة compile(): الخسارة والمحسِّن والمقاييس"},
+   "text": {
+    "en": "compile() tells the model how learning should work. The loss says how wrong a prediction is and must match the output layer: a linear Dense(1) with MSE or MAE for regression, Dense(1, activation='sigmoid') with binary cross-entropy for two classes, softmax with a categorical cross-entropy for many classes. The optimizer (Adam, SGD, RMSprop) decides how the weights move, and the metrics (accuracy, precision, recall, AUC, MAE) are what humans monitor.",
+    "ar": "تخبر compile() النموذج كيف يجري التعلّم. دالة الخسارة تقيس مدى خطأ التنبؤ، ويجب أن تتوافق مع طبقة المخرج: Dense(1) خطية مع MSE أو MAE للانحدار، وDense(1, activation='sigmoid') مع Binary Cross-Entropy لفئتين، وSoftmax مع Categorical Cross-Entropy لعدة فئات. أما المحسِّن (Adam أو SGD أو RMSprop) فيحدد كيف تتحرك الأوزان، والمقاييس (Accuracy وPrecision وRecall وAUC وMAE) هي ما يراقبه الإنسان."
+   },
+   "formula": "model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])"
+  },
+  {
+   "id": "decision-threshold", "type": "tip", "session": "17.3", "slide": 53,
+   "name": {"en": "The threshold is a business decision", "ar": "عتبة القرار قرار عمل (Threshold)"},
+   "text": {
+    "en": "A sigmoid output is a probability-like score between 0 and 1, and a threshold turns it into a class. A lower threshold catches more failures but raises more false alarms; a higher one does the opposite. In predictive maintenance a missed failure (false negative) can be very expensive, so set the threshold from operational cost and risk instead of assuming 0.50 is optimal, and don't judge imbalanced failure data by accuracy alone.",
+    "ar": "مخرج Sigmoid درجة شبيهة بالاحتمال بين 0 و1، والعتبة (Threshold) تحوّلها إلى فئة. العتبة الأقل تلتقط أعطالًا أكثر لكنها تزيد الإنذارات الكاذبة، والعتبة الأعلى تفعل العكس. وفي الصيانة التنبؤية قد يكون العطل الذي فاتنا (سلبي كاذب False Negative) مكلفًا جدًا، لذا نحدد العتبة بناءً على التكلفة التشغيلية والمخاطر بدل افتراض أن 0.50 هي الأفضل، ولا نحكم على بيانات أعطال غير متوازنة بالدقة (Accuracy) وحدها."
+   }
+  },
+  {
+   "id": "pytorch-training-loop", "type": "code", "session": "17.4", "slide": 44,
+   "name": {"en": "The PyTorch training loop", "ar": "حلقة التدريب في PyTorch"},
+   "text": {
+    "en": "Every iteration runs five steps: clear old gradients, forward pass, compute the loss, back-propagate, update. zero_grad() is needed because gradients accumulate in .grad by default; backward() lets autograd fill .grad for every parameter; step() applies the optimizer's rule (SGD, Adam and so on) to the parameters it received through model.parameters(). The next forward pass then uses the updated weights.",
+    "ar": "كل تكرار يمر بخمس خطوات: مسح التدرجات القديمة، ثم التمرير الأمامي، ثم حساب الخسارة، ثم الانتشار العكسي، ثم التحديث. نحتاج zero_grad() لأن التدرجات تتراكم في .grad افتراضيًا، وتجعل backward() محرّك autograd يملأ .grad لكل معامل، وتطبّق step() قاعدة المحسِّن (مثل SGD أو Adam) على المعاملات التي استلمها عبر model.parameters(). ثم يستخدم التمرير الأمامي التالي الأوزان المحدَّثة."
+   },
+   "formula": "optimizer.zero_grad() → y_pred = model(x) → loss = loss_fn(y_pred, y) → loss.backward() → optimizer.step()"
+  },
+  {
+   "id": "batch-iteration-epoch", "type": "formula", "session": "17.4", "slide": 54,
+   "name": {"en": "Batch, iteration and epoch", "ar": "الدفعة والتكرار والعصر (Batch, Iteration, Epoch)"},
+   "text": {
+    "en": "A batch is the group of samples processed in one forward/backward step, an iteration is one optimizer update on one batch, and an epoch is one full pass over the training data. With 1,000 samples and a batch size of 500, one epoch takes 2 iterations. Small batches give noisier but more frequent updates and use less memory; large batches give smoother gradients, use more memory and make fewer updates per epoch. Batch size is a hyperparameter with no single best value.",
+    "ar": "الدفعة (Batch) مجموعة العينات التي تُعالج في خطوة أمامية وعكسية واحدة، والتكرار (Iteration) تحديث واحد للمحسِّن على دفعة واحدة، والعصر (Epoch) مرور كامل على بيانات التدريب. فمع 1,000 عينة وحجم دفعة 500 يحتاج العصر الواحد إلى تكرارين. الدفعات الصغيرة تعطي تحديثات أكثر تكرارًا لكنها أكثر تشويشًا وتستهلك ذاكرة أقل، والدفعات الكبيرة تعطي تدرجات أنعم وتستهلك ذاكرة أكبر وتحديثات أقل في كل عصر. وحجم الدفعة معامل فائق (Hyperparameter) ليس له قيمة مثلى واحدة."
+   },
+   "formula": "iterations per epoch ≈ training samples ÷ batch size"
+  },
+  {
+   "id": "rag-pipeline", "type": "definition", "session": "17.5", "slide": 16,
+   "name": {"en": "The RAG retrieval pipeline", "ar": "خط الاسترجاع في RAG"},
+   "text": {
+    "en": "Retrieval-Augmented Generation gives the model relevant, application-specific context at query time instead of retraining it. Document loaders read PDFs, web pages, text files or databases; text splitters cut them into chunks that fit token limits; embeddings turn the chunks into vectors; a vector store (FAISS, Chroma and others) saves them and runs similarity search; and a retriever returns the most relevant chunks, which go into the prompt together with the question.",
+    "ar": "التوليد المعزَّز بالاسترجاع (RAG) يعطي النموذج سياقًا مناسبًا وخاصًا بالتطبيق وقت السؤال بدل إعادة تدريبه. تقرأ محمّلات المستندات (Document Loaders) ملفات PDF وصفحات الويب والملفات النصية وقواعد البيانات، وتقطعها مقسّمات النص (Text Splitters) إلى مقاطع تناسب حدود الرموز (Tokens)، وتحوّل التضمينات (Embeddings) المقاطع إلى متجهات، ويحفظها مخزن المتجهات (مثل FAISS وChroma) وينفّذ البحث بالتشابه، ثم يُرجع المسترجِع (Retriever) أكثر المقاطع صلة لتوضع في التعليمات مع السؤال."
+   },
+   "formula": "Load → Split → Embed → Store → Retrieve → Prompt + Context → LLM"
+  },
+  {
+   "id": "agent-loop", "type": "definition", "session": "17.5", "slide": 19,
+   "name": {"en": "Agents: reason, act, observe", "ar": "الوكلاء: التفكير والتنفيذ والملاحظة (Agents)"},
+   "text": {
+    "en": "An agent is an LLM-powered system that decides which action or tool to use next. It loops: understand the goal, decide the next action, call a tool (search, calculator, database, API), observe the result, update its state, then finish or continue. An agent executor coordinates this loop between the agent, its tools and toolkits, and the observations that come back. For long-running, stateful workflows, LangGraph adds nodes, edges, branching and human-in-the-loop control.",
+    "ar": "الوكيل (Agent) نظام يعمل بنموذج لغوي كبير ويقرر أي إجراء أو أداة يستخدم بعد ذلك. ويعمل في حلقة: يفهم الهدف، ويقرر الإجراء التالي، ويستدعي أداة (بحث أو آلة حاسبة أو قاعدة بيانات أو API)، ويلاحظ النتيجة، ويحدّث حالته، ثم ينهي أو يكمل. وينسّق منفّذ الوكيل (Agent Executor) هذه الحلقة بين الوكيل وأدواته ومجموعات الأدوات (Toolkits) والنتائج العائدة. ولسير العمل الطويل الذي يحفظ الحالة، تضيف LangGraph العُقد والحواف والتفرعات ومشاركة الإنسان."
+   }
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "find-vs-select",
+   "file": "17.1 Advanced_Python BeautifulSoup Web Scraping.ipynb",
+   "session": "17.1",
+   "text": {
+    "en": "The notebook starts by parsing a local HTML string, with no network, to practise parsing first: the page title, the two intro paragraphs, a course div with a data-level attribute, and a link.",
+    "ar": "يبدأ الدفتر بتحليل نص HTML محلي دون اتصال بالشبكة، ليتدرّب الطالب على التحليل أولًا: عنوان الصفحة، والفقرتان التمهيديتان، وقسم الدورة الذي يحمل الخاصية data-level، ورابط."
+   },
+   "snippet": "from bs4 import BeautifulSoup\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.title.get_text())                                   # EWA AI Program\nprint([p.get_text(strip=True) for p in soup.find_all(\"p\", class_=\"intro\")])\ncourse = soup.select_one(\"div.course\")\nprint(course[\"data-level\"], course.select_one(\".hours\").get_text(strip=True))  # advanced 3 Hours\nprint(soup.find(\"a\").get(\"href\"), soup.find(\"table\"))           # link URL, None"
+  },
+  {
+   "concept": "scipy-question-to-module",
+   "file": "17.2 Advanced Python SciPy.ipynb",
+   "session": "17.2",
+   "text": {
+    "en": "The notebook summarises ten days of electricity demand (MW) with stats.describe, then works with a normal distribution (mean 100, std 15): cdf gives P(X ≤ 120), 1 − cdf gives P(X > 120), and ppf returns the 95th percentile.",
+    "ar": "يلخّص الدفتر الطلب على الكهرباء لعشرة أيام (بالميغاواط) باستخدام stats.describe، ثم يتعامل مع توزيع طبيعي (متوسط 100 وانحراف معياري 15): تعطي cdf الاحتمال P(X ≤ 120)، ويعطي 1 − cdf الاحتمال P(X > 120)، وتُرجع ppf المئين الخامس والتسعين."
+   },
+   "snippet": "import numpy as np\nfrom scipy import stats\ndemand = np.array([820, 850, 870, 910, 940, 960, 1000, 1020, 980, 930])\nres = stats.describe(demand)\nprint(res.nobs, res.minmax, res.mean)              # count, (min, max), mean = 928.0\nprint(stats.norm.cdf(120, loc=100, scale=15))      # P(X ≤ 120) ≈ 0.909\nprint(stats.norm.ppf(0.95, loc=100, scale=15))     # 95th percentile ≈ 124.7"
+  },
+  {
+   "concept": "dense-layer-parameters",
+   "file": "17.3 Advanced Python TensorFlow Keras.ipynb",
+   "session": "17.3",
+   "text": {
+    "en": "The notebook builds a small Sequential regression network for four sensor inputs, prints each layer's parameter count, and compiles it with Adam, MSE loss and MAE as the metric.",
+    "ar": "يبني الدفتر شبكة انحدار صغيرة من نوع Sequential لأربعة مدخلات من الحساسات، ويطبع عدد معاملات كل طبقة، ثم يجهّزها بـ compile مع المحسِّن Adam وخسارة MSE ومقياس MAE."
+   },
+   "snippet": "from tensorflow import keras\nfrom tensorflow.keras import layers\nmodel = keras.Sequential([layers.Input(shape=(4,)), layers.Dense(8, activation=\"relu\"),\n                          layers.Dense(4, activation=\"relu\"), layers.Dense(1)])\nfor layer in model.layers:\n    print(layer.name, layer.count_params())      # 40, 36, 5\nmodel.compile(optimizer=\"adam\", loss=\"mse\", metrics=[\"mae\"])"
+  },
+  {
+   "concept": "pytorch-training-loop",
+   "file": "17.4 Advanced Python PyTorch.ipynb",
+   "session": "17.4",
+   "text": {
+    "en": "The notebook picks CUDA when it is available, wraps tensors in TensorDataset and DataLoader, and trains a network with the standard loop. This sketch shows the same pattern on random data.",
+    "ar": "يختار الدفتر CUDA عند توفرها، ويغلّف الموترات بـ TensorDataset وDataLoader، ثم يدرّب الشبكة بالحلقة القياسية. ويوضح هذا المقتطف النمط نفسه على بيانات عشوائية."
+   },
+   "snippet": "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\nloader = DataLoader(TensorDataset(torch.randn(200, 4), torch.randn(200, 1)), batch_size=32, shuffle=True)\nmodel = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 1)).to(device)\nloss_fn, optimizer = nn.MSELoss(), torch.optim.Adam(model.parameters(), lr=1e-3)\nfor xb, yb in loader:\n    xb, yb = xb.to(device), yb.to(device)\n    optimizer.zero_grad()\n    loss = loss_fn(model(xb), yb); loss.backward(); optimizer.step()"
+  }
+ ],
+ "mistakes": [
+  {"session": "17.1", "slide": 30, "text": {
+   "en": "Calling .get_text() straight on the result of find(). find() returns None when nothing matches, so the next call crashes with an AttributeError. Check first (tag.get_text(strip=True) if tag else None), and use .get('href') instead of tag['href'] when an attribute may be missing.",
+   "ar": "استدعاء .get_text() مباشرة على نتيجة find(). تُرجع find() القيمة None إذا لم تجد تطابقًا، فينهار الاستدعاء التالي بخطأ AttributeError. تحقّق أولًا (tag.get_text(strip=True) if tag else None)، واستخدم .get('href') بدل tag['href'] عندما قد تكون الخاصية غير موجودة."}},
+  {"session": "17.1", "slide": 36, "text": {
+   "en": "Writing find('span', class='price'). class is a reserved word in Python, so this is a syntax error; use class_='price' or pass {'class': 'price'}.",
+   "ar": "كتابة find('span', class='price'). كلمة class محجوزة في بايثون فيحدث خطأ في الصياغة؛ استخدم class_='price' أو مرّر {'class': 'price'}."}},
+  {"session": "17.2", "slide": 34, "text": {
+   "en": "Treating a small p-value as proof that the change matters. Statistical significance is not practical importance: report the effect size and engineering impact too, and check the test's assumptions before trusting it. The same slide warns against over-smoothing a signal until the event disappears and against trusting an optimizer without validating its constraints and solution.",
+   "ar": "اعتبار قيمة p الصغيرة دليلًا على أن التغيير مهم. الدلالة الإحصائية ليست أهمية عملية: اذكر حجم الأثر والتأثير الهندسي أيضًا، وتحقق من افتراضات الاختبار قبل الوثوق به. وتحذّر الشريحة نفسها من تنعيم الإشارة حتى يختفي الحدث، ومن الوثوق بالمحسِّن دون التحقق من القيود ومن الحل."}},
+  {"session": "17.3", "slide": 62, "text": {
+   "en": "Training on unscaled features, letting test data leak into training or preprocessing, and training longer after validation performance has started to drop. Standardize features with a scaler fitted on the training split only, keep the test set untouched until the end, and use EarlyStopping.",
+   "ar": "التدريب على خصائص غير موحَّدة المقياس، وتسريب بيانات الاختبار إلى التدريب أو المعالجة المسبقة، والاستمرار في التدريب بعد أن يبدأ أداء التحقق في التراجع. وحّد مقياس الخصائص (Standardize) بمقياس يُلاءَم على بيانات التدريب فقط، واترك مجموعة الاختبار دون لمس حتى النهاية، واستخدم EarlyStopping."}},
+  {"session": "17.4", "slide": 11, "text": {
+   "en": "Learning 'Tensor, Variable, Module' as PyTorch's three levels. That slide is outdated: as the deck itself says on later pages, Variable was merged into Tensor and is no longer needed. Set requires_grad=True on a tensor to track gradients, and build layers and models with nn.Module.",
+   "ar": "حفظ «Tensor وVariable وModule» على أنها المستويات الثلاثة في PyTorch. هذه الشريحة قديمة: فكما يذكر العرض نفسه في صفحات لاحقة، دُمج Variable في Tensor ولم يعد ضروريًا. ضع requires_grad=True على الموتر لتتبّع التدرجات، وابنِ الطبقات والنماذج بـ nn.Module."}},
+  {"session": "17.5", "slide": 14, "text": {
+   "en": "Copying the memory example as current code. ConversationBufferMemory, ConversationChain, langchain.llms.OpenAI and .run() (like LLMChain and SequentialChain on slide 13) are legacy LangChain APIs. Current code composes langchain_core pieces such as ChatPromptTemplate, a chat model and StrOutputParser with LCEL (prompt | model | parser), calls .invoke(), and keeps longer-lived state in LangGraph. The session notebook also warns that imports change between releases, so check the installed version.",
+   "ar": "نسخ مثال الذاكرة على أنه كود حديث. الأصناف ConversationBufferMemory وConversationChain وlangchain.llms.OpenAI والدالة .run() (ومثلها LLMChain وSequentialChain في الشريحة 13) واجهات قديمة في LangChain. الكود الحالي يركّب مكوّنات langchain_core مثل ChatPromptTemplate ونموذج المحادثة وStrOutputParser بأسلوب LCEL (prompt | model | parser)، ويستدعي .invoke()، ويحفظ الحالة طويلة الأمد في LangGraph. كما ينبّه دفتر الجلسة إلى أن طرق الاستيراد تتغير بين الإصدارات، فراجع الإصدار المثبّت."}}
+ ],
+ "quiz": [
+  {"session": "17.1", "slide": 22,
+   "q": {"en": "Does Beautiful Soup download a web page? Who does what?", "ar": "هل تنزّل Beautiful Soup صفحة الويب؟ ومن يقوم بماذا؟"},
+   "a": {"en": "No. Requests downloads the HTML with requests.get(), Beautiful Soup parses response.text into a searchable tree so you can find tags, text and attributes, and pandas organises the results into a table or CSV.",
+         "ar": "لا. تنزّل Requests كود HTML بـ requests.get()، ثم تحلّل Beautiful Soup النص response.text إلى شجرة قابلة للبحث لنجد الوسوم والنصوص والخصائص، ثم ينظّم pandas النتائج في جدول أو ملف CSV."}},
+  {"session": "17.2", "slide": 17,
+   "q": {"en": "Name the three parts of an optimization problem, with an example of each from the desalination story.", "ar": "اذكر العناصر الثلاثة لمسألة التحسين، مع مثال لكل منها من قصة محطة التحلية."},
+   "a": {"en": "Decision variables: what we can change (pressure, flow, setpoint). Objective: what we improve (minimize SEC or cost). Constraints: what must stay true (safety limits, capacity, quality).",
+         "ar": "متغيرات القرار: ما يمكننا تغييره (الضغط، التدفق، نقطة الضبط). دالة الهدف: ما نريد تحسينه (تقليل SEC أو التكلفة). القيود: ما يجب أن يبقى صحيحًا (حدود السلامة، السعة، الجودة)."}},
+  {"session": "17.3", "slide": 47,
+   "q": {"en": "Training loss keeps falling, but validation loss starts rising. What is happening, and what are two Keras remedies?", "ar": "تستمر خسارة التدريب في الانخفاض لكن خسارة التحقق تبدأ في الارتفاع. ماذا يحدث؟ واذكر علاجين في Keras."},
+   "a": {"en": "Overfitting: the model is memorizing quirks of the training set. Use EarlyStopping, Dropout, L2 regularization, or more and better data.",
+         "ar": "فرط التخصيص (Overfitting): النموذج يحفظ خصوصيات بيانات التدريب. استخدم EarlyStopping أو Dropout أو التنظيم L2 أو بيانات أكثر وأفضل."}},
+  {"session": "17.4", "slide": 57,
+   "q": {"en": "Which three methods does a custom PyTorch Dataset define, and what does DataLoader add on top?", "ar": "ما الدوال الثلاث التي يعرّفها الـ Dataset المخصص في PyTorch؟ وماذا يضيف DataLoader فوقها؟"},
+   "a": {"en": "__init__ (prepare and store the data), __len__ (number of samples) and __getitem__ (return one sample and its label for an index). DataLoader adds batching, shuffling and parallel loading with num_workers, plus pin_memory for faster transfers to CUDA.",
+         "ar": "__init__ (تجهيز البيانات وتخزينها)، و__len__ (عدد العينات)، و__getitem__ (إرجاع عينة واحدة مع تسميتها حسب الفهرس). ويضيف DataLoader التقسيم إلى دفعات والخلط والتحميل المتوازي بـ num_workers، وكذلك pin_memory لتسريع النقل إلى CUDA."}},
+  {"session": "17.5", "slide": 26,
+   "q": {"en": "How do LangChain and LangGraph differ?", "ar": "ما الفرق بين LangChain وLangGraph؟"},
+   "a": {"en": "LangChain is the component and integration layer: models, prompts, retrievers, vector stores, tools and structured outputs. LangGraph is graph-based orchestration for long-running, stateful agent workflows: nodes and edges, branching and loops, state management and human-in-the-loop.",
+         "ar": "LangChain طبقة المكوّنات والتكاملات: النماذج والتعليمات والمسترجِعات ومخازن المتجهات والأدوات والمخرجات المنظَّمة. أما LangGraph فتنسيق قائم على الرسوم البيانية لسير عمل الوكلاء الطويل الذي يحفظ الحالة: عُقد وحواف، وتفرعات وحلقات، وإدارة للحالة، ومشاركة الإنسان."}}
+ ],
+ "map": {
+  "root": {"en": "Advanced Python toolkit for AI", "ar": "عُدّة بايثون المتقدّمة للذكاء الاصطناعي"},
+  "branches": [
+   {"id": "b1", "session": "17.1", "label": {"en": "Web scraping", "ar": "استخراج بيانات الويب"},
+    "def": {"en": "Turn web pages into structured, AI-ready data.", "ar": "تحويل صفحات الويب إلى بيانات منظَّمة جاهزة للذكاء الاصطناعي."},
+    "children": [
+     {"id": "b1-1", "session": "17.1", "slide": 33, "label": {"en": "Request & validate", "ar": "الطلب والتحقق"}, "def": {"en": "requests.get(url, timeout=10), then raise_for_status().", "ar": "requests.get(url, timeout=10) ثم raise_for_status()."}},
+     {"id": "b1-2", "session": "17.1", "slide": 25, "label": {"en": "find / find_all / select", "ar": "البحث بـ find وfind_all وselect"}, "def": {"en": "First match, all matches, or CSS selectors.", "ar": "أول تطابق، أو كل التطابقات، أو محددات CSS."}},
+     {"id": "b1-3", "session": "17.1", "slide": 28, "label": {"en": "Static vs dynamic", "ar": "ثابتة أم ديناميكية"}, "def": {"en": "Is the data really in response.text?", "ar": "هل البيانات موجودة فعلًا في response.text؟"}},
+     {"id": "b1-4", "session": "17.1", "slide": 29, "label": {"en": "Responsible scraping", "ar": "الاستخراج المسؤول"}, "def": {"en": "Permission, minimal data, slow requests, prefer APIs.", "ar": "الإذن، وأقل قدر من البيانات، وطلبات متمهّلة، وتفضيل واجهات API."}}
+    ]},
+   {"id": "b2", "session": "17.2", "label": {"en": "SciPy", "ar": "مكتبة SciPy"},
+    "def": {"en": "Scientific algorithms on top of NumPy arrays.", "ar": "خوارزميات علمية فوق مصفوفات NumPy."},
+    "children": [
+     {"id": "b2-1", "session": "17.2", "slide": 15, "label": {"en": "stats", "ar": "stats (الإحصاء)"}, "def": {"en": "Is the difference real? ttest_ind and p-values.", "ar": "هل الفرق حقيقي؟ ttest_ind وقيم p."}},
+     {"id": "b2-2", "session": "17.2", "slide": 17, "label": {"en": "optimize", "ar": "optimize (التحسين)"}, "def": {"en": "Decision variables, objective, constraints.", "ar": "متغيرات القرار والهدف والقيود."}},
+     {"id": "b2-3", "session": "17.2", "slide": 22, "label": {"en": "interpolate", "ar": "interpolate (الاستيفاء)"}, "def": {"en": "Fill gaps inside the observed range.", "ar": "سدّ الفجوات داخل نطاق المشاهدات."}},
+     {"id": "b2-4", "session": "17.2", "slide": 25, "label": {"en": "signal", "ar": "signal (الإشارات)"}, "def": {"en": "Filter noise and detect peaks with find_peaks().", "ar": "ترشيح الضوضاء وكشف القمم بـ find_peaks()."}}
+    ]},
+   {"id": "b3", "session": "17.3", "label": {"en": "TensorFlow & Keras", "ar": "TensorFlow وKeras"},
+    "def": {"en": "TensorFlow is the engine; Keras is the control panel.", "ar": "TensorFlow هو المحرّك وKeras هي لوحة التحكم."},
+    "children": [
+     {"id": "b3-1", "session": "17.3", "slide": 11, "label": {"en": "Tensors & broadcasting", "ar": "الموترات والبث"}, "def": {"en": "Shapes align right to left; a 1 stretches.", "ar": "تُحاذى الأشكال من اليمين إلى اليسار، والبعد 1 يتمدد."}},
+     {"id": "b3-2", "session": "17.3", "slide": 39, "label": {"en": "Sequential + Dense", "ar": "Sequential والطبقات الكثيفة"}, "def": {"en": "Stack layers; params = inputs × neurons + neurons.", "ar": "تكديس الطبقات؛ المعاملات = المدخلات × الخلايا + الخلايا."}},
+     {"id": "b3-3", "session": "17.3", "slide": 40, "label": {"en": "compile & fit", "ar": "compile وfit"}, "def": {"en": "Loss, optimizer and metrics, then train.", "ar": "الخسارة والمحسِّن والمقاييس، ثم التدريب."}},
+     {"id": "b3-4", "session": "17.3", "slide": 48, "label": {"en": "Fight overfitting", "ar": "مقاومة فرط التخصيص"}, "def": {"en": "EarlyStopping, Dropout, L2, better data.", "ar": "EarlyStopping وDropout وL2 وبيانات أفضل."}}
+    ]},
+   {"id": "b4", "session": "17.4", "label": {"en": "PyTorch", "ar": "PyTorch"},
+    "def": {"en": "Tensors + autograd + nn modules + GPU.", "ar": "موترات + autograd + وحدات nn + GPU."},
+    "children": [
+     {"id": "b4-1", "session": "17.4", "slide": 23, "label": {"en": "Autograd", "ar": "Autograd (الاشتقاق التلقائي)"}, "def": {"en": "requires_grad=True, backward(), .grad.", "ar": "requires_grad=True ثم backward() ثم .grad."}},
+     {"id": "b4-2", "session": "17.4", "slide": 32, "label": {"en": "nn.Module", "ar": "nn.Module"}, "def": {"en": "Layers in __init__, data flow in forward().", "ar": "الطبقات في __init__ ومسار البيانات في forward()."}},
+     {"id": "b4-3", "session": "17.4", "slide": 44, "label": {"en": "Training loop", "ar": "حلقة التدريب"}, "def": {"en": "zero_grad → forward → loss → backward → step.", "ar": "zero_grad ثم forward ثم loss ثم backward ثم step."}},
+     {"id": "b4-4", "session": "17.4", "slide": 58, "label": {"en": "Dataset & DataLoader", "ar": "Dataset وDataLoader"}, "def": {"en": "Access samples, then batch and shuffle them.", "ar": "الوصول إلى العينات، ثم تقسيمها إلى دفعات وخلطها."}}
+    ]},
+   {"id": "b5", "session": "17.5", "label": {"en": "LangChain", "ar": "LangChain"},
+    "def": {"en": "An orchestration layer around the LLM.", "ar": "طبقة تنسيق حول النموذج اللغوي الكبير."},
+    "children": [
+     {"id": "b5-1", "session": "17.5", "slide": 23, "label": {"en": "Chains", "ar": "السلاسل"}, "def": {"en": "Prompt → model → parser → business logic.", "ar": "التعليمات → النموذج → المحلّل → منطق العمل."}},
+     {"id": "b5-2", "session": "17.5", "slide": 24, "label": {"en": "RAG", "ar": "RAG (التوليد المعزَّز بالاسترجاع)"}, "def": {"en": "Ground answers in retrieved documents.", "ar": "تأسيس الإجابات على مستندات مسترجعة."}},
+     {"id": "b5-3", "session": "17.5", "slide": 25, "label": {"en": "Tools", "ar": "الأدوات"}, "def": {"en": "Controlled functions the model can call.", "ar": "دوال مضبوطة يمكن للنموذج استدعاؤها."}},
+     {"id": "b5-4", "session": "17.5", "slide": 19, "label": {"en": "Agents", "ar": "الوكلاء"}, "def": {"en": "Reason, act, observe, repeat.", "ar": "تفكير ثم تنفيذ ثم ملاحظة ثم تكرار."}}
+    ]}
+  ]
+ },
+ "starters": {
+  "en": [
+   "My Beautiful Soup code finds nothing, but I can see the data in the browser. Why?",
+   "When should I use PyTorch instead of TensorFlow/Keras?",
+   "How does RAG in LangChain find the right chunks of my documents?"
+  ],
+  "ar": [
+   "ليش كود Beautiful Soup ما يلقى شي مع إن البيانات طالعة قدامي في المتصفح؟",
+   "متى أستخدم PyTorch بدل TensorFlow وKeras؟",
+   "كيف RAG في LangChain يلقى المقاطع الصح من مستنداتي؟"
+  ]
+ },
+ "practice": [
+  {"lvl": "e", "session": "17.1", "slide": 25,
+   "q": "A page repeats many product cards (div elements with the class product). Which call returns all of them?",
+   "tq": "صفحة تتكرر فيها بطاقات منتجات كثيرة (عناصر div لها الصنف product). أي استدعاء يُرجعها كلها؟",
+   "o": ["soup.find('div', class_='product')", "soup.find_all('div', class_='product')", "soup.select_one('.product')", "soup.get('product')"],
+   "to": [null, null, null, null],
+   "a": 1,
+   "e": {"en": "find_all() returns every match as a ResultSet you can loop over. find() and select_one() return only the first match, and .get() reads an attribute rather than searching for elements.",
+         "ar": "تُرجع find_all() كل التطابقات في ResultSet يمكن المرور عليها بحلقة، أما find() وselect_one() فتُرجعان أول تطابق فقط، و.get() تقرأ خاصية (Attribute) ولا تبحث عن العناصر."}},
+  {"lvl": "m", "session": "17.1", "slide": 38,
+   "q": "What does this code print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "from bs4 import BeautifulSoup\nhtml = '<div><p class=\"intro\">Hi</p><p class=\"intro\">Week 17</p><a href=\"/ai\">AI</a></div>'\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(len(soup.find_all(\"p\", class_=\"intro\")), soup.find(\"a\").get(\"href\"), soup.find(\"img\"))",
+   "o": ["1 /ai None", "2 AI None", "2 /ai None", "An AttributeError, because there is no img tag"],
+   "to": [null, null, null, "خطأ AttributeError لعدم وجود وسم img"],
+   "a": 2,
+   "e": {"en": "find_all() finds both intro paragraphs (2), .get('href') reads the link's destination '/ai' (not its visible text 'AI'), and find() simply returns None when nothing matches. An error would only happen if you then called a method on that None.",
+         "ar": "تجد find_all() الفقرتين (2)، وتقرأ .get('href') وجهة الرابط '/ai' (وليس نصه الظاهر 'AI')، وتُرجع find() القيمة None ببساطة عند عدم وجود تطابق. ولا يحدث خطأ إلا إذا استدعينا بعد ذلك دالة على هذه القيمة None."}},
+  {"lvl": "e", "session": "17.2", "slide": 36,
+   "q": "Sara's flow sensor lost its readings between 10:00 and 10:20, but she has values before and after the gap. Which SciPy module fits this question?",
+   "tq": "فقد حساس التدفق عند سارة قراءاته بين 10:00 و10:20، لكن لديها قيم قبل الفجوة وبعدها. أي وحدة في SciPy تناسب هذا السؤال؟",
+   "o": ["scipy.optimize", "scipy.fft", "scipy.stats", "scipy.interpolate"],
+   "to": [null, null, null, null],
+   "a": 3,
+   "e": {"en": "interpolate answers 'what lies between measurements?' by estimating values inside the observed range. optimize finds the best setting, fft reveals hidden frequencies and stats tests whether a difference is real.",
+         "ar": "تجيب interpolate عن سؤال «ماذا يوجد بين القياسات؟» بتقدير القيم داخل النطاق المرصود. أما optimize فتجد أفضل إعداد، وfft تكشف الترددات المخفية، وstats تختبر ما إذا كان الفرق حقيقيًا."}},
+  {"lvl": "m", "session": "17.2", "slide": 14,
+   "q": "stats.ttest_ind(before, after, equal_var=False) gives p = 0.03, with α = 0.05. What is the best reading?",
+   "tq": "أعطت stats.ttest_ind(before, after, equal_var=False) القيمة p = 0.03، مع α = 0.05. ما أفضل تفسير؟",
+   "o": ["Reject H₀: the difference is unlikely to be ordinary variation, but check the effect size and engineering importance too",
+         "Accept H₀: the before and after groups are identical",
+         "The change is now proven to be large and worth the investment",
+         "equal_var=False means the test assumes both groups have the same variance"],
+   "to": ["نرفض H₀: يُستبعد أن يكون الفرق تباينًا عاديًا، لكن نتحقق أيضًا من حجم الأثر والأهمية الهندسية",
+          "نقبل H₀: مجموعتا ما قبل التغيير وما بعده متطابقتان",
+          "ثبت الآن أن التغيير كبير ويستحق الاستثمار",
+          "تعني equal_var=False أن الاختبار يفترض تساوي تباين المجموعتين"],
+   "a": 0,
+   "e": {"en": "p < α is evidence against H₀ (nothing changed). A p-value does not measure business importance, so pair it with effect size and domain judgment. equal_var=False allows the two groups to have unequal variances.",
+         "ar": "القيمة p < α دليل ضد H₀ (لم يتغير شيء). لكن قيمة p لا تقيس الأهمية العملية، فنقرنها بحجم الأثر والحكم المتخصص. وتسمح equal_var=False بأن يختلف تباين المجموعتين."}},
+  {"lvl": "e", "session": "17.3", "slide": 52,
+   "q": "Omar's network must output the probability that a pump fails (yes/no). Which output layer and loss fit?",
+   "tq": "يجب أن تُخرج شبكة عمر احتمال تعطّل المضخة (نعم/لا). أي طبقة مخرج ودالة خسارة تناسبان ذلك؟",
+   "o": ["Dense(1) with no activation, and MSE", "Dense(10, activation='softmax'), and MAE", "Dense(1, activation='sigmoid'), and binary cross-entropy", "Dense(1, activation='relu'), and MAE"],
+   "to": ["Dense(1) بلا دالة تنشيط، مع MSE", "Dense(10, activation='softmax')، مع MAE", "Dense(1, activation='sigmoid')، مع Binary Cross-Entropy", "Dense(1, activation='relu')، مع MAE"],
+   "a": 2,
+   "e": {"en": "Sigmoid maps the final score to a value between 0 and 1, and binary cross-entropy is the loss for two classes. A linear output with MSE is for regression, and softmax is for multiclass outputs.",
+         "ar": "تحوّل Sigmoid الدرجة النهائية إلى قيمة بين 0 و1، وBinary Cross-Entropy هي خسارة التصنيف إلى فئتين. أما المخرج الخطي مع MSE فللانحدار، وSoftmax للمخرجات متعددة الفئات."}},
+  {"lvl": "m", "session": "17.3", "slide": 39,
+   "q": "A Dense(16) layer receives 10 input features. How many trainable parameters does it have?",
+   "tq": "طبقة Dense(16) تستقبل 10 خصائص مدخلة. كم عدد معاملاتها القابلة للتدريب؟",
+   "o": ["160", "176", "26", "170"],
+   "to": [null, null, null, null],
+   "a": 1,
+   "e": {"en": "parameters = inputs × neurons + neurons = 10 × 16 + 16 = 176. The answer 160 forgets the 16 biases.",
+         "ar": "المعاملات = المدخلات × الخلايا + الخلايا = 10 × 16 + 16 = 176. أما 160 فتنسى الانحيازات الستة عشر."}},
+  {"lvl": "h", "session": "17.3", "slide": 11,
+   "q": "Which pair of tensor shapes CANNOT be broadcast together?",
+   "tq": "أي زوج من أشكال الموترات لا يمكن بثّه (Broadcasting) معًا؟",
+   "o": ["(2, 3, 4) and (1, 4)", "(3, 4) and (3, 1)", "(2, 3, 4) and (3, 4)", "(3, 4) and (3,)"],
+   "to": [null, null, null, null],
+   "a": 3,
+   "e": {"en": "Compare from the right: (3, 4) with (3,) puts 4 against 3, which are neither equal nor 1. In the other pairs the dimensions are equal, equal to 1, or a missing leading dimension that acts like 1.",
+         "ar": "نقارن من اليمين: في (3, 4) مع (3,) يقابل البعدُ 4 البعدَ 3، وهما غير متساويين وليس أيٌّ منهما 1. أما في الأزواج الأخرى فالأبعاد متساوية أو تساوي 1 أو هناك بُعد بادئ مفقود يُعامل كأنه 1."}},
+  {"lvl": "m", "session": "17.4", "slide": 52,
+   "q": "In the MNIST test() function, why are model.eval() and torch.no_grad() used?",
+   "tq": "في الدالة test() لمثال MNIST، لماذا نستخدم model.eval() وtorch.no_grad()؟",
+   "o": ["To update the weights faster on the test set",
+         "To shuffle the test images before scoring them",
+         "eval() switches Dropout and BatchNorm to evaluation behavior, and no_grad() stops gradient tracking to save memory and computation",
+         "To move the model from the GPU back to the CPU"],
+   "to": ["لتحديث الأوزان بسرعة أكبر على مجموعة الاختبار",
+          "لخلط صور الاختبار قبل تقييمها",
+          "تحوّل eval() طبقتي Dropout وBatchNorm إلى سلوك التقييم، وتوقف no_grad() تتبّع التدرجات لتوفير الذاكرة والحساب",
+          "لنقل النموذج من GPU إلى CPU"],
+   "a": 2,
+   "e": {"en": "Evaluation only measures performance on unseen data and never updates the weights. model.eval() changes how Dropout and BatchNorm behave, and torch.no_grad() turns off gradient tracking during inference.",
+         "ar": "التقييم يقيس الأداء على بيانات لم يرها النموذج ولا يحدّث الأوزان أبدًا. تغيّر model.eval() سلوك Dropout وBatchNorm، وتوقف torch.no_grad() تتبّع التدرجات أثناء الاستدلال."}},
+  {"lvl": "h", "session": "17.4", "slide": 23,
+   "q": "What does this code print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "import torch\nx = torch.tensor(2.0, requires_grad=True)\nfor _ in range(2):\n    y = 3 * x\n    y.backward()\nprint(x.grad)",
+   "o": ["tensor(3.)", "tensor(6.)", "tensor(0.)", "None"],
+   "to": [null, null, null, null],
+   "a": 1,
+   "e": {"en": "dy/dx = 3 on each pass, and gradients accumulate in .grad by default: 3 + 3 = 6. That is why the training loop calls optimizer.zero_grad() (or x.grad.zero_()) before each backward().",
+         "ar": "المشتقة dy/dx = 3 في كل مرة، والتدرجات تتراكم في .grad افتراضيًا: 3 + 3 = 6. ولهذا تستدعي حلقة التدريب optimizer.zero_grad() (أو x.grad.zero_()) قبل كل backward()."}},
+  {"lvl": "m", "session": "17.5", "slide": 16,
+   "q": "Which order matches LangChain's retrieval pipeline for RAG?",
+   "tq": "أي ترتيب يطابق خط الاسترجاع في LangChain لتقنية RAG؟",
+   "o": ["Load → Split → Embed → Store → Retrieve", "Embed → Load → Retrieve → Split → Store", "Split → Load → Store → Embed → Retrieve", "Retrieve → Load → Split → Embed → Store"],
+   "to": ["تحميل → تقسيم → تضمين → تخزين → استرجاع", "تضمين → تحميل → استرجاع → تقسيم → تخزين", "تقسيم → تحميل → تخزين → تضمين → استرجاع", "استرجاع → تحميل → تقسيم → تضمين → تخزين"],
+   "a": 0,
+   "e": {"en": "Document loaders read the sources, text splitters make chunks, embeddings turn the chunks into vectors, a vector store saves them for similarity search, and the retriever returns the most relevant chunks for the query.",
+         "ar": "تقرأ محمّلات المستندات المصادر، وتصنع مقسّمات النص المقاطع، وتحوّل التضمينات المقاطع إلى متجهات، ويحفظها مخزن المتجهات للبحث بالتشابه، ثم يُرجع المسترجِع أكثر المقاطع صلة بالسؤال."}}
+ ],
+ "drill": [
+  {"session": "17.1",
+   "q": "How many elements does each selector match?",
+   "tq": "كم عنصرًا يطابق كل محدد؟",
+   "c": "from bs4 import BeautifulSoup\nhtml = '<div class=\"product\"><span class=\"price\">850</span></div><span class=\"price\">999</span>'\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(len(soup.select(\".price\")), len(soup.select(\".product .price\")))",
+   "o": ["2 2", "1 1", "2 1", "1 2"],
+   "a": 2,
+   "f": {"en": ".price matches every element with the class price (2). The space in '.product .price' means 'a price inside a product', so only the first one counts (1).",
+         "ar": "المحدد .price يطابق كل عنصر صنفه price (2). أما المسافة في '.product .price' فتعني «سعر داخل منتج»، فيُحتسب الأول فقط (1)."}},
+  {"session": "17.2",
+   "q": "What does this print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "c": "from scipy import interpolate\nf = interpolate.interp1d([0, 2, 4], [10, 20, 40])\nprint(f(3))",
+   "o": ["25.0", "30.0", "40.0", "35.0"],
+   "a": 1,
+   "f": {"en": "Linear interpolation connects the dots: 3 is halfway between x = 2 (value 20) and x = 4 (value 40), so the result is halfway between them: 30.0.",
+         "ar": "الاستيفاء الخطي يصل النقاط بخطوط مستقيمة: العدد 3 في منتصف المسافة بين x = 2 (القيمة 20) وx = 4 (القيمة 40)، فتكون النتيجة في المنتصف بينهما: 30.0."}},
+  {"session": "17.3",
+   "q": "What does this neuron print?",
+   "tq": "ماذا تطبع هذه الخلية العصبية؟",
+   "c": "import tensorflow as tf\nx = tf.constant([3., 5.]); w = tf.constant([.4, .7]); b = tf.constant(.2)\nz = tf.reduce_sum(x * w) + b\nprint(round(float(z), 2), round(float(tf.nn.relu(z)), 2))",
+   "o": ["4.9 4.9", "4.7 4.7", "4.9 0.0", "1.2 1.2"],
+   "a": 0,
+   "f": {"en": "z = 3×0.4 + 5×0.7 + 0.2 = 1.2 + 3.5 + 0.2 = 4.9. ReLU keeps positive values unchanged, so it also gives 4.9.",
+         "ar": "z = 3×0.4 + 5×0.7 + 0.2 = 1.2 + 3.5 + 0.2 = 4.9. ودالة ReLU تُبقي القيم الموجبة كما هي، فتعطي أيضًا 4.9."}},
+  {"session": "17.4",
+   "q": "A training set has 12,000 samples and the DataLoader uses batch_size = 100. How many times does optimizer.step() run in 5 epochs?",
+   "tq": "مجموعة تدريب فيها 12,000 عينة، ويستخدم DataLoader حجم الدفعة batch_size = 100. كم مرة تُنفَّذ optimizer.step() خلال 5 عصور؟",
+   "o": ["120", "500", "60,000", "600"],
+   "a": 3,
+   "f": {"en": "Iterations per epoch = 12,000 ÷ 100 = 120, with one step per iteration, so 120 × 5 = 600.",
+         "ar": "عدد التكرارات في العصر = 12,000 ÷ 100 = 120، وفي كل تكرار خطوة واحدة، إذن 120 × 5 = 600."}}
+ ]
+}

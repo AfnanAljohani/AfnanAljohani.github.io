@@ -9,7 +9,7 @@ that answers only from the course files.
 
 Plain HTML/CSS/JS, no build step: `index.html`, `style.css`, `app.js`, data in `data/*.json`.
 
-## AI InnovatiCS (Build AI) — weeks 1–10 and 28
+## AI InnovatiCS (Build AI) — weeks 1–10, 12–15, 17 and 28
 
 The course files are **not published** (they belong to InnovatiCS). The site shows study notes written
 from them: each week has a summary, its sessions (date + instructor from the program plan), key concepts,

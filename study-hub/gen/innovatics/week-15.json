@@ -1,0 +1,386 @@
+{
+ "week": 15,
+ "title": {"en": "Anomaly Detection, A/B Testing, Association Rules & Recommender Systems", "ar": "كشف الشذوذ واختبار A/B وقواعد الارتباط وأنظمة التوصية"},
+ "bigIdea": {"en": "Four ways to find patterns that matter: flag what does not fit normal behavior, prove with a randomized experiment that a change really works, mine which items go together, and recommend what a user is likely to want from similar users or similar items.", "ar": "أربع طرق لاكتشاف أنماط مهمة: نكشف ما لا يتوافق مع السلوك الطبيعي، ونثبت بتجربة عشوائية أن التغيير يُحدث أثرًا فعلًا، ونستخرج العناصر التي تأتي معًا، ونوصي المستخدم بما يُرجَّح أن يريده بناءً على مستخدمين أو عناصر مشابهة."},
+ "sessions": [
+  {
+   "id": "15.1",
+   "title": {"en": "Anomaly Detection", "ar": "كشف الشذوذ (Anomaly Detection)"},
+   "summary": {"en": "Anomaly detection finds observations that do not fit the expected, normal pattern, such as a sudden huge payment or an impossible sensor reading. The session sorts anomalies into point, contextual and collective types, then walks through statistical, distance, density, clustering, isolation and model-based detectors. It ends with assessment: accuracy is misleading when anomalies are rare, so recall, precision and the F-measure matter.", "ar": "كشف الشذوذ هو إيجاد المشاهدات التي لا تتوافق مع النمط الطبيعي المتوقع، مثل دفعة ضخمة مفاجئة أو قراءة حسّاس مستحيلة. تصنّف الجلسة الشذوذ إلى نقطي وسياقي وجماعي، ثم تستعرض أساليب الكشف الإحصائية والمسافية والكثافية والتجميعية والعزلية والمبنية على النماذج. وتنتهي بطريقة التقييم: الدقة (Accuracy) مضللة حين تكون الشواذ نادرة، لذا نعتمد على الاستدعاء (Recall) والدقة النوعية (Precision) ومقياس F."},
+   "points": [
+    {"en": "An unusual value is not automatically an error. It may belong to a different group (grapefruit mixed into orange weights), be rare but valid (a very tall adult), or be a real measurement error (a 2-year-old recorded at 200 lb); only a confirmed error should be corrected or removed.", "ar": "القيمة غير المألوفة ليست خطأً بالضرورة: قد تنتمي إلى مجموعة أخرى (أوزان جريب فروت وسط أوزان برتقال)، أو تكون نادرة لكنها صحيحة (شخص بالغ طويل جدًا)، أو تكون خطأ قياس حقيقيًا (طفل عمره سنتان مسجَّل بوزن 200 رطل)؛ ولا يُصحَّح أو يُحذف إلا الخطأ المؤكَّد."},
+    {"en": "Anomalies distort statistics (inflated mean and variance), relationships (correlations change, regression lines are pulled off trend) and models, which can look strong in training and then fail on new data.", "ar": "تشوّه القيم الشاذة الإحصاءات (تضخّم المتوسط والتباين)، والعلاقات (يتغيّر الارتباط ويُسحب خط الانحدار عن اتجاهه)، والنماذج التي قد تبدو قوية في التدريب ثم تفشل على بيانات جديدة."},
+    {"en": "Classify the anomaly before picking an algorithm: point (one odd record), contextual (a normal value at the wrong time, place or state) or collective (a group or sequence that is odd together).", "ar": "صنّف الشذوذ قبل اختيار الخوارزمية: نقطي (سجل واحد غريب)، أو سياقي (قيمة طبيعية في وقت أو مكان أو حالة غير مناسبة)، أو جماعي (مجموعة أو تسلسل غريب مجتمعًا)."},
+    {"en": "Each approach defines 'unusual' its own way: statistical (z-score, IQR, MAD, Grubbs), distance (k-NN, Mahalanobis; standardize features first), density (LOF, DBSCAN), clustering (far from centroids or in tiny clusters), isolation (Isolation Forest) and model-based (One-Class SVM, autoencoders, supervised classifiers).", "ar": "كل أسلوب يعرّف «غير المألوف» بطريقته: إحصائي (z-score وIQR وMAD وGrubbs)، ومسافي (k-NN وMahalanobis، مع توحيد مقاييس الخصائص أولًا)، وكثافي (LOF وDBSCAN)، وتجميعي (بعيد عن المراكز أو في عناقيد صغيرة جدًا)، وعزلي (Isolation Forest)، ومبني على نموذج (One-Class SVM والمشفّرات الذاتية Autoencoders والمصنّفات الموجَّهة)."},
+    {"en": "Three setups: unsupervised (assume most data is normal and look for what fits least), supervised (data labelled normal and abnormal, heavily imbalanced) and semi-supervised (learn a model of normal behavior from normal-only training data).", "ar": "هناك ثلاثة أنماط: غير موجَّه (نفترض أن أغلب البيانات طبيعية ونبحث عمّا لا يتلاءم معها)، وموجَّه (بيانات معلَّمة طبيعي/شاذ وغير متوازنة بشدة)، وشبه موجَّه (نتعلم نموذجًا للسلوك الطبيعي من بيانات تدريب طبيعية فقط)."},
+    {"en": "When anomalies are rare, accuracy hides failure: report recall (detection rate), precision and the F-measure, and expect validation to be hard because the task is usually unsupervised.", "ar": "عندما تكون الشواذ نادرة تُخفي الدقة (Accuracy) الفشل: اعرض الاستدعاء (معدل الكشف) والدقة النوعية ومقياس F، وتوقّع أن يكون التحقق صعبًا لأن المهمة غالبًا غير موجَّهة."}
+   ],
+   "deck": "1 - InnovatiCS Anomalies Detection.pdf"
+  },
+  {
+   "id": "15.2",
+   "title": {"en": "A/B Testing", "ar": "اختبار A/B (A/B Testing)"},
+   "summary": {"en": "A/B testing is a randomized controlled experiment: comparable users are randomly split between the current version (control, A) and a changed version (treatment, B), and one predefined KPI is compared. The session follows the workflow from question and hypothesis to metrics, design, randomization, analysis and decision, and shows how to plan the sample size and check that the experiment itself is valid before trusting its result.", "ar": "اختبار A/B تجربة عشوائية منضبطة: يُوزَّع مستخدمون متكافئون عشوائيًا بين النسخة الحالية (الضابطة A) ونسخة معدَّلة (التجريبية B)، ثم نقارن مؤشر أداء واحدًا محددًا مسبقًا. تتبع الجلسة سير العمل من السؤال والفرضية إلى المقاييس والتصميم والتوزيع العشوائي والتحليل والقرار، وتوضح كيف نخطط لحجم العينة ونتحقق من صلاحية التجربة نفسها قبل الوثوق بنتيجتها."},
+   "points": [
+    {"en": "Random assignment balances known and unknown confounders on average, so the observed difference equals the treatment effect plus sampling noise, and statistics separates the two. Randomize the unit that receives the treatment (users, not sessions, when users come back).", "ar": "التوزيع العشوائي يوازن العوامل المربكة المعروفة وغير المعروفة في المتوسط، فيصبح الفرق الملاحظ = أثر المعالجة + ضوضاء العينة، والإحصاء يفصل بينهما. واجعل وحدة التوزيع هي الوحدة التي تتلقى المعالجة (المستخدمون لا الجلسات إذا كان المستخدم يعود)."},
+    {"en": "State the hypothesis before launch, H₀: pB − pA = 0, and choose one-sided or two-sided in advance; two-sided is safer when harm in either direction matters.", "ar": "صُغ الفرضية قبل الإطلاق، H₀: pB − pA = 0، واختر مسبقًا بين الاختبار أحادي الاتجاه وثنائي الاتجاه؛ والثنائي أكثر أمانًا حين يهمّنا الضرر في أي اتجاه."},
+    {"en": "Use one primary metric for the decision, secondary metrics to explain the mechanism, and guardrails that must not get worse (refunds, latency, complaints, unsubscribes).", "ar": "استخدم مقياسًا أساسيًا واحدًا للقرار، ومقاييس ثانوية لتفسير الآلية، ومقاييس حماية (Guardrails) يجب ألا تسوء (المرتجعات، زمن الاستجابة، الشكاوى، إلغاء الاشتراك)."},
+    {"en": "Plan the sample size from the baseline, MDE, α and power; a smaller MDE needs more users. Change one factor per variant: a multivariate test multiplies the cells (3 × 2 × 3 = 18), so it needs much more traffic.", "ar": "خطّط لحجم العينة من قيمة الأساس وMDE وα والقوة؛ وكلما صغر الـ MDE احتجت مستخدمين أكثر. وغيّر عاملًا واحدًا في كل نسخة: فالاختبار متعدد المتغيرات (MVT) يضاعف الخلايا (3 × 2 × 3 = 18) ويحتاج حركة أكبر بكثير."},
+    {"en": "Audit validity before reading the result: sample ratio mismatch, instrumentation, contamination between groups, novelty effects, seasonality and attrition. If randomization or measurement failed, no statistics can rescue the causal conclusion.", "ar": "تحقق من صلاحية التجربة قبل قراءة النتيجة: عدم تطابق نسب العينة (SRM)، وسلامة التتبع، والتلوث بين المجموعات، وأثر الجِدّة، والموسمية، والتسرّب. وإذا فشل التوزيع العشوائي أو القياس فلن ينقذ الاستنتاج السببي أي تحليل إحصائي."},
+    {"en": "Statistical significance is not practical significance: decide with evidence, effect size and guardrails together (ship, iterate, collect more evidence, or stop), and treat a 'failed' test as information for the next hypothesis.", "ar": "الدلالة الإحصائية ليست دلالة عملية: قرّر بالأدلة وحجم الأثر ومقاييس الحماية معًا (اعتمد، أو عدّل، أو اجمع أدلة أكثر، أو أوقف)، واعتبر الاختبار «الفاشل» معلومة مفيدة للفرضية التالية."}
+   ],
+   "deck": "2 - InnovatiCS AB Testing.pdf"
+  },
+  {
+   "id": "15.3",
+   "title": {"en": "Association Rules: Apriori, ECLAT & FP-Growth", "ar": "قواعد الارتباط (Association Rules): Apriori وECLAT وFP-Growth"},
+   "summary": {"en": "Market Basket Analysis looks for items that appear together in the same transaction and writes them as IF → THEN rules (antecedent → consequent). Rules are judged with support (how often), confidence (how reliable) and lift (how surprising). Frequent itemsets are found by Apriori (generate and prune candidates), ECLAT (intersect transaction-ID lists) or FP-Growth (compress transactions into a tree).", "ar": "يبحث تحليل سلة التسوق عن العناصر التي تظهر معًا في المعاملة نفسها، ويكتبها قواعدَ «إذا → فإن» (مقدّم → تالٍ). نحكم على القواعد بالدعم (كم مرة)، والثقة (ما مدى الموثوقية)، والرفع (ما مدى المفاجأة). ونجد المجموعات المتكررة بإحدى ثلاث خوارزميات: Apriori (توليد المرشحات وتقليمها)، وECLAT (تقاطع قوائم أرقام المعاملات)، وFP-Growth (ضغط المعاملات في شجرة)."},
+   "points": [
+    {"en": "Vocabulary: a transaction (basket), an item, an itemset such as {bread, butter}, a frequent itemset that meets the minimum support, and a rule X → Y with antecedent X (the IF part) and consequent Y (the THEN part).", "ar": "المصطلحات: المعاملة (السلة)، والعنصر، ومجموعة العناصر (Itemset) مثل {bread, butter}، والمجموعة المتكررة التي تحقق الحد الأدنى للدعم، والقاعدة X → Y حيث X هو المقدّم (Antecedent، جزء «إذا») وY هو التالي (Consequent، جزء «فإن»)."},
+    {"en": "A rule describes a recurring co-occurrence, not a cause, and a strong rule is not automatically a good business action: check margin, inventory, seasonality, sample size and whether the pattern still holds over time.", "ar": "القاعدة تصف تزامنًا متكررًا لا سببًا، والقاعدة القوية ليست تلقائيًا قرارًا تجاريًا جيدًا: راجع هامش الربح والمخزون والموسمية وحجم العينة واستمرار النمط مع الوقت."},
+    {"en": "Support tells you how often, confidence how reliable, lift how surprising: lift > 1 is a positive association, lift = 1 means independence, lift < 1 a negative association.", "ar": "الدعم يخبرك «كم مرة»، والثقة «ما مدى الموثوقية»، والرفع «ما مدى المفاجأة»: الرفع > 1 ارتباط موجب، والرفع = 1 استقلال، والرفع < 1 ارتباط سالب."},
+    {"en": "Apriori searches breadth-first, level by level, and prunes with the Apriori property: if an itemset is infrequent, every larger itemset containing it is infrequent too.", "ar": "تبحث Apriori بالعرض مستوى بعد مستوى، وتقلّم بخاصية Apriori: إذا كانت مجموعة غير متكررة فكل مجموعة أكبر تحتويها غير متكررة أيضًا."},
+    {"en": "ECLAT turns baskets into a vertical layout of transaction-ID sets and gets support from the size of their intersection, searching depth-first; it is fast, but TID-sets can use a lot of memory (diffsets help).", "ar": "تحوّل ECLAT السلال إلى تخطيط عمودي من مجموعات أرقام المعاملات (TID-sets) وتحسب الدعم من حجم تقاطعها، وتبحث بالعمق؛ سريعة لكن مجموعات TID قد تستهلك ذاكرة كبيرة (وتساعد تقنية Diffset في ذلك)."},
+    {"en": "FP-Growth scans the data about twice: count and order the frequent items, build an FP-tree where baskets share prefix paths, then mine conditional pattern bases without generating candidates.", "ar": "تمسح FP-Growth البيانات مرتين تقريبًا: تعدّ العناصر المتكررة وترتبها، ثم تبني شجرة FP-tree تتشارك فيها السلال مسارات البادئة، ثم تنقّب في قواعد الأنماط الشرطية دون توليد مرشحات."}
+   ],
+   "deck": "3 - InnovatiCS Basket Analysis - Association Rules.pdf"
+  },
+  {
+   "id": "15.4",
+   "title": {"en": "Recommender Systems: 1st & 2nd Generation", "ar": "أنظمة التوصية (Recommender Systems): الجيلان الأول والثاني"},
+   "summary": {"en": "A recommender system suggests relevant items by filtering and ranking content from users' preferences or behavior. The 1st generation relied on manual rules and best-seller lists shown to everyone; the 2nd generation introduced collaborative filtering, which finds similar users or items in the rating matrix. The session then covers content-based filtering, matrix factorization, hybrids, cold start and sparsity, and how to evaluate and monitor a recommender.", "ar": "نظام التوصية يقترح عناصر مناسبة عبر ترشيح المحتوى وترتيبه بناءً على تفضيلات المستخدمين أو سلوكهم. اعتمد الجيل الأول على قواعد يدوية وقوائم الأكثر مبيعًا تُعرض على الجميع، وجاء الجيل الثاني بالترشيح التعاوني (Collaborative Filtering) الذي يجد مستخدمين أو عناصر متشابهة في مصفوفة التقييمات. ثم تتناول الجلسة الترشيح المبني على المحتوى، وتحليل المصفوفات، والأنظمة الهجينة، والبداية الباردة والتشتت، وطرق تقييم الموصي ومراقبته."},
+   "points": [
+    {"en": "Non-personalized recommenders show everyone the same list (top-10 trending, best sellers) and need no user data; personalized ones use each user's history and improve with more data. Feedback is explicit (4 of 5 stars) or implicit (watching a movie to the end).", "ar": "الموصيات غير المخصَّصة تعرض القائمة نفسها للجميع (الأكثر رواجًا، الأكثر مبيعًا) ولا تحتاج بيانات المستخدم؛ والمخصَّصة تستخدم تاريخ كل مستخدم وتتحسن مع زيادة البيانات. والتغذية الراجعة إما صريحة (4 من 5 نجوم) أو ضمنية (مشاهدة الفيلم حتى نهايته)."},
+    {"en": "1st generation (1970s–1980s): hand-made if-then rules and best-seller lists, static and the same for everyone. 2nd generation (early 1990s): collaborative filtering, 'users who bought X also bought Y', in user-based and item-based forms.", "ar": "الجيل الأول (السبعينيات والثمانينيات): قواعد «إذا–فإن» يدوية وقوائم الأكثر مبيعًا، ثابتة وموحَّدة للجميع. الجيل الثاني (بداية التسعينيات): الترشيح التعاوني «من اشترى X اشترى Y أيضًا»، بصيغتيه المبنية على المستخدمين والمبنية على العناصر."},
+    {"en": "User-based CF weights users by Pearson similarity to the active user, keeps the closest neighbors and predicts from their ratings centred on each neighbor's mean; cosine similarity suits item-item comparisons and Jaccard suits binary interactions.", "ar": "الترشيح التعاوني المبني على المستخدمين يزن المستخدمين بتشابه بيرسون مع المستخدم النشط، ويُبقي أقرب الجيران، ويتنبأ من تقييماتهم بعد طرح متوسط كل جار؛ ويناسب تشابه جيب التمام (Cosine) المقارنة بين العناصر، ويناسب Jaccard التفاعلات الثنائية."},
+    {"en": "CF weaknesses: cold start, sparsity, the first-rater problem and popularity bias. Content-based filtering instead recommends items with similar features (genre, author, brand) to a profile built from what the user liked, and can explain its picks.", "ar": "نقاط ضعف الترشيح التعاوني: البداية الباردة والتشتت ومشكلة المقيِّم الأول وانحياز الشعبية. أما الترشيح المبني على المحتوى فيوصي بعناصر ذات خصائص مشابهة (النوع، المؤلف، العلامة التجارية) لملفٍّ مبني مما أعجب المستخدم، ويستطيع تفسير اختياراته."},
+    {"en": "Hybrids combine methods to get the best of both: weighted (e.g. 70% CF + 30% CBF), switching (content-based for new users), feature augmentation, cascade (one method generates candidates, another re-ranks them) and mixed lists.", "ar": "الأنظمة الهجينة تجمع الأساليب لتأخذ أفضل ما فيها: موزونة (مثل 70% تعاوني + 30% محتوى)، وتبديلية (المحتوى للمستخدمين الجدد)، وتعزيز الخصائص (Feature Augmentation)، ومتتالية (أسلوب يولّد المرشحين وآخر يعيد ترتيبهم)، ومختلطة تعرض قوائم عدة معًا."},
+    {"en": "Matrix factorization (SVD, ALS) learns latent user and item factors that fill in missing ratings. Evaluate predicted ratings with RMSE and rankings with Precision@K, Recall@K and NDCG, offline on historical data and online with real A/B tests.", "ar": "تحليل المصفوفات (SVD وALS) يتعلّم عوامل خفية للمستخدمين والعناصر تملأ التقييمات الناقصة. ونقيّم التقييمات المتوقعة بـ RMSE والترتيب بـ Precision@K وRecall@K وNDCG، دون اتصال (Offline) على بيانات تاريخية، وبشكل مباشر (Online) عبر اختبارات A/B حقيقية."}
+   ],
+   "deck": "4 - InnovatiCS Recommender Systems.pdf"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "anomaly-types",
+   "type": "definition",
+   "session": "15.1",
+   "slide": 20,
+   "name": {"en": "Point, contextual and collective anomalies", "ar": "الشذوذ النقطي والسياقي والجماعي (Point, Contextual, Collective)"},
+   "text": {"en": "First ask: unusual compared with what? A point anomaly is one record that is odd on its own ($9,800 from a customer who usually spends $20–$200). A contextual anomaly is a value that is normal in general but wrong for its time, place or state (35°C in winter; 85% CPU at 3 AM on a server that is normally idle). A collective anomaly is a group or sequence that is odd together although each event looks normal (20 logins in 30 seconds), so it needs windows, sequence or graph methods. Classify the type before choosing the algorithm.", "ar": "السؤال الأول: غير مألوف مقارنةً بماذا؟ الشذوذ النقطي سجل واحد غريب بذاته (عملية بـ 9,800 دولار من عميل ينفق عادةً 20–200 دولار). والشذوذ السياقي قيمة طبيعية عمومًا لكنها غير مناسبة لوقتها أو مكانها أو حالتها (35°C في الشتاء، أو 85% من المعالج الساعة 3 فجرًا على خادم خامل عادةً). والشذوذ الجماعي مجموعة أو تسلسل غريب مجتمعًا مع أن كل حدث فيه يبدو طبيعيًا (20 محاولة دخول خلال 30 ثانية)، ولذلك يحتاج إلى نوافذ منزلقة أو نماذج تسلسل أو طرق الرسوم البيانية. حدّد النوع قبل أن تختار الخوارزمية."}
+  },
+  {
+   "id": "z-score-iqr",
+   "type": "formula",
+   "session": "15.1",
+   "slide": 34,
+   "name": {"en": "Z-score and IQR rules", "ar": "قاعدتا الدرجة المعيارية (Z-score) والمدى الربيعي (IQR)"},
+   "text": {"en": "The z-score counts how many standard deviations a value sits from the mean; the cut-off (3, or 2 and 2.5) is a convention you choose, not something the method discovers. IQR uses quartiles, and its fences are exactly what a box plot draws. Because Q1 and Q3 are positions in the sorted data, extra outliers barely move them, while they inflate σ and hide themselves from the z-score (masking). Both rules still over-flag naturally skewed data such as incomes or waiting times.", "ar": "الدرجة المعيارية تحسب كم انحرافًا معياريًا تبعد القيمة عن المتوسط، وحدّ القطع (3، أو 2 و2.5) اتفاق تختاره أنت وليس شيئًا تكتشفه الطريقة. أما IQR فيعتمد على الربيعيات، وسياجاه هما بالضبط ما يرسمه مخطط الصندوق (Box Plot). ولأن Q1 وQ3 مواقع في البيانات المرتبة، فإن القيم الشاذة الإضافية لا تكاد تحرّكهما، بينما تضخّم σ فتخفي نفسها عن الـ z-score، وهذا يسمى الإخفاء (Masking). ومع ذلك تبالغ القاعدتان في التعليم على البيانات الملتوية بطبيعتها مثل الدخل وأوقات الانتظار."},
+   "formula": "z = (x − μ) / σ, flag if |z| > 3 ;  IQR = Q3 − Q1, flag if x < Q1 − 1.5·IQR or x > Q3 + 1.5·IQR"
+  },
+  {
+   "id": "isolation-forest",
+   "type": "definition",
+   "session": "15.1",
+   "slide": 38,
+   "name": {"en": "Isolation Forest", "ar": "غابة العزل (Isolation Forest)"},
+   "text": {"en": "An unsupervised detector built on random decision-tree splits: keep cutting the data at random until each point sits alone. Anomalies are rare and different, so they are isolated in fewer splits. The score compares a point's average path length E[h] with c(n), the typical path length in a sample of n points; shorter paths give a larger s. In scikit-learn, predict returns −1 for an anomaly and 1 for normal, and contamination (the share you expect to be anomalous) only decides how many points get flagged. It sees odd combinations, such as a 188 cm, 55 kg person who passes the z-score and IQR checks on each column.", "ar": "كاشف غير موجَّه يعتمد على تقسيمات عشوائية بأشجار القرار: نستمر في قطع البيانات عشوائيًا حتى تنعزل كل نقطة وحدها. والقيم الشاذة نادرة ومختلفة، فتنعزل بعدد أقل من التقسيمات. وتقارن الدرجة متوسط طول مسار النقطة E[h] بالقيمة c(n)، وهي طول المسار المعتاد في عينة من n نقطة؛ فالمسار الأقصر يعطي s أكبر. في scikit-learn تعيد predict القيمة −1 للشاذ و1 للطبيعي، ومعامل contamination (النسبة المتوقعة من الشواذ) يحدد فقط عدد النقاط التي تُعلَّم. وهي تلتقط التركيبات الغريبة، مثل شخص طوله 188 سم ووزنه 55 كجم يجتاز فحص z-score وIQR في كل عمود على حدة."},
+   "formula": "s = 2^(−E[h] / c(n))"
+  },
+  {
+   "id": "ab-hypotheses-lift",
+   "type": "formula",
+   "session": "15.2",
+   "slide": 36,
+   "name": {"en": "Hypotheses and lift", "ar": "الفرضيات ومقدار التحسّن (Lift)"},
+   "text": {"en": "Turn the business question into a testable statement before launch: with pA and pB the conversion rates of control and treatment, H₀ says there is no difference. The effect size is reported as absolute lift (the gap, in percentage points) and relative lift (the gap as a share of the control), always with a confidence interval: a narrow interval means precision, and an interval that crosses 0 includes both gain and loss. The p-value measures how incompatible the data are with H₀; it is not the probability that H₀ is true.", "ar": "حوّل سؤال العمل إلى عبارة قابلة للاختبار قبل الإطلاق: إذا كان pA وpB معدلي التحويل في المجموعة الضابطة والتجريبية، فإن H₀ تقول إنه لا فرق. ويُعرض حجم الأثر بالتحسّن المطلق (الفرق بالنقاط المئوية) والتحسّن النسبي (الفرق منسوبًا إلى المجموعة الضابطة)، ومعه دائمًا فترة ثقة (Confidence Interval): الفترة الضيقة تعني دقة أعلى، والفترة التي تعبر الصفر تشمل الربح والخسارة معًا. والقيمة الاحتمالية (p-value) تقيس مدى تعارض البيانات مع H₀، وليست احتمال أن تكون H₀ صحيحة."},
+   "formula": "H₀: pB − pA = 0 ;  H₁: pB − pA ≠ 0 ;  absolute lift Δ = B − A ;  relative lift = (B − A) / A"
+  },
+  {
+   "id": "power-mde",
+   "type": "definition",
+   "session": "15.2",
+   "slide": 35,
+   "name": {"en": "Sample size, power and MDE", "ar": "حجم العينة والقوة الإحصائية والحد الأدنى للأثر (MDE)"},
+   "text": {"en": "Plan the sample size before launch from four inputs: the baseline metric, the Minimum Detectable Effect (the smallest effect the test is designed to detect reliably), α (commonly 0.05) and power 1 − β (commonly 0.80 or 0.90). Smaller effects are harder to see, so a smaller MDE needs a larger sample. In the course notebook, a real 10% → 12% difference with 1,000 visitors per group is detected only about 30% of the time; about 4,000 per group are needed for 80% power.", "ar": "خطّط لحجم العينة قبل الإطلاق من أربعة مدخلات: قيمة المقياس الأساسية (Baseline)، والحد الأدنى للأثر القابل للكشف (MDE) وهو أصغر أثر صُمّم الاختبار ليكشفه بثقة، ومستوى الدلالة α (غالبًا 0.05)، والقوة الإحصائية 1 − β (غالبًا 0.80 أو 0.90). الآثار الصغيرة أصعب في الرصد، لذا كلما صغر الـ MDE احتجنا عينة أكبر. وفي دفتر المادة، فرق حقيقي من 10% إلى 12% مع 1,000 زائر لكل مجموعة لا يُكتشف إلا في نحو 30% من المرات، ويلزم نحو 4,000 زائر لكل مجموعة لبلوغ قوة 80%."}
+  },
+  {
+   "id": "peeking",
+   "type": "watch",
+   "session": "15.2",
+   "slide": 69,
+   "name": {"en": "Peeking and stopping rules", "ar": "التلصّص على النتائج وقواعد الإيقاف (Peeking)"},
+   "text": {"en": "Set the stopping rule before launch: primary metric, MDE, α, power, sample size and a minimum duration that covers a business cycle. Checking the dashboard again and again and stopping the first time p < 0.05 makes every look another chance for a false winner; in the course simulation of two identical buttons, peeking every 100 visitors gave about five times the false alarms. Testing many metrics, variants or segments causes the same problem (multiplicity); control it with one pre-specified primary metric, Bonferroni/Holm or false-discovery-rate procedures, or valid sequential methods.", "ar": "حدّد قاعدة الإيقاف قبل الإطلاق: المقياس الأساسي وMDE وα والقوة وحجم العينة ومدة دنيا تغطي دورة عمل كاملة. أما مراجعة لوحة النتائج مرارًا والتوقف أول ما تصبح p < 0.05 فتجعل كل نظرة فرصة جديدة لفائز زائف؛ ففي محاكاة المادة لزرّين متطابقين، أدى التلصّص كل 100 زائر إلى نحو خمسة أضعاف الإنذارات الكاذبة. واختبار مقاييس أو نسخ أو شرائح كثيرة يسبب المشكلة نفسها (تعدد المقارنات Multiplicity)، وعلاجها مقياس أساسي واحد محدد مسبقًا، أو إجراءات Bonferroni/Holm أو معدل الاكتشاف الكاذب (FDR)، أو طرق تتابعية صحيحة (Sequential)."}
+  },
+  {
+   "id": "support-confidence-lift",
+   "type": "formula",
+   "session": "15.3",
+   "slide": 41,
+   "name": {"en": "Support, confidence and lift", "ar": "الدعم والثقة والرفع (Support, Confidence, Lift)"},
+   "text": {"en": "Support says how often X and Y appear together, confidence how often Y follows when X is present, and lift whether that is better than chance. In the 10-basket teaching set, Diapers → Beer has support 5/10 = 50%, confidence 5/7 = 71.4% and lift 0.714 / 0.60 = 1.19, so beer is about 19% more likely in a basket that has diapers. High confidence can simply mean Y is already popular, which is why lift is needed; and even a strong rule shows association, not causation.", "ar": "الدعم يخبرك كم مرة يظهر X وY معًا، والثقة كم مرة يتبع Y عند وجود X، والرفع هل ذلك أفضل من الصدفة. في مجموعة السلال العشر التعليمية، قاعدة Diapers → Beer دعمها 5/10 = 50% وثقتها 5/7 = 71.4% ورفعها 0.714 ÷ 0.60 = 1.19، أي أن البيرة أرجح بنحو 19% في سلة فيها حفاضات. والثقة العالية قد تعني فقط أن Y شائع أصلًا، ولهذا نحتاج إلى الرفع؛ وحتى القاعدة القوية تدل على ارتباط لا على سببية."},
+   "formula": "Support(X → Y) = n(X ∪ Y) / N ;  Confidence(X → Y) = Support(X ∪ Y) / Support(X) ;  Lift(X → Y) = Confidence(X → Y) / Support(Y)"
+  },
+  {
+   "id": "apriori-property",
+   "type": "definition",
+   "session": "15.3",
+   "slide": 49,
+   "name": {"en": "Apriori and its pruning property", "ar": "خوارزمية Apriori وخاصية التقليم"},
+   "text": {"en": "Apriori finds frequent itemsets level by level (breadth-first): set a minimum support, keep the frequent 1-itemsets, join them into candidate 2-itemsets, count, prune, and repeat until nothing frequent is left; rules are then generated from the frequent itemsets. It relies on the Apriori property: every subset of a frequent itemset is frequent, so if {Beer, Milk} is infrequent, every larger set containing it is dropped without counting. It is simple to explain, but it scans the data many times and the candidates can explode on large or dense data.", "ar": "تجد Apriori المجموعات المتكررة مستوى بعد مستوى (بحث بالعرض Breadth-first): نحدد حدًا أدنى للدعم، ونُبقي المجموعات الأحادية المتكررة، ثم ندمجها في مرشحات ثنائية، ونعدّها ونقلّمها، ونكرر حتى لا يبقى شيء متكرر، ثم نولّد القواعد من المجموعات المتكررة. وتعتمد على خاصية Apriori: كل مجموعة جزئية من مجموعة متكررة هي متكررة أيضًا، فإذا كانت {Beer, Milk} غير متكررة تُحذف كل مجموعة أكبر تحتويها دون عدّ. سهلة الشرح، لكنها تمسح البيانات مرات كثيرة وقد تنفجر فيها أعداد المرشحات مع البيانات الكبيرة أو الكثيفة."}
+  },
+  {
+   "id": "three-algorithms",
+   "type": "tip",
+   "session": "15.3",
+   "slide": 72,
+   "name": {"en": "Apriori vs ECLAT vs FP-Growth", "ar": "مقارنة Apriori وECLAT وFP-Growth"},
+   "text": {"en": "Same goal, different search. Apriori = candidates: horizontal baskets, generate and prune, many scans. ECLAT = intersections: a vertical layout stores each item's transaction-ID set, and the support of a combination is the size of the intersection (Diapers ∩ Beer = {T2, T3, T4, T9, T10} = 50%), searched depth-first; fast, but TID-sets can eat memory. FP-Growth = tree compression: about two scans build an FP-tree with shared prefixes, then conditional trees are mined with no candidate explosion; often the choice for large, dense data. All three only find frequent itemsets; confidence and lift judge the rules afterwards.", "ar": "الهدف واحد وطريقة البحث مختلفة. Apriori = مرشحات: سلال أفقية، توليد ثم تقليم، ومسح متكرر. ECLAT = تقاطعات: تخطيط عمودي يحفظ لكل عنصر مجموعة أرقام معاملاته (TID-set)، ودعم أي تركيبة هو حجم التقاطع (Diapers ∩ Beer = {T2, T3, T4, T9, T10} = 50%)، والبحث بالعمق (Depth-first)؛ سريعة لكن مجموعات TID قد تستهلك الذاكرة. FP-Growth = ضغط في شجرة: مسحان تقريبًا لبناء شجرة FP-tree بمسارات مشتركة، ثم التنقيب في الأشجار الشرطية دون انفجار المرشحات، وكثيرًا ما تُختار للبيانات الكبيرة والكثيفة. والثلاث تجد المجموعات المتكررة فقط، ثم تحكم الثقة والرفع على القواعد بعد ذلك."}
+  },
+  {
+   "id": "cf-prediction",
+   "type": "formula",
+   "session": "15.4",
+   "slide": 51,
+   "name": {"en": "User-based collaborative filtering", "ar": "الترشيح التعاوني المبني على المستخدمين (User-Based CF)"},
+   "text": {"en": "Weight every user by similarity to the active user, usually the Pearson correlation over the items both have rated; keep the n most similar users (or all above a threshold) and predict from their ratings. Each neighbor's rating is taken as a difference from that neighbor's own average, so harsh and generous raters count fairly. Correlations built on few co-rated items are not trusted: they are scaled by m/50 when the users share 50 items or fewer. Item-based CF applies the same idea to similarities between items, where cosine similarity works well.", "ar": "نزن كل مستخدم بحسب تشابهه مع المستخدم النشط، وغالبًا بمعامل ارتباط بيرسون (Pearson) على العناصر التي قيّمها الاثنان، ثم نُبقي أكثر n مستخدمين تشابهًا (أو كل من يتجاوز حدًا معينًا) ونتنبأ من تقييماتهم. ويؤخذ تقييم كل جار بوصفه فرقًا عن متوسطه الخاص، فيُعامَل المقيِّم المتشدد والمتساهل بإنصاف. ولا نثق في ارتباط مبني على عناصر مشتركة قليلة، فيُضرب في m/50 إذا كانت العناصر المشتركة 50 أو أقل. أما الترشيح المبني على العناصر (Item-Based) فيطبّق الفكرة نفسها على التشابه بين العناصر، ويعمل تشابه جيب التمام (Cosine) جيدًا هناك."},
+   "formula": "p(a,i) = r̄a + Σu w(a,u)·(r(u,i) − r̄u) / Σu w(a,u) ;  w(a,u) = s(a,u)·c(a,u), s = m/50 if m ≤ 50, otherwise 1"
+  },
+  {
+   "id": "cold-start-sparsity",
+   "type": "watch",
+   "session": "15.4",
+   "slide": 52,
+   "name": {"en": "Cold start, sparsity and popularity bias", "ar": "البداية الباردة والتشتت وانحياز الشعبية (Cold Start, Sparsity)"},
+   "text": {"en": "Collaborative filtering needs interaction history. Cold start hits when a new user or a new item arrives, or when the system has just launched; fixes include content-based filtering, hybrids, demographic filtering, onboarding questionnaires and popular or trending items. Sparsity means the user–item matrix is mostly empty because each user touches only a few items; matrix factorization, implicit feedback, dimensionality reduction, clustering and graph methods help. CF also cannot recommend an item nobody has rated (first-rater problem) and tends to push items that are already popular (popularity bias).", "ar": "الترشيح التعاوني يحتاج إلى تاريخ تفاعلات. تظهر البداية الباردة عند وصول مستخدم جديد أو عنصر جديد أو في بداية إطلاق النظام، ومن حلولها الترشيح المبني على المحتوى، والأنظمة الهجينة، والترشيح الديموغرافي، واستبيانات التسجيل، والعناصر الرائجة. والتشتت (Sparsity) يعني أن مصفوفة المستخدم–العنصر فارغة في معظمها لأن كل مستخدم يتفاعل مع عناصر قليلة، ويساعد فيه تحليل المصفوفات، والتغذية الراجعة الضمنية، وتقليل الأبعاد، والتجميع، والطرق المبنية على الرسوم البيانية. كما لا يستطيع الترشيح التعاوني اقتراح عنصر لم يقيّمه أحد (مشكلة المقيِّم الأول) ويميل إلى ترويج العناصر الشائعة أصلًا (انحياز الشعبية)."}
+  },
+  {
+   "id": "matrix-factorization",
+   "type": "formula",
+   "session": "15.4",
+   "slide": 68,
+   "name": {"en": "Matrix factorization: SVD and ALS", "ar": "تحليل المصفوفات (Matrix Factorization): SVD وALS"},
+   "text": {"en": "The sparse rating matrix (users × items) is split into a user matrix and an item matrix of hidden (latent) features, such as genre taste or rating style; multiplying them back fills in the missing ratings. SVD writes R ≈ U·Σ·Vᵀ, where U holds the user features, Σ is a diagonal matrix with the importance of each latent feature and Vᵀ holds the item features (the slide prints a '2' where Σ belongs). ALS suits incomplete data: fix the item matrix and solve for the users, then fix the users and solve for the items, alternating until the approximation stops improving.", "ar": "تُقسَّم مصفوفة التقييمات المتفرقة (مستخدمون × عناصر) إلى مصفوفة للمستخدمين وأخرى للعناصر من خصائص خفية (Latent) مثل تفضيل النوع أو أسلوب التقييم، وضربهما معًا يملأ التقييمات الناقصة. يكتب SVD المصفوفة على الصورة R ≈ U·Σ·Vᵀ، حيث U خصائص المستخدمين، وΣ مصفوفة قطرية بأهمية كل خاصية خفية، وVᵀ خصائص العناصر (تظهر في الشريحة «2» مكان Σ). أما ALS فمناسبة للبيانات الناقصة: نثبّت مصفوفة العناصر ونحل للمستخدمين، ثم نثبّت المستخدمين ونحل للعناصر، ونتناوب حتى يتوقف التحسن."},
+   "formula": "R ≈ U · Σ · Vᵀ"
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "z-score-iqr",
+   "file": "iqr.ipynb",
+   "session": "15.1",
+   "text": {"en": "The notebook mixes extra readings between 185 and 215 into 200 normal ones (mean 100, sd 15). As the planted readings grow to 40, the standard deviation inflates and the |z| > 3 rule finds none of them, while the IQR fences, built from quartiles, still catch every one.", "ar": "يخلط الدفتر قراءات إضافية بين 185 و215 مع 200 قراءة طبيعية (متوسط 100 وانحراف معياري 15). وعندما يصل عدد القراءات المزروعة إلى 40 يتضخم الانحراف المعياري فلا تلتقط قاعدة |z| > 3 أيًّا منها، بينما يظل سياجا IQR المبنيان على الربيعيات يلتقطانها كلها."},
+   "snippet": "import numpy as np\nfrom scipy import stats\nrng = np.random.default_rng(0)\nx = np.concatenate([rng.normal(100, 15, 200), rng.uniform(185, 215, 40)])\nz_caught = (np.abs(stats.zscore(x, ddof=1))[-40:] > 3).sum()\nq1, q3 = np.percentile(x, [25, 75]); fence = q3 + 1.5 * (q3 - q1)\nprint('z caught', z_caught, '| IQR caught', (x[-40:] > fence).sum())"
+  },
+  {
+   "concept": "ab-hypotheses-lift",
+   "file": "ab-testing.ipynb",
+   "session": "15.2",
+   "text": {"en": "The notebook simulates a blue button (10% sign-up) against a green one (12%) with 1,000 visitors each, runs a two-proportion z-test with proportions_ztest, then rebuilds the same z by hand from the pooled rate and its standard error. It goes on to show that this design has only about 30% power and that peeking produces false winners.", "ar": "يحاكي الدفتر زرًا أزرق (تسجيل 10%) مقابل زر أخضر (12%) مع 1,000 زائر لكل منهما، ويجري اختبار z لنسبتين باستخدام proportions_ztest، ثم يعيد حساب z نفسها يدويًا من النسبة المجمّعة وخطئها المعياري. وبعدها يبيّن أن قوة هذا التصميم نحو 30% فقط وأن التلصّص على النتائج يصنع فائزين زائفين."},
+   "snippet": "import numpy as np\nfrom statsmodels.stats.proportion import proportions_ztest\nrng = np.random.default_rng(42); n = 1000\nA, B = rng.binomial(1, 0.10, n), rng.binomial(1, 0.12, n)\nz, p = proportions_ztest([B.sum(), A.sum()], [n, n])\np_pool = (A.sum() + B.sum()) / (2 * n)\nse = np.sqrt(p_pool * (1 - p_pool) * 2 / n)\nprint(round(p, 3), round((B.mean() - A.mean()) / se, 2))"
+  },
+  {
+   "concept": "support-confidence-lift",
+   "file": "15.3 Association Rules.ipynb",
+   "session": "15.3",
+   "text": {"en": "The notebook starts with 10 toy baskets (bread, milk, butter, cookies, coffee), one-hot encodes them into a 0/1 transaction–item matrix and computes support from column means, before running Apriori, ECLAT and FP-Growth on a retail dataset. For bread → butter: support 0.4, confidence 4/7 ≈ 0.57, lift ≈ 1.43.", "ar": "يبدأ الدفتر بعشر سلال تجريبية (bread وmilk وbutter وcookies وcoffee)، ويحوّلها بالترميز الأحادي (One-hot) إلى مصفوفة معاملات–عناصر من 0 و1، ويحسب الدعم من متوسطات الأعمدة، قبل تطبيق Apriori وECLAT وFP-Growth على بيانات تجزئة. ولقاعدة bread → butter: الدعم 0.4 والثقة 4/7 ≈ 0.57 والرفع ≈ 1.43."},
+   "snippet": "import pandas as pd\nitems = sorted({i for b in toy_transactions for i in b})\nm = pd.DataFrame([[int(i in b) for i in items] for b in toy_transactions], columns=items)\nsupport_xy = (m['bread'] & m['butter']).mean()   # 0.4\nconfidence = support_xy / m['bread'].mean()       # 4/7\nlift = confidence / m['butter'].mean()            # about 1.43\nprint(support_xy, round(confidence, 2), round(lift, 2))"
+  },
+  {
+   "concept": "cf-prediction",
+   "file": "15.4 InnovatiCS Recommender Systems.ipynb",
+   "session": "15.4",
+   "text": {"en": "The StreamSphere lab loads MovieLens-style movies, ratings and tags, keeps the star rating as explicit feedback and adds an implicit signal (rating ≥ 4 = positive). It then builds popularity, content-based, item-item and user-user CF, SVD/NMF and hybrid recommenders, judged with RMSE/MAE and ranking metrics such as Precision@K and NDCG@K.", "ar": "يحمّل مختبر StreamSphere ملفات أفلام وتقييمات ووسوم على نمط MovieLens، ويُبقي تقييم النجوم تغذيةً راجعة صريحة ويضيف إشارة ضمنية (التقييم ≥ 4 = تفاعل إيجابي). ثم يبني موصيات الشعبية والمحتوى والترشيح التعاوني بين العناصر وبين المستخدمين وSVD/NMF والموصيات الهجينة، ويقيّمها بـ RMSE/MAE ومقاييس الترتيب مثل Precision@K وNDCG@K."},
+   "snippet": "import pandas as pd\nfrom sklearn.metrics.pairwise import cosine_similarity\nratings['implicit_positive'] = (ratings['rating'] >= 4.0).astype(int)\nui = ratings.pivot_table(index='userId', columns='movieId', values='rating', fill_value=0)\nitem_sim = pd.DataFrame(cosine_similarity(ui.T), index=ui.columns, columns=ui.columns)\nmovie = ui.columns[0]\nprint(item_sim[movie].drop(movie).nlargest(5))   # 5 most similar movies"
+  }
+ ],
+ "mistakes": [
+  {"session": "15.1", "slide": 79, "text": {"en": "Judging an anomaly detector by accuracy. When 99.9% of network traffic is normal, a model that labels everything normal scores 99.9% accuracy and catches no intrusions. Report recall (detection rate) TP/(TP + FN), precision TP/(TP + FP) and the F-measure; the course asks for a recall of at least 70%.", "ar": "الحكم على كاشف الشذوذ بالدقة (Accuracy). إذا كانت 99.9% من حركة الشبكة طبيعية، فإن نموذجًا يصنّف كل شيء طبيعيًا يحقق دقة 99.9% ولا يلتقط أي اختراق. استخدم الاستدعاء (Recall) أي معدل الكشف TP/(TP + FN)، والدقة النوعية (Precision) TP/(TP + FP)، ومقياس F؛ والمادة تشترط ألا يقل الاستدعاء عن 70%."}},
+  {"session": "15.1", "slide": 72, "text": {"en": "Reading LOF as 'the point's density divided by its neighbors' density', as the slide's wording suggests. It is the other way round: LOF averages the neighbors' density divided by the point's own density, so a point in a sparser spot than its neighbors gets a value well above 1. That is why outliers are the points with the largest LOF.", "ar": "فهم LOF على أنه «كثافة النقطة مقسومة على كثافة جيرانها» كما توحي صياغة الشريحة. الصحيح هو العكس: LOF متوسط كثافة الجيران مقسومة على كثافة النقطة نفسها، فالنقطة الواقعة في منطقة أقل كثافة من جيرانها تحصل على قيمة أكبر بكثير من 1، ولهذا تكون القيم الشاذة هي النقاط ذات أكبر LOF."}},
+  {"session": "15.2", "slide": 36, "text": {"en": "Reading p < 0.05 as 'B is better, ship it'. The p-value is not the probability that H₀ is true; it only says how incompatible the data are with H₀. A tiny effect can be significant with a very large sample, so compare the effect size with the MDE and check the guardrails before deciding.", "ar": "فهم p < 0.05 على أنه «B أفضل، اعتمدها». القيمة الاحتمالية ليست احتمال أن تكون H₀ صحيحة، بل تقيس فقط مدى تعارض البيانات مع H₀. والأثر الصغير جدًا قد يكون دالًا إحصائيًا مع عينة ضخمة، لذا قارن حجم الأثر بالـ MDE وراجع مقاييس الحماية قبل القرار."}},
+  {"session": "15.3", "slide": 36, "text": {"en": "Dividing by the baskets that contain only X when computing confidence, as the slide's wording says. The denominator is every basket that contains X, whatever else is in it: for Diapers → Beer all 7 baskets with diapers count, giving 5/7 = 71.4%.", "ar": "القسمة على السلال التي تحتوي X وحده عند حساب الثقة، كما تقول صياغة الشريحة. المقام هو كل سلة تحتوي X مهما كان معه من عناصر: في قاعدة Diapers → Beer تُحسب السلال السبع التي فيها حفاضات كلها، فتكون الثقة 5/7 = 71.4%."}},
+  {"session": "15.3", "slide": 48, "text": {"en": "Copying the Apriori level-2 numbers without checking them. The slide lists Milk + Beer at 40%, but in the 10-basket teaching table milk and beer appear together in T3, T4, T8, T9 and T10, so the support is 5/10 = 50%, the same as Bread + Milk and Diapers + Beer.", "ar": "نقل أرقام المستوى الثاني في Apriori دون التحقق منها. تذكر الشريحة أن دعم Milk + Beer هو 40%، لكن في جدول السلال العشر يظهر الحليب والبيرة معًا في T3 وT4 وT8 وT9 وT10، فيكون الدعم 5/10 = 50%، مثل Bread + Milk وDiapers + Beer."}},
+  {"session": "15.4", "slide": 62, "text": {"en": "Assuming content-based filtering has no cold-start problem at all. It needs no data on other users and can recommend a brand-new item from its features (no first-rater problem), but the user profile is built from items the user has already liked, so a new user with no history still needs onboarding questions or popular items.", "ar": "الظن أن الترشيح المبني على المحتوى لا يعاني البداية الباردة إطلاقًا. صحيح أنه لا يحتاج إلى بيانات مستخدمين آخرين ويستطيع اقتراح عنصر جديد تمامًا من خصائصه (لا توجد مشكلة المقيِّم الأول)، لكن ملف المستخدم يُبنى من العناصر التي أعجبته سابقًا، فالمستخدم الجديد بلا تاريخ ما زال يحتاج إلى أسئلة تسجيل أو عناصر رائجة."}}
+ ],
+ "quiz": [
+  {"session": "15.1", "slide": 29, "q": {"en": "A server reaches 85% CPU at 3:00 AM, when it is normally idle; 85% is normal during its daily batch job. Which anomaly type is this, and why?", "ar": "وصل استخدام المعالج في خادم إلى 85% الساعة 3:00 فجرًا وهو عادةً خامل في هذا الوقت، مع أن 85% طبيعية أثناء مهمته اليومية المجدولة. ما نوع هذا الشذوذ، ولماذا؟"}, "a": {"en": "A contextual anomaly: 85% CPU is not abnormal by itself; the time and operating state make it suspicious.", "ar": "شذوذ سياقي: 85% ليست قيمة غير طبيعية بذاتها، لكن الوقت وحالة التشغيل يجعلانها مريبة."}},
+  {"session": "15.1", "slide": 38, "q": {"en": "Why can Isolation Forest flag a 188 cm, 55 kg person that z-score and IQR checks on each column miss?", "ar": "لماذا تستطيع Isolation Forest تعليم شخص طوله 188 سم ووزنه 55 كجم بينما يفوته فحص z-score وIQR على كل عمود؟"}, "a": {"en": "Neither value is unusual alone; the combination is. One-column rules cannot see combinations, but random splits isolate that point in few cuts, so it gets a high anomaly score.", "ar": "لا قيمة منهما غريبة وحدها، والغريب هو اجتماعهما. القواعد أحادية العمود لا ترى التركيبات، أما التقسيمات العشوائية فتعزل هذه النقطة بقطع قليلة فتحصل على درجة شذوذ عالية."}},
+  {"session": "15.2", "slide": 46, "q": {"en": "Email test: registration A = 4.0%, B = 4.5% (assume the lift is credible); unsubscribes A = 0.30%, B = 0.55%. What are the absolute and relative lifts, and should you ship B?", "ar": "اختبار بريد: التسجيل A = 4.0% وB = 4.5% (افترض أن التحسن موثوق)، وإلغاء الاشتراك A = 0.30% وB = 0.55%. كم التحسن المطلق والنسبي، وهل تعتمد B؟"}, "a": {"en": "Absolute lift = 0.5 percentage points; relative lift = 0.5 / 4.0 = 12.5%. But the unsubscribe guardrail almost doubled, so compare it with the threshold set before launch; if it crosses it, do not ship and iterate on the subject line.", "ar": "التحسن المطلق = 0.5 نقطة مئوية، والنسبي = 0.5 ÷ 4.0 = 12.5%. لكن مقياس الحماية (إلغاء الاشتراك) تضاعف تقريبًا، فقارنه بالحد المحدد قبل الإطلاق؛ وإن تجاوزه فلا تعتمد B وعدّل عنوان الرسالة وأعد الاختبار."}},
+  {"session": "15.3", "slide": 30, "q": {"en": "A rule has support 45%, confidence 80% and lift 1.02. Is it a useful rule?", "ar": "قاعدة دعمها 45% وثقتها 80% ورفعها 1.02. هل هي قاعدة مفيدة؟"}, "a": {"en": "Probably not: it is common and confident, but a lift of about 1 means it is barely better than chance, because Y is already in most baskets.", "ar": "غالبًا لا: هي شائعة وموثوقة، لكن رفعًا يقارب 1 يعني أنها بالكاد أفضل من الصدفة، لأن Y موجود أصلًا في معظم السلال."}},
+  {"session": "15.4", "slide": 38, "q": {"en": "What is the difference between memory-based and model-based collaborative filtering?", "ar": "ما الفرق بين الترشيح التعاوني المبني على الذاكرة والمبني على النموذج؟"}, "a": {"en": "Memory-based uses the stored ratings directly with a simple distance approach such as nearest neighbors and no model; model-based assumes an underlying model (for example matrix factorization) and makes predictions that fit it.", "ar": "المبني على الذاكرة يستخدم التقييمات المخزّنة مباشرة بأسلوب مسافة بسيط مثل أقرب الجيران دون نموذج، أما المبني على النموذج فيفترض نموذجًا كامنًا (مثل تحليل المصفوفات) ويجعل التنبؤات متوافقة معه."}}
+ ],
+ "map": {
+  "root": {"en": "Week 15: Anomalies, Experiments, Rules & Recommenders", "ar": "الأسبوع 15: الشذوذ والتجارب والقواعد والتوصيات"},
+  "branches": [
+   {"id": "b1", "session": "15.1", "label": {"en": "Types of anomalies", "ar": "أنواع الشذوذ"}, "def": {"en": "Unusual compared with what: one record, its context, or a group.", "ar": "غير مألوف مقارنةً بماذا: سجل واحد، أو سياقه، أو مجموعة."},
+    "children": [
+     {"id": "b1-1", "session": "15.1", "slide": 20, "label": {"en": "Point anomaly", "ar": "الشذوذ النقطي"}, "def": {"en": "One record is odd on its own.", "ar": "سجل واحد غريب بذاته."}},
+     {"id": "b1-2", "session": "15.1", "slide": 25, "label": {"en": "Contextual anomaly", "ar": "الشذوذ السياقي"}, "def": {"en": "A normal value at the wrong time or place.", "ar": "قيمة طبيعية في وقت أو مكان غير مناسب."}},
+     {"id": "b1-3", "session": "15.1", "slide": 27, "label": {"en": "Collective anomaly", "ar": "الشذوذ الجماعي"}, "def": {"en": "Each event is normal; the burst is not.", "ar": "كل حدث طبيعي، والغريب هو تتابعها معًا."}}
+    ]},
+   {"id": "b2", "session": "15.1", "label": {"en": "Detection approaches", "ar": "أساليب الكشف"}, "def": {"en": "Each method defines 'unusual' in its own way.", "ar": "كل أسلوب يعرّف «غير المألوف» بطريقته."},
+    "children": [
+     {"id": "b2-1", "session": "15.1", "slide": 34, "label": {"en": "Statistical: z-score, IQR", "ar": "إحصائي: z-score وIQR"}, "def": {"en": "Rare under an assumed distribution.", "ar": "نادر وفق توزيع مفترض."}},
+     {"id": "b2-2", "session": "15.1", "slide": 39, "label": {"en": "Density: LOF", "ar": "كثافي: LOF"}, "def": {"en": "Local density much lower than the neighbors'.", "ar": "كثافته المحلية أقل بكثير من كثافة جيرانه."}},
+     {"id": "b2-3", "session": "15.1", "slide": 38, "label": {"en": "Isolation Forest", "ar": "غابة العزل"}, "def": {"en": "Isolated in few random splits.", "ar": "ينعزل بتقسيمات عشوائية قليلة."}},
+     {"id": "b2-4", "session": "15.1", "slide": 41, "label": {"en": "One-Class SVM & autoencoders", "ar": "One-Class SVM والمشفّرات الذاتية"}, "def": {"en": "Learn a boundary or a reconstruction of normal data.", "ar": "تتعلّم حدًا حول البيانات الطبيعية أو طريقة إعادة بنائها."}}
+    ]},
+   {"id": "b3", "session": "15.2", "label": {"en": "A/B testing", "ar": "اختبار A/B"}, "def": {"en": "A randomized experiment: control vs treatment on one KPI.", "ar": "تجربة عشوائية: مجموعة ضابطة مقابل تجريبية على مؤشر واحد."},
+    "children": [
+     {"id": "b3-1", "session": "15.2", "slide": 29, "label": {"en": "Random assignment", "ar": "التوزيع العشوائي"}, "def": {"en": "Balances confounders so the difference reflects the change.", "ar": "يوازن العوامل المربكة فيعكس الفرق أثر التغيير."}},
+     {"id": "b3-2", "session": "15.2", "slide": 33, "label": {"en": "Metrics", "ar": "المقاييس"}, "def": {"en": "Primary, secondary and guardrail.", "ar": "أساسي وثانوي ومقياس حماية."}},
+     {"id": "b3-3", "session": "15.2", "slide": 35, "label": {"en": "Power & MDE", "ar": "القوة والـ MDE"}, "def": {"en": "Plan the sample size before launch.", "ar": "خطّط لحجم العينة قبل الإطلاق."}},
+     {"id": "b3-4", "session": "15.2", "slide": 45, "label": {"en": "Decision matrix", "ar": "مصفوفة القرار"}, "def": {"en": "Ship, iterate, collect more, or stop.", "ar": "اعتمد، أو عدّل، أو اجمع أدلة أكثر، أو أوقف."}}
+    ]},
+   {"id": "b4", "session": "15.3", "label": {"en": "Rule metrics", "ar": "مقاييس القواعد"}, "def": {"en": "Judge IF → THEN rules.", "ar": "للحكم على قواعد «إذا → فإن»."},
+    "children": [
+     {"id": "b4-1", "session": "15.3", "slide": 35, "label": {"en": "Support", "ar": "الدعم"}, "def": {"en": "How often X and Y appear together.", "ar": "كم مرة يظهر X وY معًا."}},
+     {"id": "b4-2", "session": "15.3", "slide": 37, "label": {"en": "Confidence", "ar": "الثقة"}, "def": {"en": "P(Y | X): how reliable the rule is.", "ar": "P(Y | X): مدى موثوقية القاعدة."}},
+     {"id": "b4-3", "session": "15.3", "slide": 41, "label": {"en": "Lift", "ar": "الرفع"}, "def": {"en": "Confidence ÷ support(Y): strength beyond chance.", "ar": "الثقة ÷ دعم Y: القوة بعد استبعاد الصدفة."}}
+    ]},
+   {"id": "b5", "session": "15.3", "label": {"en": "Mining algorithms", "ar": "خوارزميات التنقيب"}, "def": {"en": "Three ways to find frequent itemsets.", "ar": "ثلاث طرق لإيجاد المجموعات المتكررة."},
+    "children": [
+     {"id": "b5-1", "session": "15.3", "slide": 49, "label": {"en": "Apriori", "ar": "Apriori"}, "def": {"en": "Breadth-first candidates, pruned by the Apriori property.", "ar": "مرشحات بالعرض تُقلَّم بخاصية Apriori."}},
+     {"id": "b5-2", "session": "15.3", "slide": 53, "label": {"en": "ECLAT", "ar": "ECLAT"}, "def": {"en": "Vertical TID-sets; support by intersection.", "ar": "مجموعات TID عمودية، والدعم بالتقاطع."}},
+     {"id": "b5-3", "session": "15.3", "slide": 64, "label": {"en": "FP-Growth", "ar": "FP-Growth"}, "def": {"en": "A compressed FP-tree in about two scans.", "ar": "شجرة FP مضغوطة بمسحين تقريبًا."}}
+    ]},
+   {"id": "b6", "session": "15.4", "label": {"en": "Recommender systems", "ar": "أنظمة التوصية"}, "def": {"en": "Suggest relevant items from preferences or behavior.", "ar": "اقتراح عناصر مناسبة من التفضيلات أو السلوك."},
+    "children": [
+     {"id": "b6-1", "session": "15.4", "slide": 34, "label": {"en": "Collaborative filtering", "ar": "الترشيح التعاوني"}, "def": {"en": "Similar users or items found from ratings.", "ar": "مستخدمون أو عناصر متشابهة من التقييمات."}},
+     {"id": "b6-2", "session": "15.4", "slide": 57, "label": {"en": "Content-based filtering", "ar": "الترشيح المبني على المحتوى"}, "def": {"en": "Items with features similar to what the user liked.", "ar": "عناصر خصائصها تشبه ما أعجب المستخدم."}},
+     {"id": "b6-3", "session": "15.4", "slide": 65, "label": {"en": "Matrix factorization", "ar": "تحليل المصفوفات"}, "def": {"en": "Latent user and item factors fill in missing ratings.", "ar": "عوامل خفية للمستخدمين والعناصر تملأ التقييمات الناقصة."}},
+     {"id": "b6-4", "session": "15.4", "slide": 71, "label": {"en": "Hybrid", "ar": "الأنظمة الهجينة"}, "def": {"en": "Weighted, switching, cascade or mixed combinations.", "ar": "دمج موزون أو تبديلي أو متتالٍ أو مختلط."}}
+    ]}
+  ]
+ },
+ "starters": {
+  "en": ["When should I use IQR instead of a z-score to flag outliers?", "How do I know my A/B test has enough users before I launch it?", "Why does collaborative filtering struggle with new users, and what fixes it?"],
+  "ar": ["متى أستخدم IQR بدل الـ z-score عشان أطلّع القيم الشاذة؟", "كيف أعرف إن اختبار A/B عندي فيه مستخدمين كفاية قبل لا أطلقه؟", "ليش الترشيح التعاوني يتعب مع المستخدمين الجدد، ووش الحل؟"]
+ },
+ "practice": [
+  {
+   "lvl": "e", "session": "15.1", "slide": 28,
+   "q": "A user makes 20 ordinary-looking login attempts within 30 seconds. Which type of anomaly is this?",
+   "tq": "قام مستخدم بـ 20 محاولة دخول تبدو عادية خلال 30 ثانية. ما نوع هذا الشذوذ؟",
+   "o": ["Point anomaly", "Contextual anomaly", "Collective anomaly", "Natural variation"],
+   "to": ["شذوذ نقطي", "شذوذ سياقي", "شذوذ جماعي", "تباين طبيعي"],
+   "a": 2,
+   "e": {"en": "Each attempt looks normal on its own; the burst of attempts together is what is unusual, which is the definition of a collective anomaly.", "ar": "كل محاولة تبدو طبيعية بمفردها، والغريب هو تتابعها السريع معًا، وهذا تعريف الشذوذ الجماعي."}
+  },
+  {
+   "lvl": "e", "session": "15.2", "slide": 17,
+   "q": "In an A/B test, what is the control?",
+   "tq": "في اختبار A/B، ما المقصود بالمجموعة الضابطة (Control)؟",
+   "o": ["The new version being tested", "The current/default experience used as the baseline", "A metric that must not get worse", "The variant chosen after the test"],
+   "to": ["النسخة الجديدة قيد الاختبار", "التجربة الحالية/الافتراضية المستخدمة خطَّ أساس", "مقياس يجب ألا يسوء", "النسخة المختارة بعد الاختبار"],
+   "a": 1,
+   "e": {"en": "The control (A) is the current experience that every treatment is compared with. A metric that must not get worse is a guardrail, and the variant selected at the end is the champion.", "ar": "المجموعة الضابطة (A) هي التجربة الحالية التي تُقارن بها كل معالجة. أما المقياس الذي يجب ألا يسوء فهو مقياس الحماية، والنسخة المختارة في النهاية هي البطلة (Champion)."}
+  },
+  {
+   "lvl": "e", "session": "15.4", "slide": 20,
+   "q": "A user watches a movie to the end without rating it. What kind of feedback is this?",
+   "tq": "شاهد مستخدم فيلمًا حتى نهايته دون أن يقيّمه. ما نوع هذه التغذية الراجعة؟",
+   "o": ["Explicit feedback", "A guardrail metric", "A content feature", "Implicit feedback"],
+   "to": ["تغذية راجعة صريحة", "مقياس حماية", "خاصية محتوى", "تغذية راجعة ضمنية"],
+   "a": 3,
+   "e": {"en": "Implicit feedback is inferred from behavior without asking the user; explicit feedback is a direct statement of preference, such as rating a movie 4 out of 5 stars.", "ar": "التغذية الراجعة الضمنية تُستنتج من السلوك دون سؤال المستخدم، أما الصريحة فهي تصريح مباشر بالتفضيل مثل تقييم الفيلم 4 من 5 نجوم."}
+  },
+  {
+   "lvl": "m", "session": "15.1", "slide": 34,
+   "q": "200 normal sensor readings are mixed with 40 extreme readings. Why does the |z| > 3 rule miss most of the extreme ones while the IQR rule still catches them?",
+   "tq": "خُلطت 200 قراءة طبيعية مع 40 قراءة متطرفة. لماذا تفوّت قاعدة |z| > 3 معظم القراءات المتطرفة بينما تلتقطها قاعدة IQR؟",
+   "o": ["The extreme readings inflate the mean and standard deviation that the z-score is measured against", "The z-score only works on categorical data", "The quartiles shift more than σ when outliers are added", "The IQR rule needs labelled anomalies"],
+   "to": ["لأن القراءات المتطرفة تضخّم المتوسط والانحراف المعياري اللذين يُقاس بهما الـ z-score", "لأن الـ z-score لا يعمل إلا على البيانات الفئوية", "لأن الربيعيات تتحرك أكثر من σ عند إضافة القيم الشاذة", "لأن قاعدة IQR تحتاج إلى شواذ معلَّمة"],
+   "a": 0,
+   "e": {"en": "This is masking: μ and σ come from the same data being screened, so many outliers stretch σ until they no longer look far from the mean. Q1 and Q3 are positions in the sorted data and barely move.", "ar": "هذا هو الإخفاء (Masking): μ وσ تُحسبان من البيانات نفسها التي نفحصها، فتمطّ القيم الشاذة الكثيرة σ حتى لا تبدو بعيدة عن المتوسط. أما Q1 وQ3 فمواقع في البيانات المرتبة ولا تكاد تتحرك."}
+  },
+  {
+   "lvl": "m", "session": "15.1", "slide": 79,
+   "q": "In a network dataset, 99.9% of the traffic is normal. A model labels every record as normal. Which statement is true?",
+   "tq": "في بيانات شبكة، 99.9% من الحركة طبيعية. صنّف نموذجٌ كل السجلات على أنها طبيعية. أي العبارات صحيحة؟",
+   "o": ["Its F-measure on intrusions is high", "Its false-positive rate is 99.9%", "Its accuracy is 99.9%, but its recall on intrusions is 0", "Its precision on intrusions is 99.9%"],
+   "to": ["مقياس F للاختراقات مرتفع", "معدل الإيجابيات الكاذبة لديه 99.9%", "دقته 99.9% لكن استدعاءه للاختراقات صفر", "دقته النوعية للاختراقات 99.9%"],
+   "a": 2,
+   "e": {"en": "Calling everything normal is right 99.9% of the time (accuracy), but no intrusion is caught: TP = 0, so recall = TP/(TP + FN) = 0. That is why accuracy alone is not a sufficient metric here.", "ar": "تصنيف كل شيء طبيعيًا يصيب في 99.9% من الحالات (الدقة)، لكنه لا يلتقط أي اختراق: TP = 0، فيكون الاستدعاء TP/(TP + FN) = 0. ولهذا لا تكفي الدقة وحدها هنا."}
+  },
+  {
+   "lvl": "m", "session": "15.3", "slide": 37,
+   "q": "In the 10-basket teaching dataset, diapers appear in 7 baskets, beer in 6, and both together in 5. What is the confidence of Diapers → Beer?",
+   "tq": "في مجموعة السلال العشر التعليمية، تظهر الحفاضات في 7 سلال والبيرة في 6، وكلاهما معًا في 5. ما ثقة القاعدة Diapers → Beer؟",
+   "o": ["50%", "71.4%", "60%", "83.3%"],
+   "to": [null, null, null, null],
+   "a": 1,
+   "e": {"en": "Confidence = support(X ∪ Y) / support(X) = 5/7 = 71.4%. 50% is the support of the pair, 60% is the support of beer, and 83.3% (5/6) is the confidence of the reverse rule Beer → Diapers.", "ar": "الثقة = دعم (X ∪ Y) ÷ دعم X = 5/7 = 71.4%. والقيمة 50% هي دعم الزوج، و60% دعم البيرة، و83.3% (5/6) هي ثقة القاعدة المعكوسة Beer → Diapers."}
+  },
+  {
+   "lvl": "m", "session": "15.3", "slide": 72,
+   "q": "Which pairing of algorithm and core operation is correct?",
+   "tq": "أي ربط بين الخوارزمية وعمليتها الأساسية صحيح؟",
+   "o": ["Apriori: intersect vertical TID-sets, depth-first", "FP-Growth: generate and prune candidates with many scans", "ECLAT: compress baskets into a prefix tree", "ECLAT: intersect vertical TID-sets; FP-Growth: mine a compressed FP-tree"],
+   "to": ["Apriori: تقاطع مجموعات TID العمودية بالبحث بالعمق", "FP-Growth: توليد المرشحات وتقليمها مع مسح متكرر", "ECLAT: ضغط السلال في شجرة بادئات", "ECLAT: تقاطع مجموعات TID العمودية؛ وFP-Growth: التنقيب في شجرة FP مضغوطة"],
+   "a": 3,
+   "e": {"en": "The slides' shortcut: Apriori = candidates (breadth-first, many scans), ECLAT = intersections of transaction-ID sets (depth-first), FP-Growth = tree compression (about two scans).", "ar": "اختصار الشرائح: Apriori = مرشحات (بحث بالعرض ومسح متكرر)، وECLAT = تقاطعات مجموعات أرقام المعاملات (بحث بالعمق)، وFP-Growth = ضغط في شجرة (مسحان تقريبًا)."}
+  },
+  {
+   "lvl": "m", "session": "15.4", "slide": 62,
+   "q": "A brand-new movie is added and nobody has rated it yet. Which approach can still recommend it?",
+   "tq": "أُضيف فيلم جديد تمامًا ولم يقيّمه أحد بعد. أي أسلوب يستطيع رغم ذلك أن يوصي به؟",
+   "o": ["Content-based filtering, using the movie's features such as genre and actors", "User-based collaborative filtering", "Item-based collaborative filtering", "Matrix factorization of the rating matrix"],
+   "to": ["الترشيح المبني على المحتوى باستخدام خصائص الفيلم مثل النوع والممثلين", "الترشيح التعاوني المبني على المستخدمين", "الترشيح التعاوني المبني على العناصر", "تحليل مصفوفة التقييمات"],
+   "a": 0,
+   "e": {"en": "Collaborative filtering and matrix factorization learn from ratings, so an unrated item gives them nothing to work with (the first-rater problem). Content-based filtering compares item features, so it can recommend new and unpopular items.", "ar": "الترشيح التعاوني وتحليل المصفوفات يتعلمان من التقييمات، فالعنصر غير المقيَّم لا يعطيهما شيئًا (مشكلة المقيِّم الأول). أما الترشيح المبني على المحتوى فيقارن خصائص العناصر، لذا يستطيع التوصية بالعناصر الجديدة وغير الشائعة."}
+  },
+  {
+   "lvl": "h", "session": "15.2", "slide": 46,
+   "q": "An email test randomizes 20,000 recipients per group. Registration: A = 4.0%, B = 4.5% (assume the lift is statistically credible). Unsubscribes: A = 0.30%, B = 0.55%. Which conclusion is right?",
+   "tq": "اختبار بريد إلكتروني يوزّع 20,000 مستلم عشوائيًا على كل مجموعة. التسجيل: A = 4.0% وB = 4.5% (افترض أن التحسن موثوق إحصائيًا). إلغاء الاشتراك: A = 0.30% وB = 0.55%. أي استنتاج صحيح؟",
+   "o": ["Absolute lift 12.5%, relative lift 0.5 points: ship B", "Absolute lift 0.5 points, relative lift 12.5%; the unsubscribe guardrail nearly doubled, so check it against its threshold before shipping", "Absolute lift 0.5 points, relative lift 4.5%: ship B because the primary metric won", "No real lift, because 4.5% is below 5%"],
+   "to": ["تحسن مطلق 12.5% ونسبي 0.5 نقطة: اعتمد B", "تحسن مطلق 0.5 نقطة ونسبي 12.5%؛ ومقياس الحماية (إلغاء الاشتراك) تضاعف تقريبًا، فقارنه بحدّه قبل الاعتماد", "تحسن مطلق 0.5 نقطة ونسبي 4.5%: اعتمد B لأن المقياس الأساسي فاز", "لا يوجد تحسن حقيقي لأن 4.5% أقل من 5%"],
+   "a": 1,
+   "e": {"en": "Absolute lift = 4.5 − 4.0 = 0.5 percentage points; relative lift = 0.5 / 4.0 = 12.5%. A primary-metric win is not enough: in the decision matrix, a positive primary metric with guardrail harm means 'do not ship', so the rise from 0.30% to 0.55% must be judged against the guardrail threshold.", "ar": "التحسن المطلق = 4.5 − 4.0 = 0.5 نقطة مئوية، والنسبي = 0.5 ÷ 4.0 = 12.5%. وفوز المقياس الأساسي لا يكفي: ففي مصفوفة القرار، مقياس أساسي إيجابي مع ضرر في مقياس الحماية يعني «لا تعتمد»، لذا يجب الحكم على الارتفاع من 0.30% إلى 0.55% مقارنةً بحد مقياس الحماية."}
+  },
+  {
+   "lvl": "h", "session": "15.4", "slide": 51,
+   "q": "Alice's mean rating is 4. Her two nearest neighbors for Item5 are User1 (similarity 0.85, mean 2.4, rated Item5 = 3) and User2 (similarity 0.70, mean 3.8, rated Item5 = 5). Using p = r̄a + Σ w·(r − r̄u) / Σ w, what is Alice's predicted rating for Item5?",
+   "tq": "متوسط تقييمات Alice هو 4. أقرب جارين لها بالنسبة للعنصر Item5 هما User1 (تشابه 0.85، متوسط 2.4، قيّم Item5 بـ 3) وUser2 (تشابه 0.70، متوسط 3.8، قيّم Item5 بـ 5). باستخدام p = r̄a + Σ w·(r − r̄u) / Σ w، كم التقييم المتوقع لـ Alice على Item5؟",
+   "o": ["3.90", "4.00", "4.87", "5.20"],
+   "to": [null, null, null, null],
+   "a": 2,
+   "e": {"en": "Deviations from each neighbor's mean: 3 − 2.4 = 0.6 and 5 − 3.8 = 1.2. Weighted: (0.85·0.6 + 0.70·1.2) / (0.85 + 0.70) = 1.35 / 1.55 ≈ 0.87, so p ≈ 4 + 0.87 = 4.87. 3.90 is the plain weighted average of the raw ratings, which ignores each user's rating level.", "ar": "الانحراف عن متوسط كل جار: 3 − 2.4 = 0.6 و5 − 3.8 = 1.2. بالترجيح: (0.85·0.6 + 0.70·1.2) ÷ (0.85 + 0.70) = 1.35 ÷ 1.55 ≈ 0.87، إذن p ≈ 4 + 0.87 = 4.87. أما 3.90 فهو المتوسط الموزون للتقييمات الخام، ويتجاهل مستوى تقييم كل مستخدم."}
+  }
+ ],
+ "drill": [
+  {
+   "session": "15.1",
+   "q": "Q1 = 40 and Q3 = 60. What is the upper IQR fence?",
+   "tq": "Q1 = 40 وQ3 = 60. كم يساوي السياج العلوي لقاعدة IQR؟",
+   "o": ["80", "90", "100", "120"],
+   "a": 1,
+   "f": {"en": "IQR = 60 − 40 = 20; upper fence = Q3 + 1.5·IQR = 60 + 30 = 90.", "ar": "IQR = 60 − 40 = 20؛ والسياج العلوي = Q3 + 1.5·IQR = 60 + 30 = 90."}
+  },
+  {
+   "session": "15.2",
+   "q": "A multivariate test uses 3 headlines, 2 CTAs and 3 button colors. How many combinations must be tested?",
+   "tq": "اختبار متعدد المتغيرات يستخدم 3 عناوين وزرّي دعوة لاتخاذ إجراء (CTA) و3 ألوان للزر. كم تركيبة يجب اختبارها؟",
+   "o": ["8", "11", "18", "27"],
+   "a": 2,
+   "f": {"en": "Multiply the versions, do not add them: 3 × 2 × 3 = 18 experimental cells.", "ar": "اضرب عدد النسخ ولا تجمعها: 3 × 2 × 3 = 18 خلية تجريبية."}
+  },
+  {
+   "session": "15.3",
+   "q": "Baskets: {A,B}, {A,C,E}, {D}, {B,C,D}, {C,E}. What is the lift of C → E?",
+   "tq": "السلال: {A,B} و{A,C,E} و{D} و{B,C,D} و{C,E}. كم رفع القاعدة C → E؟",
+   "o": ["0.40", "0.67", "1.20", "1.67"],
+   "a": 3,
+   "f": {"en": "Support(C,E) = 2/5 = 0.4; confidence = 0.4 / (3/5) = 0.67; lift = 0.67 / (2/5) = 1.67.", "ar": "دعم (C,E) = 2/5 = 0.4؛ والثقة = 0.4 ÷ (3/5) = 0.67؛ والرفع = 0.67 ÷ (2/5) = 1.67."}
+  },
+  {
+   "session": "15.4",
+   "q": "Two users share only m = 20 co-rated items and their Pearson correlation is c = 0.9. With significance weighting (s = m/50 when m ≤ 50), what is the final weight w = s·c?",
+   "tq": "مستخدمان يشتركان في m = 20 عنصرًا مقيَّمًا فقط، ومعامل ارتباط بيرسون بينهما c = 0.9. مع ترجيح الأهمية (s = m/50 عندما m ≤ 50)، كم الوزن النهائي w = s·c؟",
+   "o": ["0.36", "0.90", "0.40", "0.18"],
+   "a": 0,
+   "f": {"en": "s = 20/50 = 0.4, so w = 0.4 × 0.9 = 0.36: a correlation built on few shared items is trusted less.", "ar": "s = 20/50 = 0.4، إذن w = 0.4 × 0.9 = 0.36: الارتباط المبني على عناصر مشتركة قليلة نثق به أقل."}
+  }
+ ]
+}
