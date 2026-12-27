@@ -1,0 +1,104 @@
+/* ===================================================================
+   Shared markdown styles for all class notebooks
+   Load it in the first cell of a notebook (see 5-RAG/1-what-is-rag.ipynb).
+   Made-up tags like <red> are removed by Jupyter, so use a real tag + class.
+   Never write the closing style tag anywhere in this file, not even in a
+   comment: it would end the CSS early and print the rest as text.
+   Colours are semi-transparent so they work in light and dark themes.
+   =================================================================== */
+
+/* ---------- 1. Text colours:  <i class=red>text</i>   <b class=red>bold</b> */
+.jp-RenderedMarkdown .red    { color: #e5484d; font-style: normal; }
+.jp-RenderedMarkdown .blue   { color: #2f6feb; font-style: normal; }
+.jp-RenderedMarkdown .green  { color: #22a06b; font-style: normal; }
+.jp-RenderedMarkdown .orange { color: #f08c00; font-style: normal; }
+.jp-RenderedMarkdown .purple { color: #7c4dff; font-style: normal; }
+.jp-RenderedMarkdown .gray   { color: #8a8f9c; font-style: normal; }
+.jp-RenderedMarkdown .big    { color: #007bff; font-size: 24px; font-style: normal; }
+
+/* ---------- 2. Highlighter pen:  <i class=hl>marked</i>  (also hl-green, hl-blue, hl-pink) */
+.jp-RenderedMarkdown .hl,
+.jp-RenderedMarkdown .hl-green,
+.jp-RenderedMarkdown .hl-blue,
+.jp-RenderedMarkdown .hl-pink {
+  font-style: normal; padding: 0 3px; border-radius: 3px;
+  background: linear-gradient(transparent 45%, var(--hl, rgba(255, 213, 0, .55)) 45%);
+}
+.jp-RenderedMarkdown .hl-green { --hl: rgba(34, 160, 107, .35); }
+.jp-RenderedMarkdown .hl-blue  { --hl: rgba(47, 111, 235, .30); }
+.jp-RenderedMarkdown .hl-pink  { --hl: rgba(229, 72, 77, .30); }
+
+/* ---------- 3. Rainbow text:  <b class=rainbow>Agentic AI</b> */
+.jp-RenderedMarkdown .rainbow {
+  font-style: normal;
+  background: linear-gradient(90deg, #e5484d, #f08c00, #22a06b, #2f6feb, #7c4dff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- 4. Pills / badges:  <b class=pill>NEW</b>  (also pill-red, pill-green, pill-orange) */
+.jp-RenderedMarkdown .pill,
+.jp-RenderedMarkdown .pill-red,
+.jp-RenderedMarkdown .pill-green,
+.jp-RenderedMarkdown .pill-orange {
+  display: inline-block; font-style: normal; font-size: .78em; font-weight: 700; letter-spacing: .03em;
+  padding: 1px 10px; border-radius: 999px; color: white; background: #2f6feb; vertical-align: 1px;
+}
+.jp-RenderedMarkdown .pill-red    { background: #e5484d; }
+.jp-RenderedMarkdown .pill-green  { background: #22a06b; }
+.jp-RenderedMarkdown .pill-orange { background: #f08c00; }
+
+/* ---------- 5. Step numbers:  <b class=step>1</b> Install Ollama */
+.jp-RenderedMarkdown .step {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6em; height: 1.6em; margin-right: .35em; border-radius: 50%;
+  font-style: normal; font-weight: 700; font-size: .9em; color: white;
+  background: linear-gradient(135deg, #7c4dff, #2f6feb);
+}
+
+/* ---------- 6. Keyboard keys (real HTML tag):  <kbd>Shift</kbd> + <kbd>Enter</kbd> */
+.jp-RenderedMarkdown kbd {
+  font-family: var(--jp-code-font-family); font-size: .85em; padding: 1px 7px;
+  border: 1px solid rgba(128, 128, 128, .45); border-bottom-width: 3px; border-radius: 6px;
+  background: rgba(128, 128, 128, .10);
+}
+
+/* ---------- 7. Callout boxes (leave a blank line inside so Markdown still works):
+     <div class=note>          <div class=tip>        <div class=warn>        <div class=danger>
+
+     Your **markdown** here.
+
+     </div>                                                                             */
+.jp-RenderedMarkdown .note, .jp-RenderedMarkdown .tip,
+.jp-RenderedMarkdown .warn, .jp-RenderedMarkdown .danger {
+  --c: #2f6feb; margin: 12px 0; padding: 10px 16px 10px 16px;
+  border-left: 6px solid var(--c); border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.jp-RenderedMarkdown .tip    { --c: #22a06b; }
+.jp-RenderedMarkdown .warn   { --c: #f08c00; }
+.jp-RenderedMarkdown .danger { --c: #e5484d; }
+.jp-RenderedMarkdown .note::before, .jp-RenderedMarkdown .tip::before,
+.jp-RenderedMarkdown .warn::before, .jp-RenderedMarkdown .danger::before {
+  display: block; font-weight: 800; color: var(--c); margin-bottom: 2px;
+}
+.jp-RenderedMarkdown .note::before   { content: "📝  Note"; }
+.jp-RenderedMarkdown .tip::before    { content: "💡  Tip"; }
+.jp-RenderedMarkdown .warn::before   { content: "⚠️  Watch out"; }
+.jp-RenderedMarkdown .danger::before { content: "🛑  Danger"; }
+.jp-RenderedMarkdown .note > :last-child, .jp-RenderedMarkdown .tip > :last-child,
+.jp-RenderedMarkdown .warn > :last-child, .jp-RenderedMarkdown .danger > :last-child { margin-bottom: 0; }
+
+/* ---------- 8. Automatic: these apply to every notebook that loads this file */
+/* headings get a colourful underline */
+.jp-RenderedMarkdown h1, .jp-RenderedMarkdown h2 {
+  padding-bottom: 6px;
+  border-bottom: 4px solid; border-image: linear-gradient(90deg, #7c4dff, #2f6feb, transparent) 1;
+}
+/* tables: header colour + zebra rows */
+.jp-RenderedMarkdown table th { background: rgba(47, 111, 235, .12); }
+.jp-RenderedMarkdown table tbody tr:nth-child(even) { background: rgba(128, 128, 128, .07); }
+/* blockquotes: a soft side bar */
+.jp-RenderedMarkdown blockquote {
+  border-left: 5px solid #7c4dff; background: rgba(124, 77, 255, .07);
+  padding: 6px 14px; border-radius: 0 8px 8px 0;
+}

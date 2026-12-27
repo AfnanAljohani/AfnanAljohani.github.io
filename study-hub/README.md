@@ -29,6 +29,11 @@ chunking, metadata filters, the RAG pipeline, OpenAI embeddings, agentic RAG wit
 Optional keys in a week file: `ihsanTopic`, `ihsanEmphasis` (his repeated advice), `extrasTitle`, and `hw`
 (homework) on each session.
 
+Week 28 is the one exception to "not published": at Afnan's request its files are downloadable from
+`ihsan/week-28/` (notebooks, handbook, images, local_utils, and a runnable zip in the course's folder layout),
+and the week page shows the five notebook figures with a bilingual explanation each (`downloads` and
+`figures` in `gen/innovatics/week-28.json`; web-sized copies in `ihsan/week-28/img/`).
+
 ## Smart calendar
 
 `#calendar` shows the program plan day by day (sessions, instructors, holidays, exams), and days in

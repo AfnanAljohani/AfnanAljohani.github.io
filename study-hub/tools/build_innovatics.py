@@ -48,6 +48,8 @@ for n in sorted(files):
     gp = HERE / "gen" / "innovatics" / f"week-{n:02d}.json"
     g = json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else {}
     F = files[n]
+    dl = g.get("downloads", {}).get("files", {})  # files published for download (only when she asks)
+    it = lambda f: {**item(f), **({"url": dl[f["name"]]} if f["name"] in dl else {})}
     plan = [r for r in cal["sessions"] if r["w"] == n and not r["s"].startswith("Exam")]
     ids = [s["id"] for s in g.get("sessions", [])] or sorted({f["session"] for f in F if re.match(r"\d", f["session"])}, key=lambda x: float(x))
     stitle = {f["session"]: f["sessionTitle"] for f in F if f["sessionTitle"]}
@@ -66,13 +68,13 @@ for n in sorted(files):
             "date": best["d"] if best else None, "who": best["who"] if best else None, "mode": best["mode"] if best else None,
             "planTopic": best["t"] if best else None,
             "unit": best["unit"] if best else None, "ihsan": ih,
-            "files": [item(f) for f in F if f["session"] == sid]})
+            "files": [it(f) for f in F if f["session"] == sid]})
         if ih: ih_sessions.append((n, sessions[-1]))
     if g.get("ihsanTopic"): ih_topics[n] = g["ihsanTopic"]
     ih_emph += [{"text": e, "unit": f"w{n}"} for e in g.get("ihsanEmphasis", [])]
     extras = []
     for key, h in (("week", {"ar": "ملفات الأسبوع (الأجندة والمراجعة)", "en": "Week materials (agenda & recap)"}), ("labs", {"ar": "اللابات الأسبوعية", "en": "Weekly labs"})):
-        fs = [item(f) for f in F if f["session"] == key]
+        fs = [it(f) for f in F if f["session"] == key]
         if fs: extras.append({"key": key, "h": g.get("extrasTitle", {}).get(key) or h, "files": fs})
     dates = sorted(r["d"] for r in plan)
     uid = f"w{n}"
@@ -85,6 +87,7 @@ for n in sorted(files):
         "starters": g.get("starters", {"en": [], "ar": []}), "sessions": sessions, "extras": extras,
         "dates": {"from": dates[0], "to": dates[-1]} if dates else None, "who": g.get("who") or sorted({r["who"] for r in plan if r["who"]}),
         "slides": [], "code": [], "posts": [], "decks": [], "ready": bool(g),
+        "download": g.get("downloads", {}).get("all"), "figures": g.get("figures", []),
         "counts": {k: sum(1 for f in F if f["kind"] == k) for k in ("slides", "code", "data")},
     })
     for i, q in enumerate(g.get("practice", [])):
@@ -105,6 +108,9 @@ for n in sorted(files):
         if nb: items.append({"url": None, "name": {"ar": f"{len(nb)} نوتبوك · جلسة {s['id']}", "en": f"{len(nb)} notebooks · session {s['id']}"}, "d": {"ar": "، ".join(f["name"] for f in nb[:4]) + ("…" if len(nb) > 4 else ""), "en": ", ".join(f["name"] for f in nb[:4]) + ("…" if len(nb) > 4 else "")}, "prio": False})
     other = sum(1 for f in F if f["kind"] not in ("slides",) and f["ext"] != "ipynb")
     if other: items.append({"url": None, "name": {"ar": f"{other} ملف داتا وأكواد SQL ومستندات", "en": f"{other} data, SQL and document files"}, "d": {"ar": "كلها في تبويب «الجلسات والملفات» بصفحة الأسبوع", "en": "All listed in the week page's Sessions & files tab"}, "prio": False})
+    if g.get("downloads", {}).get("all"):
+        a = g["downloads"]["all"]
+        items.insert(0, {"url": a["url"], "name": {"ar": f"تحميل كل ملفات الأسبوع {n} (zip · {a['size']})", "en": f"Download all week {n} files (zip · {a['size']})"}, "d": a["label"], "prio": True})
     library.append({"h": {"ar": f"الأسبوع {n} · {title['ar']}", "en": f"Week {n} · {title['en']}"}, "items": items})
 
 exams = {}
@@ -156,7 +162,7 @@ out = {
             {"k": {"ar": "ساعات المكتب", "en": "Office hours"}, "v": None},
         ],
         "sessions": [{"unit": f"w{n}", "id": s["id"], "title": s["title"], "planTopic": s["planTopic"], "date": s["date"], "mode": s["mode"], "summary": s["summary"], "points": s["points"], "hw": s["hw"]} for n, s in ih_sessions],
-        "files": [{"unit": f"w{n}", "session": s["id"], "type": f["kind"], "name": f["name"], "url": None} for n, s in ih_sessions for f in s["files"]],
+        "files": [{"unit": f"w{n}", "session": s["id"], "type": f["kind"], "name": f["name"], "url": f.get("url")} for n, s in ih_sessions for f in s["files"]],
         "posts": [], "emphasis": ih_emph,
     },
     "units": units, "maps": maps,

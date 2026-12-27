@@ -210,7 +210,7 @@ const SEC = {
     const ih = tr.ihsan, nq = tr.questions.filter(q => q.ihsan).length;
     const types = [...new Set(ih.files.map(f => f.type))];
     const files = ih.files.length ? `<div class="filters" id="${tr.id}-ihf">${['all', ...types].map(t => `<button class="chip" data-ihf="${t}" aria-pressed="${t === 'all'}">${t === 'all' ? L('الكل', 'All') : TE(KINDL[t] || KINDL.other)}</button>`).join('')}</div>
-      <ul class="posts" id="${tr.id}-ihlist">${ih.files.map(f => `<li data-type="${esc(f.type)}"><time>${T(sectionLabel(tr, f.unit))}${f.session ? ' · S' + esc(f.session) : ''} · ${TE(KINDL[f.type] || KINDL.other)}</time><p>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>` : `<code>${esc(f.name)}</code>`}</p></li>`).join('')}</ul>`
+      <ul class="posts" id="${tr.id}-ihlist">${ih.files.map(f => `<li data-type="${esc(f.type)}"><time>${T(sectionLabel(tr, f.unit))}${f.session ? ' · S' + esc(f.session) : ''} · ${TE(KINDL[f.type] || KINDL.other)}</time><p>${f.url ? `<a class="dlf" href="${esc(f.url)}" download><code>${esc(f.name)}</code><span class="dli" aria-hidden="true">⬇</span></a>` : `<code>${esc(f.name)}</code>`}</p></li>`).join('')}</ul>`
       : `<p class="empty">${L('لما ترفعين ملفات القناة والمنصة، أي ملف أو سلايد عليه اسم د. إحسان يطلع هنا تلقائيًا. وتقدرين تحددين ملفاته بالاسم في <code>data/instructors.json</code>.', 'Once the channel and platform files are uploaded, every file or deck with Dr. Ihsan\'s name shows up here. You can also list his files by name in <code>data/instructors.json</code>.')}</p>`;
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const cd = t => { const m = t.match(/\d{4}-\d{2}-\d{2}/); if (!m) return ''; const d = Math.round((new Date(m[0] + 'T00:00') - today) / 864e5); return d >= 0 ? `<span class="cd">${L(`باقي ${d} يوم`, `${d} days left`)}</span>` : ''; };
@@ -266,7 +266,7 @@ const SEC = {
     return head(tr, i, 'library', L('مكتبة المصادر كاملة', 'Full resource library'), `${TE(tr.telegramNote)} ${L('PRIORITY يعني ابدئي فيه.', 'PRIORITY means start here.')}`) +
       `<div class="lib">${tr.library.map(g => `<div class="grp"><h3>${TE(g.h)}</h3><ul>${g.items.map(it => {
         const nm = typeof it.name === 'string' ? `<code>${esc(it.name)}</code>` : TE(it.name);
-        const safe = it.url && /^(https:\/\/|content\/)/.test(it.url);
+        const safe = it.url && /^(https:\/\/|content\/|ihsan\/)/.test(it.url);
         return `<li><b>${it.prio ? '<span class="star">PRIORITY</span>' : ''}${safe ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${nm}</a>` : nm}</b>${it.d ? `<small>${TE(it.d)}</small>` : ''}</li>`;
       }).join('')}</ul></div>`).join('')}</div>`;
   },
@@ -543,11 +543,19 @@ const sessTag = x => x === 'labs' ? L('اللاب', 'Lab') : x === 'week' ? L('�
 const srcChip = (it, u) => u.slides.length ? slideBtn(it.slide, true) : it.session ? `<button class="sl" data-sess="${esc(it.session)}"${it.deck ? ` title="${esc(it.deck)}"` : ''}>${sessTag(it.session)}${it.slide ? ' · p' + esc(it.slide) : ''}</button>` : '';
 const fmtD = d => { if (!d) return ''; const x = new Date(d + 'T00:00'); return x.toLocaleDateString(lang() === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
 const KINDL = { slides: { ar: 'سلايدات', en: 'Slides' }, code: { ar: 'كود', en: 'Code' }, data: { ar: 'داتا', en: 'Data' }, doc: { ar: 'مستند', en: 'Doc' }, report: { ar: 'تقرير', en: 'Report' }, tableau: { ar: 'Tableau', en: 'Tableau' }, image: { ar: 'صورة', en: 'Image' }, other: { ar: 'ملف', en: 'File' } };
+const dlBar = u => `<div class="dlbar"><div><b>${L('ملفات هالأسبوع متاحة للتحميل', 'This week\'s files are available to download')}</b><p class="small">${TE(u.download.label)}</p></div><a class="go" href="${esc(u.download.url)}" download>${L('تحميل الكل', 'Download all')} <span class="small"><bdi dir="ltr">zip · ${esc(u.download.size)}</bdi></span></a></div>`;
+function figsView(u) {
+  if (!u.figures || !u.figures.length) return '';
+  return `<h3 class="h3s" id="figs"><span class="n">↳</span>${L('الصور والشرح', 'Figures explained')}</h3>
+    <div class="figs">${u.figures.map((f, i) => `<figure class="fig" id="fig-${i + 1}"><a class="fimg" href="${esc(f.orig || f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" alt="${esc(f.title.en)}" loading="lazy"></a>
+      <figcaption><div class="fh"><span class="sid">S${esc(f.session)}</span><h4>${TE(f.title)}</h4></div><p>${TE(f.text)}</p>${f.read && f.read.length ? `<b class="rh">${L('كيف تقرئينها', 'How to read it')}</b><ul>${f.read.map(x => `<li>${TE(x)}</li>`).join('')}</ul>` : ''}
+      <div class="ft"><button class="sl" data-sess="${esc(f.session)}">${L('ملفات الجلسة', 'Session files')}</button><a class="sl" href="${esc(f.orig || f.src)}" download>${L('تحميل الصورة الأصلية', 'Download original')}</a></div></figcaption></figure>`).join('')}</div>`;
+}
 function fileRows(fs) {
-  return `<ul class="flist">${fs.map(f => `<li class="k-${esc(f.kind)}"><span class="tag">${TE(KINDL[f.kind] || KINDL.other)}</span><code>${esc(f.name)}</code><span class="small">${f.pages ? `${f.pages} ${L('صفحة', 'pages')} · ` : ''}${esc(f.size)}${f.student ? ' · ' + L('عرض مجموعة طلاب', 'student group deck') : ''}</span></li>`).join('')}</ul>`;
+  return `<ul class="flist">${fs.map(f => `<li class="k-${esc(f.kind)}"><span class="tag">${TE(KINDL[f.kind] || KINDL.other)}</span>${f.url ? `<a class="dlf" href="${esc(f.url)}" download title="${lang() === 'ar' ? 'تحميل' : 'Download'}"><code>${esc(f.name)}</code><span class="dli" aria-hidden="true">⬇</span></a>` : `<code>${esc(f.name)}</code>`}<span class="small">${f.pages ? `${f.pages} ${L('صفحة', 'pages')} · ` : ''}<bdi dir="ltr">${esc(f.size)}</bdi>${f.student ? ' · ' + L('عرض مجموعة طلاب', 'student group deck') : ''}</span></li>`).join('')}</ul>`;
 }
 function filesView(tr, u) {
-  return `<p class="small">${L(`الملفات الأصلية عندك في مجلد الأسبوع ${u.n} المضغوط، وما انرفعت على الموقع. هنا أسماؤها مرتبة حسب الجلسات.`, `The original files are in your week ${u.n} zip folder and aren't published here. This lists them by session.`)}</p>
+  return `${u.download ? dlBar(u) : `<p class="small">${L(`الملفات الأصلية عندك في مجلد الأسبوع ${u.n} المضغوط، وما انرفعت على الموقع. هنا أسماؤها مرتبة حسب الجلسات.`, `The original files are in your week ${u.n} zip folder and aren't published here. This lists them by session.`)}</p>`}
     ${u.sessions.map(se => `<section class="sess" id="sess-${esc(se.id)}"><div class="sh"><span class="sid">S${esc(se.id)}</span><div><h3>${TE(se.title)}</h3><p class="small">${se.date ? fmtD(se.date) + ' · ' : ''}${esc(se.who || '')}${se.mode ? ' · ' + esc(se.mode) : ''}${se.ihsan ? ` <a class="tag am" href="#innovatics-ihsan">Dr. Ihsan</a>` : ''}</p></div></div>
       ${se.summary ? `<p>${TE(se.summary)}</p>` : ''}${se.files.length ? fileRows(se.files) : `<p class="small">${L('ما فيه ملفات لهالجلسة.', 'No files for this session.')}</p>`}</section>`).join('')}
     ${(u.extras || []).map(g => `<section class="sess" id="sess-${esc(g.key)}"><div class="sh"><span class="sid">+</span><div><h3>${TE(g.h)}</h3></div></div>${fileRows(g.files)}</section>`).join('')}`;
@@ -580,9 +588,10 @@ function sumWeek(tr, u) {
     if (fi < 0) return '';
     return `<div class="snip"><div class="hd"><b>${c ? TE(c.name) : esc(x.concept)}</b><button class="btn" data-file="${fi}" data-hl="${x.lines ? x.lines.join('-') : x.cell ? 'c' + x.cell : ''}"><code>${esc(x.file)}</code> ${x.lines ? `· L${x.lines[0]}${x.lines[1] !== x.lines[0] ? '–' + x.lines[1] : ''}` : x.cell ? `· cell ${x.cell}` : ''}</button></div><p>${TE(x.text)}</p>${body}</div>`;
   }).join('');
-  return `<div class="bigi"><span class="lbl">1 · the big idea</span>${TE(u.bigIdea)}</div>
+  return `<div class="bigi"><span class="lbl">1 · the big idea</span>${TE(u.bigIdea)}</div>${u.download ? dlBar(u) : ''}
     ${sess.length ? `<h3 class="h3s"><span class="n">↳</span>${L('جلسات الأسبوع', 'This week\'s sessions')}</h3>
     <div class="sessg">${sess.map(se => `<article class="sc"><div class="sh"><span class="sid">S${esc(se.id)}</span><div><h4>${TE(se.title)}</h4><span class="small">${[se.date ? fmtD(se.date) : '', se.who && !se.ihsan ? esc(se.who) : ''].filter(Boolean).join(' · ')}</span>${se.ihsan ? ` <a class="tag am" href="#innovatics-ihsan">Dr. Ihsan</a>` : ''}</div></div><p>${TE(se.summary)}</p>${se.points && se.points.length ? `<ul>${se.points.map(x => `<li>${TE(x)}</li>`).join('')}</ul>` : ''}${se.hw ? `<p class="hw"><b>${L('🏠 الواجب', '🏠 Homework')}</b> ${TE(se.hw)}</p>` : ''}<button class="sl" data-sess="${esc(se.id)}">${L('ملفات الجلسة', 'Session files')}</button></article>`).join('')}</div>` : ''}
+    ${figsView(u)}
     <h3 class="h3s"><span class="n">2</span>${L('المفاهيم الأساسية', 'Key concepts')}</h3>
     <div class="ccs">${u.concepts.map(c => `<article class="cc" data-t="${c.type}"><span class="ty">${TE(TYP[c.type])}</span><h4>${TE(c.name)}</h4>${c.formula ? `<div class="fx">${esc(c.formula)}</div>` : ''}<p>${TE(c.text)}</p><div class="ft">${srcChip(c, u)}${crossRefs(tr, u, c)}</div></article>`).join('')}</div>
     ${ic ? `<h3 class="h3s"><span class="n">3</span>${L('في الكود', 'In code')}</h3>${ic}` : ''}
@@ -1004,7 +1013,7 @@ function renderPyTrack() {
         ${l.objectives ? `<p lang="ar" dir="rtl">${esc(l.objectives)}</p>` : ''}
         ${l.journey.length ? `<div class="secLinks">${l.journey.map(j => `<span class="f" dir="ltr">${esc(j)}</span>`).join('')}</div>` : ''}
         <p class="small">${l.code} ${L('خلية كود', 'code cells')} · ${l.cells} ${L('خلية', 'cells')}${l.inputs ? ` · ${l.inputs} ${L('تطلب إدخال', 'ask for input')}` : ''}</p></div>
-      <div class="pya"><a class="go" href="${pyHash(l)}">${L('اقرئي الدرس', 'Read lesson')}</a><a class="go ghost" href="${PYNB}${encodeURIComponent(l.file)}" download>${L('تحميل', 'Download')} <span class="small"><bdi dir="ltr">.ipynb · ${kb(l.size)}</bdi></span></a></div>
+      <div class="pya"><a class="go" href="${pyHash(l)}">${L('اقرئي الدرس', 'Read lesson')}</a><a class="go ghost" href="${PYNB}${encodeURIComponent(l.file)}" download>${L('تحميل', 'Download')} <span class="small"><bdi dir="ltr">ipynb · ${kb(l.size)}</bdi></span></a></div>
     </li>`).join('')}</ol>
   </section>`;
 }
@@ -1019,7 +1028,7 @@ function renderPyLesson(l) {
     <span class="lbl">lesson · ${esc(l.n)}</span>
     <h1>${L(esc(l.title.ar || l.title.en), esc(l.title.en))} <small dir="ltr">${esc(l.n)} ${esc(l.title.en)}</small></h1>
     ${l.objectives ? `<p class="lead" lang="ar" dir="rtl">${esc(l.objectives)}</p>` : ''}
-    <div class="qnav"><a class="go" href="${PYNB}${encodeURIComponent(l.file)}" download>${L('تحميل الدفتر', 'Download notebook')} <span class="small"><bdi dir="ltr">.ipynb · ${kb(l.size)}</bdi></span></a>
+    <div class="qnav"><a class="go" href="${PYNB}${encodeURIComponent(l.file)}" download>${L('تحميل الدفتر', 'Download notebook')} <span class="small"><bdi dir="ltr">ipynb · ${kb(l.size)}</bdi></span></a>
       <button class="go ghost ${done ? 'on' : ''}" type="button" id="pydone">${done ? L('✓ خلصت الدرس', '✓ Lesson done') : L('علّمي إنه خلص', 'Mark as done')}</button></div>
     <p class="credit"><bdi dir="ltr">${esc(PYAR.source)}</bdi> · ${L('الدرس معروض كما هو في الدفتر.', 'The lesson is shown exactly as in the notebook.')}</p>
   </section>

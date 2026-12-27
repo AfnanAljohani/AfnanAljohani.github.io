@@ -1403,5 +1403,186 @@
    "en": "Judge with numbers, not a feeling: build a test set and measure the hit rate. And guess first, then run the code.",
    "ar": "احكمي بالأرقام لا بالإحساس: ابني مجموعة اختبار وقيسي نسبة الإصابة (Hit Rate). وخمّني أولًا ثم شغّلي الكود."
   }
+ ],
+ "downloads": {
+  "files": {
+   "1-what-is-rag.ipynb": "ihsan/week-28/notebooks/1-what-is-rag.ipynb",
+   "2-embeddings.ipynb": "ihsan/week-28/notebooks/2-embeddings.ipynb",
+   "3-chroma-basics.ipynb": "ihsan/week-28/notebooks/3-chroma-basics.ipynb",
+   "4-chunking.ipynb": "ihsan/week-28/notebooks/4-chunking.ipynb",
+   "5-metadata-filtering.ipynb": "ihsan/week-28/notebooks/5-metadata-filtering.ipynb",
+   "6-rag-pipeline.ipynb": "ihsan/week-28/notebooks/6-rag-pipeline.ipynb",
+   "7-openai-embeddings.ipynb": "ihsan/week-28/notebooks/7-openai-embeddings.ipynb",
+   "8-rag-agent-pydantic-ai.ipynb": "ihsan/week-28/notebooks/8-rag-agent-pydantic-ai.ipynb",
+   "9-pgvector-rag.ipynb": "ihsan/week-28/notebooks/9-pgvector-rag.ipynb",
+   "benefits.md": "ihsan/week-28/data/handbook/benefits.md",
+   "expenses.md": "ihsan/week-28/data/handbook/expenses.md",
+   "onboarding.md": "ihsan/week-28/data/handbook/onboarding.md",
+   "remote-work.md": "ihsan/week-28/data/handbook/remote-work.md",
+   "security.md": "ihsan/week-28/data/handbook/security.md",
+   "vacation.md": "ihsan/week-28/data/handbook/vacation.md",
+   "chroma-collection.png": "ihsan/week-28/data/img/chroma-collection.png",
+   "cosine-similarity-1.jpeg": "ihsan/week-28/data/img/cosine-similarity-1.jpeg",
+   "cosine-similarity-2.jpeg": "ihsan/week-28/data/img/cosine-similarity-2.jpeg",
+   "cosine-triangle.png": "ihsan/week-28/data/img/cosine-triangle.png",
+   "rag-pipeline.jpeg": "ihsan/week-28/data/img/rag-pipeline.jpeg",
+   "__init__.py": "ihsan/week-28/local_utils/__init__.py",
+   "custom-tag.css": "ihsan/week-28/local_utils/custom-tag.css",
+   "printers.py": "ihsan/week-28/local_utils/printers.py"
+  },
+  "all": {
+   "url": "ihsan/week-28/InnovatiCS_Dr_Ihsan_Week28_RAG.zip",
+   "size": "3.3 MB",
+   "count": 23,
+   "label": {
+    "en": "All week 28 files (9 notebooks + handbook + images + local_utils), in the same folders as the course so the notebooks run",
+    "ar": "كل ملفات الأسبوع 28 (9 دفاتر + الدليل + الصور + local_utils) بنفس ترتيب مجلدات الدورة، عشان تشتغل الدفاتر مباشرة"
+   }
+  }
+ },
+ "figures": [
+  {
+   "src": "ihsan/week-28/img/rag-pipeline.jpg",
+   "orig": "ihsan/week-28/data/img/rag-pipeline.jpeg",
+   "session": "28.2",
+   "title": {
+    "en": "The two phases of RAG",
+    "ar": "مرحلتا RAG"
+   },
+   "text": {
+    "en": "The whole system on one page. On the left is ingestion (preparation): source files such as PDF, DOC and TXT are cut into chunks, each chunk becomes a vector, and the vectors are stored and indexed in a vector database, ready to be searched. On the right is the query process: the user's question becomes a vector with the same model, the database returns the most relevant chunks, and the LLM receives the question together with those chunks and writes an answer based on them.",
+    "ar": "النظام كامل في صفحة واحدة. على اليسار مرحلة التجهيز (Ingestion): ملفات المصدر مثل PDF وDOC وTXT تُقطَّع إلى أجزاء، وكل جزء يتحول إلى متجه، وتُخزَّن المتجهات وتُفهرس في قاعدة بيانات متجهات جاهزة للبحث. وعلى اليمين مرحلة الاستعلام: سؤال المستخدم يتحول إلى متجه بالنموذج نفسه، وتعيد القاعدة أقرب الأجزاء له، ثم يستلم النموذج اللغوي السؤال مع هذه الأجزاء ويكتب إجابة مبنية عليها."
+   },
+   "read": [
+    {
+     "en": "Left side, steps 1 to 3: source data → chunking and embedding → vector database. This is done once, or whenever the documents change.",
+     "ar": "الجهة اليسرى، الخطوات 1 إلى 3: بيانات المصدر ← التقطيع والتضمين ← قاعدة المتجهات. تتم مرة واحدة أو عند تغيّر المستندات."
+    },
+    {
+     "en": "Right side, steps 1 to 5: question → question embedding → retrieval of relevant chunks → LLM → augmented answer. This runs for every question.",
+     "ar": "الجهة اليمنى، الخطوات 1 إلى 5: السؤال ← تضمين السؤال ← استرجاع الأجزاء المناسبة ← النموذج اللغوي ← إجابة معزَّزة. تتكرر مع كل سؤال."
+    },
+    {
+     "en": "The top arrow on the right takes the original question straight to the LLM: the prompt holds both the question and the retrieved chunks.",
+     "ar": "السهم العلوي في الجهة اليمنى يوصل السؤال الأصلي مباشرة إلى النموذج: الـ Prompt يحتوي السؤال والأجزاء المسترجعة معًا."
+    },
+    {
+     "en": "Embeddings appear on both sides: the same model must embed the chunks and the question.",
+     "ar": "التضمين يظهر في الجهتين: يجب أن يحسب النموذج نفسه تضمين الأجزاء وتضمين السؤال."
+    }
+   ]
+  },
+  {
+   "src": "ihsan/week-28/img/cosine-similarity-2.jpg",
+   "orig": "ihsan/week-28/data/img/cosine-similarity-2.jpeg",
+   "session": "28.2",
+   "title": {
+    "en": "Word embeddings: meaning as coordinates",
+    "ar": "تضمين الكلمات: المعنى كإحداثيات"
+   },
+   "text": {
+    "en": "Each word is drawn as a point in a 3D space, given by a list of 3 numbers. Words with similar meanings sit close together: wolf, dog and cat form an animals cluster, and banana and apple form a fruits cluster far away from it. The axes carry example labels such as animal-ness or edibility only to help the eye; real models have hundreds of unnamed dimensions.",
+    "ar": "كل كلمة مرسومة كنقطة في فضاء ثلاثي الأبعاد، وتحددها قائمة من 3 أرقام. الكلمات المتقاربة في المعنى تكون قريبة من بعض: الذئب والكلب والقطة تشكّل مجموعة الحيوانات، والموز والتفاح يشكّلان مجموعة الفواكه بعيدًا عنها. المحاور عليها أسماء للتوضيح فقط مثل «حيوانية» أو «قابلية الأكل»، أما النماذج الحقيقية ففيها مئات الأبعاد بلا أسماء."
+   },
+   "read": [
+    {
+     "en": "Each arrow starts at the origin (0, 0, 0) and ends at the word's vector, e.g. dog = [-0.35, 0.65, 0.35].",
+     "ar": "كل سهم يبدأ من نقطة الأصل (0, 0, 0) وينتهي عند متجه الكلمة، مثل dog = [-0.35, 0.65, 0.35]."
+    },
+    {
+     "en": "Short distance and a small angle = similar meaning (high cosine similarity), like dog and cat.",
+     "ar": "مسافة قصيرة وزاوية صغيرة = معنى متقارب (تشابه جيب تمام عالٍ)، مثل الكلب والقطة."
+    },
+    {
+     "en": "Large distance = unrelated meanings, like the animals and the fruits.",
+     "ar": "مسافة كبيرة = معانٍ لا علاقة بينها، مثل الحيوانات والفواكه."
+    },
+    {
+     "en": "The numbers are invented for the picture; Chroma's default model uses 384 numbers per text.",
+     "ar": "الأرقام مخترعة للرسم فقط، والنموذج الافتراضي في Chroma يستخدم 384 رقمًا لكل نص."
+    }
+   ]
+  },
+  {
+   "src": "ihsan/week-28/img/cosine-similarity-1.jpg",
+   "orig": "ihsan/week-28/data/img/cosine-similarity-1.jpeg",
+   "session": "28.2",
+   "title": {
+    "en": "Cosine similarity is an angle",
+    "ar": "تشابه جيب التمام = زاوية"
+   },
+   "text": {
+    "en": "Four word vectors from the origin. The angle between man and king is about 27°, and so is the angle between woman and queen, so both pairs have cosine similarity ≈ 0.89. Cosine similarity only looks at direction: the smaller the angle, the more similar the meaning. As the notebook says, the numbers in this picture are made up; real vectors have hundreds of dimensions, not 3.",
+    "ar": "أربعة متجهات لكلمات تبدأ من نقطة الأصل. الزاوية بين man وking قرابة 27°، وكذلك بين woman وqueen، فتشابه جيب التمام للزوجين ≈ 0.89. التشابه ينظر إلى الاتجاه فقط: كلما صغرت الزاوية زاد تقارب المعنى. وكما يقول الدفتر، الأرقام في الصورة مخترعة، والمتجهات الحقيقية لها مئات الأبعاد لا 3."
+   },
+   "read": [
+    {
+     "en": "θ₁ is the angle between man [−0.58, 0.67, 0.33] and king [−0.15, 0.71, 0.34]; θ₂ is between woman and queen.",
+     "ar": "θ₁ هي الزاوية بين man [−0.58, 0.67, 0.33] وking [−0.15, 0.71, 0.34]، وθ₂ بين woman وqueen."
+    },
+    {
+     "en": "cos(27°) ≈ 0.89, so the Chroma distance would be 1 − 0.89 = 0.11.",
+     "ar": "cos(27°) ≈ 0.89، فتكون المسافة في Chroma ‏1 − 0.89 = 0.11."
+    },
+    {
+     "en": "The dotted lines only mark which two vectors are compared; what counts is the angle, not the length of the arrows.",
+     "ar": "الخطوط المنقّطة تبيّن فقط أي متجهين نقارن، والمهم هو الزاوية لا طول الأسهم."
+    }
+   ]
+  },
+  {
+   "src": "ihsan/week-28/img/cosine-triangle.jpg",
+   "orig": "ihsan/week-28/data/img/cosine-triangle.png",
+   "session": "28.2",
+   "title": {
+    "en": "Working out cosine similarity by hand",
+    "ar": "حساب تشابه جيب التمام يدويًا"
+   },
+   "text": {
+    "en": "A worked example of the formula in the notebook. a = [3, 4] and b = [6, 0] form two sides of a triangle with the angle θ between them. The dot product is 3×6 + 4×0 = 18, the lengths are ‖a‖ = 5 and ‖b‖ = 6, so cos(θ) = 18 / (5 × 6) = 0.6, which is an angle of about 53°.",
+    "ar": "مثال محلول على قانون الدفتر. المتجهان a = [3, 4] وb = [6, 0] ضلعان في مثلث والزاوية بينهما θ. حاصل الضرب النقطي 3×6 + 4×0 = 18، والطولان ‖a‖ = 5 و‖b‖ = 6، إذن cos(θ) = 18 ÷ (5 × 6) = 0.6، وهذا يعادل زاوية تقارب 53°."
+   },
+   "read": [
+    {
+     "en": "‖a‖ = √(3² + 4²) = √25 = 5, which is np.linalg.norm(a) in the code.",
+     "ar": "‖a‖ = √(3² + 4²) = √25 = 5، وهذا هو np.linalg.norm(a) في الكود."
+    },
+    {
+     "en": "a · b = 18 is np.dot(a, b).",
+     "ar": "a · b = 18 هو np.dot(a, b)."
+    },
+    {
+     "en": "Similarity 0.6 means Chroma would show distance 1 − 0.6 = 0.4.",
+     "ar": "تشابه 0.6 يعني أن Chroma سيعرض مسافة 1 − 0.6 = 0.4."
+    }
+   ]
+  },
+  {
+   "src": "ihsan/week-28/img/chroma-collection.jpg",
+   "orig": "ihsan/week-28/data/img/chroma-collection.png",
+   "session": "28.3",
+   "title": {
+    "en": "How a Chroma collection answers a question",
+    "ar": "كيف تجيب مجموعة Chroma عن سؤال"
+   },
+   "text": {
+    "en": "Two paths through the same embedding model. ① Adding: collection.add(...) sends each handbook document through the model, which turns text into numbers, and the collection stores one point per document (vacation, benefits, expenses, security, onboarding, remote-work). ② Asking: collection.query(...) sends \"Can I work from home?\" through the same model, the question lands near the remote-work point, and Chroma returns the nearest document, remote-work.md, with its distance.",
+    "ar": "مساران يمرّان بنموذج التضمين نفسه. ① الإضافة: collection.add(...) يمرّر كل مستند من الدليل على النموذج فيحوّل النص إلى أرقام، وتخزّن المجموعة نقطة لكل مستند (vacation وbenefits وexpenses وsecurity وonboarding وremote-work). ② السؤال: collection.query(...) يمرّر سؤال «Can I work from home?» على النموذج نفسه، فيقع السؤال قرب نقطة remote-work، ويعيد Chroma أقرب مستند وهو remote-work.md مع المسافة."
+   },
+   "read": [
+    {
+     "en": "Blue arrows = indexing (done once); orange arrows = querying (every question).",
+     "ar": "الأسهم الزرقاء = الفهرسة (مرة واحدة)، والأسهم البرتقالية = الاستعلام (مع كل سؤال)."
+    },
+    {
+     "en": "Chroma embeds for you on both paths; you only pass text.",
+     "ar": "Chroma يحسب التضمين بنفسه في المسارين، وأنتِ تمرّرين النص فقط."
+    },
+    {
+     "en": "Close together = similar meaning. In notebook 3 this question returns remote-work.md at distance 0.526.",
+     "ar": "القرب يعني تشابه المعنى. في الدفتر 3 يعيد هذا السؤال remote-work.md على مسافة 0.526."
+    }
+   ]
+  }
  ]
 }
