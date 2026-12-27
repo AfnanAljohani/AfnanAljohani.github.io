@@ -49,7 +49,10 @@ for n in sorted(files):
     g = json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else {}
     F = files[n]
     dl = g.get("downloads", {}).get("files", {})  # files published for download (only when she asks)
-    it = lambda f: {**item(f), **({"url": dl[f["name"]]} if f["name"] in dl else {})}
+    sdl = g.get("downloads", {}).get("sessions", {})
+    def it(f):  # a download link if this file was published: "session/name" first, then the bare name
+        u = dl.get(f'{f["session"]}/{f["name"]}') or dl.get(f["name"])
+        return {**item(f), **({"url": u} if u else {})}
     plan = [r for r in cal["sessions"] if r["w"] == n and not r["s"].startswith("Exam")]
     ids = [s["id"] for s in g.get("sessions", [])] or sorted({f["session"] for f in F if re.match(r"\d", f["session"])}, key=lambda x: float(x))
     stitle = {f["session"]: f["sessionTitle"] for f in F if f["sessionTitle"]}
@@ -64,7 +67,7 @@ for n in sorted(files):
         ih = bool(best and "ihsan" in best["who"].lower())
         sessions.append({
             "id": sid, "title": gs.get("title") or {"en": stitle.get(sid, sid), "ar": stitle.get(sid, sid)},
-            "summary": gs.get("summary"), "points": gs.get("points", []), "hw": gs.get("hw"), "deck": gs.get("deck"),
+            "summary": gs.get("summary"), "points": gs.get("points", []), "hw": gs.get("hw"), "download": sdl.get(sid), "deck": gs.get("deck"),
             "date": best["d"] if best else None, "who": best["who"] if best else None, "mode": best["mode"] if best else None,
             "planTopic": best["t"] if best else None,
             "unit": best["unit"] if best else None, "ihsan": ih,
@@ -161,7 +164,7 @@ out = {
             {"k": {"ar": "التواصل", "en": "Contact"}, "v": None},
             {"k": {"ar": "ساعات المكتب", "en": "Office hours"}, "v": None},
         ],
-        "sessions": [{"unit": f"w{n}", "id": s["id"], "title": s["title"], "planTopic": s["planTopic"], "date": s["date"], "mode": s["mode"], "summary": s["summary"], "points": s["points"], "hw": s["hw"]} for n, s in ih_sessions],
+        "sessions": [{"unit": f"w{n}", "id": s["id"], "title": s["title"], "planTopic": s["planTopic"], "date": s["date"], "mode": s["mode"], "summary": s["summary"], "points": s["points"], "hw": s["hw"], "download": s.get("download"), "n": n} for n, s in ih_sessions],
         "files": [{"unit": f"w{n}", "session": s["id"], "type": f["kind"], "name": f["name"], "url": f.get("url")} for n, s in ih_sessions for f in s["files"]],
         "posts": [], "emphasis": ih_emph,
     },

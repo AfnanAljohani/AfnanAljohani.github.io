@@ -1,0 +1,5 @@
+{
+ "note": "summaries: {name, title:{ar,en}, week, desc:{ar,en}, url}; sites: {name, title, desc, url}. https links only.",
+ "summaries": [],
+ "sites": []
+}

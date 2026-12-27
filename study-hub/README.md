@@ -76,3 +76,17 @@ drop the notebook in `python-ar/notebooks/` and rerun the script.
 
 The track also has an interactive lab (`#python-ar-lab`): `python-ar/InnovatiCS_Week_2_Python_Arabic_Interactive.html`
 (InnovatiCS AI • EWA), published unchanged and embedded on the track page with full-page, full-screen and download buttons.
+
+
+## Session pages, week circles, trainees (Dec 2026)
+
+- Every InnovatiCS session has its own page: `#innovatics-week-N-sX.Y` (summary, key points, homework,
+  an HTML mind map built from the session's concepts, week-map nodes, points and mistakes, explained
+  figures, concepts, code, mistakes, quiz and files). Session cards elsewhere are short and link there.
+- Weeks are shown as 40 circles from the program plan (`data/calendar.json`): coloured = has notes,
+  faded = not in yet, outlined = the current week. The Dr. Ihsan section has the same circles with only
+  his weeks (5, 7, 28) coloured.
+- Dr. Ihsan's files are downloadable: `ihsan/week-05/` (session 5.3), `ihsan/week-07/` (session 7.4,
+  plus the 8 notebook plots explained in `img/`) and `ihsan/week-28/`, with a zip per session.
+  Download keys in a week file can be `"session/name"` so a shared file name only links in its session.
+- `#trainees` lists trainee summaries and websites from `data/trainees.json` (empty until they are sent).

@@ -75,6 +75,7 @@ function route() {
     return;
   }
   if (h === 'interviews') { view('interviews', renderInterviews, afterInterviews); return mark('interviews'); }
+  if (h === 'trainees') { view('trainees', renderTrainees); return mark('trainees'); }
   const am = h.match(/^athar(?:-(.+))?$/);
   if (am && ATH) {
     view('athar', renderAthar, afterAthar); mark('athar');
@@ -85,6 +86,11 @@ function route() {
   const m = h.match(/^(kaust|innovatics)(?:-(.+))?$/);
   if (!m || !TR[m[1]]) { view('home', renderHome, afterHome); return mark('home'); }
   const tr = TR[m[1]], rest = m[2] || '';
+  const sm = rest.match(/^week-(\d+)-s(\d+(?:\.\d+)?)$/);
+  if (sm) {
+    const unit = findUnit(tr, sm[1]), se = unit && (unit.sessions || []).find(x => x.id === sm[2]);
+    if (se) { view(h, () => renderSession(tr, unit, se), () => afterSession(tr, unit, se)); return mark(se.ihsan ? 'ihsan' : tr.id); }
+  }
   const u = rest.match(/^(?:week|topic)-(.+)$/);
   if (u) {
     const unit = findUnit(tr, u[1]);
@@ -155,7 +161,7 @@ function renderHome() {
   </section>
   <section class="band" id="tracks"><span class="lbl">01 · tracks</span>
     <h2>${L('اختاري المسار', 'Pick a track')}</h2>
-    <div class="tracks">${ORDER.map(k => trackCard(TR[k])).join('')}${PYAR ? pyCard() : ''}${interviewCard()}${ATH ? atharCard() : ''}</div>
+    <div class="tracks">${ORDER.map(k => trackCard(TR[k])).join('')}${PYAR ? pyCard() : ''}${interviewCard()}${ATH ? atharCard() : ''}${trnCard()}</div>
     ${calCard()}
   </section>`;
 }
@@ -216,8 +222,9 @@ const SEC = {
     const cd = t => { const m = t.match(/\d{4}-\d{2}-\d{2}/); if (!m) return ''; const d = Math.round((new Date(m[0] + 'T00:00') - today) / 864e5); return d >= 0 ? `<span class="cd">${L(`باقي ${d} يوم`, `${d} days left`)}</span>` : ''; };
     const posts = ih.posts.length ? `<ul class="posts">${ih.posts.map(p => `<li><time>${esc(p.date)} ${cd(p.text)}</time><p>${esc(p.text)}</p></li>`).join('')}</ul>`
       : `<p class="empty">${L('لما ترفعين تصدير قناة تيليجرام، منشوراته (المواعيد، التسليمات، النصائح) تنجمع هنا، الأحدث أولًا.', 'Once the Telegram channel export is added, his posts (deadlines, submissions, tips) collect here, newest first.')}</p>`;
-    const ses = (ih.sessions || []).map(x => `<article class="sc"><div class="sh"><span class="sid">S${esc(x.id)}</span><div><h4>${TE(x.title)}</h4><span class="small">${fmtD(x.date)}${x.mode ? ' · ' + esc(x.mode) : ''}</span>${x.planTopic ? `<span class="small" style="display:block">${L('بخطة البرنامج:', 'In the program plan:')} ${esc(x.planTopic)}</span>` : ''}</div></div>${x.summary ? `<p>${TE(x.summary)}</p>` : ''}${x.points && x.points.length ? `<ul>${x.points.map(p => `<li>${TE(p)}</li>`).join('')}</ul>` : ''}${x.hw ? `<p class="hw"><b>${L('🏠 الواجب', '🏠 Homework')}</b> ${TE(x.hw)}</p>` : ''}<button class="sl" data-opensess="${tr.id}|${esc(x.unit)}|${esc(x.id)}">${L('افتحي الجلسة', 'Open session')}</button></article>`).join('');
+    const ses = (ih.sessions || []).map(x => { const u = findUnit(tr, String(x.n)), se = u && (u.sessions || []).find(y => y.id === x.id); return se ? sessCard(tr, u, se) : ''; }).join('');
     return head(tr, i, 'dr. ihsan', L('د. إحسان', 'Dr. Ihsan'), L('كل اللي يخص المدرّب في مكان واحد: جلساته، ملفاته، تنبيهاته، وأسئلة على أسلوبه.', 'Everything from the instructor in one place: his sessions, files, alerts, and questions in his style.')) +
+      (CALD ? weekCircles(tr, true) : '') +
       (ses ? `<h3 class="h3s"><span class="n">↳</span>${L('جلساته في البرنامج', 'His sessions in the program')}</h3><div class="sessg">${ses}</div>` : '') +
       `<div class="ih"><div class="pf"><div class="av">${esc(ih.initials)}</div><h3>${TE(ih.name)}</h3><p class="small">${L('مدرّب برنامج Build AI', 'Build AI instructor')}</p>
         <dl>${ih.profile.map(f => `<div><dt>${TE(f.k)}</dt><dd>${f.items && f.items.length ? `<ul class="teach">${f.items.map(x => `<li>${TE(x)}</li>`).join('')}</ul>` : f.v ? TE(f.v) : `<span class="tag">${L('يُضاف لاحقًا', 'add later')}</span>`}</dd></div>`).join('')}</dl></div>
@@ -232,12 +239,12 @@ const SEC = {
   },
   weeks(tr, i, s) {
     return head(tr, i, tr.id === 'kaust' ? 'topics' : 'weeks', T(s.t), tr.id === 'kaust' ? L('كل موضوع فيه ملخص وكروت وخريطة.', 'Each topic has a summary, cards and a map.') : L('كل أسبوع: ملخص، سلايدات، كود، خريطة مفاهيم، وإعلانات.', 'Each week: summary, slides, code, concept map and announcements.')) +
-      `<div class="unitgrid">${tr.units.map(u => `<a class="uc" href="${unitHash(tr, u)}" style="--acc:${u.acc}">
+      (tr.id === 'innovatics' && CALD ? weekCircles(tr, false) : `<div class="unitgrid">${tr.units.map(u => `<a class="uc" href="${unitHash(tr, u)}" style="--acc:${u.acc}">
         ${isDone(tr, u) ? `<span class="ok">✓ ${L('خلصت', 'done')}</span>` : ''}
         <h3><span class="n">${u.kind === 'week' ? u.n : u.n}</span>${u.kind === 'week' ? TE(u.title) : TE(u.title)}</h3>
         <p>${T(u.bigIdea)}</p>
         <div class="meta">${u.dates ? `<span class="tag mi">${fmtD(u.dates.from)} – ${fmtD(u.dates.to)}</span>` : ''}${u.sessions ? `<span class="tag">${u.sessions.length} ${L('جلسات', 'sessions')}</span>` : ''}${u.counts ? `<span class="tag">${u.counts.slides} ${L('سلايدات', 'decks')} · ${u.counts.code} ${L('كود', 'code')}</span>` : ''}${u.sessions && u.sessions.some(x => x.ihsan) ? `<span class="tag am">Dr. Ihsan</span>` : ''}${u.slides.length ? `<span class="tag">${u.slides.length} ${L('شريحة', 'slides')}</span>` : ''}${u.code.length ? `<span class="tag mi">${u.code.length} ${L('كود', 'code')}</span>` : ''}${u.posts.length ? `<span class="tag am">${u.posts.length} ${L('إعلان', 'posts')}</span>` : ''}${u.cards ? `<span class="tag">${u.cards.length} ${L('كرت', 'cards')}</span>` : ''}</div>
-      </a>`).join('')}</div>` + (tr.unsorted && tr.unsorted.length ? `<div class="box" style="margin-top:16px"><h3><i></i>${L('ملفات بدون أسبوع', 'Unsorted')}</h3><ul>${tr.unsorted.map(x => `<li>${esc(x.name)} <span class="small">${esc(x.hint)}</span></li>`).join('')}</ul></div>` : '');
+      </a>`).join('')}</div>`) + (tr.unsorted && tr.unsorted.length ? `<div class="box" style="margin-top:16px"><h3><i></i>${L('ملفات بدون أسبوع', 'Unsorted')}</h3><ul>${tr.unsorted.map(x => `<li>${esc(x.name)} <span class="small">${esc(x.hint)}</span></li>`).join('')}</ul></div>` : '');
   },
   maps(tr, i) {
     return head(tr, i, 'mind maps', L('الخرائط الذهنية', 'Mind maps'), L('مركز وفروع مرقّمة، مبنية من المحتوى نفسه.', 'A center with numbered branches, built from the content itself.')) +
@@ -557,7 +564,7 @@ function fileRows(fs) {
 function filesView(tr, u) {
   return `${u.download ? dlBar(u) : `<p class="small">${L(`الملفات الأصلية عندك في مجلد الأسبوع ${u.n} المضغوط، وما انرفعت على الموقع. هنا أسماؤها مرتبة حسب الجلسات.`, `The original files are in your week ${u.n} zip folder and aren't published here. This lists them by session.`)}</p>`}
     ${u.sessions.map(se => `<section class="sess" id="sess-${esc(se.id)}"><div class="sh"><span class="sid">S${esc(se.id)}</span><div><h3>${TE(se.title)}</h3><p class="small">${se.date ? fmtD(se.date) + ' · ' : ''}${esc(se.who || '')}${se.mode ? ' · ' + esc(se.mode) : ''}${se.ihsan ? ` <a class="tag am" href="#innovatics-ihsan">Dr. Ihsan</a>` : ''}</p></div></div>
-      ${se.summary ? `<p>${TE(se.summary)}</p>` : ''}${se.files.length ? fileRows(se.files) : `<p class="small">${L('ما فيه ملفات لهالجلسة.', 'No files for this session.')}</p>`}</section>`).join('')}
+      ${se.summary ? `<p><a class="sl" href="${sessHash(tr, u, se.id)}">${L('ادخلي الجلسة ←', 'Open session →')}</a>${se.download ? ` <a class="sl" href="${esc(se.download.url)}" download>⬇ ${L('تحميل ملفات الجلسة', 'Download session files')} <bdi dir="ltr">zip · ${esc(se.download.size)}</bdi></a>` : ''}</p>` : ''}${se.files.length ? fileRows(se.files) : `<p class="small">${L('ما فيه ملفات لهالجلسة.', 'No files for this session.')}</p>`}</section>`).join('')}
     ${(u.extras || []).map(g => `<section class="sess" id="sess-${esc(g.key)}"><div class="sh"><span class="sid">+</span><div><h3>${TE(g.h)}</h3></div></div>${fileRows(g.files)}</section>`).join('')}`;
 }
 const TYP = { definition: { ar: 'تعريف', en: 'Definition' }, formula: { ar: 'قانون', en: 'Formula' }, code: { ar: 'كود', en: 'Code' }, watch: { ar: 'انتبهي', en: 'Watch out' }, tip: { ar: 'نصيحة', en: 'Tip' } };
@@ -577,20 +584,23 @@ function codeLines(file, from, to) {
   const lines = file.content.split('\n');
   return `<div class="code">${lines.slice(from - 1, to).map((l, i) => `<span class="ln hl" data-n="${from + i}">${esc(l)}</span>`).join('')}</div>`;
 }
-function sumWeek(tr, u) {
-  const has = u.slides.length > 0;
-  if (!u.ready) return `<p class="empty">${L('ملخص هذا الأسبوع ينكتب من السلايدات بعد ما تنرفع.', 'This week\'s summary is written from the slides once they are uploaded.')}</p>`;
-  const sess = (u.sessions || []).filter(se => se.summary);
-  const ic = u.inCode.map(x => {
+function icHtml(u) {
+  return u.inCode.map(x => {
     const fi = u.code.findIndex(f => f.name === x.file), f = u.code[fi], c = u.concepts.find(y => y.id === x.concept);
     if (x.snippet) return `<div class="snip"><div class="hd"><b>${c ? TE(c.name) : esc(x.concept)}</b><span class="btn" title="${L('اسم النوتبوك في ملفات الأسبوع', 'Notebook name in the week files')}"><code>${esc(x.file)}</code>${x.session ? ' · ' + sessTag(x.session) : ''}</span></div><p>${TE(x.text)}</p><div class="code">${hlLines(x.snippet).map((l, i) => `<span class="ln" data-n="${i + 1}">${l}</span>`).join('')}</div><p class="small">${L('مثال قصير مكتوب للتوضيح.', 'A short example written for illustration.')}</p></div>`;
     const body = f && f.kind === 'ipynb' && x.cell ? `<div class="code">${(f.cells[x.cell - 1]?.source || '').split('\n').map((l, i) => `<span class="ln hl" data-n="${i + 1}">${esc(l)}</span>`).join('')}</div>` : codeLines(f, x.lines?.[0], x.lines?.[1]);
     if (fi < 0) return '';
     return `<div class="snip"><div class="hd"><b>${c ? TE(c.name) : esc(x.concept)}</b><button class="btn" data-file="${fi}" data-hl="${x.lines ? x.lines.join('-') : x.cell ? 'c' + x.cell : ''}"><code>${esc(x.file)}</code> ${x.lines ? `· L${x.lines[0]}${x.lines[1] !== x.lines[0] ? '–' + x.lines[1] : ''}` : x.cell ? `· cell ${x.cell}` : ''}</button></div><p>${TE(x.text)}</p>${body}</div>`;
   }).join('');
+}
+function sumWeek(tr, u) {
+  const has = u.slides.length > 0;
+  if (!u.ready) return `<p class="empty">${L('ملخص هذا الأسبوع ينكتب من السلايدات بعد ما تنرفع.', 'This week\'s summary is written from the slides once they are uploaded.')}</p>`;
+  const sess = (u.sessions || []).filter(se => se.summary);
+  const ic = icHtml(u);
   return `<div class="bigi"><span class="lbl">1 · the big idea</span>${TE(u.bigIdea)}</div>${u.download ? dlBar(u) : ''}
     ${sess.length ? `<h3 class="h3s"><span class="n">↳</span>${L('جلسات الأسبوع', 'This week\'s sessions')}</h3>
-    <div class="sessg">${sess.map(se => `<article class="sc"><div class="sh"><span class="sid">S${esc(se.id)}</span><div><h4>${TE(se.title)}</h4><span class="small">${[se.date ? fmtD(se.date) : '', se.who && !se.ihsan ? esc(se.who) : ''].filter(Boolean).join(' · ')}</span>${se.ihsan ? ` <a class="tag am" href="#innovatics-ihsan">Dr. Ihsan</a>` : ''}</div></div><p>${TE(se.summary)}</p>${se.points && se.points.length ? `<ul>${se.points.map(x => `<li>${TE(x)}</li>`).join('')}</ul>` : ''}${se.hw ? `<p class="hw"><b>${L('🏠 الواجب', '🏠 Homework')}</b> ${TE(se.hw)}</p>` : ''}<button class="sl" data-sess="${esc(se.id)}">${L('ملفات الجلسة', 'Session files')}</button></article>`).join('')}</div>` : ''}
+    <div class="sessg">${sess.map(se => sessCard(tr, u, se)).join('')}</div>` : ''}
     ${figsView(u)}
     <h3 class="h3s"><span class="n">2</span>${L('المفاهيم الأساسية', 'Key concepts')}</h3>
     <div class="ccs">${u.concepts.map(c => `<article class="cc" data-t="${c.type}"><span class="ty">${TE(TYP[c.type])}</span><h4>${TE(c.name)}</h4>${c.formula ? `<div class="fx">${esc(c.formula)}</div>` : ''}<p>${TE(c.text)}</p><div class="ft">${srcChip(c, u)}${crossRefs(tr, u, c)}</div></article>`).join('')}</div>
@@ -683,22 +693,144 @@ function codeWire(tr, u) {
 }
 const loadScript = src => new Promise((res, rej) => { if ([...document.scripts].some(s => s.src === src)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
 
+
+/* ---------- sessions: compact cards + a page per session ---------- */
+const sessHash = (tr, u, sid) => `${unitHash(tr, u)}-s${sid}`;
+function sessCard(tr, u, se) {
+  const nc = (u.concepts || []).filter(c => c.session === se.id).length, ng = (u.figures || []).filter(f => f.session === se.id).length, nf = (se.files || []).length;
+  const meta = [se.date ? fmtD(se.date) : '', se.who && !se.ihsan ? esc(se.who) : ''].filter(Boolean).join(' · ');
+  return `<a class="sc scl" href="${sessHash(tr, u, se.id)}"><div class="sh"><span class="sid">S${esc(se.id)}</span><div><h4>${TE(se.title)}</h4><span class="small">${meta}</span>${se.ihsan ? ' <span class="tag am">Dr. Ihsan</span>' : ''}</div></div>
+    <div class="scm">${nc ? `<span>${L('مفاهيم', 'concepts')} ${nc}</span>` : ''}${ng ? `<span>${L('صور مشروحة', 'figures')} ${ng}</span>` : ''}${nf ? `<span>${L('ملفات', 'files')} ${nf}</span>` : ''}${se.download ? `<span class="dlok">⬇ ${L('للتحميل', 'downloadable')}</span>` : ''}</div>
+    <span class="enter">${L('ادخلي الجلسة ←', 'Open session →')}</span></a>`;
+}
+const shortL = o => { const f = t => { if (!t) return t; const c = t.search(/[:：]/); if (c > 3 && c < 44) return t.slice(0, c); return t.split(/\s+/).slice(0, 4).join(' '); }; return { ar: f(o.ar || o.en), en: f(o.en || o.ar) }; };
+function sessMap(u, se) {
+  const br = [], on = x => x.session === se.id;
+  const cs = (u.concepts || []).filter(on);
+  if (cs.length) br.push({ id: 'c', label: { ar: 'المفاهيم', en: 'Concepts' }, def: { ar: 'مفاهيم هذه الجلسة. اضغطي على أي مفهوم لتقرئي تعريفه.', en: 'This session\'s concepts. Tap one to read its definition.' }, children: cs.map((c, i) => ({ id: 'c' + i, label: c.name, def: c.text })) });
+  ((u.map && u.map.branches) || []).forEach((b, bi) => {
+    const ch = (b.children || []).filter(on);
+    if (ch.length || on(b)) br.push({ id: 'm' + bi, label: b.label, def: b.def, children: ch.map((c, i) => ({ id: `m${bi}-${i}`, label: c.label, def: c.def })) });
+  });
+  if ((se.points || []).length) br.push({ id: 'p', label: { ar: 'أفكار الجلسة', en: 'Key ideas' }, def: se.summary, children: se.points.slice(0, 5).map((p, i) => ({ id: 'p' + i, label: shortL(p), def: p })) });
+  const ms = (u.mistakes || []).filter(on);
+  if (ms.length) br.push({ id: 'x', label: { ar: 'انتبهي', en: 'Watch out' }, def: { ar: 'أخطاء شائعة في هذه الجلسة.', en: 'Common mistakes in this session.' }, children: ms.map((m, i) => ({ id: 'x' + i, label: shortL(m.text), def: m.text })) });
+  if (se.hw) br.push({ id: 'h', label: { ar: 'الواجب', en: 'Homework' }, def: se.hw, children: [] });
+  return { root: se.title, branches: br };
+}
+function smmView(mm) {
+  if (!mm.branches.length) return `<p class="small">${L('ما فيه محتوى كافٍ لخريطة هالجلسة.', 'Not enough content for a map of this session.')}</p>`;
+  return `<div class="smm"><div class="smm-root">${TE(mm.root)}</div><div class="smm-brs">${mm.branches.map((b, i) => `<div class="smm-b" style="--c:${MMC[(i + 1) % MMC.length]}"><button class="smm-h" data-k="${i}">${TE(b.label)}</button>${b.children.length ? `<ul>${b.children.map((c, j) => `<li><button data-k="${i}-${j}">${TE(c.label)}</button></li>`).join('')}</ul>` : ''}</div>`).join('')}</div>
+    <div class="smm-info" id="smmi" aria-live="polite"><p class="small">${L('اضغطي على أي فكرة أو فرع عشان يطلع شرحه هنا.', 'Tap any idea or branch to see its explanation here.')}</p></div></div>`;
+}
+function renderSession(tr, u, se) {
+  const ss = (u.sessions || []).filter(x => x.summary || (x.files || []).length), i = ss.indexOf(se), prev = ss[i - 1], next = ss[i + 1];
+  const on = x => x.session === se.id, v = { ...u, concepts: u.concepts.filter(on), inCode: u.inCode.filter(on), mistakes: u.mistakes.filter(on), quiz: u.quiz.filter(on), figures: (u.figures || []).filter(on) };
+  const meta = [se.date ? fmtD(se.date) : '', se.who ? esc(se.who) : '', se.mode ? esc(se.mode) : ''].filter(Boolean).join(' · ');
+  const ic = icHtml(v), nq = tr.questions.filter(q => q.sec === u.id && q.session === se.id).length;
+  let n = 0; const H = (ar, en, id = '') => `<h3 class="h3s"${id ? ` id="${id}"` : ''}><span class="n">${++n}</span>${L(ar, en)}</h3>`;
+  return `<section class="band thead" style="--acc:${u.acc}">
+    <nav class="crumbs"><a href="#home">${L('الرئيسية', 'Home')}</a> › <a href="#${tr.id}">${esc(tr.name.en)}</a> › <a href="${unitHash(tr, u)}">${T(unitName(tr, u))}</a> › <span>S${esc(se.id)}</span></nav>
+    <span class="lbl">session ${esc(se.id)} · week ${pad(u.n)}</span>
+    <h1>${TE(se.title)}</h1>
+    <p class="small smeta">${meta}${se.ihsan ? ' <a class="tag am" href="#innovatics-ihsan">Dr. Ihsan</a>' : ''}</p>
+    <div class="acts"><a class="go" href="${unitHash(tr, u)}">${L('↩ رجوع للأسبوع', '↩ Back to the week')}</a>
+      ${se.download ? `<a class="go on" href="${esc(se.download.url)}" download>⬇ ${L('تحميل ملفات الجلسة', 'Download session files')} <span class="small"><bdi dir="ltr">zip · ${esc(se.download.size)}</bdi></span></a>` : ''}
+      <button class="go" id="sask">${L('اسألي عنها', 'Ask about it')}</button>
+      ${prev ? `<a class="go" href="${sessHash(tr, u, prev.id)}">${L('→ الجلسة السابقة', '← Previous session')}</a>` : ''}${next ? `<a class="go" href="${sessHash(tr, u, next.id)}">${L('الجلسة التالية ←', 'Next session →')}</a>` : ''}</div>
+  </section>
+  <section class="band" style="padding-top:20px;--acc:${u.acc}"><div class="sesp">
+    ${se.summary ? `<div class="bigi"><span class="lbl">${L('ملخص الجلسة', 'session summary')}</span>${TE(se.summary)}</div>` : ''}
+    ${(se.points || []).length ? H('أهم النقاط', 'Key points') + `<ul class="spts">${se.points.map(p => `<li>${TE(p)}</li>`).join('')}</ul>` : ''}
+    ${se.hw ? `<p class="hw shw"><b>${L('🏠 الواجب', '🏠 Homework')}</b> ${TE(se.hw)}</p>` : ''}
+    ${H('خريطة الفهم الذهنية', 'Mind map')}
+    ${smmView(sessMap(u, se))}
+    ${figsView(v)}
+    ${v.concepts.length ? H('المفاهيم', 'Concepts') + `<div class="ccs">${v.concepts.map(c => `<article class="cc" data-t="${c.type}"><span class="ty">${TE(TYP[c.type])}</span><h4>${TE(c.name)}</h4>${c.formula ? `<div class="fx">${esc(c.formula)}</div>` : ''}<p>${TE(c.text)}</p></article>`).join('')}</div>` : ''}
+    ${ic ? H('في الكود', 'In code') + ic : ''}
+    ${v.mistakes.length ? H('أخطاء شائعة', 'Common mistakes') + `<ul class="mis">${v.mistakes.map(m => `<li><span>${TE(m.text)}</span></li>`).join('')}</ul>` : ''}
+    ${v.quiz.length ? H('اختبري نفسك', 'Test yourself') + `<div class="tq">${v.quiz.map((q, k) => `<details><summary>${k + 1}. ${TE(q.q)}</summary><div class="an"><span>${TE(q.a)}</span></div></details>`).join('')}</div>` : ''}
+    ${H('ملفات الجلسة', 'Session files', 'sfiles')}
+    ${se.download ? `<div class="dlbar"><div><b>${L('ملفات هالجلسة متاحة للتحميل', 'This session\'s files are available to download')}</b><p class="small">${TE(se.download.label)}</p></div><a class="go" href="${esc(se.download.url)}" download>${L('تحميل الكل', 'Download all')} <span class="small"><bdi dir="ltr">zip · ${esc(se.download.size)}</bdi></span></a></div>` : ''}
+    ${(se.files || []).length ? fileRows(se.files) : `<p class="small">${L('ما فيه ملفات لهالجلسة.', 'No files for this session.')}</p>`}
+    <div class="qnav" style="margin-top:18px">${nq ? `<button class="go" id="sprac">${L(`تدرّبي (${nq} سؤال من هالجلسة ضمن أسئلة الأسبوع)`, `Practice (${nq} questions from this session in the week set)`)}</button>` : ''}<a class="go" href="${unitHash(tr, u)}">${L('↩ رجوع للأسبوع', '↩ Back to the week')}</a></div>
+  </div></section>`;
+}
+function afterSession(tr, u, se) {
+  setLang(lang());
+  const mm = sessMap(u, se), info = $('#smmi');
+  $$('.smm [data-k]').forEach(b => b.addEventListener('click', () => {
+    const [i, j] = b.dataset.k.split('-').map(Number), br = mm.branches[i], n = j >= 0 ? br.children[j] : br;
+    $$('.smm [data-k]').forEach(x => x.classList.toggle('on', x === b));
+    info.innerHTML = `<h4>${TE(n.label)}</h4>${n.def ? `<p>${TE(n.def)}</p>` : ''}${j >= 0 ? `<p class="small">${L('من فرع:', 'Branch:')} ${TE(br.label)}</p>` : ''}`;
+  }));
+  $$('.sesp [data-sess]').forEach(b => b.addEventListener('click', () => { const t = b.dataset.sess; if (t === se.id) $('#sfiles').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); else if ((u.sessions || []).some(x => x.id === t)) location.hash = sessHash(tr, u, t); }));
+  $('#sask').addEventListener('click', () => openChat(tr.id + ':' + u.id));
+  const pr = $('#sprac'); pr && pr.addEventListener('click', () => goPractice(tr, u.id));
+}
+
+/* ---------- week circles 1–40 (whole program plan) ---------- */
+function weekCircles(tr, ihsanOnly) {
+  const ws = [...new Set(CALD.sessions.map(r => r.w).filter(Boolean))].sort((a, b) => a - b);
+  const t = todayK();
+  const curW = (CALD.sessions.find(r => r.d >= t) || {}).w;
+  const topic = w => { const rs = CALD.sessions.filter(r => r.w === w); if (rs.some(isExamR)) return { ar: 'اختبارات', en: 'Exams' }; const x = (rs[0] || {}).t || ''; return { ar: x, en: x }; };
+  const cells = ws.map(w => {
+    const u = tr.units.find(x => x.kind === 'week' && x.n === w && x.ready);
+    const ihs = u ? (u.sessions || []).filter(x => x.ihsan) : [];
+    const active = ihsanOnly ? ihs.length > 0 : !!u;
+    const lab = active && u ? (ihsanOnly && ihs.length === 1 ? ihs[0].title : u.title) : topic(w);
+    const href = !active ? '' : ihsanOnly && ihs.length === 1 ? sessHash(tr, u, ihs[0].id) : unitHash(tr, u);
+    const cls = `wc${active ? ' on' : ''}${w === curW ? ' now' : ''}${u && isDone(tr, u) ? ' done' : ''}`;
+    const inner = `<span class="ring"><b>${w}</b></span><span class="wt">${active ? TE(lab) : T(lab)}</span>${w === curW ? `<span class="wnow">${L('الأسبوع الحالي', 'this week')}</span>` : ''}`;
+    return active ? `<a class="${cls}" href="${href}" style="--acc:${u.acc}" title="${esc(lab.en || '')}">${inner}</a>` : `<div class="${cls}" title="${esc((lab.en || '').slice(0, 80))}">${inner}</div>`;
+  }).join('');
+  const n = ihsanOnly ? tr.units.filter(u => u.ready && (u.sessions || []).some(x => x.ihsan)).length : tr.units.filter(u => u.ready).length;
+  const legend = ihsanOnly ? L(`الملوّن = أسبوع درّسنا فيه د. إحسان (${n} من ${ws.length})، والباهت ما درّس فيه.`, `Coloured = a week Dr. Ihsan taught us (${n} of ${ws.length}); faded = he didn't teach that week.`)
+    : L(`الملوّن = أسبوع ملخصه موجود (${n} من ${ws.length})، والباهت لسه ما وصلت ملفاته. اضغطي على أي دائرة ملوّنة.`, `Coloured = a week with notes (${n} of ${ws.length}); faded = files not in yet. Tap any coloured circle.`);
+  return `${ihsanOnly ? `<h3 class="h3s"><span class="n">↳</span>${L('أسابيعه في البرنامج', 'His weeks in the program')}</h3>` : ''}<p class="small wlegend">${legend}</p><div class="wcirc${ihsanOnly ? ' ih' : ''}">${cells}</div>`;
+}
+
+/* ---------- trainees: summaries and websites (filled in later) ---------- */
+let TRN = null;
+function renderTrainees() {
+  const sm = (TRN && TRN.summaries) || [], st = (TRN && TRN.sites) || [];
+  const nm = x => typeof x === 'object' ? TE(x) : esc(x || '');
+  const card = (x, kind) => `<article class="trn"><h4>${nm(x.title || x.name)}</h4>${x.name && x.title ? `<p class="small">${esc(x.name)}${x.week ? ` · ${L('الأسبوع', 'week')} ${esc(x.week)}` : ''}</p>` : ''}${x.desc ? `<p>${nm(x.desc)}</p>` : ''}${x.url && /^https:\/\//.test(x.url) ? `<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">${kind === 'site' ? L('افتحي الموقع ↗', 'Open site ↗') : L('افتحي الملخص ↗', 'Open summary ↗')}</a>` : ''}</article>`;
+  const empty = (ar, en) => `<p class="empty">${L(ar, en)}</p>`;
+  return `<section class="band thead">
+    <nav class="crumbs"><a href="#home">${L('الرئيسية', 'Home')}</a> › <span>${L('المتدربين', 'Trainees')}</span></nav>
+    <span class="lbl">trainees · summaries & sites</span>
+    <h1>${L('ملخصات المتدربين ومواقعهم', 'Trainee summaries & websites')}</h1>
+    <p class="lead">${L('ملخصات ومواقع زملاء دفعة الذكاء الاصطناعي في مكان واحد، مع اسم صاحب كل عمل.', 'Summaries and websites from the AI batch, in one place, each credited to its author.')}</p>
+  </section>
+  <section class="band"><h3 class="h3s"><span class="n">1</span>${L('ملخصات المتدربين', 'Trainee summaries')} <span class="small">(${sm.length})</span></h3>
+    ${sm.length ? `<div class="trng">${sm.map(x => card(x, 'sum')).join('')}</div>` : empty('لسه ما انضافت ملخصات. أول ما توصلني أحطها هنا، كل ملخص باسم صاحبه.', 'No summaries yet. They will appear here, each with its author\'s name.')}
+    <h3 class="h3s"><span class="n">2</span>${L('مواقع المتدربين', 'Trainee websites')} <span class="small">(${st.length})</span></h3>
+    ${st.length ? `<div class="trng">${st.map(x => card(x, 'site')).join('')}</div>` : empty('لسه ما انضافت مواقع. أول ما توصلني الروابط أحطها هنا.', 'No websites yet. Links will appear here once they are added.')}
+  </section>`;
+}
+function trnCard() {
+  const n = TRN ? (TRN.summaries || []).length + (TRN.sites || []).length : 0;
+  return `<article class="trk xtra" style="--acc:#b48cff"><span class="lbl">trainees</span><h3>${L('ملخصات المتدربين ومواقعهم', 'Trainee summaries & sites')}</h3><p>${n ? L(`${n} عمل من زملاء الدفعة.`, `${n} items from the batch.`) : L('تنضاف قريبًا: ملخصات زملاء الدفعة ومواقعهم.', 'Coming soon: summaries and websites from the batch.')}</p><a class="go" href="#trainees">${L('افتحي', 'Open')}</a></article>`;
+}
+
 /* concept map (radial tree, pan + zoom) */
-function cmap(tr, u) {
-  const box = $('#cmv'), info = $('#cmi'), m = u.map;
+function cmap(tr, u, m = u.map, fname = u.id, o = {}) {
+  const box = $('#cmv'), info = $('#cmi');
   const nodes = [{ id: 'root', label: m.root, x: 0, y: 0, d: 0, col: '#3fe0ff' }], edges = [];
-  const B = m.branches, R1 = 200, R2 = 360;
+  const B = m.branches, R1 = o.R1 || 200, R2 = o.R2 || 360;
   B.forEach((b, i) => {
     const ang = -Math.PI / 2 + i * 2 * Math.PI / B.length, col = MMC[(i + 1) % MMC.length];
     nodes.push({ id: b.id, label: b.label, def: b.def, slide: b.slide, x: R1 * Math.cos(ang), y: R1 * Math.sin(ang), d: 1, col }); edges.push(['root', b.id, col]);
-    const ch = b.children || [], spread = Math.min(1.0, 2 * Math.PI / B.length * 0.85);
+    const ch = b.children || [], spread = Math.min(o.cap || 1.0, 2 * Math.PI / B.length * (o.sp || 0.85));
     ch.forEach((c, j) => {
-      const a2 = ang + (ch.length === 1 ? 0 : -spread / 2 + spread * j / (ch.length - 1)), r2 = R2 + (j % 2 ? 70 : 0);
+      const a2 = ang + (ch.length === 1 ? 0 : -spread / 2 + spread * j / (ch.length - 1)), r2 = R2 + (j % 2 ? (o.alt || 70) : 0);
       nodes.push({ id: c.id, label: c.label, def: c.def, slide: c.slide, x: r2 * Math.cos(a2), y: r2 * Math.sin(a2), d: 2, col }); edges.push([b.id, c.id, col]);
     });
   });
   const by = Object.fromEntries(nodes.map(n => [n.id, n]));
-  const vb = { x: -600, y: -520, w: 1200, h: 1040 }, init = { ...vb };
+  const vb = o.vb ? { ...o.vb } : { x: -600, y: -520, w: 1200, h: 1040 }, init = { ...vb };
   const draw = () => {
     const l = lang();
     const lab = n => { const t = n.label[l] || n.label.en; return t.length > 26 ? t.slice(0, 25) + '…' : t; };
@@ -727,7 +859,7 @@ function cmap(tr, u) {
     const svg = box.querySelector('svg').cloneNode(true); svg.setAttribute('viewBox', `${init.x} ${init.y} ${init.w} ${init.h}`); svg.setAttribute('width', 2080); svg.setAttribute('height', 1840);
     const img = new Image(), url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
     img.onload = () => { const c = document.createElement('canvas'); c.width = 2080; c.height = 1840; c.getContext('2d').drawImage(img, 0, 0); URL.revokeObjectURL(url);
-      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${tr.id}-${u.id}-concept-map.png`; a.click(); }); };
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${tr.id}-${fname}-mind-map.png`; a.click(); }); };
     img.src = url;
   });
 }
@@ -1184,6 +1316,6 @@ function afterAthar() {
 document.addEventListener('click', e => { const b = e.target.closest('#tprac'); if (b) { const m = location.hash.match(/^#(kaust|innovatics)-topic-(.+)$/); if (m) goPractice(TR[m[1]], m[2]); } });
 setLang(store.get('sh_lang', 'ar'));
 Promise.all(ORDER.map(k => fetch(`data/${k}.json`).then(r => { if (!r.ok) throw new Error(k); return r.json(); })))
-  .then(async arr => { arr.forEach(d => TR[d.id] = d); try { const r = await fetch('data/calendar.json'); if (r.ok) CALD = await r.json(); } catch (e) {} try { const r = await fetch('data/athar.json'); if (r.ok) ATH = await r.json(); } catch (e) {} try { const r = await fetch('data/python-ar.json'); if (r.ok) PYAR = await r.json(); } catch (e) {} buildIndex(); addEventListener('hashchange', route); route(); })
+  .then(async arr => { arr.forEach(d => TR[d.id] = d); try { const r = await fetch('data/calendar.json'); if (r.ok) CALD = await r.json(); } catch (e) {} try { const r = await fetch('data/athar.json'); if (r.ok) ATH = await r.json(); } catch (e) {} try { const r = await fetch('data/trainees.json'); if (r.ok) TRN = await r.json(); } catch (e) {} try { const r = await fetch('data/python-ar.json'); if (r.ok) PYAR = await r.json(); } catch (e) {} buildIndex(); addEventListener('hashchange', route); route(); })
   .catch(() => { $('#app').innerHTML = `<p class="loading">${L('ما قدرت أحمّل البيانات. حدّثي الصفحة.', 'Could not load the data. Please refresh.')}</p>`; });
 }
