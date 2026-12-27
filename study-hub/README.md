@@ -64,3 +64,6 @@ Data: `data/athar.json`, built by `python3 tools/build_athar.py`.
 published unchanged for download. `python3 tools/build_python_ar.py` renders them into `data/python-ar.json`
 (lesson index) and `data/python-ar/<n>.json` (cells), which the lesson pages read. To add or replace a lesson,
 drop the notebook in `python-ar/notebooks/` and rerun the script.
+
+The track also has an interactive lab (`#python-ar-lab`): `python-ar/InnovatiCS_Week_2_Python_Arabic_Interactive.html`
+(InnovatiCS AI • EWA), published unchanged and embedded on the track page with full-page, full-screen and download buttons.

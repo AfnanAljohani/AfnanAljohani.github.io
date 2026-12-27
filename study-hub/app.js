@@ -68,7 +68,10 @@ function route() {
   if (pm && PYAR) {
     const ls = pm[1] && PYAR.lessons.find(l => l.id === pm[1]);
     if (ls) { view(h, () => renderPyLesson(ls), () => afterPyLesson(ls)); return mark('python-ar'); }
-    view('python-ar', renderPyTrack, () => setLang(lang())); return mark('python-ar');
+    view('python-ar', renderPyTrack, afterPyTrack); mark('python-ar');
+    const el = pm[1] && document.getElementById(h);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }));
+    return;
   }
   if (h === 'interviews') { view('interviews', renderInterviews, afterInterviews); return mark('interviews'); }
   const am = h.match(/^athar(?:-(.+))?$/);
@@ -955,6 +958,8 @@ function renderAskPage() {
 
 /* ---------- بايثون بالعربي (InnovatiCS Week 2 notebooks, published unchanged) ---------- */
 const PYNB = 'python-ar/notebooks/';
+const PYLAB = { url: 'python-ar/InnovatiCS_Week_2_Python_Arabic_Interactive.html', title: 'مختبر بايثون التفاعلي',
+  kpis: [[11, 'درس', 'lessons'], [66, 'مفهوم', 'concepts'], [848, 'مثال من الدفاتر', 'examples from the notebooks']] };
 const pyDone = () => store.get('sh_pyar_done', []);
 const pyHash = l => `#python-ar-${l.id}`;
 const kb = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1e3) + ' KB';
@@ -967,6 +972,7 @@ function pyCard() {
       <dt>${L('خلايا كود', 'Code cells')}</dt><dd>${ls.reduce((s, l) => s + l.code, 0)}</dd>
       <dt>${L('دفاتر للتحميل', 'Notebooks to download')}</dt><dd>${ls.length}</dd></dl></div>
     ${next ? `<p class="nx">${L('التالي:', 'Next up:')} <a href="${pyHash(next)}">${esc(next.n)} · ${L(esc(next.title.ar || next.title.en), esc(next.title.en))}</a></p>` : ''}
+    <div class="secLinks"><a href="#python-ar-lab">${L('المختبر التفاعلي', 'Interactive lab')}</a><a href="#python-ar-lessons">${L('الدروس', 'Lessons')}</a></div>
     <p class="by">InnovatiCS AI · Educational Material</p>
     <a class="go open" href="#python-ar">${L('افتحي المسار', 'Open track')}&nbsp;<bdi>${L('بايثون بالعربي', 'Python in Arabic')}</bdi></a>
   </article>`;
@@ -980,7 +986,16 @@ function renderPyTrack() {
     <p class="lead">${L(`دفاتر الأسبوع 2 من InnovatiCS: ${ls.length} درس بايثون، الشرح بالإنجليزي وكل سطر كود معه تعليق بالعربي. اقرئي الدرس هنا أو حمّلي الدفتر وشغّليه في Jupyter.`, `InnovatiCS Week 2 notebooks: ${ls.length} Python lessons, explained in English with an Arabic comment on every line of code. Read a lesson here, or download the notebook and run it in Jupyter.`)}</p>
     <p class="credit"><bdi dir="ltr">${esc(PYAR.source)}</bdi> · ${L('الدفاتر منشورة كما هي بدون تعديل.', 'Notebooks published as is, unchanged.')}</p>
   </section>
-  <section class="band pylist"><span class="lbl">01 · lessons</span>
+  <nav class="nav" aria-label="Sections"><div class="in"><a href="#python-ar-lab">01 ${L('المختبر التفاعلي', 'Interactive lab')}</a><a href="#python-ar-lessons">02 ${L('الدروس', 'Lessons')}</a></div></nav>
+  <section class="band pylab" id="python-ar-lab"><span class="lbl">01 · interactive lab</span>
+    <h2>${L('المختبر التفاعلي', 'Interactive lab')} <small>${esc(PYLAB.title)}</small></h2>
+    <p class="lead">${L('نفس دروس الأسبوع 2 بشكل تفاعلي: استكشفي المفهوم، اقرئي الكود مع تعليقاته العربية، توقّعي الناتج قبل ما تشوفينه، وبعدين اختبري نفسك.', 'The same Week 2 lessons, interactive: explore each concept, read the code with its Arabic comments, predict the output before you reveal it, then test yourself.')}</p>
+    ${kpiList(PYLAB.kpis, 'big three')}
+    <div class="qnav"><a class="go" href="${PYLAB.url}" target="_blank" rel="noopener">${L('افتحي المختبر بصفحة كاملة', 'Open the lab full page')} ↗</a><button class="go ghost" type="button" id="labfull">${L('ملء الشاشة', 'Full screen')}</button><a class="go ghost" href="${PYLAB.url}" download>${L('تحميل الملف', 'Download file')} <span class="small"><bdi dir="ltr">.html</bdi></span></a></div>
+    <div class="ivframe labframe"><iframe id="labf" src="${PYLAB.url}" title="${esc(PYLAB.title)}" loading="lazy"></iframe></div>
+    <p class="credit"><bdi dir="ltr">InnovatiCS AI • EWA</bdi> · ${L('الملف منشور كما هو بدون تعديل، وتقدّمك فيه ينحفظ في متصفحك.', 'The file is published as is, unchanged; your progress in it is saved in your browser.')}</p>
+  </section>
+  <section class="band pylist" id="python-ar-lessons"><span class="lbl">02 · lessons</span>
     <h2>${L('الدروس', 'Lessons')} <span class="c">${d.filter(id => ls.some(l => l.id === id)).length}/${ls.length}</span></h2>
     <ol class="pyl">${ls.map(l => `<li class="${d.includes(l.id) ? 'done' : ''}">
       <a class="pyn" href="${pyHash(l)}">${esc(l.n)}</a>
@@ -991,6 +1006,10 @@ function renderPyTrack() {
       <div class="pya"><a class="go" href="${pyHash(l)}">${L('اقرئي الدرس', 'Read lesson')}</a><a class="go ghost" href="${PYNB}${encodeURIComponent(l.file)}" download>${L('تحميل', 'Download')} <span class="small"><bdi dir="ltr">.ipynb · ${kb(l.size)}</bdi></span></a></div>
     </li>`).join('')}</ol>
   </section>`;
+}
+function afterPyTrack() {
+  setLang(lang());
+  $('#labfull')?.addEventListener('click', () => { const f = $('#labf'); (f.requestFullscreen || f.webkitRequestFullscreen || (() => window.open(PYLAB.url, '_blank'))).call(f); });
 }
 function renderPyLesson(l) {
   const ls = PYAR.lessons, i = ls.indexOf(l), prev = ls[i - 1], nxt = ls[i + 1], done = pyDone().includes(l.id);

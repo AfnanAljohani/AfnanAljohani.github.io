@@ -546,3 +546,10 @@ html[lang=ar] .aday .srcs{text-align:right}
 .brand{white-space:nowrap}
 .topbar nav a{padding:8px 10px;font-size:14.5px;white-space:nowrap}
 @media(max-width:1240px){.topbar{flex-wrap:wrap}.topbar nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.topbar nav a{flex:none}}
+.pylab{--acc:#ffd43b}.pylab h2 small{font:500 .5em "IBM Plex Sans Arabic",sans-serif;color:var(--mut);margin-inline-start:8px}
+.kpis.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+.pylab .go{border-color:#ffd43b;color:#ffd43b;background:rgba(255,212,59,.08)}.pylab .go:hover{background:#ffd43b;color:#04101a}
+.pylab .go.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.labframe{margin-top:18px;border-color:color-mix(in srgb,#ffd43b 45%,var(--line))}
+.labframe iframe{height:min(88vh,1000px)}
+.pyc .secLinks{margin-top:-4px}
