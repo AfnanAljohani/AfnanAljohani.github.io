@@ -1,0 +1,1407 @@
+{
+ "week": 28,
+ "title": {
+  "en": "RAG: Retrieval-Augmented Generation",
+  "ar": "RAG: التوليد المعزّز بالاسترجاع (Retrieval-Augmented Generation)"
+ },
+ "bigIdea": {
+  "en": "Instead of retraining the LLM, find the right pieces of your own documents by meaning and put them in the prompt: embed, store, chunk, filter, retrieve, then generate, with search done by your code or by an agent.",
+  "ar": "بدل إعادة تدريب النموذج، نجد الأجزاء المناسبة من مستنداتنا بالمعنى ونضعها في الـ Prompt: تضمين، ثم تخزين، ثم تقطيع، ثم تصفية، ثم استرجاع، ثم توليد، والبحث يقوم به كودنا أو يقوم به وكيل."
+ },
+ "who": [
+  "Dr. Ihsan"
+ ],
+ "ihsanTopic": {
+  "en": "RAG (Retrieval-Augmented Generation)",
+  "ar": "RAG (التوليد المعزّز بالاسترجاع)"
+ },
+ "extrasTitle": {
+  "week": {
+   "en": "Shared files (handbook data, images, class helpers)",
+   "ar": "الملفات المشتركة (بيانات الدليل والصور وأدوات الصف)"
+  }
+ },
+ "sessions": [
+  {
+   "id": "28.1",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "What Is RAG?",
+    "ar": "ما هو RAG؟"
+   },
+   "summary": {
+    "en": "An LLM only knows its training data, so it has never seen a company's own documents. RAG fixes this in three steps: retrieve the relevant pieces, paste them into the prompt, and let the LLM answer from them. The model itself is never changed; only the prompt is.",
+    "ar": "النموذج اللغوي لا يعرف إلا بيانات تدريبه، فهو لم يرَ مستندات الشركة الخاصة قط. يعالج RAG ذلك بثلاث خطوات: يسترجع الأجزاء المناسبة، ثم يضعها في الـ Prompt، ثم يجيب النموذج اعتمادًا عليها. النموذج نفسه لا يتغيّر، الذي يتغيّر هو محتوى الـ Prompt فقط."
+   },
+   "points": [
+    {
+     "en": "The class data is the handbook of a fictional company, Northwind Robotics: 6 short Markdown files. It is fictional on purpose, so a correct answer can only come from the documents.",
+     "ar": "بيانات الدرس دليل موظفين لشركة خيالية اسمها Northwind Robotics: ستة ملفات Markdown قصيرة. اختيرت خيالية عن قصد، حتى لا تأتي الإجابة الصحيحة إلا من المستندات."
+    },
+    {
+     "en": "Asked with no document, the model says it doesn't know (or worse, invents a number). With vacation.md pasted in, it answers 23 days.",
+     "ar": "عند السؤال بلا مستند يقول النموذج إنه لا يعرف (أو الأسوأ: يخترع رقمًا). وعند لصق vacation.md في الـ Prompt يجيب: 23 يومًا."
+    },
+    {
+     "en": "Pasting every document fails: it doesn't fit the context window, you pay for every token on every question, and the answer gets lost in noise.",
+     "ar": "لصق كل المستندات لا ينجح: لا تتسع لها نافذة السياق (Context Window)، وتدفع ثمن كل Token مع كل سؤال، وتضيع الإجابة وسط نص لا علاقة له بها."
+    },
+    {
+     "en": "RAG has two phases: indexing (once, or when documents change) and querying (for every question).",
+     "ar": "لـ RAG مرحلتان: الفهرسة (Indexing) مرة واحدة أو عند تغيّر المستندات، والاستعلام (Querying) مع كل سؤال."
+    }
+   ],
+   "hw": {
+    "en": "Be the retriever: paste the wrong file, then find the right file for 4 questions yourself (one needs two files), and count how many more tokens all 6 files cost.",
+    "ar": "كوني أنتِ المسترجِع: الصقي ملفًا خاطئًا، ثم اختاري بنفسك الملف الصحيح لأربعة أسئلة (أحدها يحتاج ملفين)، واحسبي كم يزيد عدد الـ Tokens عند لصق الملفات الستة كلها."
+   },
+   "deck": "1-what-is-rag.ipynb"
+  },
+  {
+   "id": "28.2",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "Embeddings: Text as Vectors",
+    "ar": "التضمينات (Embeddings): النص كمتجهات"
+   },
+   "summary": {
+    "en": "To find the right pieces we compare texts by meaning, not by exact words. An embedding model turns any text into a vector of fixed length, and texts with similar meaning point in similar directions. Cosine similarity measures that, and Chroma reports it as a distance.",
+    "ar": "لكي نجد الأجزاء المناسبة نقارن النصوص بالمعنى لا بالكلمات المتطابقة. نموذج التضمين (Embedding Model) يحوّل أي نص إلى متجه ثابت الطول، والنصوص المتقاربة في المعنى تشير إلى اتجاهات متقاربة. يقيس ذلك تشابه جيب التمام (Cosine Similarity)، ويعرضه Chroma على شكل مسافة (Distance)."
+   },
+   "points": [
+    {
+     "en": "Chroma's default model, all-MiniLM-L6-v2, runs locally with no API key and returns 384 numbers for every text, short or long.",
+     "ar": "النموذج الافتراضي في Chroma هو all-MiniLM-L6-v2، يعمل محليًا بلا مفتاح API، ويعطي 384 رقمًا لأي نص مهما كان طوله."
+    },
+    {
+     "en": "A single number in the vector means nothing; only the direction of the whole vector carries meaning.",
+     "ar": "الرقم الواحد داخل المتجه لا معنى له وحده، المعنى في اتجاه المتجه كاملًا."
+    },
+    {
+     "en": "\"How much time off do I get?\" ranks the holiday sentence first although they share no words, and ranks the \"23 desks\" sentence last although it shares the number 23.",
+     "ar": "سؤال «How much time off do I get?» يضع جملة الإجازة (holiday) في المرتبة الأولى مع أنهما لا يشتركان في أي كلمة، ويضع جملة «23 desks» في الأخيرة مع أنها تشترك في الرقم 23."
+    },
+    {
+     "en": "Distance = 1 − similarity, so a smaller distance means more similar.",
+     "ar": "المسافة = 1 − التشابه، فكلما صغرت المسافة زاد التشابه."
+    }
+   ],
+   "hw": {
+    "en": "Guess the similarity of 5 sentence pairs before running the code (add one pair in two languages), write odd_one_out(words), and build a tiny search(question, sentences, k).",
+    "ar": "خمّني درجة التشابه لخمسة أزواج من الجمل قبل تشغيل الكود (وأضيفي زوجًا بلغتين)، واكتبي الدالة odd_one_out(words)، وابني محرك بحث صغيرًا search(question, sentences, k)."
+   },
+   "deck": "2-embeddings.ipynb"
+  },
+  {
+   "id": "28.3",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "Chroma Basics: A Vector Database",
+    "ar": "أساسيات Chroma: قاعدة بيانات متجهات"
+   },
+   "summary": {
+    "en": "Comparing by hand works for 4 sentences, not for thousands. A vector database stores the vectors and finds the nearest ones fast. Chroma runs inside Python: a client holds collections, each collection holds documents with ids, and Chroma embeds the text for you.",
+    "ar": "المقارنة اليدوية تنفع مع أربع جمل لا مع آلاف. قاعدة بيانات المتجهات (Vector Database) تخزّن المتجهات وتجد الأقرب منها بسرعة. يعمل Chroma داخل بايثون: العميل (Client) يحتوي مجموعات (Collections)، وكل مجموعة تحتوي مستندات لكل منها معرّف (id)، وChroma يحسب التضمين بنفسه."
+   },
+   "points": [
+    {
+     "en": "SQL analogy: client = database, collection = table, document = row with an id.",
+     "ar": "تشبيه بـ SQL: العميل = قاعدة البيانات، والمجموعة = الجدول، والمستند = صف له معرّف."
+    },
+    {
+     "en": "PersistentClient(path) saves to a folder, so the data survives a restart; \"space\": \"cosine\" makes Chroma use cosine distance.",
+     "ar": "PersistentClient(path) يحفظ البيانات في مجلد فتبقى بعد إعادة التشغيل، و\"space\": \"cosine\" يجعل Chroma يستخدم مسافة جيب التمام."
+    },
+    {
+     "en": "upsert inserts or updates by id, so running the indexing cell twice creates no duplicates.",
+     "ar": "upsert يضيف أو يحدّث حسب المعرّف، فتشغيل خلية الفهرسة مرتين لا ينتج تكرارًا."
+    },
+    {
+     "en": "Query results are lists of lists, one inner list per question; that's why the code reads [0].",
+     "ar": "نتائج query قوائم داخل قوائم، قائمة داخلية لكل سؤال، ولهذا يقرأ الكود العنصر [0]."
+    },
+    {
+     "en": "Chroma can also run as a server (chroma run --path ./chroma_db) so several apps share the data; use the server or PersistentClient, not both at once.",
+     "ar": "يمكن تشغيل Chroma كخادم (chroma run --path ./chroma_db) لتتشارك عدة تطبيقات البيانات نفسها، لكن استخدمي الخادم أو PersistentClient، لا الاثنين معًا."
+    }
+   ],
+   "hw": {
+    "en": "Build a collection of 8+ things you like (movies, games) and search it without using any word from the descriptions; compare add and upsert on an existing id; write find(collection, question, n).",
+    "ar": "ابني مجموعة فيها 8 عناصر أو أكثر مما تحبين (أفلام، ألعاب) وابحثي فيها بلا أي كلمة من الأوصاف، وقارني add مع upsert على معرّف موجود، واكتبي find(collection, question, n)."
+   },
+   "deck": "3-chroma-basics.ipynb"
+  },
+  {
+   "id": "28.4",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "Chunking: Splitting Documents",
+    "ar": "التقطيع (Chunking): تقسيم المستندات"
+   },
+   "summary": {
+    "en": "One vector per file is a blurry average of all its topics, and the default model reads only the first 256 tokens (about 190 words). The fix is to split documents into chunks and embed each chunk on its own. The handbook becomes 24 chunks, each with an id and metadata.",
+    "ar": "متجه واحد لكل ملف يصبح متوسطًا ضبابيًا لكل مواضيعه، والنموذج الافتراضي لا يقرأ إلا أول 256 Token (قرابة 190 كلمة). الحل تقسيم المستندات إلى أجزاء (Chunks) وحساب تضمين لكل جزء وحده. يصبح الدليل 24 جزءًا، لكل جزء معرّف وبيانات وصفية (Metadata)."
+   },
+   "points": [
+    {
+     "en": "Fixed-size chunks with overlap work for any text, but they cut words and sentences and can mix topics.",
+     "ar": "الأجزاء ثابتة الحجم مع تداخل (Overlap) تصلح لأي نص، لكنها تقطع الكلمات والجمل وقد تخلط المواضيع."
+    },
+    {
+     "en": "Splitting on ## headings gives one topic per chunk; real projects often combine both methods.",
+     "ar": "التقسيم عند عناوين ## يعطي موضوعًا واحدًا لكل جزء، والمشاريع الحقيقية كثيرًا ما تجمع الطريقتين."
+    },
+    {
+     "en": "Every chunk is prefixed with the document title, because a chunk is read without its neighbours.",
+     "ar": "يُضاف عنوان المستند في بداية كل جزء، لأن الجزء يُقرأ وحده بلا ما قبله وما بعده."
+    },
+    {
+     "en": "\"How many sick days?\" returns the whole vacation.md (1008 characters) from the file collection, but only the Sick days chunk (182 characters) from the chunk collection.",
+     "ar": "سؤال «How many sick days?» يعيد ملف vacation.md كاملًا (1008 حرفًا) من مجموعة الملفات، لكنه يعيد جزء Sick days وحده (182 حرفًا) من مجموعة الأجزاء."
+    }
+   ],
+   "hw": {
+    "en": "Cut the handbook in different ways (80 and 1500 characters, one chunk per sentence, sections without the title) and compare which one finds the sick-days rules best.",
+    "ar": "قطّعي الدليل بطرق مختلفة (80 حرفًا و1500 حرف، وجزء لكل جملة، وأقسام بلا عنوان) وقارني أيها يجد قواعد الإجازات المرضية أفضل."
+   },
+   "deck": "4-chunking.ipynb"
+  },
+  {
+   "id": "28.5",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "Metadata Filtering",
+    "ar": "التصفية بالبيانات الوصفية (Metadata Filtering)"
+   },
+   "summary": {
+    "en": "Similarity search looks at meaning only, but often you also know something exact, such as which file or what the user may read. Chroma filters first with where, where_document or ids, and then runs the similarity search on what is left.",
+    "ar": "البحث بالتشابه ينظر إلى المعنى فقط، لكنك كثيرًا ما تعرف معلومة دقيقة أيضًا، مثل اسم الملف أو ما يحق للمستخدم قراءته. يصفّي Chroma أولًا بـ where أو where_document أو ids، ثم يبحث بالتشابه فيما تبقى."
+   },
+   "points": [
+    {
+     "en": "\"What is the limit?\" alone returns hotels, passwords and probation; with where={\"source\": \"expenses.md\"} it returns only expense sections.",
+     "ar": "سؤال «What is the limit?» وحده يعيد الفنادق وكلمات المرور وفترة التجربة، ومع where={\"source\": \"expenses.md\"} يعيد أقسام المصاريف فقط."
+    },
+    {
+     "en": "Operators: $eq, $ne, $in, $nin, $gt/$gte/$lt/$lte, combined with $and and $or.",
+     "ar": "المعاملات: $eq و$ne و$in و$nin و$gt/$gte/$lt/$lte، وتُجمع بـ $and و$or."
+    },
+    {
+     "en": "where_document={\"$contains\": ...} filters on the words themselves, useful for codes, names and numbers that embeddings blur.",
+     "ar": "where_document={\"$contains\": ...} يصفّي على الكلمات نفسها، ويفيد مع الرموز والأسماء والأرقام التي يطمسها التضمين."
+    },
+    {
+     "en": "get(where=...) lists matching chunks with no question at all.",
+     "ar": "get(where=...) يعرض الأجزاء المطابقة دون أي سؤال."
+    },
+    {
+     "en": "In real systems, metadata filters enforce access rights: store an access level on each chunk and always filter by the current user.",
+     "ar": "في الأنظمة الحقيقية تُطبَّق صلاحيات الوصول بهذه المرشحات: نخزّن مستوى الوصول مع كل جزء ونصفّي دائمًا حسب المستخدم الحالي."
+    }
+   ],
+   "hw": {
+    "en": "Write three filters, add an access field (managers / all) to a copy of the collection and write search_as(role, question), fix a case problem with $regex \"(?i)harbor\", and guess the file from keywords.",
+    "ar": "اكتبي ثلاثة مرشحات، وأضيفي حقل access (managers / all) إلى نسخة من المجموعة واكتبي search_as(role, question)، وعالجي مشكلة الأحرف الكبيرة والصغيرة بـ $regex \"(?i)harbor\"، وخمّني الملف من الكلمات المفتاحية."
+   },
+   "deck": "5-metadata-filtering.ipynb"
+  },
+  {
+   "id": "28.6",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "The RAG Pipeline",
+    "ar": "خط RAG: استرجاع ← تعزيز ← توليد"
+   },
+   "summary": {
+    "en": "The pieces are joined into three small functions: retrieve() asks Chroma for the chunks, build_prompt() numbers them under strict rules, and generate() calls the LLM. Because each step is separate, you can print and test it on its own.",
+    "ar": "تُجمع القطع في ثلاث دوال صغيرة: retrieve() تطلب الأجزاء من Chroma، وbuild_prompt() ترقّمها تحت قواعد صارمة، وgenerate() تستدعي النموذج. ولأن كل خطوة منفصلة، يمكن طباعتها واختبارها وحدها."
+   },
+   "points": [
+    {
+     "en": "The prompt has three parts: rules (only the context, cite sources, say \"I don't know\"), numbered context, and the question.",
+     "ar": "للـ Prompt ثلاثة أجزاء: القواعد (من السياق فقط، واذكر المصادر، وقل «I don't know»)، ثم السياق المرقّم، ثم السؤال."
+    },
+    {
+     "en": "Numbering the chunks as [1], [2] lets the model cite its sources.",
+     "ar": "ترقيم الأجزاء [1] و[2] يسمح للنموذج بذكر مصادره."
+    },
+    {
+     "en": "Retrieval always returns k chunks, even for \"Who is the CEO?\"; the \"I don't know\" rule is what stops an invented answer.",
+     "ar": "الاسترجاع يعيد k أجزاء دائمًا، حتى لسؤال «Who is the CEO?»، وقاعدة «I don't know» هي التي تمنع اختلاق الإجابة."
+    },
+    {
+     "en": "A distance threshold (0.7) drops obvious junk such as \"capital of France\", but it's fragile: an unrelated chunk can be closer than the right one.",
+     "ar": "حدّ المسافة (0.7) يحذف الأجزاء البعيدة بوضوح مثل «capital of France»، لكنه هش: قد يكون جزء لا علاقة له أقرب من الجزء الصحيح."
+    },
+    {
+     "en": "When an answer is wrong, print the prompt first: most bad answers come from bad retrieval, not from the LLM.",
+     "ar": "عندما تكون الإجابة خاطئة اطبعي الـ Prompt أولًا: أغلب الإجابات السيئة سببها استرجاع سيئ لا النموذج."
+    }
+   ],
+   "hw": {
+    "en": "Try k=1, 3 and 10 on a three-part question, remove the rules and see what the loose prompt invents, build a test set with hit_rate(k), and rewrite follow-up questions with the LLM.",
+    "ar": "جرّبي k=1 و3 و10 على سؤال من ثلاثة أجزاء، واحذفي القواعد وشوفي ماذا يخترع الـ Prompt المتساهل، وابني مجموعة اختبار بالدالة hit_rate(k)، وأعيدي صياغة أسئلة المتابعة بالنموذج."
+   },
+   "deck": "6-rag-pipeline.ipynb"
+  },
+  {
+   "id": "28.7",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "Choosing an Embedding Model",
+    "ar": "اختيار نموذج التضمين: OpenAI Embeddings"
+   },
+   "summary": {
+    "en": "The embedding model is pluggable: pass embedding_function= when you create the collection. The notebook re-indexes the same 24 chunks with OpenAI's text-embedding-3-small and compares the two models on the same questions.",
+    "ar": "نموذج التضمين قابل للتبديل: نمرّر embedding_function= عند إنشاء المجموعة. يعيد الدفتر فهرسة الأجزاء الـ 24 نفسها بنموذج text-embedding-3-small من OpenAI، ويقارن النموذجين على الأسئلة نفسها."
+   },
+   "points": [
+    {
+     "en": "Default model: local, free, private, 384 numbers, reads 256 tokens. OpenAI: API, paid per token, 1536 numbers, reads 8191 tokens, and the text leaves your machine.",
+     "ar": "النموذج الافتراضي: محلي ومجاني وخاص، 384 رقمًا، ويقرأ 256 Token. نموذج OpenAI: عبر API وبسعر لكل Token، 1536 رقمًا، ويقرأ 8191 Token، والنص يخرج من جهازك."
+    },
+    {
+     "en": "Chroma's OpenAI function looks for CHROMA_OPENAI_API_KEY by default, so the key is passed explicitly from the environment.",
+     "ar": "دالة OpenAI في Chroma تبحث افتراضيًا عن CHROMA_OPENAI_API_KEY، لذلك يُمرَّر المفتاح صراحة من متغيرات البيئة."
+    },
+    {
+     "en": "Distances from different models aren't comparable: compare the ranking, and re-tune any threshold for each model.",
+     "ar": "مسافات النماذج المختلفة لا تُقارن ببعضها: قارني الترتيب، وأعيدي ضبط أي حدّ مسافة مع كل نموذج."
+    },
+    {
+     "en": "A collection is tied to one model: Chroma refuses a different embedding function and rejects vectors of the wrong size. Switching models means re-indexing everything.",
+     "ar": "المجموعة مرتبطة بنموذج واحد: يرفض Chroma دالة تضمين مختلفة ويرفض المتجهات ذات الطول الخطأ. وتبديل النموذج يعني إعادة فهرسة كل شيء."
+    }
+   ],
+   "hw": {
+    "en": "Run a fair competition with 8+ test questions and hit_rate(collection, k), try 256-number OpenAI vectors, ask in Arabic against the English handbook, and decide which model a hospital should use.",
+    "ar": "أقيمي منافسة عادلة بثمانية أسئلة أو أكثر والدالة hit_rate(collection, k)، وجرّبي متجهات OpenAI بطول 256، واسألي بالعربي والدليل بالإنجليزي، وقرري أي نموذج يناسب مستشفى."
+   },
+   "deck": "7-openai-embeddings.ipynb"
+  },
+  {
+   "id": "28.8",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "Agentic RAG with PydanticAI",
+    "ar": "Agentic RAG: وكيل PydanticAI يبحث بنفسه"
+   },
+   "summary": {
+    "en": "In the pipeline, our code always searches once. In agentic RAG the search becomes a tool, and the agent decides whether to search, what to search for and how many times. The tool is retrieve() wrapped with @agent.tool_plain, and its docstring tells the model what it is for.",
+    "ar": "في الخط العادي يبحث كودنا مرة واحدة دائمًا. أما في Agentic RAG فيصبح البحث أداة (Tool)، والوكيل (Agent) يقرر هل يبحث، وعن ماذا يبحث، وكم مرة. الأداة هي retrieve() مغلّفة بـ @agent.tool_plain، والـ Docstring يخبر النموذج بالغرض منها."
+   },
+   "points": [
+    {
+     "en": "A two-part question (meals and hotel in London, plus working from there) becomes several searches, one per part.",
+     "ar": "السؤال المركّب (الوجبات والفندق في لندن، والعمل من هناك) يتحول إلى عدة عمليات بحث، واحدة لكل جزء."
+    },
+    {
+     "en": "\"Hi! What can you help me with?\" gets an answer with no search; the pipeline would still send 3 unrelated chunks.",
+     "ar": "تحية مثل «Hi! What can you help me with?» تُجاب بلا بحث، بينما الخط العادي يرسل ثلاثة أجزاء لا علاقة لها."
+    },
+    {
+     "en": "The agent writes its own search query, but it costs more LLM calls and is less predictable than a fixed pipeline.",
+     "ar": "الوكيل يكتب استعلام البحث بنفسه، لكنه يحتاج استدعاءات أكثر للنموذج وهو أقل قابلية للتوقع من الخط الثابت."
+    },
+    {
+     "en": "The instructions still matter: search before answering, cite the file and section, say so when the answer is missing.",
+     "ar": "التعليمات ما زالت مهمة: ابحث قبل الإجابة، واذكر الملف والقسم، وصرّح عندما لا توجد الإجابة."
+    },
+    {
+     "en": "Next step in the course: put search_handbook in an MCP server (folder 6-MCP) so any agent or app can use it.",
+     "ar": "الخطوة التالية في المقرر: وضع search_handbook في خادم MCP (المجلد 6-MCP) لتستخدمه أي أداة أو تطبيق."
+    }
+   ],
+   "hw": {
+    "en": "Add a read_file tool and explain in its docstring when to use it, pass message_history for follow-ups, remove the \"search first\" instruction to see what changes, and return a HandbookAnswer object with found.",
+    "ar": "أضيفي أداة read_file واشرحي في الـ Docstring متى تُستخدم، ومرّري message_history لأسئلة المتابعة، واحذفي تعليمة «ابحث أولًا» لتري ما يتغيّر، وأرجعي كائن HandbookAnswer فيه الحقل found."
+   },
+   "deck": "8-rag-agent-pydantic-ai.ipynb"
+  },
+  {
+   "id": "28.9",
+   "who": "Dr. Ihsan",
+   "title": {
+    "en": "pgvector: RAG Inside PostgreSQL",
+    "ar": "pgvector: بحث RAG داخل PostgreSQL"
+   },
+   "summary": {
+    "en": "The same handbook, model and questions, but the chunks now live in a PostgreSQL table. pgvector adds a vector column type, metadata becomes normal columns, and search is plain SQL. Unlike Chroma, you embed the chunks and the question yourself.",
+    "ar": "الدليل والنموذج والأسئلة نفسها، لكن الأجزاء أصبحت في جدول PostgreSQL. تضيف pgvector نوع عمود vector، وتصبح البيانات الوصفية أعمدة عادية، والبحث SQL عادي. وعلى عكس Chroma، أنتِ من يحسب تضمين الأجزاء والسؤال."
+   },
+   "points": [
+    {
+     "en": "Setup: PostgreSQL with pgvector (or Docker), a database called ewa, and the packages psycopg[binary] and pgvector.",
+     "ar": "التجهيز: PostgreSQL مع pgvector (أو Docker)، وقاعدة بيانات باسم ewa، والحزمتان psycopg[binary] وpgvector."
+    },
+    {
+     "en": "The table has id, source, section, document and embedding vector(384); the size must match the model.",
+     "ar": "الجدول فيه id وsource وsection وdocument وembedding vector(384)، ويجب أن يطابق الطول نموذج التضمين."
+    },
+    {
+     "en": "ON CONFLICT (id) DO UPDATE is the SQL version of upsert. <=> is cosine distance, and search is ORDER BY distance LIMIT 3.",
+     "ar": "ON CONFLICT (id) DO UPDATE هو مقابل upsert في SQL. والمعامل <=> هو مسافة جيب التمام، والبحث هو ORDER BY distance LIMIT 3."
+    },
+    {
+     "en": "Filters are WHERE, IN, AND and ILIKE, and a distance limit is one more WHERE: \"capital of France\" returns 0 rows, while Chroma would still return 3.",
+     "ar": "المرشحات هي WHERE وIN وAND وILIKE، وحدّ المسافة مجرد WHERE إضافي: سؤال «capital of France» يعيد 0 صفوف، بينما Chroma يعيد 3 أجزاء رغم ذلك."
+    },
+    {
+     "en": "Never glue user text into SQL; use placeholders like %(question)s. For big tables, an HNSW index is much faster but can miss a result now and then.",
+     "ar": "لا تلصقي نص المستخدم داخل جملة SQL أبدًا، استخدمي عناصر نائبة مثل %(question)s. ومع الجداول الكبيرة، فهرس HNSW أسرع بكثير لكنه قد يفوّت نتيجة أحيانًا."
+    }
+   ],
+   "hw": {
+    "en": "Rebuild the notebook 8 agent with a search tool that queries pgvector, let the agent choose a source filter, add a 0.7 distance limit, and pass the connection with deps instead of a global variable.",
+    "ar": "أعيدي بناء وكيل الدفتر 8 بأداة بحث تستعلم من pgvector، واسمحي للوكيل باختيار مرشح source، وأضيفي حدّ مسافة 0.7، ومرّري الاتصال عبر deps بدل متغير عام."
+   },
+   "deck": "9-pgvector-rag.ipynb"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "rag",
+   "type": "definition",
+   "session": "28.1",
+   "name": {
+    "en": "RAG (Retrieval-Augmented Generation)",
+    "ar": "التوليد المعزّز بالاسترجاع (RAG)"
+   },
+   "text": {
+    "en": "Retrieve the relevant pieces of your documents, put them in the prompt, and let the LLM generate the answer from them. The model is not changed or retrained.",
+    "ar": "استرجاع الأجزاء المناسبة من مستنداتك، ووضعها في الـ Prompt، ثم يولّد النموذج الإجابة منها. النموذج نفسه لا يتغيّر ولا يُعاد تدريبه."
+   }
+  },
+  {
+   "id": "indexing-querying",
+   "type": "definition",
+   "session": "28.1",
+   "name": {
+    "en": "Indexing vs. querying",
+    "ar": "الفهرسة مقابل الاستعلام"
+   },
+   "text": {
+    "en": "Indexing runs once (or when documents change): split into chunks, embed, store in the vector DB. Querying runs for every question: embed the question, search, build the prompt, generate.",
+    "ar": "الفهرسة تتم مرة واحدة (أو عند تغيّر المستندات): تقطيع، ثم تضمين، ثم تخزين في قاعدة المتجهات. والاستعلام يتم مع كل سؤال: تضمين السؤال، ثم البحث، ثم بناء الـ Prompt، ثم التوليد."
+   }
+  },
+  {
+   "id": "embedding",
+   "type": "definition",
+   "session": "28.2",
+   "name": {
+    "en": "Embedding",
+    "ar": "التضمين (Embedding)"
+   },
+   "text": {
+    "en": "A fixed-length vector that represents the meaning of a text. Texts with similar meaning get vectors that point in similar directions; Chroma's default model gives 384 numbers per text.",
+    "ar": "متجه ثابت الطول يمثّل معنى النص. النصوص المتقاربة في المعنى تأخذ متجهات تشير إلى اتجاهات متقاربة، والنموذج الافتراضي في Chroma يعطي 384 رقمًا لكل نص."
+   }
+  },
+  {
+   "id": "cosine-similarity",
+   "type": "formula",
+   "session": "28.2",
+   "name": {
+    "en": "Cosine similarity and distance",
+    "ar": "تشابه جيب التمام والمسافة"
+   },
+   "text": {
+    "en": "Measures how much two vectors point the same way: 1 means the same meaning, 0 means unrelated. Chroma reports distance instead, so lower means closer.",
+    "ar": "يقيس مدى اتجاه متجهين في الاتجاه نفسه: 1 يعني المعنى نفسه، و0 يعني لا علاقة. يعرض Chroma المسافة بدلًا منه، فكلما قلّت كان النصّان أقرب."
+   },
+   "formula": "similarity(a, b) = cos(θ) = (a · b) / (‖a‖ ‖b‖)    distance = 1 − similarity"
+  },
+  {
+   "id": "chroma-collection",
+   "type": "code",
+   "session": "28.3",
+   "name": {
+    "en": "Chroma: client, collection, upsert, query",
+    "ar": "Chroma: العميل والمجموعة وupsert وquery"
+   },
+   "text": {
+    "en": "A client holds collections; a collection holds documents with ids and embeds them automatically. upsert makes indexing safe to re-run, query finds by meaning, get and delete work by id.",
+    "ar": "العميل يحتوي المجموعات، والمجموعة تحتوي مستندات بمعرّفات وتحسب تضمينها تلقائيًا. upsert يجعل إعادة الفهرسة آمنة، وquery يبحث بالمعنى، وget وdelete يعملان بالمعرّف."
+   },
+   "formula": "collection.query(query_texts=[q], n_results=3)  →  results[\"ids\"][0]"
+  },
+  {
+   "id": "chunking",
+   "type": "definition",
+   "session": "28.4",
+   "name": {
+    "en": "Chunking",
+    "ar": "التقطيع (Chunking)"
+   },
+   "text": {
+    "en": "Splitting documents into pieces that each get their own vector. One topic per vector is sharper, and the model would otherwise truncate long text (256 tokens for Chroma's default).",
+    "ar": "تقسيم المستندات إلى أجزاء لكل منها متجه خاص. متجه لكل موضوع أوضح، وإلا فإن النموذج يقطع النص الطويل (256 Token في نموذج Chroma الافتراضي)."
+   }
+  },
+  {
+   "id": "chunk-context",
+   "type": "tip",
+   "session": "28.4",
+   "name": {
+    "en": "Give every chunk its context",
+    "ar": "أعطي كل جزء سياقه"
+   },
+   "text": {
+    "en": "Prefix each chunk with the document title (\"Vacation and Time Off - Carry-over\") and store source and section as metadata, for filtering and for citing sources later.",
+    "ar": "أضيفي عنوان المستند في بداية كل جزء («Vacation and Time Off - Carry-over»)، وخزّني الملف والقسم كبيانات وصفية للتصفية ولذكر المصادر لاحقًا."
+   }
+  },
+  {
+   "id": "metadata-filter",
+   "type": "code",
+   "session": "28.5",
+   "name": {
+    "en": "Metadata filters",
+    "ar": "مرشحات البيانات الوصفية"
+   },
+   "text": {
+    "en": "where filters on metadata, where_document on the text, ids on chunk ids. They run before the similarity search, and they are also how real systems enforce access rights.",
+    "ar": "where يصفّي على البيانات الوصفية، وwhere_document على النص، وids على معرّفات الأجزاء. تُطبَّق قبل البحث بالتشابه، وبها تفرض الأنظمة الحقيقية صلاحيات الوصول."
+   },
+   "formula": "where={\"$and\": [{\"source\": \"vacation.md\"}, {\"section\": {\"$ne\": \"Sick days\"}}]}"
+  },
+  {
+   "id": "rag-prompt",
+   "type": "tip",
+   "session": "28.6",
+   "name": {
+    "en": "The RAG prompt",
+    "ar": "الـ Prompt في RAG"
+   },
+   "text": {
+    "en": "Rules first (use ONLY the context, cite like [1], say \"I don't know\" if it's missing), then the numbered chunks, then the question. This is exactly what the LLM sees, so print it when debugging.",
+    "ar": "القواعد أولًا (استخدم السياق فقط، واذكر المصدر مثل [1]، وقل «I don't know» إن لم تجد)، ثم الأجزاء المرقّمة، ثم السؤال. هذا بالضبط ما يراه النموذج، فاطبعيه عند تتبّع الأخطاء."
+   }
+  },
+  {
+   "id": "threshold-trap",
+   "type": "watch",
+   "session": "28.6",
+   "name": {
+    "en": "Distance thresholds are fragile",
+    "ar": "حدّ المسافة غير موثوق"
+   },
+   "text": {
+    "en": "\"Who is the CEO?\" finds an unrelated Health insurance chunk at ≈0.50, while \"money for books?\" finds the right chunk at ≈0.65. No single number separates good from bad; keep the \"I don't know\" rule as the real safety net.",
+    "ar": "سؤال «Who is the CEO?» يجد جزء Health insurance غير المرتبط على مسافة ≈0.50، بينما سؤال «money for books?» يجد الجزء الصحيح على ≈0.65. لا يوجد رقم واحد يفصل الجيد عن السيئ، فاحتفظي بقاعدة «I don't know» كشبكة الأمان الحقيقية."
+   }
+  },
+  {
+   "id": "same-model",
+   "type": "watch",
+   "session": "28.7",
+   "name": {
+    "en": "Index and query with the same model",
+    "ar": "الفهرسة والاستعلام بالنموذج نفسه"
+   },
+   "text": {
+    "en": "Vectors from different models live in different spaces. Chroma refuses a different embedding function on an existing collection and rejects a 1536-number vector on a 384-number collection; switching models means re-indexing.",
+    "ar": "متجهات النماذج المختلفة تعيش في فضاءات مختلفة. يرفض Chroma دالة تضمين مختلفة على مجموعة موجودة، ويرفض متجهًا بطول 1536 على مجموعة بطول 384، وتبديل النموذج يعني إعادة الفهرسة."
+   }
+  },
+  {
+   "id": "agentic-rag",
+   "type": "definition",
+   "session": "28.8",
+   "name": {
+    "en": "Agentic RAG",
+    "ar": "Agentic RAG"
+   },
+   "text": {
+    "en": "The vector search is a tool and the agent decides whether, what and how often to search. More flexible, but more LLM calls and less predictable; use the plain pipeline when every question needs exactly one lookup.",
+    "ar": "البحث في المتجهات أداة، والوكيل يقرر هل يبحث وعن ماذا وكم مرة. أكثر مرونة، لكنه يحتاج استدعاءات أكثر وأقل قابلية للتوقع، فاستخدمي الخط العادي عندما يحتاج كل سؤال بحثًا واحدًا بالضبط."
+   }
+  },
+  {
+   "id": "pgvector-search",
+   "type": "code",
+   "session": "28.9",
+   "name": {
+    "en": "pgvector search",
+    "ar": "البحث في pgvector"
+   },
+   "text": {
+    "en": "Chunks are rows and metadata are columns. Embed the question with the same model, sort by the <=> cosine distance and keep the first rows; filters and a distance limit are ordinary WHERE clauses.",
+    "ar": "الأجزاء صفوف والبيانات الوصفية أعمدة. احسبي تضمين السؤال بالنموذج نفسه، ورتّبي حسب مسافة جيب التمام <=>، وخذي أول الصفوف، والمرشحات وحدّ المسافة مجرد شروط WHERE عادية."
+   },
+   "formula": "SELECT source, section, embedding <=> %(q)s AS distance FROM handbook_chunks ORDER BY distance LIMIT 3"
+  }
+ ],
+ "inCode": [
+  {
+   "concept": "cosine-similarity",
+   "file": "2-embeddings.ipynb",
+   "session": "28.2",
+   "text": {
+    "en": "Cosine similarity with numpy, then Chroma's distance: the holiday sentence wins although it shares no words with the question.",
+    "ar": "تشابه جيب التمام بـ numpy ثم المسافة كما يعرضها Chroma: جملة الإجازة تفوز مع أنها لا تشترك مع السؤال في أي كلمة."
+   },
+   "snippet": "import numpy as np\nfrom chromadb.utils.embedding_functions import DefaultEmbeddingFunction\n\nembed = DefaultEmbeddingFunction()          # 384 numbers per text\nq, s = embed([\"How much time off do I get?\", \"Staff can take several weeks of holiday annually.\"])\nsim = float(np.dot(q, s) / (np.linalg.norm(q) * np.linalg.norm(s)))\nprint(round(sim, 3), \"distance:\", round(1 - sim, 3))"
+  },
+  {
+   "concept": "chunk-context",
+   "file": "4-chunking.ipynb",
+   "session": "28.4",
+   "text": {
+    "en": "Split each handbook file on ## headings, keep the title in every chunk, and store source and section as metadata.",
+    "ar": "تقسيم كل ملف من الدليل عند عناوين ##، مع إبقاء العنوان في كل جزء، وتخزين الملف والقسم كبيانات وصفية."
+   },
+   "snippet": "def split_sections(text):\n    title, *sections = text.split(\"\\n## \")\n    title = title.strip(\"# \\n\")\n    return [(s.split(\"\\n\")[0], f\"{title} - {s.strip()}\") for s in sections]\n\nfor i, (heading, chunk) in enumerate(split_sections(text)):\n    handbook.upsert(ids=[f\"vacation-{i}\"], documents=[chunk],\n                    metadatas=[{\"source\": \"vacation.md\", \"section\": heading}])"
+  },
+  {
+   "concept": "rag-prompt",
+   "file": "6-rag-pipeline.ipynb",
+   "session": "28.6",
+   "text": {
+    "en": "The three steps as small functions: number the chunks under strict rules, then send the prompt to the LLM.",
+    "ar": "الخطوات الثلاث كدوال صغيرة: ترقيم الأجزاء تحت قواعد صارمة، ثم إرسال الـ Prompt إلى النموذج."
+   },
+   "snippet": "def build_prompt(question, chunks):\n    context = \"\\n\\n\".join(f\"[{i}] ({c['source']} - {c['section']})\\n{c['text']}\"\n                          for i, c in enumerate(chunks, start=1))\n    return (\"Answer using ONLY the context below. Cite sources like [1].\\n\"\n            'If the answer is not in the context, say \"I don\\'t know.\"\\n\\n'\n            f\"Context:\\n{context}\\n\\nQuestion: {question}\")\n\nanswer = generate(build_prompt(q, retrieve(q, k=3)))"
+  },
+  {
+   "concept": "pgvector-search",
+   "file": "9-pgvector-rag.ipynb",
+   "session": "28.9",
+   "text": {
+    "en": "The same search in PostgreSQL: embed the question yourself, pass it as a placeholder, filter with WHERE and cut far rows with a distance limit.",
+    "ar": "البحث نفسه في PostgreSQL: احسبي تضمين السؤال بنفسك، ومرّريه كعنصر نائب، وصفّي بـ WHERE، واحذفي الصفوف البعيدة بحدّ مسافة."
+   },
+   "snippet": "sql = \"\"\"\n    SELECT source, section, embedding <=> %(q)s AS distance\n    FROM handbook_chunks\n    WHERE source = 'expenses.md' AND (embedding <=> %(q)s) <= 0.7\n    ORDER BY distance LIMIT 3\n\"\"\"\nrows = conn.execute(sql, {\"q\": embed([question])[0]}).fetchall()"
+  }
+ ],
+ "mistakes": [
+  {
+   "session": "28.1",
+   "text": {
+    "en": "Pasting every document into the prompt. It doesn't fit the context window, you pay for every token on every question, and the answer gets lost in noise.",
+    "ar": "لصق كل المستندات في الـ Prompt. لا تتسع لها نافذة السياق، وتدفع ثمن كل Token مع كل سؤال، وتضيع الإجابة وسط الضجيج."
+   }
+  },
+  {
+   "session": "28.4",
+   "text": {
+    "en": "Embedding a whole long file as one vector. It becomes a blurry average of several topics, and anything after the first 256 tokens is silently ignored.",
+    "ar": "حساب تضمين ملف طويل كامل كمتجه واحد. يصبح متوسطًا ضبابيًا لعدة مواضيع، وكل ما بعد أول 256 Token يُتجاهل بصمت."
+   }
+  },
+  {
+   "session": "28.5",
+   "text": {
+    "en": "Letting the user or the LLM choose the access filter. Your own code must set the where filter from the current user's rights.",
+    "ar": "ترك اختيار مرشح الصلاحيات للمستخدم أو للنموذج. كودك أنت هو الذي يجب أن يحدد مرشح where حسب صلاحيات المستخدم الحالي."
+   }
+  },
+  {
+   "session": "28.6",
+   "text": {
+    "en": "Treating a distance threshold as a relevance test. A wrong chunk can be closer than the right one, so the \"I don't know\" rule must stay in the prompt.",
+    "ar": "اعتبار حدّ المسافة اختبارًا للصلة. قد يكون الجزء الخطأ أقرب من الصحيح، لذلك يجب أن تبقى قاعدة «I don't know» في الـ Prompt."
+   }
+  },
+  {
+   "session": "28.7",
+   "text": {
+    "en": "Comparing distance numbers across embedding models, or querying a collection with another model's vectors. Compare rankings, and re-index when you switch.",
+    "ar": "مقارنة أرقام المسافة بين نماذج تضمين مختلفة، أو الاستعلام من مجموعة بمتجهات نموذج آخر. قارني الترتيب، وأعيدي الفهرسة عند التبديل."
+   }
+  },
+  {
+   "session": "28.9",
+   "text": {
+    "en": "Building SQL by gluing user text into the string. That opens the door to SQL injection; pass values as placeholders like %(question)s.",
+    "ar": "بناء جملة SQL بلصق نص المستخدم داخلها. هذا يفتح الباب لحقن SQL (SQL Injection)، فمرّري القيم كعناصر نائبة مثل %(question)s."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "session": "28.1",
+   "q": {
+    "en": "Why is the class handbook about a fictional company?",
+    "ar": "لماذا كان دليل الدرس عن شركة خيالية؟"
+   },
+   "a": {
+    "en": "So the LLM can't already know the answers: any correct answer must come from the retrieved documents.",
+    "ar": "حتى لا يعرف النموذج الإجابات مسبقًا، فتكون أي إجابة صحيحة قادمة من المستندات المسترجعة فقط."
+   }
+  },
+  {
+   "session": "28.3",
+   "q": {
+    "en": "Why does the code read results[\"ids\"][0] after a Chroma query?",
+    "ar": "لماذا يقرأ الكود results[\"ids\"][0] بعد الاستعلام في Chroma؟"
+   },
+   "a": {
+    "en": "Every field is a list of lists, one inner list per question, because you can ask several questions at once.",
+    "ar": "كل حقل قائمة داخل قائمة، قائمة داخلية لكل سؤال، لأنك تستطيعين طرح عدة أسئلة دفعة واحدة."
+   }
+  },
+  {
+   "session": "28.6",
+   "q": {
+    "en": "The handbook can't answer \"Who is the CEO?\", yet retrieve() still returns 3 chunks. What prevents an invented answer?",
+    "ar": "الدليل لا يجيب عن «Who is the CEO?»، ومع ذلك تعيد retrieve() ثلاثة أجزاء. ما الذي يمنع اختلاق إجابة؟"
+   },
+   "a": {
+    "en": "The prompt rule: answer only from the context and say \"I don't know\" if the answer isn't there.",
+    "ar": "قاعدة الـ Prompt: أجب من السياق فقط، وقل «I don't know» إن لم تكن الإجابة موجودة."
+   }
+  },
+  {
+   "session": "28.7",
+   "q": {
+    "en": "Why does switching the embedding model mean re-indexing all documents?",
+    "ar": "لماذا يعني تبديل نموذج التضمين إعادة فهرسة كل المستندات؟"
+   },
+   "a": {
+    "en": "Each model puts vectors in its own space (and often a different size), so a question embedded by one model can't be compared with documents embedded by another.",
+    "ar": "كل نموذج يضع المتجهات في فضائه الخاص (وغالبًا بطول مختلف)، فلا يمكن مقارنة سؤال حُسب تضمينه بنموذج مع مستندات حُسب تضمينها بنموذج آخر."
+   }
+  },
+  {
+   "session": "28.8",
+   "q": {
+    "en": "When would you pick the plain pipeline over agentic RAG?",
+    "ar": "متى تختارين الخط العادي بدل Agentic RAG؟"
+   },
+   "a": {
+    "en": "When every question needs exactly one lookup: the pipeline is more predictable and uses fewer LLM calls.",
+    "ar": "عندما يحتاج كل سؤال بحثًا واحدًا بالضبط: الخط العادي أكثر قابلية للتوقع ويستهلك استدعاءات أقل للنموذج."
+   }
+  }
+ ],
+ "map": {
+  "root": {
+   "en": "RAG (Week 28 · Dr. Ihsan)",
+   "ar": "RAG (الأسبوع 28 · د. إحسان)"
+  },
+  "branches": [
+   {
+    "id": "b1",
+    "session": "28.1",
+    "label": {
+     "en": "The idea",
+     "ar": "الفكرة"
+    },
+    "def": {
+     "en": "Give the LLM the right text instead of retraining it.",
+     "ar": "نعطي النموذج النص الصحيح بدل إعادة تدريبه."
+    },
+    "children": [
+     {
+      "id": "b1-1",
+      "session": "28.1",
+      "label": {
+       "en": "Retrieve → augment → generate",
+       "ar": "استرجاع ← تعزيز ← توليد"
+      },
+      "def": {
+       "en": "Find the pieces, paste them in, answer.",
+       "ar": "نجد الأجزاء، نضعها في الـ Prompt، ثم نجيب."
+      }
+     },
+     {
+      "id": "b1-2",
+      "session": "28.1",
+      "label": {
+       "en": "Indexing vs. querying",
+       "ar": "الفهرسة والاستعلام"
+      },
+      "def": {
+       "en": "Index once, query per question.",
+       "ar": "نفهرس مرة، ونستعلم مع كل سؤال."
+      }
+     },
+     {
+      "id": "b1-3",
+      "session": "28.1",
+      "label": {
+       "en": "Why not paste everything",
+       "ar": "لماذا لا نلصق كل شيء"
+      },
+      "def": {
+       "en": "Too big, too costly, too noisy.",
+       "ar": "كبير جدًا، ومكلف، ومليء بالضجيج."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b2",
+    "session": "28.2",
+    "label": {
+     "en": "Embeddings",
+     "ar": "التضمينات"
+    },
+    "def": {
+     "en": "Text as vectors that capture meaning.",
+     "ar": "النص كمتجهات تحمل المعنى."
+    },
+    "children": [
+     {
+      "id": "b2-1",
+      "session": "28.2",
+      "label": {
+       "en": "Cosine similarity",
+       "ar": "تشابه جيب التمام"
+      },
+      "def": {
+       "en": "Same direction = same meaning.",
+       "ar": "الاتجاه نفسه = المعنى نفسه."
+      }
+     },
+     {
+      "id": "b2-2",
+      "session": "28.2",
+      "label": {
+       "en": "Distance = 1 − similarity",
+       "ar": "المسافة = 1 − التشابه"
+      },
+      "def": {
+       "en": "Lower distance is closer.",
+       "ar": "المسافة الأقل تعني الأقرب."
+      }
+     },
+     {
+      "id": "b2-3",
+      "session": "28.7",
+      "label": {
+       "en": "Choosing a model",
+       "ar": "اختيار النموذج"
+      },
+      "def": {
+       "en": "Local and free vs. API and stronger.",
+       "ar": "محلي ومجاني أم عبر API وأقوى."
+      }
+     },
+     {
+      "id": "b2-4",
+      "session": "28.7",
+      "label": {
+       "en": "Same model both sides",
+       "ar": "النموذج نفسه في الطرفين"
+      },
+      "def": {
+       "en": "Switching means re-indexing.",
+       "ar": "التبديل يعني إعادة الفهرسة."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b3",
+    "session": "28.3",
+    "label": {
+     "en": "Vector stores",
+     "ar": "مخازن المتجهات"
+    },
+    "def": {
+     "en": "Store vectors and find the nearest fast.",
+     "ar": "تخزين المتجهات وإيجاد الأقرب بسرعة."
+    },
+    "children": [
+     {
+      "id": "b3-1",
+      "session": "28.3",
+      "label": {
+       "en": "Chroma collection",
+       "ar": "مجموعة Chroma"
+      },
+      "def": {
+       "en": "Client → collection → documents with ids.",
+       "ar": "عميل ← مجموعة ← مستندات بمعرّفات."
+      }
+     },
+     {
+      "id": "b3-2",
+      "session": "28.3",
+      "label": {
+       "en": "upsert / query / get",
+       "ar": "upsert / query / get"
+      },
+      "def": {
+       "en": "Safe re-runs, search by meaning, read by id.",
+       "ar": "إعادة آمنة، وبحث بالمعنى، وقراءة بالمعرّف."
+      }
+     },
+     {
+      "id": "b3-3",
+      "session": "28.9",
+      "label": {
+       "en": "pgvector table",
+       "ar": "جدول pgvector"
+      },
+      "def": {
+       "en": "Rows, columns and the <=> operator.",
+       "ar": "صفوف وأعمدة والمعامل <=>."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "session": "28.4",
+    "label": {
+     "en": "Chunks and filters",
+     "ar": "الأجزاء والمرشحات"
+    },
+    "def": {
+     "en": "Search sharp pieces, then narrow by facts.",
+     "ar": "نبحث في أجزاء واضحة، ثم نضيّق بالحقائق."
+    },
+    "children": [
+     {
+      "id": "b4-1",
+      "session": "28.4",
+      "label": {
+       "en": "Fixed size + overlap",
+       "ar": "حجم ثابت مع تداخل"
+      },
+      "def": {
+       "en": "Works for any text, cuts sentences.",
+       "ar": "تصلح لأي نص لكنها تقطع الجمل."
+      }
+     },
+     {
+      "id": "b4-2",
+      "session": "28.4",
+      "label": {
+       "en": "Split by structure",
+       "ar": "التقسيم حسب البنية"
+      },
+      "def": {
+       "en": "One heading, one chunk, title in front.",
+       "ar": "عنوان واحد لكل جزء، مع العنوان في بدايته."
+      }
+     },
+     {
+      "id": "b4-3",
+      "session": "28.5",
+      "label": {
+       "en": "where / where_document / ids",
+       "ar": "where / where_document / ids"
+      },
+      "def": {
+       "en": "Filter first, then search.",
+       "ar": "نصفّي أولًا ثم نبحث."
+      }
+     },
+     {
+      "id": "b4-4",
+      "session": "28.5",
+      "label": {
+       "en": "Access rights",
+       "ar": "صلاحيات الوصول"
+      },
+      "def": {
+       "en": "Your code sets the filter.",
+       "ar": "كودك هو الذي يحدد المرشح."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b5",
+    "session": "28.6",
+    "label": {
+     "en": "The pipeline",
+     "ar": "الخط (Pipeline)"
+    },
+    "def": {
+     "en": "Three small functions you can test alone.",
+     "ar": "ثلاث دوال صغيرة تُختبر كل واحدة وحدها."
+    },
+    "children": [
+     {
+      "id": "b5-1",
+      "session": "28.6",
+      "label": {
+       "en": "retrieve()",
+       "ar": "retrieve()"
+      },
+      "def": {
+       "en": "Top k chunks with source and distance.",
+       "ar": "أفضل k أجزاء مع المصدر والمسافة."
+      }
+     },
+     {
+      "id": "b5-2",
+      "session": "28.6",
+      "label": {
+       "en": "build_prompt()",
+       "ar": "build_prompt()"
+      },
+      "def": {
+       "en": "Rules + numbered chunks + question.",
+       "ar": "قواعد + أجزاء مرقّمة + سؤال."
+      }
+     },
+     {
+      "id": "b5-3",
+      "session": "28.6",
+      "label": {
+       "en": "\"I don't know\" rule",
+       "ar": "قاعدة «I don't know»"
+      },
+      "def": {
+       "en": "The real safety net.",
+       "ar": "شبكة الأمان الحقيقية."
+      }
+     },
+     {
+      "id": "b5-4",
+      "session": "28.6",
+      "label": {
+       "en": "hit_rate tests",
+       "ar": "اختبارات hit_rate"
+      },
+      "def": {
+       "en": "Measure retrieval without the LLM.",
+       "ar": "قياس الاسترجاع دون النموذج."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b6",
+    "session": "28.8",
+    "label": {
+     "en": "Agentic RAG",
+     "ar": "Agentic RAG"
+    },
+    "def": {
+     "en": "Search becomes a tool the agent calls.",
+     "ar": "البحث يصبح أداة يستدعيها الوكيل."
+    },
+    "children": [
+     {
+      "id": "b6-1",
+      "session": "28.8",
+      "label": {
+       "en": "Decides whether to search",
+       "ar": "يقرر هل يبحث"
+      },
+      "def": {
+       "en": "\"Hi!\" needs no search.",
+       "ar": "التحية لا تحتاج بحثًا."
+      }
+     },
+     {
+      "id": "b6-2",
+      "session": "28.8",
+      "label": {
+       "en": "One search per part",
+       "ar": "بحث لكل جزء"
+      },
+      "def": {
+       "en": "Splits multi-part questions.",
+       "ar": "يقسم الأسئلة المركّبة."
+      }
+     },
+     {
+      "id": "b6-3",
+      "session": "28.9",
+      "label": {
+       "en": "Same agent on pgvector",
+       "ar": "الوكيل نفسه على pgvector"
+      },
+      "def": {
+       "en": "Only the tool's database changes.",
+       "ar": "تتغيّر قاعدة بيانات الأداة فقط."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "starters": {
+  "en": [
+   "What's the difference between a RAG pipeline and agentic RAG?",
+   "Why do I have to use the same embedding model for indexing and querying?",
+   "When should I pick pgvector instead of Chroma?"
+  ],
+  "ar": [
+   "وش الفرق بين RAG العادي والـ Agentic RAG؟",
+   "ليش لازم أستخدم نفس موديل الـ embedding في الفهرسة وفي السؤال؟",
+   "متى أختار pgvector بدل Chroma؟"
+  ]
+ },
+ "practice": [
+  {
+   "lvl": "e",
+   "session": "28.1",
+   "q": "In RAG, what do we change so the LLM can answer questions about our private documents?",
+   "tq": "في RAG، ما الذي نغيّره لكي يجيب النموذج عن أسئلة حول مستنداتنا الخاصة؟",
+   "o": [
+    "We retrain the model on the documents",
+    "We raise the temperature",
+    "We change what we put in the prompt",
+    "We switch to a bigger model"
+   ],
+   "to": [
+    "نعيد تدريب النموذج على المستندات",
+    "نرفع قيمة temperature",
+    "نغيّر ما نضعه في الـ Prompt",
+    "ننتقل إلى نموذج أكبر"
+   ],
+   "a": 2,
+   "e": {
+    "en": "The LLM itself doesn't change; RAG only changes what goes into the prompt.",
+    "ar": "النموذج نفسه لا يتغيّر، وRAG يغيّر فقط ما يدخل في الـ Prompt."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "28.2",
+   "q": "How many numbers does Chroma's default model (all-MiniLM-L6-v2) return for one text?",
+   "tq": "كم رقمًا يعطي النموذج الافتراضي في Chroma (all-MiniLM-L6-v2) للنص الواحد؟",
+   "o": [
+    "384",
+    "768",
+    "1536",
+    "It depends on the length of the text"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    "يعتمد على طول النص"
+   ],
+   "a": 0,
+   "e": {
+    "en": "Every text, short or long, becomes a vector of the same length: 384 for this model.",
+    "ar": "كل نص، قصيرًا كان أو طويلًا، يصبح متجهًا بالطول نفسه: 384 في هذا النموذج."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "28.2",
+   "q": "Guess first: the question is \"How much time off do I get?\". Which sentence ranks highest?",
+   "tq": "خمّني أولًا: السؤال هو «How much time off do I get?». أي جملة تأتي في المرتبة الأولى؟",
+   "o": [
+    "The office has 23 desks on the second floor.",
+    "Meals are reimbursed up to 45 dollars per day.",
+    "Employees receive 23 paid vacation days per year.",
+    "Staff can take several weeks of holiday annually."
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 3,
+   "e": {
+    "en": "It shares no words with the question, but the model knows \"time off\" and \"holiday\" mean similar things (0.342, first). The desks sentence comes last.",
+    "ar": "لا تشترك مع السؤال في أي كلمة، لكن النموذج يعرف أن «time off» و«holiday» متقاربان في المعنى (0.342، الأولى). وجملة المكاتب تأتي أخيرة."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "28.3",
+   "q": "What does this print?",
+   "tq": "ماذا يطبع هذا الكود؟",
+   "o": [
+    "12",
+    "6",
+    "An error about duplicate ids",
+    "0"
+   ],
+   "to": [
+    null,
+    null,
+    "خطأ بسبب تكرار المعرّفات",
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "upsert inserts, or updates when the id already exists, so the second run changes nothing: still 6 documents.",
+    "ar": "upsert يضيف، أو يحدّث إذا كان المعرّف موجودًا، فالتشغيل الثاني لا يضيف شيئًا: تبقى 6 مستندات."
+   },
+   "c": "ids = [f.name for f in files]          # 6 handbook files\ncollection.upsert(ids=ids, documents=docs)\ncollection.upsert(ids=ids, documents=docs)\nprint(collection.count())"
+  },
+  {
+   "lvl": "m",
+   "session": "28.4",
+   "q": "Why does split_sections() put the document title in front of every chunk?",
+   "tq": "لماذا تضع split_sections() عنوان المستند في بداية كل جزء؟",
+   "o": [
+    "To make every chunk longer than 256 tokens",
+    "Because a chunk is read without its neighbours, so \"Carry-over\" alone doesn't say what is carried over",
+    "Because Chroma needs the title as the id",
+    "To remove the ## headings"
+   ],
+   "to": [
+    "لكي يصبح كل جزء أطول من 256 Token",
+    "لأن الجزء يُقرأ وحده، فكلمة «Carry-over» وحدها لا توضح ما الذي يُرحَّل",
+    "لأن Chroma يحتاج العنوان كمعرّف",
+    "لحذف عناوين ##"
+   ],
+   "a": 1,
+   "e": {
+    "en": "The title adds the missing context: \"Vacation and Time Off - Carry-over\" is clear on its own.",
+    "ar": "العنوان يضيف السياق الناقص: «Vacation and Time Off - Carry-over» واضحة وحدها."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "28.4",
+   "q": "Think, don't run: what happens in fixed_size_chunks(text, size, overlap) if overlap is as big as size?",
+   "tq": "فكّري ولا تشغّلي: ماذا يحدث في fixed_size_chunks(text, size, overlap) إذا كان overlap مساويًا لـ size؟",
+   "o": [
+    "You get one chunk",
+    "The chunks simply don't overlap",
+    "The loop never ends, because start never moves",
+    "Python raises an error"
+   ],
+   "to": [
+    "نحصل على جزء واحد",
+    "الأجزاء لا تتداخل فقط",
+    "الحلقة لا تنتهي أبدًا لأن start لا يتحرك",
+    "بايثون يرفع خطأ"
+   ],
+   "a": 2,
+   "e": {
+    "en": "start += size − overlap adds 0, so start stays at 0 and the while loop keeps appending the same chunk.",
+    "ar": "start += size − overlap يضيف 0، فيبقى start عند 0 وتستمر حلقة while في إضافة الجزء نفسه."
+   },
+   "c": "while start < len(text):\n    chunks.append(text[start:start + size])\n    start += size - overlap"
+  },
+  {
+   "lvl": "m",
+   "session": "28.5",
+   "q": "Which where filter searches every file except security.md?",
+   "tq": "أي مرشح where يبحث في كل الملفات ما عدا security.md؟",
+   "o": [
+    "{\"source\": \"security.md\"}",
+    "{\"source\": {\"$ne\": \"security.md\"}}",
+    "{\"source\": {\"$in\": [\"security.md\"]}}",
+    "where_document={\"$contains\": \"security\"}"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "$ne means \"not equal\". The first and third keep only security.md, and the last filters on the text, not the file.",
+    "ar": "$ne تعني «لا يساوي». الخيار الأول والثالث يبقيان security.md وحده، والأخير يصفّي على النص لا على الملف."
+   }
+  },
+  {
+   "lvl": "h",
+   "session": "28.6",
+   "q": "\"Who is the CEO?\" retrieves an unrelated chunk at distance ≈0.50, while \"Is there money for books?\" finds the right chunk at ≈0.65. What should you conclude?",
+   "tq": "سؤال «Who is the CEO?» يسترجع جزءًا غير مرتبط على مسافة ≈0.50، بينما «Is there money for books?» يجد الجزء الصحيح على ≈0.65. ما الاستنتاج؟",
+   "o": [
+    "Set MAX_DISTANCE to 0.55 and the problem is solved",
+    "No single threshold separates good from bad chunks; keep the \"I don't know\" rule as the safety net",
+    "The embedding model is broken and must be replaced",
+    "Always use k=1"
+   ],
+   "to": [
+    "نضبط MAX_DISTANCE على 0.55 وتنحل المشكلة",
+    "لا يوجد حدّ واحد يفصل الأجزاء الجيدة عن السيئة، فنحتفظ بقاعدة «I don't know» كشبكة أمان",
+    "نموذج التضمين معطّل ويجب استبداله",
+    "نستخدم k=1 دائمًا"
+   ],
+   "a": 1,
+   "e": {
+    "en": "The wrong chunk is closer only because both texts contain \"Northwind Robotics\". A threshold drops obvious junk; the prompt rule is the real protection.",
+    "ar": "الجزء الخطأ أقرب فقط لأن النصين يحتويان «Northwind Robotics». الحدّ يحذف الأجزاء البعيدة بوضوح، أما قاعدة الـ Prompt فهي الحماية الحقيقية."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "28.7",
+   "q": "You query the default handbook collection (384 numbers) with a vector from text-embedding-3-small (1536 numbers). What happens?",
+   "tq": "تستعلمين من مجموعة handbook الافتراضية (384 رقمًا) بمتجه من text-embedding-3-small (1536 رقمًا). ماذا يحدث؟",
+   "o": [
+    "Chroma pads the vector and returns results",
+    "Chroma converts it with PCA",
+    "It works, but the distances are larger",
+    "Chroma rejects it because the size is wrong"
+   ],
+   "to": [
+    "يكمل Chroma المتجه ويعيد نتائج",
+    "يحوّله Chroma باستخدام PCA",
+    "يعمل لكن المسافات أكبر",
+    "يرفضه Chroma لأن الطول خطأ"
+   ],
+   "a": 3,
+   "e": {
+    "en": "Vectors of the wrong size are rejected; a collection is tied to one model.",
+    "ar": "المتجهات ذات الطول الخطأ تُرفض، فالمجموعة مرتبطة بنموذج واحد."
+   }
+  },
+  {
+   "lvl": "e",
+   "session": "28.8",
+   "q": "The handbook agent is asked \"Hi! What can you help me with?\". How many times does it call search_handbook?",
+   "tq": "يُسأل وكيل الدليل «Hi! What can you help me with?». كم مرة يستدعي search_handbook؟",
+   "o": [
+    "0",
+    "1",
+    "3",
+    "Once per handbook file (6)"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    "مرة لكل ملف في الدليل (6)"
+   ],
+   "a": 0,
+   "e": {
+    "en": "A greeting needs no handbook, so the agent answers without searching. The fixed pipeline would still send 3 chunks.",
+    "ar": "التحية لا تحتاج الدليل، فيجيب الوكيل دون بحث. أما الخط الثابت فيرسل ثلاثة أجزاء رغم ذلك."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "28.9",
+   "q": "In pgvector, which operator gives the cosine distance used in ORDER BY?",
+   "tq": "في pgvector، أي معامل يعطي مسافة جيب التمام المستخدمة في ORDER BY؟",
+   "o": [
+    "ILIKE",
+    "<=>",
+    "%(question)s",
+    "ON CONFLICT"
+   ],
+   "to": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "a": 1,
+   "e": {
+    "en": "embedding <=> %(question)s is the cosine distance: smaller means more similar, as in Chroma.",
+    "ar": "embedding <=> %(question)s هي مسافة جيب التمام: الأصغر يعني الأقرب، كما في Chroma."
+   }
+  },
+  {
+   "lvl": "m",
+   "session": "28.9",
+   "q": "With WHERE (embedding <=> %(question)s) <= 0.7, what does \"What is the capital of France?\" return?",
+   "tq": "مع الشرط WHERE (embedding <=> %(question)s) <= 0.7، ماذا يعيد سؤال «What is the capital of France?»؟",
+   "o": [
+    "3 rows, like Chroma",
+    "0 rows",
+    "An error",
+    "All 24 rows"
+   ],
+   "to": [
+    "3 صفوف مثل Chroma",
+    "0 صفوف",
+    "خطأ",
+    "كل الصفوف الـ 24"
+   ],
+   "a": 1,
+   "e": {
+    "en": "Nothing is close enough, so the query returns no rows; Chroma's query() would still return 3 chunks.",
+    "ar": "لا يوجد صف قريب بما يكفي، فلا يعيد الاستعلام شيئًا، بينما query() في Chroma تعيد ثلاثة أجزاء رغم ذلك."
+   }
+  }
+ ],
+ "drill": [
+  {
+   "session": "28.4",
+   "q": "fixed_size_chunks(text, size=300, overlap=50) on a text of 1,000 characters. How many chunks?",
+   "tq": "fixed_size_chunks(text, size=300, overlap=50) على نص طوله 1,000 حرف. كم جزءًا ينتج؟",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "f": {
+    "en": "Starts move by 300 − 50 = 250: 0, 250, 500, 750. The next start, 1000, is not < 1000, so 4 chunks.",
+    "ar": "البداية تتحرك بمقدار 300 − 50 = 250: ‏0 و250 و500 و750. البداية التالية 1000 ليست أصغر من 1000، إذن 4 أجزاء."
+   }
+  },
+  {
+   "session": "28.2",
+   "q": "A sentence has cosine similarity 0.268 with the question. What distance does Chroma report?",
+   "tq": "جملة تشابهها مع السؤال 0.268. ما المسافة التي يعرضها Chroma؟",
+   "o": [
+    "0.268",
+    "1.268",
+    "0.732",
+    "0.072"
+   ],
+   "a": 2,
+   "f": {
+    "en": "distance = 1 − similarity = 1 − 0.268 = 0.732.",
+    "ar": "المسافة = 1 − التشابه = 1 − 0.268 = 0.732."
+   }
+  },
+  {
+   "session": "28.1",
+   "q": "A wiki has 1,000 pages of about 500 words. With 100 words ≈ 130 tokens, about how many tokens is pasting all of it?",
+   "tq": "ويكي فيه 1,000 صفحة كل صفحة نحو 500 كلمة. إذا كانت 100 كلمة ≈ 130 Token، فكم Token تقريبًا عند لصقه كاملًا؟",
+   "o": [
+    "65,000",
+    "500,000",
+    "650,000",
+    "6,500,000"
+   ],
+   "a": 2,
+   "f": {
+    "en": "1,000 × 500 = 500,000 words; × 1.3 = 650,000 tokens, on every single question.",
+    "ar": "1,000 × 500 = 500,000 كلمة، × 1.3 = 650,000 Token، ومع كل سؤال."
+   }
+  },
+  {
+   "session": "28.6",
+   "q": "Your test set has 8 questions. The right section is among the top 3 chunks for 6 of them. What is hit_rate(3)?",
+   "tq": "مجموعة الاختبار فيها 8 أسئلة، والقسم الصحيح ضمن أفضل 3 أجزاء في 6 منها. كم قيمة hit_rate(3)؟",
+   "o": [
+    "75%",
+    "60%",
+    "37.5%",
+    "6"
+   ],
+   "a": 0,
+   "f": {
+    "en": "hits / len(tests) = 6 / 8 = 0.75, and it needs no LLM call at all.",
+    "ar": "hits / len(tests) = 6 / 8 = 0.75، ولا تحتاج أي استدعاء للنموذج."
+   }
+  }
+ ],
+ "ihsanEmphasis": [
+  {
+   "en": "When a RAG answer is wrong, print the prompt first: most bad answers come from bad retrieval, not from the LLM.",
+   "ar": "إذا كانت إجابة RAG خاطئة اطبعي الـ Prompt أولًا: أغلب الإجابات السيئة سببها الاسترجاع لا النموذج."
+  },
+  {
+   "en": "Keep \"use ONLY the context\" and \"say I don't know\" in every RAG prompt; a distance threshold only removes obvious junk.",
+   "ar": "احتفظي بقاعدتي «من السياق فقط» و«قل I don't know» في كل Prompt، فحدّ المسافة يحذف الأجزاء البعيدة بوضوح فقط."
+  },
+  {
+   "en": "Index and query with the same embedding model. Switching models means re-indexing everything and re-tuning thresholds.",
+   "ar": "الفهرسة والاستعلام بنموذج التضمين نفسه. تبديل النموذج يعني إعادة فهرسة كل شيء وإعادة ضبط الحدود."
+  },
+  {
+   "en": "Access filters are set by your code, never by the user or the LLM.",
+   "ar": "مرشحات الصلاحيات يحددها كودك، لا المستخدم ولا النموذج."
+  },
+  {
+   "en": "Never glue user text into SQL; pass it as a placeholder.",
+   "ar": "لا تلصقي نص المستخدم داخل SQL أبدًا، مرّريه كعنصر نائب."
+  },
+  {
+   "en": "Judge with numbers, not a feeling: build a test set and measure the hit rate. And guess first, then run the code.",
+   "ar": "احكمي بالأرقام لا بالإحساس: ابني مجموعة اختبار وقيسي نسبة الإصابة (Hit Rate). وخمّني أولًا ثم شغّلي الكود."
+  }
+ ]
+}

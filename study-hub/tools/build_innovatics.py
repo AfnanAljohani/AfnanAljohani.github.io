@@ -43,7 +43,7 @@ def item(f):
     if f.get("folder"): d["folder"] = f["folder"]
     return d
 
-units, questions, drill, maps, library, ih_sessions = [], [], [], [], [], []
+units, questions, drill, maps, library, ih_sessions, ih_topics, ih_emph = [], [], [], [], [], [], {}, []
 for n in sorted(files):
     gp = HERE / "gen" / "innovatics" / f"week-{n:02d}.json"
     g = json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else {}
@@ -57,19 +57,23 @@ for n in sorted(files):
     matched = assign(keys, plan) if plan else [None] * len(ids)
     for sid, best in zip(ids, matched):
         gs = next((s for s in g.get("sessions", []) if s["id"] == sid), {})
+        if gs.get("who"):  # the notes override the plan row (date stays empty unless given)
+            best = {"d": gs.get("date"), "who": gs["who"], "mode": gs.get("mode"), "t": gs.get("planTopic"), "unit": None}
         ih = bool(best and "ihsan" in best["who"].lower())
         sessions.append({
             "id": sid, "title": gs.get("title") or {"en": stitle.get(sid, sid), "ar": stitle.get(sid, sid)},
-            "summary": gs.get("summary"), "points": gs.get("points", []), "deck": gs.get("deck"),
+            "summary": gs.get("summary"), "points": gs.get("points", []), "hw": gs.get("hw"), "deck": gs.get("deck"),
             "date": best["d"] if best else None, "who": best["who"] if best else None, "mode": best["mode"] if best else None,
             "planTopic": best["t"] if best else None,
             "unit": best["unit"] if best else None, "ihsan": ih,
             "files": [item(f) for f in F if f["session"] == sid]})
         if ih: ih_sessions.append((n, sessions[-1]))
+    if g.get("ihsanTopic"): ih_topics[n] = g["ihsanTopic"]
+    ih_emph += [{"text": e, "unit": f"w{n}"} for e in g.get("ihsanEmphasis", [])]
     extras = []
     for key, h in (("week", {"ar": "ملفات الأسبوع (الأجندة والمراجعة)", "en": "Week materials (agenda & recap)"}), ("labs", {"ar": "اللابات الأسبوعية", "en": "Weekly labs"})):
         fs = [item(f) for f in F if f["session"] == key]
-        if fs: extras.append({"key": key, "h": h, "files": fs})
+        if fs: extras.append({"key": key, "h": g.get("extrasTitle", {}).get(key) or h, "files": fs})
     dates = sorted(r["d"] for r in plan)
     uid = f"w{n}"
     title = g.get("title", {"en": f"Week {n}", "ar": f"الأسبوع {n}"})
@@ -79,7 +83,7 @@ for n in sorted(files):
         "bigIdea": g.get("bigIdea", {"en": "", "ar": ""}), "concepts": g.get("concepts", []), "tags": [],
         "inCode": g.get("inCode", []), "mistakes": g.get("mistakes", []), "quiz": g.get("quiz", []), "map": g.get("map"),
         "starters": g.get("starters", {"en": [], "ar": []}), "sessions": sessions, "extras": extras,
-        "dates": {"from": dates[0], "to": dates[-1]} if dates else None, "who": sorted({r["who"] for r in plan if r["who"]}),
+        "dates": {"from": dates[0], "to": dates[-1]} if dates else None, "who": g.get("who") or sorted({r["who"] for r in plan if r["who"]}),
         "slides": [], "code": [], "posts": [], "decks": [], "ready": bool(g),
         "counts": {k: sum(1 for f in F if f["kind"] == k) for k in ("slides", "code", "data")},
     })
@@ -109,18 +113,26 @@ for r in cal["sessions"]:
 fmt = lambda d: f"{int(d[8:])}/{int(d[5:7])}/{d[:4]}"
 ex_txt = " · ".join(f"{k}: {fmt(v[0])}–{fmt(v[-1])}" for k, v in exams.items())
 first, last9 = units[0]["dates"]["from"], units[-1]["dates"]["to"]
-ih_teach = [{"ar": f"{s['planTopic']} (جلسة {s['id']} · {fmt(s['date'])})", "en": f"{s['planTopic']} (session {s['id']} · {fmt(s['date'])})"} for n, s in ih_sessions]
+ih_teach = []
+for n, s in ih_sessions:  # one line per dated session; a week with an ihsanTopic gets a single line
+    if n in ih_topics:
+        if not any(t.get("w") == n for t in ih_teach):
+            k = sum(1 for m, _ in ih_sessions if m == n)
+            ih_teach.append({"w": n, "ar": f"الأسبوع {n} · {k} دفاتر: {ih_topics[n]['ar']}", "en": f"{ih_topics[n]['en']} (week {n} · {k} notebooks)"})
+    else:
+        d = f" · {fmt(s['date'])}" if s.get("date") else ""
+        ih_teach.append({"w": n, "ar": f"جلسة {s['id']}{d}: {s['planTopic']}", "en": f"{s['planTopic']} (session {s['id']}{d})"})
 
 out = {
     "id": "innovatics", "name": {"ar": "AI InnovatiCS", "en": "AI InnovatiCS"},
     "sub": {"ar": "برنامج Build AI · InnovatiCS", "en": "Build AI program · InnovatiCS"}, "logo": "assets/innovatics.png", "demo": False,
     "unitWord": {"ar": "أسبوع", "en": "week"},
-    "note": {"ar": "الملخصات والخرائط والأسئلة مكتوبة من سلايدات الأسابيع ١–٩. الملفات الأصلية ما انرفعت على الموقع، وأسماؤها موجودة في كل أسبوع.",
-             "en": "Summaries, maps and questions are written from the week 1–9 slides. The original files aren't published here; each week lists them by name."},
+    "note": {"ar": "الملخصات والخرائط والأسئلة مكتوبة من سلايدات ودفاتر كل أسبوع. الملفات الأصلية ما انرفعت على الموقع، وأسماؤها موجودة في كل أسبوع.",
+             "en": "Summaries, maps and questions are written from each week's slides and notebooks. The original files aren't published here; each week lists them by name."},
     "overview": {
         "tiles": [
             {"k": {"ar": "البرنامج", "en": "Program"}, "v": {"ar": "Build AI", "en": "Build AI"}, "p": {"ar": "من InnovatiCS ضمن دبلوم EWA", "en": "by InnovatiCS, part of the EWA diploma"}},
-            {"k": {"ar": "الأسابيع", "en": "Weeks"}, "v": {"ar": f"{len(units)} أسابيع", "en": f"{len(units)} weeks"}, "p": {"ar": f"من {fmt(first)} إلى {fmt(last9)}", "en": f"{fmt(first)} to {fmt(last9)}"}},
+            {"k": {"ar": "الأسابيع", "en": "Weeks"}, "v": {"ar": f"{len(units)} " + ("أسابيع" if len(units) <= 10 else "أسبوعًا"), "en": f"{len(units)} weeks"}, "p": {"ar": f"من {fmt(first)} إلى {fmt(last9)}", "en": f"{fmt(first)} to {fmt(last9)}"}},
             {"k": {"ar": "الجلسات", "en": "Sessions"}, "v": {"ar": str(sum(len(u["sessions"]) for u in units)), "en": str(sum(len(u["sessions"]) for u in units))}, "p": {"ar": "لكل جلسة ملخص ونقاط", "en": "Each with a summary and key points"}},
             {"k": {"ar": "الملفات", "en": "Files"}, "v": {"ar": f"{sum(u['counts']['slides'] for u in units)} سلايدات", "en": f"{sum(u['counts']['slides'] for u in units)} decks"}, "p": {"ar": f"{sum(u['counts']['code'] for u in units)} ملف كود · {sum(u['counts']['data'] for u in units)} ملف داتا", "en": f"{sum(u['counts']['code'] for u in units)} code files · {sum(u['counts']['data'] for u in units)} data files"}},
         ],
@@ -137,14 +149,15 @@ out = {
     "ihsan": {
         "name": {"ar": "د. إحسان", "en": "Dr. Ihsan"}, "initials": "IH", "plan": "Prof. Ihsan Hawke",
         "profile": [
-            {"k": {"ar": "يدرّس", "en": "Teaches"}, "v": {"ar": " · ".join(t["ar"] for t in ih_teach), "en": " · ".join(t["en"] for t in ih_teach)} if ih_teach else None},
+            {"k": {"ar": "يدرّس", "en": "Teaches"}, "v": {"ar": " · ".join(t["ar"] for t in ih_teach), "en": " · ".join(t["en"] for t in ih_teach)} if ih_teach else None,
+             "items": [{"ar": t["ar"], "en": t["en"]} for t in ih_teach]},
             {"k": {"ar": "الاسم في خطة البرنامج", "en": "Name in the program plan"}, "v": {"ar": "Prof. Ihsan Hawke", "en": "Prof. Ihsan Hawke"}},
             {"k": {"ar": "التواصل", "en": "Contact"}, "v": None},
             {"k": {"ar": "ساعات المكتب", "en": "Office hours"}, "v": None},
         ],
-        "sessions": [{"unit": f"w{n}", "id": s["id"], "title": s["title"], "planTopic": s["planTopic"], "date": s["date"], "mode": s["mode"], "summary": s["summary"], "points": s["points"]} for n, s in ih_sessions],
+        "sessions": [{"unit": f"w{n}", "id": s["id"], "title": s["title"], "planTopic": s["planTopic"], "date": s["date"], "mode": s["mode"], "summary": s["summary"], "points": s["points"], "hw": s["hw"]} for n, s in ih_sessions],
         "files": [{"unit": f"w{n}", "session": s["id"], "type": f["kind"], "name": f["name"], "url": None} for n, s in ih_sessions for f in s["files"]],
-        "posts": [], "emphasis": [],
+        "posts": [], "emphasis": ih_emph,
     },
     "units": units, "maps": maps,
     "sections": {u["id"]: {"ar": f"الأسبوع {u['n']}", "en": f"Week {u['n']}"} for u in units},

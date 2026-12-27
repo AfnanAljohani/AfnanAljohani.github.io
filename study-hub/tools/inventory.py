@@ -12,7 +12,7 @@ from pathlib import Path
 KIND = {'.pdf': 'slides', '.pptx': 'slides', '.ppt': 'slides', '.ipynb': 'code', '.py': 'code', '.sql': 'code',
         '.csv': 'data', '.xlsx': 'data', '.tsv': 'data', '.sqlite': 'data', '.db': 'data', '.rds': 'data', '.hyper': 'data',
         '.shp': 'data', '.shx': 'data', '.prj': 'data', '.dbf': 'data', '.docx': 'doc', '.html': 'report', '.twb': 'tableau',
-        '.png': 'image', '.jpg': 'image'}
+        '.png': 'image', '.jpg': 'image', '.jpeg': 'image', '.md': 'doc'}
 SESS = re.compile(r'Session\s*(\d+\.\d+)\s*-\s*(.+)$', re.I)
 SKIP = re.compile(r'__MACOSX|\.ipynb_checkpoints|\.bak$|\.DS_Store')
 

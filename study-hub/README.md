@@ -9,7 +9,7 @@ that answers only from the course files.
 
 Plain HTML/CSS/JS, no build step: `index.html`, `style.css`, `app.js`, data in `data/*.json`.
 
-## AI InnovatiCS (Build AI) — weeks 1–10
+## AI InnovatiCS (Build AI) — weeks 1–10 and 28
 
 The course files are **not published** (they belong to InnovatiCS). The site shows study notes written
 from them: each week has a summary, its sessions (date + instructor from the program plan), key concepts,
@@ -23,12 +23,16 @@ To add a new week:
 3. Write `gen/innovatics/week-NN.json` from that text (same shape as the other weeks).
 4. `python3 tools/build_innovatics.py` → `data/innovatics.json`.
 
-Dr. Ihsan's sessions are found from the program plan (instructor "Prof. Ihsan Hawke").
+Dr. Ihsan's sessions are found from the program plan (instructor "Prof. Ihsan Hawke"). A week whose notes give
+`"who"` on its sessions overrides the plan: week 28 holds Dr. Ihsan's 9 RAG notebooks (embeddings, Chroma,
+chunking, metadata filters, the RAG pipeline, OpenAI embeddings, agentic RAG with PydanticAI, pgvector).
+Optional keys in a week file: `ihsanTopic`, `ihsanEmphasis` (his repeated advice), `extrasTitle`, and `hw`
+(homework) on each session.
 
 ## Smart calendar
 
 `#calendar` shows the program plan day by day (sessions, instructors, holidays, exams), and days in
-weeks 1–10 link to their session notes. The data comes from the AI Club smart screen
+weeks with notes link to their session notes. The data comes from the AI Club smart screen
 (`AfnanAljohani/Afnan`, branch `gh-pages`, `ai-club-screen/index.html`):
 `python3 tools/import_calendar.py path/to/ai-club-screen/index.html` → `data/calendar.json`.
 
