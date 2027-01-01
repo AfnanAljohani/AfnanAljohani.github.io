@@ -3,13 +3,20 @@
 <title>مذاكرة اختبار تحليل مواعيد المرضى</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css"></head><body>
-<header class="top"><div class="in"><a class="brand" href="index.html">مذاكرة اختبار المواعيد</a><nav aria-label="أقسام الموقع"><a href="index.html" aria-current=page>الرئيسية</a><a href="guide.html">شرح الداتا</a><a href="python.html">أكواد بايثون</a><a href="exam.html">اختبر نفسك</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="index.html">مذاكرة اختبار المواعيد</a><nav aria-label="أقسام الموقع"><a href="index.html" aria-current=page>الرئيسية</a><a href="guide.html">شرح الداتا</a><a href="python.html">أكواد بايثون</a><a href="exam.html">تدريب</a><a href="mock.html">محاكاة الاختبار</a></nav></div></header>
 <main><div class="head home"><h1>مذاكرة اختبار تحليل مواعيد المرضى</h1><p>كل اللي تحتاجه بالعربي: افهم الداتا، راجع الأكواد، ثم تدرّب بنفس شكل الاختبار.</p><a class="btn" href="guide.html">ابدأ بالخطوة الأولى</a></div>
 <section class="steps"><h2>امشِ بهذا الترتيب</h2><ol>
 <li><a href="guide.html"><b>افهم الداتا والأسئلة الخمسة</b><span>القصة، الأعمدة، الفخاخ، وحل كل سؤال بالأرقام والرسوم.</span></a></li>
 <li><a href="python.html"><b>راجع أكواد بايثون</b><span>13 درس قصير: شرح بسيط، الكود، والناتج الحقيقي.</span></a></li>
-<li><a href="exam.html"><b>اختبر نفسك</b><span>24 سؤال خيارات، 16 كود ناقص، و6 أسئلة شرح، مع التصحيح والسبب.</span></a></li></ol></section>
+<li><a href="exam.html"><b>تدرّب سؤال بسؤال</b><span>24 سؤال خيارات، 16 كود ناقص، و6 أسئلة شرح، مع التصحيح والسبب بعد كل سؤال.</span></a></li>
+<li><a href="mock.html"><b>سوِّ محاكاة الاختبار</b><span>اختبارين كاملين من 100 درجة، مع مؤقت ونتيجة في النهاية.</span></a></li></ol></section>
 <section class="steps"><h2>شكل الاختبار</h2><div class="three"><div><b>خيارات</b><p>اقرأ السؤال والكود، واستبعد الإجابات الغلط أول.</p><a href="exam.html#p1">تدرّب على الخيارات</a></div><div><b>إكمال أكواد</b><p>تعبّي الكلمة الناقصة، مثل groupby أو isin.</p><a href="exam.html#p2">تدرّب على الأكواد</a></div><div><b>أسئلة شرح</b><p>4 إلى 6 جمل، فيها رقم وقيد وتوصية.</p><a href="exam.html#p3">تدرّب على الشرح</a></div></div></section>
+<section class="steps"><h2>المحاور الخمسة في ملف الاختبار</h2><div class="tblw"><table><tr><th>المحور</th><th>أهم رقم تعرفه</th></tr>
+<tr><td>1. سلامة البيانات وتعريف الغياب</td><td>N أو P يعطي 10.58%، وN فقط 10.05%</td></tr>
+<tr><td>2. الالتزام بوقت الحضور</td><td>الوسيط 7 دقائق بدري، و3.8% يتأخرون أكثر من 15 دقيقة</td></tr>
+<tr><td>3. سلوك الحجز</td><td>الاثنين الساعة 9 هو الذروة، و88.7% من الهاتفي بنفس اليوم</td></tr>
+<tr><td>4. التنبؤ بالطلب اليومي</td><td>متوسط نفس اليوم خطؤه 54.6، والمتوسط العام 252.8</td></tr>
+<tr><td>5. الرجوع بعد الغياب</td><td>احتمال الغياب الجاي 19.0% بعد الغياب، و11.8% بعد الحضور</td></tr></table></div></section>
 <section class="steps"><h2>إذا وقتك ضيق، احفظ هذه</h2><div class="tblw"><table>
 <tr><th>المعلومة</th><th>الرقم أو الكود</th></tr>
 <tr><td>الغياب يعني N أو P</td><td><code dir="ltr">df["SHOW_CODE"].isin(["N","P"])</code></td></tr>
