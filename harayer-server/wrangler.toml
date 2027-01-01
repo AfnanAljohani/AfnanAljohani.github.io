@@ -1,0 +1,38 @@
+# خادم حراير الورد على Cloudflare: يعرض الموقع + يشغّل /api (الدفع والإيجنت)
+name = "harayer-alward"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# ملفات الموقع نفسها. /api يروح للخادم، والباقي ينعرض كملفات
+[assets]
+directory = "../harayer-alward-v3"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# مخزن الطلبات: Cloudflare ينشئه لحاله أول مرة ننشر
+[[kv_namespaces]]
+binding = "ORDERS"
+
+# حماية من كثرة الطلبات: لكل زائرة في الدقيقة
+[[ratelimits]]
+name = "AGENT_LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "PAY_LIMIT"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
+
+[vars]
+# test = يرفض أي مفتاح حقيقي. لا تغيّرينها إلى live إلا بعد اعتماد الإطلاق
+PAYMENTS_MODE = "test"
+AGENT_MODEL = "claude-opus-5-6"
+AGENT_EFFORT = "low"
+TABBY_MERCHANT_CODE = ""
+# مواقع ثانية مسموح لها تكلّم الخادم (مفصولة بفاصلة). فارغ = نفس الموقع فقط
+ALLOWED_ORIGINS = ""
+
+# المفاتيح السرية ما تنكتب في هالملف أبدًا. تنحط في Settings > Variables and Secrets نوعها Secret:
+#   MOYASAR_SECRET_KEY   TABBY_SECRET_KEY   TAMARA_TOKEN   ANTHROPIC_API_KEY   ADMIN_PASSWORD
