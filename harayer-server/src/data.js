@@ -3,8 +3,10 @@ import './shim.js';
 import '../../harayer-alward-v3/config.js';
 import '../../harayer-alward-v3/data/catalog.js';
 import '../../harayer-alward-v3/data/knowledge.js';
+import '../../harayer-alward-v3/data/harayer-files.js';
+import '../../harayer-alward-v3/data/rag.js';
 const w = globalThis.window;
-export const CONFIG = w.STORE_CONFIG, CATALOG = w.CATALOG, KNOWLEDGE = w.KNOWLEDGE;
+export const CONFIG = w.STORE_CONFIG, CATALOG = w.CATALOG, KNOWLEDGE = w.KNOWLEDGE, RAG = w.RAG;
 if (!globalThis.__hadWindow) delete globalThis.window;
 delete globalThis.__hadWindow;
 

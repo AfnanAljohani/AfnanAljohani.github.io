@@ -17,3 +17,4 @@ HTML وCSS وJavaScript بدون مكتبات. الخادم (الدفع والإ
 - الأحياء المفتوحة: `delivery.active` في `data/knowledge.js`.
 - أي باقة بدون صورة تختفي من نفسها.
 - الشعارات في `assets/pay` من الملفات الرسمية لـ Apple وTabby وTamara، بدون تعديل غير المقاس.
+- المساعدة (RAG): المعلومات في `data/harayer-files.js`، والبحث في `data/rag.js`. الملفين عامين، فلا ينكتب فيهم شي داخلي.

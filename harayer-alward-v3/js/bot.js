@@ -35,7 +35,12 @@ function reply(raw) {
   const t = norm(raw), o = { hours: C.WORKING_HOURS, city: C.CITY, cur: C.CURRENCY, min: Math.min(...K.bouquets.map(b => b.price || 1e9)), fee: KN.delivery.fee, now: KN.area.now };
   const A = KN.answers;
 
+  if (pending === 'district' && !KN.area.find(raw)) { const c = command(t); if (c) { pending = ''; return c; } }
   if (pending === 'district') { pending = ''; const r = district(raw, t, o, true); if (r) return r; }
+
+  // أسئلة المعلومات (ليش، الفرق، المقاس...) تروح لملفات حراير أول
+  const info = has(t, ['وش يعني', 'معني', 'ليش', 'الفرق', 'فرق بين', 'مقاس', 'مكونات', 'وش فيها', 'قصه', 'اكتب', 'عبارات', 'عباره', 'انواع', 'اضافات', 'الميداليه', 'ذكري لي', 'ذكروني', 'كيف اختار', 'محتاره']);
+  if (info) { const r = fromFiles(raw, .5); if (r) return r; }
 
   const cmd = command(t); if (cmd) return cmd;
 
@@ -43,11 +48,11 @@ function reply(raw) {
   if (C.SHOW_DABSH && has(t, ['دبش', 'صواني', 'صناديق', 'جهاز العروس', 'جهاز عروس', 'شبكه العروس']))
     return { text: A.dabsh, acts: [['افتحي نموذج الاستشارة', '#dabsh-request'], ['شوفي معرض الإلهام', '#dabsh']] };
 
-  if (has(t, ['توصلون', 'توصلوا', 'توصيل', 'توصل', 'حيي', 'حينا', 'منطقتي', 'منطقه', 'تغطون', 'الحي']) && !has(t, ['نفس اليوم', 'اليوم', 'كم رسوم', 'رسوم'])) {
+  if (has(t, ['توصلون', 'توصلوا', 'توصيل', 'توصل', 'حيي', 'حينا', 'منطقتي', 'منطقه', 'تغطون', 'الحي']) && !has(t, ['نفس اليوم', 'اليوم', 'كم رسوم', 'رسوم', 'مجاني', 'ببلاش', 'كم سعر', 'بكم'])) {
     const r = district(raw, t, o, false); if (r) return r;
     pending = 'district'; return { text: fill(A.deliveryAsk, o) };
   }
-  if (has(t, ['رسوم التوصيل', 'سعر التوصيل', 'كم التوصيل', 'رسوم'])) return { text: KN.delivery.fee + '.' };
+  if (has(t, ['رسوم التوصيل', 'سعر التوصيل', 'كم التوصيل', 'رسوم', 'التوصيل مجاني', 'توصيل مجاني', 'التوصيل بكم', 'بكم التوصيل', 'التوصيل ببلاش'])) return { text: KN.delivery.fee + '.' };
 
   if (has(t, ['قهوه', 'جك', 'بوكس الضيافه'])) return {
     text: 'عندنا بوكس قهوة الضيافة: قهوة في بوكس بصنبور ومعه أكوابه، بلون أبيض أو وردي، وتختارين العبارة على الأكواب. السعر والتفاصيل يأكدها لك المتجر على واتساب 🌷',
@@ -61,6 +66,7 @@ function reply(raw) {
   if (has(t, ['انسق', 'تنسيق باقه', 'على ذوقي', 'بنفسي', 'اختار الالوان', 'باقه خاصه', 'مخصص']))
     return { text: A.custom, acts: [['ابدئي تنسيق باقتك', '#custom']] };
 
+  { const r = fromFiles(raw, .75); if (r) return r; }
   for (const f of KN.faq) if (has(t, f.keywords)) return { text: f.a, acts: f.go ? [f.go] : undefined };
 
   if (has(t, ['دوام', 'ساعات', 'متي تفتحون', 'تفتحون', 'تسكرون', 'مفتوح', 'الساعه كم'])) return { text: fill(A.hours, o) };
@@ -69,7 +75,13 @@ function reply(raw) {
   if (has(t, ['شكرا', 'يعطيك العافيه', 'تسلمين', 'مشكوره', 'ثانكس'])) return { text: A.thanks };
   if (has(t, ['السلام', 'هلا', 'مرحبا', 'هاي', 'صباح', 'مساء']) && t.split(' ').length <= 4) return { text: greet() };
 
-  return { text: A.unknown, ask: raw };
+  return fromFiles(raw, .58) || { text: A.unknown, ask: raw };
+}
+// RAG بدون خادم: أقرب مقطع من ملفات حراير، ومعه اسم مصدره
+function fromFiles(q, min) {
+  const r = window.RAG?.search(q, 1, min)[0]; if (!r) return null;
+  if (r.id) last = r.id;
+  return { text: r.text, acts: r.go ? [r.go] : undefined, add: r.id, src: r.src };
 }
 
 const greet = () => fill(KN.answers.greeting, { bot: C.BOT_NAME });
@@ -119,8 +131,9 @@ function recommend(occ, col, bud, o) {
 
 /* ───── واجهة المحادثة ───── */
 const chat = $('#chat'), log = $('#chatLog'), fab = $('#botFab'), input = $('#chatIn');
-function add(who, text, acts, ask, addId) {
+function add(who, text, acts, ask, addId, src) {
   const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text;
+  if (src) { const s = document.createElement('small'); s.className = 'src'; s.textContent = 'من: ' + src; m.append(s); }
   if (acts?.length || ask || addId) {
     const box = document.createElement('div'); box.className = 'acts';
     (acts || []).forEach(([label, href]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => { location.hash = href; if (matchMedia('(max-width:760px)').matches) toggle(false); }); box.append(b); });
@@ -190,14 +203,14 @@ async function send(text) {
   } else await new Promise(k => setTimeout(k, 250));
   r = r || reply(text);
   hist.push({ role: 'assistant', text: r.text });
-  add('b', r.text, r.acts, r.ask, r.add);
+  add('b', r.text, r.acts, r.ask, r.add, r.src);
 }
 
 fab.addEventListener('click', () => toggle(!chat.classList.contains('on')));
 $('#chatClose').addEventListener('click', () => toggle(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && chat.classList.contains('on')) toggle(false); });
 $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; send(v); });
-['أبي ورد تخرج بحدود ٢٠٠', 'أبي بوكس قهوة للضيافة', 'توصلون لحيّي؟', 'عندكم مسكات عرايس؟', 'أبي أنسّق باقتي', 'كم يعيش الورد؟'].forEach(q => {
+['أبي ورد تخرج بحدود ٢٠٠', 'أبي بوكس قهوة للضيافة', 'توصلون لحيّي؟', 'عندكم مسكات عرايس؟', 'أبي أنسّق باقتي', 'كم يعيش الورد؟', 'وش أكتب في كرت التخرج؟', 'وش يعني الروشان؟'].forEach(q => {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => send(q)); $('#chatQuick').append(b);
 });
 if (C.AGENT_API) $('#botSub').textContent = 'مساعدة ذكاء اصطناعي — لا تكتبين بيانات بطاقتك هنا';
