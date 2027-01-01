@@ -139,16 +139,23 @@ function add(who, text, acts, ask, addId) {
   }
   log.append(m); log.scrollTop = log.scrollHeight;
 }
+/* شاشة الترحيب: صورة الشخصية كبيرة وزر البداية، مثل المساعدين الرقميين */
+function stage() {
+  const s = document.createElement("div"); s.className = "stage";
+  s.innerHTML = `<div class="stage-t"><b></b><span>أساعدك تختارين وردك</span></div><img src="${C.BOT_STAGE.replace(/"/g, "")}" alt=""><div class="stage-b"><small>مساعدة آلية، وصورتي مصنوعة بالذكاء الاصطناعي</small><button type="button" class="stage-go">ابدئي المحادثة</button></div>`;
+  s.querySelector("b").textContent = C.BOT_NAME;
+  s.querySelector(".stage-go").addEventListener("click", () => { s.remove(); input.focus(); });
+  chat.append(s);
+}
 function toggle(open) {
   chat.classList.toggle('on', open); document.body.classList.toggle('chat-open', open);
   fab.setAttribute('aria-expanded', open);
   if (open) {
     if (!log.children.length) {
-      const w = document.createElement('div'); w.className = 'bot-welcome'; w.setAttribute('aria-hidden', 'true');
-      w.innerHTML = C.BOT_AVATAR ? `<img src="${C.BOT_AVATAR.replace(/"/g, '')}" alt="">` : '<svg style="width:44px;height:62px;--leaf:#6B7F3A"><use href="#logo"/></svg>';
-      log.append(w); add('b', greet());
+      if (C.BOT_STAGE) stage();
+      add("b", greet());
     }
-    setTimeout(() => input.focus(), 50);
+    setTimeout(() => (chat.querySelector(".stage-go") || input).focus(), 50);
   }
   else fab.focus();
 }
@@ -174,7 +181,7 @@ async function agent() {
 }
 async function send(text) {
   text = text.trim(); if (!text || busy) return;
-  log.querySelector('.bot-welcome')?.remove();
+  chat.querySelector(".stage")?.remove();
   add('u', text); hist.push({ role: 'user', text });
   let r = null;
   if (C.AGENT_API) {

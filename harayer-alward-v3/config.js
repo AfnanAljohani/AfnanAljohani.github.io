@@ -10,10 +10,10 @@ window.STORE_CONFIG = {
 
   // اسم المساعدة داخل الموقع
   BOT_NAME: "حراير الورد",
-  // شكل المساعدة. الأشكال الجاهزة في assets/bot:
-  // robot-roshan.svg (الروشان) | robot-rose.svg (الوردة) | robot-vase.svg (المزهرية) | robot-ribbon.svg (الشريطة)
-  // ولو تبين صورة من Google Flow حطيها في assets/bot واكتبي اسمها هنا
-  BOT_AVATAR: "assets/bot/robot-roshan.svg",
+  // صورة المساعدة في الزر وأعلى المحادثة. شخصية خيالية مولّدة بالذكاء الاصطناعي
+  BOT_AVATAR: "assets/bot/harayer-face.jpg",
+  // الصورة الكبيرة في شاشة الترحيب داخل المحادثة. فارغ = تفتح المحادثة مباشرة
+  BOT_STAGE: "assets/bot/harayer-welcome.webp",
 
   // عبارة المتجر المعتمدة
   SLOGAN: "نحن نعمل من فرحتك وردًا منسوجًا بالحرير",
