@@ -1,4 +1,4 @@
-import { price, clip, UserError, CONFIG } from './data.js';
+import { price, clip, UserError, CONFIG, KNOWLEDGE } from './data.js';
 import { PROVIDERS } from './providers.js';
 const DAYS = 180 * 86400, MIN = CONFIG.PAYMENTS.MIN_INSTALLMENTS;
 const newId = () => 'HR' + [...crypto.getRandomValues(new Uint8Array(10))].map(b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
@@ -14,6 +14,8 @@ export async function checkout(env, body, origin, mobile) {
   if (body.expected_total !== total) throw new UserError('السعر تغيّر. حدّثي الصفحة وراجعي طلبك');
   if (p.min && total < MIN) throw new UserError(`تابي وتمارا للطلبات من ${MIN} ريال وفوق`);
   const c = body.customer || {}, d = body.delivery || {};
+  const area = KNOWLEDGE.area.status(clip(d.district, 60)); // ما ندفّع أحد على حي ما نوصله
+  if (area !== 'yes') throw new UserError(area === 'soon' ? 'ما نوصل هالحي للحين، شويات ونجيكم' : 'اختاري حيّك من القائمة');
   const customer = { name: clip(c.name, 80), phone: clip(c.phone, 15), email: clip(c.email, 120) };
   if (!customer.name) throw new UserError('اكتبي اسمك');
   if (!/^(05|9665|\+9665)\d{8}$/.test(customer.phone)) throw new UserError('رقم الجوال غير صحيح');

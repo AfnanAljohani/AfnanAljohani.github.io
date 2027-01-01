@@ -15,7 +15,7 @@ export const TOOLS = [
   tool('bouquet_details', 'تفاصيل باقة: المكونات ومقاس المركن والوصف.', { id: { type: 'string' } }),
   tool('add_to_cart', 'يضيف باقة لسلة الزبونة. فقط لما تطلب هي الإضافة بوضوح.', { id: { type: 'string' }, qty: { type: 'integer', description: 'من 1 إلى 20' } }),
   tool('open_cart', 'يعرض زر يفتح السلة لإكمال بيانات التوصيل والدفع.', {}),
-  tool('check_district', 'يشيك هل الحي في قائمة التوصيل.', { district: { type: 'string' } }),
+  tool('check_district', 'يشيك هل نوصل الحي الآن أو قريبًا. استخدمه قبل أي جواب عن توصيل حي.', { district: { type: 'string' } }),
   tool('order_status', 'حالة طلب مدفوع برقمه (يبدأ بـ HR).', { order_id: { type: 'string' } }),
   tool('handoff_to_team', 'يعرض زر يرسل سؤال الزبونة لفريق المتجر على واتساب. استخدمه لأي شي ما عندك جوابه المؤكد.', { summary: { type: 'string', description: 'سؤال الزبونة بصيغتها، مختصر' } })
 ];
@@ -33,7 +33,7 @@ export async function runTool(env, name, i, actions) {
     case 'bouquet_details': { const b = bouquet(i.id); return b ? `${text(b)}\n${b.desc}\nالمكونات: ${(b.contents || []).map(c => c.flower + (c.count ? ' ' + c.count : '')).join('، ') || 'تتأكد مع الفريق'}\nمقاس المركن: ${b.dims || 'غير مسجل'}` : miss; }
     case 'add_to_cart': { const b = bouquet(i.id); if (!b) return miss; if (!(i.qty >= 1 && i.qty <= 20)) return 'الكمية من 1 إلى 20.'; actions.push({ type: 'add_to_cart', id: b.id, qty: i.qty }); return `انضافت ${b.name} × ${i.qty}`; }
     case 'open_cart': actions.push({ type: 'open_cart' }); return 'انعرض زر السلة.';
-    case 'check_district': { const d = norm(i.district).replace(/^حي\s+/, '').replace(/^ال/, ''); const hit = KNOWLEDGE.delivery.districts.find(x => norm(x).replace(/^ال/, '') === d); return hit ? `${hit} في القائمة المبدئية، والفريق يأكد التوصيل والرسوم على واتساب. لا تعد به كمؤكد.` : 'مو في القائمة. الفريق يأكد. لا تعد بالتوصيل.'; }
+    case 'check_district': { const A = KNOWLEDGE.area, d = A.find(i.district), now = `حاليًا التوصيل: ${A.now} بس.`; return !d ? `مو في قائمة أحياء جدة. ${now}` : A.isOn(d) ? `${d}: نوصله. الرسوم والموعد يأكدها الفريق على واتساب.` : `${d}: شويات ونجيكم، ما نوصله للحين. ${now}`; }
     case 'order_status': { const o = validId(i.order_id) ? await get(env, i.order_id) : null; return o ? `الحالة: ${{ paid: 'مدفوع', pending: 'الدفع ما اكتمل', failed: 'ما تم الدفع', review: 'يراجعه الفريق' }[o.status]}` : 'ما لقيت طلب بهالرقم.'; }
     case 'handoff_to_team': actions.push({ type: 'handoff', summary: clip(i.summary, 500) }); return 'انعرض زر واتساب. ما انرسل شي للحين.';
   }

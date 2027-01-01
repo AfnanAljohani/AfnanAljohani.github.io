@@ -1,6 +1,51 @@
 /* الدفع — يعرض طرق الدفع في ملخص الطلب، ويكلّم الخادم لو كان شغّال.
    ما فيه أي مفتاح سري هنا. السعر النهائي يحسبه الخادم من قائمته، والمتصفح يرسل رقم الباقة والكمية بس. */
 window.PAY = (() => {
+  const MODE = ['salla', 'server'].includes(window.STORE_CONFIG.PAYMENTS?.MODE) ? window.STORE_CONFIG.PAYMENTS.MODE : 'whatsapp';
+  const LOGO = { apple: ['apple-pay.svg', 'Apple Pay', 42, 27], tabby: ['tabby.svg', '', 40, 28], tamara: ['tamara.png', '', 80, 26] };
+  const logo = id => LOGO[id] ? `<img class="pl" src="assets/pay/${LOGO[id][0]}" alt="${LOGO[id][1]}" width="${LOGO[id][2]}" height="${LOGO[id][3]}">` : '';
+  const SOON = (window.STORE_CONFIG.PAYMENTS?.SOON || []).filter(x => LOGO[x]), NAMES = { apple: 'Apple Pay', tabby: 'تابي', tamara: 'تمارا' };
+  const soonRows = ids => SOON.filter(x => ids.includes(x)).map(id => `<div class="pay-o off"><span><b>${NAMES[id]}</b><small>قريبًا</small></span>${logo(id)}</div>`).join('');
+  // سطر الشعارات في صفحة الباقة
+  const strip = () => `<div class="pay-strip"><span>الدفع:</span>${SOON.includes('apple') ? '<b>تحويل بنكي</b>' : logo('apple')}${SOON.map(id => `<span class="ps">${logo(id)}<small>${NAMES[id]} قريبًا</small></span>`).join('')}</div>`;
+  const WA_METHODS = [
+    ...(SOON.includes('apple') ? [] : [{ id: 'apple', label: 'Apple Pay', head: 'أتممت طلبي!! باقي الدفع', send: 'أرسلي الطلب وكمّلي الدفع على واتساب', note: 'نأكد طلبك ونرسل لك رابط الدفع على واتساب' }]),
+    ...(window.STORE_CONFIG.PAYMENTS?.BANK_TRANSFER || SOON.includes('apple') ? [{ id: 'transfer', label: 'تحويل بنكي', head: 'طلبت طلبي وأبي أحوّل لكم الآن!', send: 'أرسلي الطلب وحوّلي عن طريق واتساب', note: 'نرسل لك بيانات التحويل على واتساب' }] : [])
+  ];
+  const waM = m => WA_METHODS.find(x => x.id === m) || WA_METHODS[0];
+  /* رسالة الواتساب: أول سطر يوضح للفريق إن الطلب كامل وباقي الدفع */
+  const compose = (msg, m) => MODE === 'server' ? (m ? msg + `\nطريقة الدفع: ${label(m)}` : msg)
+    : `*${MODE === 'salla' ? 'أتممت طلبي!! باقي الدفع' : waM(m).head}* 🌷\n\n${msg}\n${MODE === 'salla' ? 'الدفع: عن طريق سلة' : 'طريقة الدفع: ' + waM(m).label}`;
+  const sendLabel = m => MODE === 'salla' ? '١. أرسلي تفاصيل التوصيل على واتساب' : MODE === 'server' ? '' : waM(m).send;
+  function waSection(onChange) {
+    const box = document.createElement('fieldset'); box.className = 'pay';
+    box.innerHTML = `<legend>طريقة الدفع</legend><div class="pay-list">${soonRows(['apple'])}${WA_METHODS.map((m, i) => `<label class="pay-o"><input type="radio" name="payMethod" value="${m.id}" ${i ? '' : 'checked'}><span><b>${m.label}</b><small>${m.note}</small></span>${logo(m.id)}</label>`).join('')}${soonRows(['tabby', 'tamara'])}</div>`;
+    box.addEventListener('change', e => { if (e.target.name === 'payMethod') onChange(e.target.value); });
+    onChange(WA_METHODS[0].id); return box;
+  }
+  function sallaSection(onChange) {
+    const box = document.createElement('fieldset'); box.className = 'pay';
+    box.innerHTML = `<legend>الدفع عن طريق سلة</legend><p class="pay-how">خطوتين بس: ترسلين تفاصيل التوصيل، وبعدها تدفعين في متجرنا على سلة.</p><div class="pay-list"><div class="pay-o"><span><b>Apple Pay</b><small>تختارينه في صفحة سلة</small></span>${logo('apple')}</div>${soonRows(['tabby', 'tamara'])}</div>`;
+    onChange('salla'); return box;
+  }
+  /* الخطوة ٢ في نسخة سلة. رابط سلة يدفع باقة وحدة بسعرها، فغير كذا يرسل الفريق رابط واحد للطلب كامل */
+  function sallaStep(order, box) {
+    if (MODE !== 'salla') return null;
+    const el = document.createElement('div'); el.className = 'pay-salla';
+    const it = order.items[0], b = window.CATALOG.bouquets.find(x => x.id === it?.id), url = /^https:\/\/\S+$/.test(b?.buyUrl || '') ? b.buyUrl : '';
+    const one = order.items.length === 1 && it.qty === 1 && !order.addons.length && order.exact;
+    if (order.state.noAddr) el.innerHTML = '<p class="notice">٢. نتأكد من حي المستلم، وبعدها نرسل لك رابط الدفع من سلة على واتساب.</p>';
+    else if (!one) el.innerHTML = '<p class="notice">٢. طلبك فيه أكثر من قطعة أو سعر يحتاج تأكيد، فنرسل لك رابط دفع واحد من سلة على واتساب.</p>';
+    else if (!url) el.innerHTML = '<button type="button" class="btn pay" disabled>٢. ادفعي في سلة</button><p class="hint">رابط هالباقة في سلة ما انضاف للحين، فنرسل لك رابط الدفع على واتساب.</p>';
+    else {
+      el.innerHTML = '<button type="button" class="btn pay" disabled>٢. ادفعي في سلة</button><p class="hint">يشتغل بعد ما ترسلين التفاصيل، عشان ما يضيع عنوان الهدية وموعدها.</p>';
+      box.addEventListener('click', e => {
+        if (!e.target.closest('.actions a[href^="https://wa.me/"]') || el.querySelector('a')) return;
+        el.innerHTML = '<a class="btn pay" target="_blank" rel="noopener">٢. ادفعي في سلة</a>'; el.querySelector('a').href = url;
+      });
+    }
+    return el;
+  }
   const C = window.STORE_CONFIG, P = C.PAYMENTS || {}, API = String(P.API || '').replace(/\/$/, ''), MIN = P.MIN_INSTALLMENTS || 200;
   const num = n => Number(n).toLocaleString('ar-SA');
   const METHODS = [
@@ -19,14 +64,16 @@ window.PAY = (() => {
 
   /* order: { items:[{id,qty}], addons:[{id,text}], total, exact, state } — onChange(method) يحدّث رسالة الواتساب */
   function section(order, onChange) {
+    if (MODE === 'whatsapp') return waSection(onChange);
+    if (MODE === 'salla') return sallaSection(onChange);
     const box = document.createElement('fieldset'); box.className = 'pay';
     let chosen = 'whatsapp';
     const draw = live => {
       box.innerHTML = `<legend>طريقة الدفع</legend><div class="pay-list">${METHODS.map(m => {
         const low = m.min && order.total < m.min, offline = m.id !== 'whatsapp' && API && !live.includes(m.id);
-        const dis = (m.id !== 'whatsapp' && !order.exact) || low || offline;
-        const note = m.id !== 'whatsapp' && !order.exact ? 'يتوفر بعد ما نأكد لك السعر النهائي' : low ? `للطلبات من ${num(m.min)} ${C.CURRENCY} وفوق` : offline ? 'غير متوفر حاليًا' : m.note;
-        return `<label class="pay-o${dis ? ' off' : ''}"><input type="radio" name="payMethod" value="${m.id}" ${m.id === chosen ? 'checked' : ''} ${dis ? 'disabled' : ''}><span><b>${m.label}</b><small>${note}</small></span></label>`;
+        const wait = m.id !== 'whatsapp' && (!order.exact || order.state.noAddr), dis = wait || low || offline;
+        const note = wait ? (order.exact ? 'يتوفر بعد ما نتأكد من حي المستلم' : 'يتوفر بعد ما نأكد لك السعر النهائي') : low ? `للطلبات من ${num(m.min)} ${C.CURRENCY} وفوق` : offline ? 'غير متوفر حاليًا' : m.note;
+        return `<label class="pay-o${dis ? ' off' : ''}"><input type="radio" name="payMethod" value="${m.id}" ${m.id === chosen ? 'checked' : ''} ${dis ? 'disabled' : ''}><span><b>${m.label}</b><small>${note}</small></span>${logo(m.id === 'card' ? 'apple' : m.id)}</label>`;
       }).join('')}</div><div class="pay-more"></div>`;
       more();
     };
@@ -81,5 +128,5 @@ window.PAY = (() => {
     }
     show('ما وصلنا تأكيد الدفع للحين', 'لو ما كمّلتي الدفع، ارجعي للسلة وجرّبي. ولو انخصم منك المبلغ لا تدفعين مرة ثانية، وتواصلي معنا.', '<a class="btn ghost" href="#cart">ارجعي للسلة</a>' + wa('السلام عليكم، أسأل عن دفع طلب رقم ' + id));
   }
-  return { section, label, orderPage, MIN, live: !!API };
+  return { mode: MODE, strip, compose, sendLabel, sallaStep, section, label, orderPage, MIN, live: !!API };
 })();

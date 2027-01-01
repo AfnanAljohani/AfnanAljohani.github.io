@@ -640,3 +640,13 @@ window.CATALOG = {
     { id: "d-black", name: "أسود ونحاسي", palette: ["#2B2326", "#C08A6A", "#F4E8DC"], note: "صناديق سوداء بلمسات نحاسية فخمة" }
   ]
 };
+
+/* ما نعرض شي فاضي: أي باقة أو قطعة بدون صورة تختفي من نفسها، وترجع أول ما تنحط صورتها. */
+(K => {
+  K.bouquets.forEach(b => { if (!b.cover && !(b.images || []).some(i => i.src) && !b.image?.src) b.hidden = true; });
+  for (const [id, c] of Object.entries(K.collections || {})) {
+    c.items = c.items.filter(i => i.img || (i.photos || []).length);
+    if (!c.items.length) delete K.collections[id];
+  }
+  K.sections = K.sections.filter(s => !/^#col-/.test(s.go || '') || K.collections[s.go.slice(5)]);
+})(window.CATALOG);

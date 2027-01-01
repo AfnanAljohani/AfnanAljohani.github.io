@@ -1009,3 +1009,34 @@ form :is(input,select,textarea){scroll-margin-block:180px 120px}
 .stage-go{min-height:52px;border:0;border-radius:12px;background:#FBF7F1;color:#7A1F3D;font:700 18px var(--body);cursor:pointer}
 .stage-go:focus-visible{outline:3px solid #EBCFC7;outline-offset:3px}
 .chat.on:has(.stage) header{position:relative;z-index:3;background:transparent;color:#FBF7F1}.chat:has(.stage) header>span{visibility:hidden}
+
+/* ───── الأحياء ───── */
+.cb{position:relative}.cb input{width:100%}
+.cb-l{position:absolute;z-index:30;inset-inline:0;top:calc(100% + 4px);max-height:280px;overflow-y:auto;margin:0;padding:6px;list-style:none;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(60,20,35,.16);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.cb-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:10px;cursor:pointer}
+.cb-l li small{font-size:13px;color:var(--soft);white-space:nowrap}.cb-l li.on{font-weight:700}.cb-l li.on small{color:var(--olive);font-weight:600}
+.cb-l li[aria-selected=true],.cb-l li[data-d]:hover{background:var(--blush)}.cb-l .none{cursor:default;color:var(--soft)}
+.an{margin:-4px 0 14px;font-size:15px;line-height:1.7;color:var(--soft)}.an.ok{color:var(--olive);font-weight:600}
+.an.soon{padding:10px 14px;border-radius:12px;background:var(--blush);color:var(--ink)}.an.soon a{font-weight:600;color:var(--burg);display:inline-block;padding:4px 0}
+/* ───── شعارات الدفع ───── */
+.pl{flex:none;display:block;object-fit:contain}.pay-o .pl{margin-inline-start:auto;align-self:center}
+div.pay-o{cursor:default}.pay-how{margin:0 0 10px}
+.pay-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:14px;color:var(--soft)}.ps{display:inline-flex;align-items:center;gap:6px}.ps small{font-size:13px}
+.pay-salla{margin-top:12px}.pay-salla .btn{width:100%}.pay-salla .btn[disabled]{opacity:.45;cursor:not-allowed}
+.tb-sw{display:inline-flex;align-items:center;gap:6px;margin-inline-start:12px}.tb-sw button{min-height:32px;padding:2px 12px;border:1px solid rgba(251,247,241,.5);border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer}.tb-sw button[aria-pressed=true]{background:#FBF7F1;color:#2B1B20}
+
+/* ───── ترتيب الواجهة ───── */
+/* ما يطلع شريط سحب رمادي تحت الأزرار. الجوال يسحب بالإصبع، والباقي ينزل سطر ثاني */
+.filters,.rail,.colrail{scrollbar-width:none}.filters::-webkit-scrollbar,.rail::-webkit-scrollbar,.colrail::-webkit-scrollbar{display:none}
+@media(min-width:600px){.filters{flex-wrap:wrap;overflow:visible}}
+@media(max-width:599px){.fbox>.filters{margin-inline:-16px;padding-inline:16px;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 44px),transparent)}}
+.fbox .chip{display:inline-flex;align-items:center;gap:6px}.c-ic{flex:none;color:var(--burg)}.chip[aria-pressed=true] .c-ic{color:inherit}
+.fbar{padding-block:4px 8px}.ftools{display:flex;align-items:center;gap:10px}.fmore-btn{margin:0;border-style:solid;border-color:var(--line);background:var(--paper)}.sort select{min-height:44px;border-radius:999px;padding-inline:14px}
+@media(max-width:599px){.sort span{display:none}.fmore-btn,.sort select{font-size:15px;padding-inline:12px}}
+[data-view=shop] .band{padding-top:clamp(18px,2.6vw,32px)}[data-view=shop] h1{margin:0 0 12px}
+.more-all{display:flex;margin:26px auto 0;min-width:min(100%,280px)}.more-all[hidden]{display:none}
+.occ-band{padding-block:clamp(26px,3.4vw,44px) 0}#featuredBand{padding-top:clamp(26px,3.4vw,44px)}
+footer .foot-contact{margin-top:6px;gap:2px}.foot-contact a{gap:10px;min-width:0}.foot-contact svg{flex:none;color:var(--burg)}.foot-contact small{display:block;font-size:13px;line-height:1.3;color:var(--soft)}.foot-contact bdi{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){footer .foot-grid>div:last-child{grid-column:1/-1}.foot-contact{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){footer .foot-contact{grid-template-columns:1fr}}
+.foot-contact bdi{white-space:nowrap;overflow-wrap:normal}@media(min-width:761px){footer .foot-grid{grid-template-columns:1.1fr 1fr .9fr auto}footer .foot-grid>div:last-child{max-width:240px}}

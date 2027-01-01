@@ -13,3 +13,7 @@ HTML وCSS وJavaScript بدون مكتبات. الخادم (الدفع والإ
 - بعد نشر الخادم: `PAYMENTS.API: "/api"` و`AGENT_API: "/api/agent"`.
 - عند الافتتاح: `TRIAL_MODE: false` وحذف سطر `noindex` من `index.html`.
 - المفاتيح السرية في إعدادات Cloudflare فقط، وما تنكتب في أي ملف هنا.
+- `PAYMENTS.MODE` في `config.js`: `whatsapp` أو `salla` أو `server`. وقت التجربة: `?pay=1` و`?pay=2`.
+- الأحياء المفتوحة: `delivery.active` في `data/knowledge.js`.
+- أي باقة بدون صورة تختفي من نفسها.
+- الشعارات في `assets/pay` من الملفات الرسمية لـ Apple وTabby وTamara، بدون تعديل غير المقاس.

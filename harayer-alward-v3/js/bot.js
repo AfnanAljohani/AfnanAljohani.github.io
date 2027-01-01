@@ -32,7 +32,7 @@ const pick = (map, t) => Object.keys(map).find(k => has(t, map[k]));
 
 let pending = '';
 function reply(raw) {
-  const t = norm(raw), o = { hours: C.WORKING_HOURS, city: C.CITY, cur: C.CURRENCY, min: Math.min(...K.bouquets.map(b => b.price || 1e9)), fee: KN.delivery.fee };
+  const t = norm(raw), o = { hours: C.WORKING_HOURS, city: C.CITY, cur: C.CURRENCY, min: Math.min(...K.bouquets.map(b => b.price || 1e9)), fee: KN.delivery.fee, now: KN.area.now };
   const A = KN.answers;
 
   if (pending === 'district') { pending = ''; const r = district(raw, t, o, true); if (r) return r; }
@@ -91,9 +91,9 @@ function command(t) {
 }
 
 function district(raw, t, o, explicit) {
-  const ds = KN.delivery.districts;
-  const hit = ds.find(d => t.includes(norm(d)) || t.includes(norm(d).replace(/^ال/, '')));
-  if (hit) return { text: fill(KN.answers.deliveryYes, { ...o, d: hit }), acts: [['اختاري باقة', '#shop']] };
+  const AR = KN.area, hit = (explicit && AR.find(raw)) || AR.inText(raw);
+  if (hit) return AR.isOn(hit) ? { text: fill(KN.answers.deliveryYes, { ...o, d: hit }), acts: [['اختاري باقة', '#shop']] } : { text: fill(KN.answers.deliverySoon, { ...o, d: hit }), ask: 'بلّغوني لما توصلون حي ' + hit };
+  if (/(^|\s)[لب]?ابحر(\s|$)/.test(t)) return { text: fill(KN.answers.deliveryYes, { ...o, d: AR.now }), acts: [['اختاري باقة', '#shop']] };
   // حاول يلقط اسم الحي بعد كلمة «حي»
   const m = raw.match(/حي\s+([؀-ۿ ]{2,25})/);
   const name = m ? m[1].trim().replace(/[؟?!.]+$/, '') : (explicit ? raw.trim().replace(/[؟?!.]+$/, '') : '');

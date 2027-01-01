@@ -7,6 +7,8 @@ K.bouquets = K.bouquets.filter(b => !b.hidden);
 const flagOn = x => !x.flag || !!C[x.flag];
 K.sections = K.sections.filter(flagOn); KN.faq = KN.faq.filter(flagOn);
 document.querySelectorAll('[data-flag]').forEach(e => { if (!C[e.dataset.flag]) e.remove(); });
+// روابط لأقسام انخفت لأنها بدون صور
+document.querySelectorAll('a[href^="#col-"]').forEach(a => { if (K.collections[a.getAttribute('href').slice(5)]) return; const n = a.nextElementSibling; if (n?.tagName === 'I') n.remove(); (a.closest('li') || a).remove(); });
 if (!ILLUS) {
   K.bouquets = K.bouquets.filter(b => b.real);
   const hasCatPhotos = (window.HARAYER_CATALOG || []).some(x => x.img);
@@ -84,7 +86,13 @@ const card = b => `<article class="card"><a class="card-a" href="#bouquet-${esc(
 function applyConfig() {
   document.title = `توصيل ورد وهدايا في ${C.CITY} | ${C.STORE_NAME}`;
   $$('[data-city]').forEach(e => e.textContent = C.CITY);
-  if (C.INSTAGRAM) { const li = $('#footIg'); li.hidden = false; $('a', li).href = 'https://instagram.com/' + C.INSTAGRAM.replace(/^@/, ''); }
+  const at = v => String(v || '').trim().replace(/^@/, ''), ph = WA.number(), ic = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  $('#footContact').innerHTML = [
+    ph && ['tel:+' + ph, 'الجوال', `+${ph.slice(0, 3)} ${ph.slice(3, 5)} ${ph.slice(5, 8)} ${ph.slice(8)}`, '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>'],
+    C.EMAIL && ['mailto:' + C.EMAIL, 'الإيميل', C.EMAIL, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
+    C.INSTAGRAM && ['https://www.instagram.com/' + at(C.INSTAGRAM) + '/', 'إنستقرام', '@' + at(C.INSTAGRAM), '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'],
+    C.TIKTOK && ['https://www.tiktok.com/@' + at(C.TIKTOK), 'تيك توك', '@' + at(C.TIKTOK), '<path d="M14 3v12.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.8 2.2 4.6 5 5"/>']
+  ].filter(Boolean).map(([h, t, v, p]) => `<li><a href="${esc(h)}"${/^https/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${ic(p)}<span><small>${t}</small><bdi dir="ltr">${esc(v)}</bdi></span></a></li>`).join('');
   $('#subTeaser').hidden = !C.SUBSCRIPTIONS; $$('[data-sub-link]').forEach(e => e.hidden = !C.SUBSCRIPTIONS);
   $$('[data-store-name]').forEach(e => e.textContent = C.STORE_NAME);
   $$('[data-store-short]').forEach(e => e.textContent = C.STORE_NAME_SHORT);
@@ -166,7 +174,10 @@ function renderHome() {
     $('#reviewsBand').hidden = false;
     $('#reviewsList').innerHTML = K.reviews.map(r => `<figure class="review"><blockquote>${esc(r.text)}</blockquote><figcaption>— ${esc(r.name)}${r.bouquet && byId(K.bouquets, r.bouquet) ? ` · <a href="#bouquet-${esc(r.bouquet)}">${esc(byId(K.bouquets, r.bouquet).name)}</a>` : ''}</figcaption></figure>`).join('');
   }
-  $('#featured').innerHTML = K.bouquets.map(card).join(''); { const n = $('#allCount'); if (n) n.textContent = K.bouquets.length.toLocaleString('ar-SA') + ' باقة'; }
+  const FIRST = 12, rest = K.bouquets.slice(FIRST), more = $('#moreAll');
+  $('#featured').innerHTML = K.bouquets.slice(0, FIRST).map(card).join('');
+  more.hidden = !rest.length; more.textContent = `شوفي باقي الباقات (${rest.length.toLocaleString('ar-SA')})`;
+  more.onclick = () => { $('#featured').insertAdjacentHTML('beforeend', rest.map(card).join('')); more.hidden = true; $(`#featured .card:nth-child(${FIRST + 1}) a`)?.focus({ preventScroll: true }); }; { const n = $('#allCount'); if (n) n.textContent = K.bouquets.length.toLocaleString('ar-SA') + ' باقة'; }
   renderCampaign(); renderFootTrust();
   if ($('#dabshTeaser')) $('#dabshTeaser').innerHTML = K.dabsh.map(d => `<li>${tones(d)}<b>${esc(d.name)}</b></li>`).join('');
   $('#faqList').innerHTML = KN.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
@@ -236,7 +247,7 @@ function chips(el, list, key) {
   const base = K.bouquets.filter(b => passAll(b, key));
   el.innerHTML = [{ id: 'all', label: 'الكل' }, ...list].map(o => {
     const n = o.id === 'all' ? base.length : base.filter(b => FT[key](b, o.id)).length, on = filt[key] === o.id;
-    return `<button type="button" class="chip" data-k="${key}" data-v="${esc(o.id)}" aria-pressed="${on}" ${!n && !on ? 'disabled' : ''}>${esc(o.label)} <span class="cn">${n.toLocaleString('ar-SA')}</span></button>`;
+    return `<button type="button" class="chip" data-k="${key}" data-v="${esc(o.id)}" aria-pressed="${on}" ${!n && !on ? 'disabled' : ''}>${key === 'occ' ? `<svg class="c-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${OCC_IC[o.id] || ICONS.flower}</svg>` : ''}${esc(o.label)} <span class="cn">${n.toLocaleString('ar-SA')}</span></button>`;
   }).join('');
 }
 function renderShop() {
@@ -267,6 +278,44 @@ function syncShopHash() {
 $('#fSort').addEventListener('change', e => { filt.sort = e.target.value; renderShop(); });
 
 /* ───── صفحة الباقة + نموذج الطلب ───── */
+const AREA = KN.area;
+function areaNote(d, noAddr) {
+  if (noAddr) return `<p class="an">نتأكد من حي المستلم قبل التجهيز. حاليًا نوصل <b>${esc(AREA.now)}</b>.</p>`;
+  const s = AREA.status(d);
+  if (s === 'yes') return `<p class="an ok">إيه نوصل ${esc(AREA.find(d))} 🌷</p>`;
+  if (s !== 'soon') return `<p class="an">نوصل حاليًا <b>${esc(AREA.now)}</b>، وباقي الأحياء شويات ونجيكم.</p>`;
+  const n = AREA.find(d), ask = WA.ready() ? ` <a href="${esc(WA.link(`السلام عليكم، بلّغوني لما توصلون حي ${n} 🌷`))}" target="_blank" rel="noopener">بلّغوني لما توصلون حيّي</a>` : '';
+  return `<p class="an soon"><b>${esc(n)}: شويات ونجيكم 🌷</b> حاليًا نوصل ${esc(AREA.now)} بس.${ask}</p>`;
+}
+/* قائمة الأحياء: تطلع كلها أول ما تضغطين، وتتصفّى وأنتِ تكتبين */
+const cbBox = i => i.parentElement.querySelector('.cb-l');
+function cbDraw(i, all) {
+  const l = cbBox(i), r = AREA.search(all ? '' : i.value);
+  l.innerHTML = r.length ? r.map((d, n) => `<li role="option" id="${i.id}O${n}" data-d="${esc(d)}" aria-selected="false"${AREA.isOn(d) ? ' class="on"' : ''}><span>${esc(d)}</span><small>${AREA.isOn(d) ? 'نوصله الحين' : 'شويات ونجيكم'}</small></li>`).join('')
+    : '<li class="none" aria-disabled="true">ما لقينا هالحي، جرّبي كتابة ثانية</li>';
+  l.hidden = false; l.scrollTop = 0; i.setAttribute('aria-expanded', 'true'); i.removeAttribute('aria-activedescendant');
+}
+function cbClose(i) { cbBox(i).hidden = true; i.setAttribute('aria-expanded', 'false'); i.removeAttribute('aria-activedescendant'); }
+function cbPick(i, d) { i.value = d; i.dispatchEvent(new Event('input', { bubbles: true })); cbClose(i); }
+const isCb = t => t.matches?.('.cb input');
+const noteUpd = f => { const n = $('.area-note', f); if (n) n.innerHTML = areaNote(f.elements.district.value, f.elements.noAddr?.checked); };
+document.addEventListener('focusin', e => { if (isCb(e.target)) cbDraw(e.target, true); });
+document.addEventListener('focusout', e => { if (isCb(e.target)) cbClose(e.target); });
+document.addEventListener('mousedown', e => { if (e.target.closest('.cb-l')) e.preventDefault(); });
+document.addEventListener('click', e => {
+  const o = e.target.closest('.cb-l [data-d]');
+  if (o) cbPick(o.closest('.cb').querySelector('input'), o.dataset.d); else if (isCb(e.target) && cbBox(e.target).hidden) cbDraw(e.target, true);
+});
+document.addEventListener('input', e => { if (isCb(e.target)) cbDraw(e.target); if (isCb(e.target) || e.target.name === 'noAddr') noteUpd(e.target.form); });
+document.addEventListener('keydown', e => {
+  const i = e.target; if (!isCb(i)) return;
+  const l = cbBox(i), os = $$('[data-d]', l), cur = os.findIndex(o => o.getAttribute('aria-selected') === 'true');
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (l.hidden) return cbDraw(i, true); if (!os.length) return;
+    const n = e.key === 'ArrowDown' ? (cur + 1) % os.length : (cur <= 0 ? os.length : cur) - 1;
+    os.forEach((o, k) => o.setAttribute('aria-selected', k === n)); os[n].scrollIntoView({ block: 'nearest' }); i.setAttribute('aria-activedescendant', os[n].id);
+  } else if (e.key === 'Enter' && !l.hidden && cur > -1) { e.preventDefault(); cbPick(i, os[cur].dataset.d); } else if (e.key === 'Escape' && !l.hidden) { e.preventDefault(); cbClose(i); }
+});
 function deliveryFields(prefix, st = {}) {
   const d = KN.delivery;
   if (!st.date && getDate()) st.date = getDate();
@@ -276,9 +325,10 @@ function deliveryFields(prefix, st = {}) {
    <div class="f"><label for="${prefix}To">اسم المستلم <span class="hint">(اختياري)</span></label><input id="${prefix}To" name="to" value="${esc(st.to)}"></div>
   </div>
   <div class="two">
-   <div class="f"><label class="req" for="${prefix}City">المدينة</label><select id="${prefix}City" name="city" required>${d.cities.map(c => `<option ${st.city === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}<option value="أخرى" ${st.city === 'أخرى' ? 'selected' : ''}>مدينة أخرى (نأكد لك)</option></select></div>
-   <div class="f"><label class="req" for="${prefix}Dist">الحي</label><input id="${prefix}Dist" name="district" list="districts" value="${esc(st.district)}" required><span class="err"></span></div>
+   <div class="f"><label class="req" for="${prefix}City">المدينة</label><select id="${prefix}City" name="city" required>${d.cities.map(c => `<option ${st.city === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+   <div class="f dist"><label class="req" for="${prefix}Dist">الحي</label><div class="cb"><input id="${prefix}Dist" name="district" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${prefix}DistL" autocomplete="off" placeholder="اختاري حيّك أو اكتبيه" value="${esc(st.district)}" required><ul class="cb-l" id="${prefix}DistL" role="listbox" aria-label="أحياء جدة" hidden></ul></div><span class="err"></span></div>
   </div>
+  <div class="area-note" aria-live="polite">${areaNote(st.district, st.noAddr)}</div>
   ${C.NO_ADDRESS_DELIVERY ? `<div class="f noaddr"><div class="addon"><input type="checkbox" id="${prefix}NoAddr" name="noAddr" value="1" ${st.noAddr ? 'checked' : ''}><label for="${prefix}NoAddr">ما أعرف العنوان، تواصلوا مع المستلم</label></div>
    <label for="${prefix}ToPhone" class="hint">جوال المستلم</label><input id="${prefix}ToPhone" name="toPhone" type="tel" inputmode="tel" autocomplete="off" value="${esc(st.toPhone)}" placeholder="05xxxxxxxx"></div>` : ''}
   <div class="two">
@@ -342,6 +392,15 @@ function validate(f, rules) {
       }
     }
   });
+  const di = f.elements.district;
+  if (di && di.value.trim() && !f.elements.noAddr?.checked) { // ما نستقبل طلب لحي ما نوصله
+    const s = AREA.status(di.value);
+    if (s !== 'yes') {
+      const er = di.closest('.f').querySelector('.err'); ok = false;
+      er.textContent = { soon: 'ما نوصل هالحي للحين', which: 'أبحر الشمالية أو الجنوبية؟ اختاري من القائمة', unknown: 'اختاري حيّك من القائمة' }[s];
+      er.id = di.id + '-err'; di.setAttribute('aria-invalid', 'true'); di.setAttribute('aria-describedby', er.id);
+    }
+  }
   if (!ok) { const first = $$('.err', f).find(e => e.textContent); first?.closest('.f')?.querySelector('input,select,textarea')?.focus(); }
   return ok;
 }
@@ -365,9 +424,9 @@ function renderBouquet(id) {
      <div class="buy-btns">
       <button type="button" class="btn" id="bbAdd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>أضيفي للسلة</button>
       <button type="button" class="btn ghost" id="bbNow">اطلبي الآن</button>
-      ${b.buyUrl ? `<a class="btn pay" href="${esc(b.buyUrl)}" target="_blank" rel="noopener">ادفعي الآن</a>` : ''}
+
      </div>
-     <p class="hint" style="margin:8px 0 0">${b.buyUrl || C.SALLA_STORE_URL ? 'الدفع عبر سلة: Apple Pay ومدى والبطاقات' : `الدفع: Apple Pay ومدى والبطاقات${b.price >= PAY.MIN ? '، وتابي وتمارا بالأقساط' : ''}، أو تحويل بنكي.${PAY.live ? '' : ' الدفع الإلكتروني ينتظر ربط حسابات المتجر، والآن نكمله معك على واتساب.'}`}</p>
+     ${PAY.strip()}
     </div>
     <div class="acc">
      <details open><summary>وصف الباقة</summary><div class="acc-b"><p>${esc(b.desc)}</p>
@@ -443,13 +502,13 @@ function summaryBox(target, rows, cardText, msg, editFn, label, order) {
   const pre = document.createElement('details'); pre.innerHTML = '<summary>نص الرسالة اللي بتنرسل</summary><pre style="white-space:pre-wrap;padding:0 18px 16px;margin:0;font:14px/1.7 var(--body)"></pre>'; pre.style.marginTop = '12px';
   let acts = document.createElement('div'); box.append(acts);
   const drawActs = method => { // رسالة الواتساب تتحدث مع طريقة الدفع المختارة
-    const full = method ? msg + `\nطريقة الدفع: ${PAY.label(method)}` : msg, n = WA.actions(full, label);
+    const full = order ? PAY.compose(msg, method) : msg, n = WA.actions(full, order ? PAY.sendLabel(method) : label);
     const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'btn ghost'; edit.textContent = 'تعديل الطلب';
     edit.addEventListener('click', editFn); n.insertBefore(edit, n.children[1] || null);
     acts.replaceWith(n); acts = n; $('pre', pre).textContent = WA.mark(full);
   };
   drawActs('');
-  if (order) { const p = PAY.section(order, drawActs); acts.before(p); } // section يعيد رسم acts، فنجهّزه قبل
+  if (order) { const p = PAY.section(order, drawActs); acts.before(p); const st = PAY.sallaStep(order, box); if (st) acts.after(st); } // section يعيد رسم acts، فنجهّزه قبل
   const dateRow = rows.find(r => r[0] === 'موعد الاستلام' || r[0] === 'تاريخ المناسبة');
   const iso = (target.closest('section')?.querySelector('input[type=date]') || {}).value;
   if (dateRow && iso) {
@@ -1435,7 +1494,7 @@ document.addEventListener('click', e => {
 });
 
 /* ───── تشغيل ───── */
-document.body.insertAdjacentHTML('beforeend', `<datalist id="districts">${KN.delivery.districts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`);
+
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
 applyConfig(); renderHome(); initJourney(); renderSections(); renderShop(); initHeaderSearch(); initFilterSheet(); initPill(); initVidBanners();
 $$('#occRail,#peopleRail,#catRail,#bqStart,#colRail').forEach(initRail); if (C.SHOW_DABSH) renderDabsh(); updBadge(); updFavBadge(); renderDbar();
@@ -1443,5 +1502,9 @@ setInterval(() => { if (C.SAME_DAY_CUTOFF) renderDbar(); }, 60000);
 $('#q').addEventListener('input', doSearch); doSearch();
 window.addEventListener('hashchange', route); route();
 $('#trialBar').hidden = !C.TRIAL_MODE;
+if (C.TRIAL_MODE && PAY.mode !== 'server') { // مبدّل نسختي الدفع، للتجربة بس
+  $('#trialBar').insertAdjacentHTML('beforeend', `<span class="tb-sw" role="group" aria-label="نسخة الدفع">الدفع: ${[['1', 'whatsapp', 'واتساب'], ['2', 'salla', 'سلة']].map(([n, m, t]) => `<button type="button" data-pay="${n}" aria-pressed="${PAY.mode === m}">${t}</button>`).join('')}</span>`);
+  $('#trialBar').addEventListener('click', e => { const b = e.target.closest('[data-pay]'); if (b) location.href = `?pay=${b.dataset.pay}${location.hash}`; });
+}
 window.APP = { esc, byId, pal, money, card, lineTotal, addToCart, cart: () => cart.map(i => ({ ...i })) };
 }

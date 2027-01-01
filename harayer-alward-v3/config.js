@@ -34,6 +34,15 @@ window.STORE_CONFIG = {
 
   // ───────── الدفع الإلكتروني ─────────
   PAYMENTS: {
+    // وين يصير الدفع:
+    // "whatsapp" = النسخة ١: الطلب يروح واتساب برسالة «أتممت طلبي!! باقي الدفع» وترسلون رابط الدفع
+    // "salla"    = النسخة ٢: الدفع من متجر سلة فقط (حطي buyUrl لكل باقة في data/catalog.js)
+    // "server"   = دفع داخل الموقع عن طريق الخادم (لاحقًا)
+    // وقت التجربة تقدرين تفتحين النسختين بالرابط: ‎?pay=1‎ أو ‎?pay=2
+    MODE: "whatsapp",
+    BANK_TRANSFER: true,       // يطلع خيار التحويل البنكي جنب Apple Pay
+    // تطلع بشعارها ومكتوب «قريبًا». لما يتفعّل Apple Pay احذفي "apple" من هنا، ويصير هو الخيار الأول
+    SOON: ["apple", "tabby", "tamara"],
     // رابط الخادم. فارغ = الخادم ما اشتغل، والزبونة تختار طريقة الدفع ونكملها معها على واتساب.
     // بعد النشر على Cloudflare اكتبي: "/api"   (المفاتيح السرية ما تنكتب هنا أبدًا، مكانها إعدادات الخادم)
     API: "",
@@ -57,7 +66,10 @@ window.STORE_CONFIG = {
   // بيانات تظهر للزائرة — عدّليها قبل الإطلاق
   CITY: "جدة",
   WORKING_HOURS: "يوميًا من ١٠ صباحًا إلى ١١ مساءً، والجمعة من ٤ عصرًا",
-  INSTAGRAM: "",          // مثال: "harayer.alward"
+  // حسابات التواصل: اسم الحساب بس بدون @. الفاضي ما يطلع في الموقع
+  INSTAGRAM: "Hrayralwrd",
+  TIKTOK: "Hrayralwrd",
+  EMAIL: "Hrayralwrd@gmail.com",
 
   // ───── ميزات تحتاج تأكيد من صاحبات المتجر (مطفية لين تعتمد) ─────
   // آخر ساعة لطلبات التوصيل بنفس اليوم بصيغة 24 ساعة مثل "14:00" — فارغ = ما يظهر العداد
@@ -134,3 +146,15 @@ window.STORE_CONFIG = {
   // عملة العرض
   CURRENCY: "ر.س"
 };
+
+// وقت التجربة بس: ‎?pay=1 أو ‎?pay=2 يبدّل نسخة الدفع في متصفحك أنتِ
+(() => {
+  const C = window.STORE_CONFIG;
+  if (!C.TRIAL_MODE || typeof location === 'undefined' || typeof sessionStorage === 'undefined') return;
+  const M = { 1: 'whatsapp', 2: 'salla' };
+  try {
+    const q = new URLSearchParams(location.search).get('pay');
+    if (M[q]) sessionStorage.setItem('pay', q);
+    const v = M[sessionStorage.getItem('pay')]; if (v) C.PAYMENTS.MODE = v;
+  } catch (e) { }
+})();
