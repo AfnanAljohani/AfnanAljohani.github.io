@@ -1798,6 +1798,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     orb.addEventListener('click',()=>{unlock();wake();if(state==='listen'){if(take){endTake(take.speech)}else if(srv){}else{segs=99;try{rec.stop()}catch(e){}}}else if(state!=='think')listen()});
     new MutationObserver(()=>{lbl();if(on)close()}).observe(root,{attributes:true,attributeFilter:['lang']});
     fab.addEventListener('click',()=>{if(on&&!panel.classList.contains('open'))close()});
+    /* from v2's «ask my voice assistant» button: open the chat and point at the mic (the visitor taps it, so audio and mic are allowed) */
+    if(new URLSearchParams(location.search).get('voice'))setTimeout(()=>{if(!panel.classList.contains('open'))fab.click();mic.animate([{boxShadow:'0 0 0 0 rgba(167,139,250,.9)'},{boxShadow:'0 0 0 12px rgba(167,139,250,0)'}],{duration:1100,iterations:6})},700);
     panel.querySelector('.ai-x').addEventListener('click',()=>{if(on)close()});
     lbl();
   })();

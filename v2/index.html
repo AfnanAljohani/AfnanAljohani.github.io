@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Afnan Aljohani — AI Engineer & Creative Designer">
+<meta property="og:image" content="https://afnanaljohani.github.io/assets/og-cover-v2.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أفنان الجهني — النسخة الثانية</title>
+<link rel="icon" href="../assets/brand/favicon-64.png">
+<style>
+@font-face{font-family:T;src:url(../fonts/thmanyah-sans-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:T;src:url(../fonts/thmanyah-sans-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:T;src:url(../fonts/thmanyah-sans-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:T;src:url(../fonts/thmanyah-sans-Black.woff2) format('woff2');font-weight:900}
+:root{--night:#1a0f2e;--night2:#24163d;--card:#2c1c4a;--gold:#c9a45c;--cream:#f7f3fb;--cream2:#efe8f6;--ink:#1d1430;--muted:#62587a;--line:#ddd2ea;--lav:#b9a3e3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:T,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(26,15,46,.94);backdrop-filter:blur(10px);color:#efe8fb}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+.brand{font-weight:700;font-size:18px}
+.links{display:flex;gap:26px;font-size:15px;color:#cfc3e6}
+.links a:hover{color:#fff}
+.lang{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:7px 16px;font-size:14px;font-family:inherit;background:none;color:#fff}
+/* kicker */
+.kick{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.kick i{display:flex;gap:4px}.kick i b{width:7px;height:7px;border-radius:50%;background:#bbb}.kick i b:first-child{background:var(--gold)}.kick i b:last-child{background:#5c4a7d}
+.dark .kick{color:#bfb2d8}
+h2{font-size:clamp(30px,4vw,46px);font-weight:900;line-height:1.25;margin-bottom:18px}
+section{padding:96px 0}
+/* hero */
+.hero{background:radial-gradient(1000px 500px at 80% 0%,#3a2366 0%,transparent 60%),var(--night);color:#f4effc;padding:110px 0 120px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(52px,7vw,92px);font-weight:900;line-height:1.1;margin-bottom:14px}
+.tag{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin-bottom:16px}
+.lead{color:#cbbfe0;font-size:17px;max-width:600px;margin-bottom:34px}
+.mode{display:inline-flex;padding:6px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.mode button{font-family:inherit;font-size:16px;font-weight:500;border:0;background:none;color:#d9cff0;padding:11px 26px;border-radius:99px;cursor:pointer}
+.mode button.on{background:var(--cream);color:var(--night)}
+.hint{font-size:13px;color:#a497bf;margin:10px 4px 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;font-weight:500;font-size:15px}
+.btn.light{background:var(--cream);color:var(--night)}
+.btn.ghost{border:1px solid rgba(255,255,255,.3);color:#fff}
+.frame{position:relative;padding:18px 0 0 18px}
+.frame:before{content:"";position:absolute;inset:0 18px 18px 0;border:2px solid var(--gold);border-radius:22px}
+.frame img{position:relative;display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.badge{position:absolute;bottom:-14px;inset-inline-start:24px;background:var(--cream);color:var(--night);font-size:13px;font-weight:700;padding:8px 14px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+/* about */
+.about{background:var(--cream2)}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start}
+.about p{color:#3c3253;font-size:17px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
+.stat{border-top:3px solid var(--gold);padding-top:14px}
+.stat b{display:block;font-size:44px;font-weight:900;line-height:1.2}
+.stat span{color:var(--muted);font-size:14px}
+/* timeline */
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.tl{border-inline-start:2px solid var(--line);margin-top:30px;padding-inline-start:34px}
+.job{position:relative;padding-bottom:44px}
+.job:before{content:"";position:absolute;inset-inline-start:-45px;top:6px;width:16px;height:16px;border:3px solid var(--gold);border-radius:50%;background:var(--cream)}
+.when{font-size:14px;color:var(--muted)}
+.job h3{font-size:22px;font-weight:700;margin:2px 0 8px}
+.org{display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:12px}
+.org i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;background:#fff;border:1px solid var(--line);color:#4b2c86}
+.job ul{list-style:none;color:#4a405f}
+.job li{position:relative;padding-inline-start:18px;margin-bottom:6px}
+.job li:before{content:"";position:absolute;inset-inline-start:0;top:12px;width:6px;height:6px;border-radius:50%;background:#7a6a98}
+/* projects */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--cream2)}
+.card div{padding:20px 22px 24px}
+.card small{color:var(--muted);font-size:13px}
+.card h3{font-size:20px;margin:4px 0 8px}
+.card p{color:#4a405f;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--cream2);color:#4b2c86}
+/* creds */
+.creds{background:var(--cream2)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
+.cols h4{font-size:20px;color:var(--muted);font-weight:500;margin-bottom:14px}
+.it{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.it i{flex:0 0 46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:20px}
+.it b{display:block;font-size:16px}
+.it span{font-size:14px;color:var(--muted)}
+/* skills */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pills span{border:1px solid var(--gold);border-radius:99px;padding:9px 18px;font-size:15px;background:#fffdf8}
+/* contact */
+.contact{background:var(--night);color:#f4effc}
+.ccards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.cc{background:var(--card);border-radius:16px;padding:22px;transition:transform .2s}
+.cc:hover{transform:translateY(-3px)}
+.cc span{display:block;font-size:13px;color:#b5a8d0;margin-bottom:6px}
+.cc b{font-weight:500;font-size:16px;word-break:break-all}
+footer{background:#120a20;color:#9c90b5;text-align:center;font-size:13px;padding:24px}
+/* creative mode */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+[data-m="creative"] .pro,[data-m="pro"] .cre{display:none}
+@media(max-width:900px){
+ .links{display:none}
+ section{padding:64px 0}
+ .hero{padding:56px 0 70px}
+ .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:40px}
+ .hero .frame{order:-1;max-width:300px}
+ .cards,.cols,.ccards{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr}
+ .stat b{font-size:34px}
+ .row{flex-direction:column}
+ .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body data-m="pro">
+<nav><div class="wrap">
+ <a class="brand" href="#">أفنان الجهني</a>
+ <div class="links"><a href="#about">نبذة</a><a href="#exp" class="pro">الخبرة</a><a href="#work">المشاريع</a><a href="#creds" class="pro">الجوائز والشهادات</a><a href="#skills">المهارات</a><a href="#contact">تواصل</a></div>
+ <button class="lang">English</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <div class="kick"><i><b></b><b></b><b></b></i><span class="pro">مهندسة ذكاء اصطناعي · رؤية حاسوبية · ذكاء اصطناعي توليدي</span><span class="cre">مصممة إبداعية · هوية بصرية · تعليق صوتي</span></div>
+  <h1>أفنان الجهني</h1>
+  <p class="tag pro">أعلّم الآلة كيف ترى، وأحوّل البيانات إلى قرارات.</p>
+  <p class="tag cre">أصمّم الفكرة، وأبنيها، وأعلّق عليها بصوتي.</p>
+  <p class="lead pro">مهندسة ذكاء اصطناعي في EWA ضمن برنامج بنده (مجموعة صافولا)، خريجة علوم حاسب — مسار علوم البيانات من جامعة جدة، ومقبولة في مسار الذكاء الاصطناعي بأكاديمية كاوست.</p>
+  <p class="lead cre">أصمّم بوسترات وعروض وهويات بصرية لمشاريعي ولغيري، وأبني مواقع تفاعلية من البداية للنهاية — من الفكرة والألوان إلى الكود والصوت.</p>
+  <div class="mode" role="tablist"><button class="on" data-set="pro">مهنيًا</button><button data-set="creative">إبداعيًا</button></div>
+  <p class="hint">اختر الجانب اللي تبي تتعرف عليه</p>
+  <div class="cta"><a class="btn light" href="#contact">تواصل معي</a><a class="btn ghost" data-voice href="../?voice=1&lang=ar">🎙️ اسأل مساعدتي الصوتية</a></div>
+ </div>
+ <div class="frame"><img src="../assets/brand/logo-512.png" alt="Afnan Aljohani"><span class="badge">🏆 رقم قياسي في غينيس</span></div>
+</div></header>
+
+<section class="about" id="about"><div class="wrap">
+ <div>
+  <div class="kick"><i><b></b><b></b><b></b></i>نبذة</div>
+  <h2 class="pro">من البيانات إلى رؤية</h2><h2 class="cre">حيث تلتقي التقنية بالتصميم</h2>
+  <p class="pro">أطوّر خطوط معالجة للرؤية الحاسوبية، وأحسّن نماذج التعلم العميق، وأبني لوحات مؤشرات تنفيذية تحوّل البيانات المعقدة إلى قرارات واضحة.</p>
+  <p class="pro">أتعلّم الحين معالجة اللغات الطبيعية والذكاء الاصطناعي التوليدي، وأشارك اللي أتعلمه أولًا بأول.</p>
+  <p class="cre">التصميم عندي جزء من البناء: كل مشروع أسويه له هوية وألوان وصوت. صممت بوسترات وعروض تقديمية، ووكيل دراسي، ومواقع تفاعلية بمساعد صوتي.</p>
+ </div>
+ <div class="stats pro">
+  <div class="stat"><b>+24K</b><span>صورة طبية في مشروع التخرج DermaVision</span></div>
+  <div class="stat"><b>+10</b><span>مواقع وتطبيقات ذكاء اصطناعي بنيتها</span></div>
+  <div class="stat"><b>+30</b><span>شهادة واعتماد احترافي</span></div>
+  <div class="stat"><b>الأول</b><span>من بين 16 فريقًا في النمذجة — EWA</span></div>
+ </div>
+ <div class="stats cre">
+  <div class="stat"><b>+10</b><span>تصاميم وبوسترات</span></div>
+  <div class="stat"><b>+10</b><span>مواقع بهوية بصرية كاملة</span></div>
+  <div class="stat"><b>الثاني</b><span>تحدي عدسات Snap AR</span></div>
+  <div class="stat"><b>صوتي</b><span>تعليق صوتي لمشاريعي</span></div>
+ </div>
+</div></section>
+
+<section id="exp" class="pro"><div class="wrap">
+ <div class="row"><div><div class="kick"><i><b></b><b></b><b></b></i>الخبرة</div><h2>رحلتي المهنية</h2></div></div>
+ <div class="tl">
+  <div class="job"><div class="when">أبريل ٢٠٢٦ – الآن</div><h3>أخصائية ذكاء اصطناعي وعلوم بيانات</h3><div class="org"><i>EWA</i>أكاديمية الطاقة والمياه × بنده</div>
+   <ul><li>أول دفعة ذكاء اصطناعي: برنامج ١٢ شهرًا منتهٍ بالتوظيف.</li><li>المركز الأول من بين ١٦ فريقًا في النمذجة (الفئة البلاتينية).</li><li>المركز الثالث في أول ثلاث مراحل من CRISP-DM، وجائزة أكثر موقع ابتكاري.</li></ul></div>
+  <div class="job"><div class="when">يناير ٢٠٢٦ – مايو ٢٠٢٦</div><h3>متدربة ذكاء اصطناعي وبيانات</h3><div class="org"><i>OKC</i>Outstanding Knowledge Consultancy</div>
+   <ul><li>بنيت نماذج تنبؤية وأتمتة لإعداد البيانات بـ Python و SQL.</li><li>حوّلت منطق الأعمال إلى تدفقات بيانات منظمة وقابلة للتوسع.</li></ul></div>
+  <div class="job"><div class="when">فبراير ٢٠٢٦ – أبريل ٢٠٢٦</div><h3>تدريب تعاوني — ذكاء اصطناعي وبيانات</h3><div class="org"><i>GACA</i>الهيئة العامة للطيران المدني</div>
+   <ul><li>لوحات مؤشرات تفاعلية في Power BI و Tableau لدعم القرار التنفيذي.</li><li>معالجة بيانات طيران واسعة مع تطبيق حوكمة البيانات.</li></ul></div>
+  <div class="job"><div class="when">يوليو ٢٠٢٢ – أكتوبر ٢٠٢٢</div><h3>متدربة تحليل بيانات</h3><div class="org"><i>SDAIA</i>الهيئة السعودية للبيانات والذكاء الاصطناعي</div>
+   <ul><li>إدارة خطوط إعداد البيانات من البداية للنهاية.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="kick"><i><b></b><b></b><b></b></i><span class="pro">المشاريع</span><span class="cre">التصاميم</span></div>
+ <h2 class="pro">مشاريع بنيتها</h2><h2 class="cre">تصاميم صممتها</h2>
+ <div class="cards pro">
+  <a class="card" href="../#work"><img src="../assets/projects/dermavision.webp" alt=""><div><small>مشروع تخرج بحثي · رؤية حاسوبية</small><h3>DermaVision</h3><p>تصنيف الصور الطبية الجلدية على أكثر من ٢٤ ألف صورة، ومقارنة EfficientNet و DenseNet و ViT.</p><div class="chips"><span>PyTorch</span><span>ViT</span><span>Augmentation</span></div></div></a>
+  <a class="card" href="../#work"><img src="../assets/nibras/hero.webp" alt=""><div><small>وكيل ذكاء اصطناعي · تعليم</small><h3>نبراس</h3><p>وكيل دراسي ثنائي اللغة يحوّل المواد ومواعيد الاختبارات إلى خطة مذاكرة يومية.</p><div class="chips"><span>AI Agent</span><span>Function Calling</span></div></div></a>
+  <a class="card" href="../#work"><img src="../assets/makkah/site-01.webp" alt=""><div><small>موقع تفاعلي + مرشد ذكي</small><h3>من مكة إلى العالم</h3><p>قصة بصرية عن موسم الحج والعمرة ٢٠٢٦، مع «رشيد» الروبوت بالشماغ.</p><div class="chips"><span>Storytelling</span><span>Chatbot</span></div></div></a>
+ </div>
+ <div class="gal cre">
+  <img src="../assets/creative/ai-woman.webp" alt=""><img src="../assets/creative/space.webp" alt=""><img src="../assets/creative/handshake.webp" alt=""><img src="../assets/creative/podcast.webp" alt=""><img src="../assets/creative/italy.webp" alt=""><img src="../assets/creative/watch.webp" alt=""><img src="../assets/creative/shadow.webp" alt="">
+ </div>
+</div></section>
+
+<section class="creds pro" id="creds"><div class="wrap">
+ <div class="kick"><i><b></b><b></b><b></b></i>التعليم والجوائز والشهادات</div>
+ <div class="cols">
+  <div><h4>التعليم</h4>
+   <div class="it"><i>🎓</i><div><b>بكالوريوس علوم الحاسب — علوم البيانات</b><span>جامعة جدة · ٢٠٢٦</span></div></div>
+   <div class="it"><i>🧠</i><div><b>مسار تخصص الذكاء الاصطناعي</b><span>أكاديمية كاوست · ٢٠٢٦–٢٠٢٧</span></div></div>
+   <div class="it"><i>💻</i><div><b>هندسة برمجيات متقدمة</b><span>Holberton × أكاديمية طويق · ٢٠٢٦</span></div></div>
+  </div>
+  <div><h4>الإنجازات</h4>
+   <div class="it"><i>🏆</i><div><b>رقم قياسي في موسوعة غينيس</b><span>هاكاثون كنز لتدريب الذكاء الاصطناعي · ٢٠٢٦</span></div></div>
+   <div class="it"><i>🥇</i><div><b>المركز الأول من ١٦ فريقًا</b><span>EWA — النمذجة، الفئة البلاتينية</span></div></div>
+   <div class="it"><i>🥈</i><div><b>المركز الثاني</b><span>تحدي Snap AR Lens · الأكاديمية السعودية الرقمية</span></div></div>
+  </div>
+  <div><h4>الشهادات</h4>
+   <div class="it"><i>☁️</i><div><b>AWS Certified AI Practitioner</b><span>MCIT × AWS · ٢٠٢٦</span></div></div>
+   <div class="it"><i>🤖</i><div><b>HCIA-AI 4.0</b><span>Huawei Cloud · ٢٠٢٦</span></div></div>
+   <div class="it"><i>🐧</i><div><b>RH124 — Red Hat System Administration</b><span>Red Hat · ٢٠٢٣</span></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <div class="kick"><i><b></b><b></b><b></b></i>المهارات</div>
+ <h2>ما أجيده</h2>
+ <div class="pills pro"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Computer Vision</span><span>Vision Transformers</span><span>Generative AI</span><span>NLP</span><span>SQL</span><span>Power BI</span><span>Tableau</span><span>AI Agents</span><span>Git & GitHub</span></div>
+ <div class="pills cre"><span>Figma</span><span>Canva</span><span>UI/UX</span><span>تصميم جرافيك</span><span>تصميم عروض</span><span>هوية بصرية</span><span>تعليق صوتي</span><span>تصميم داخلي</span></div>
+</div></section>
+
+<section class="contact dark" id="contact"><div class="wrap">
+ <div class="kick"><i><b></b><b></b><b></b></i>تواصل</div>
+ <h2>لنبنِ شيئًا ذكيًا معًا</h2>
+ <div class="ccards">
+  <a class="cc" href="mailto:a.almass3dii@gmail.com"><span>البريد</span><b>a.almass3dii@gmail.com</b></a>
+  <a class="cc" href="https://www.linkedin.com/in/afnan-fahad-aljohani-"><span>لينكدإن</span><b>in/afnan-fahad-aljohani</b></a>
+  <a class="cc" href="https://github.com/AfnanAljohani"><span>GitHub</span><b>AfnanAljohani</b></a>
+  <a class="cc" href="../"><span>النسخة الأولى</span><b>afnanaljohani.github.io</b></a>
+ </div>
+</div></section>
+<footer>أفنان الجهني · السعودية · ٢٠٢٦</footer>
+<script>
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.body.dataset.m=b.dataset.set;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x===b))});
+const EN={"أفنان الجهني": "Afnan Aljohani", "نبذة": "About", "الخبرة": "Experience", "المشاريع": "Projects", "الجوائز والشهادات": "Awards & Certificates", "المهارات": "Skills", "تواصل": "Contact", "مهندسة ذكاء اصطناعي · رؤية حاسوبية · ذكاء اصطناعي توليدي": "AI Engineer · Computer Vision · Generative AI", "مصممة إبداعية · هوية بصرية · تعليق صوتي": "Creative Designer · Visual Identity · Voice-over", "أعلّم الآلة كيف ترى، وأحوّل البيانات إلى قرارات.": "I teach machines to see, and turn data into decisions.", "أصمّم الفكرة، وأبنيها، وأعلّق عليها بصوتي.": "I design the idea, build it, and give it my voice.", "مهندسة ذكاء اصطناعي في EWA ضمن برنامج بنده (مجموعة صافولا)، خريجة علوم حاسب — مسار علوم البيانات من جامعة جدة، ومقبولة في مسار الذكاء الاصطناعي بأكاديمية كاوست.": "AI Engineer at EWA in the Panda (Savola Group) program, Computer Science graduate (Data Science track) from the University of Jeddah, and accepted into the KAUST Academy AI track.", "أصمّم بوسترات وعروض وهويات بصرية لمشاريعي ولغيري، وأبني مواقع تفاعلية من البداية للنهاية — من الفكرة والألوان إلى الكود والصوت.": "I design posters, presentations and visual identities for my projects and others, and build interactive websites end to end — from idea and colors to code and voice.", "مهنيًا": "Professional", "إبداعيًا": "Creative", "اختر الجانب اللي تبي تتعرف عليه": "Pick the side you want to explore", "تواصل معي": "Contact me", "🎙️ اسأل مساعدتي الصوتية": "🎙️ Ask my voice assistant", "🏆 رقم قياسي في غينيس": "🏆 Guinness World Record", "من البيانات إلى رؤية": "From data to vision", "حيث تلتقي التقنية بالتصميم": "Where technology meets design", "أطوّر خطوط معالجة للرؤية الحاسوبية، وأحسّن نماذج التعلم العميق، وأبني لوحات مؤشرات تنفيذية تحوّل البيانات المعقدة إلى قرارات واضحة.": "I build computer vision pipelines, optimize deep learning models, and create executive dashboards that turn complex data into clear decisions.", "أتعلّم الحين معالجة اللغات الطبيعية والذكاء الاصطناعي التوليدي، وأشارك اللي أتعلمه أولًا بأول.": "I'm now learning NLP and Generative AI, and sharing what I learn along the way.", "التصميم عندي جزء من البناء: كل مشروع أسويه له هوية وألوان وصوت. صممت بوسترات وعروض تقديمية، ووكيل دراسي، ومواقع تفاعلية بمساعد صوتي.": "Design is part of how I build: every project gets its own identity, colors and voice. I've designed posters, presentations, a study agent, and interactive sites with a voice assistant.", "صورة طبية في مشروع التخرج DermaVision": "medical images in my DermaVision graduation project", "مواقع وتطبيقات ذكاء اصطناعي بنيتها": "AI websites and apps I've built", "شهادة واعتماد احترافي": "certificates and credentials", "الأول": "1st", "من بين 16 فريقًا في النمذجة — EWA": "out of 16 teams in modeling — EWA", "تصاميم وبوسترات": "designs and posters", "مواقع بهوية بصرية كاملة": "sites with a full visual identity", "الثاني": "2nd", "تحدي عدسات Snap AR": "Snap AR Lens Challenge", "صوتي": "Voice", "تعليق صوتي لمشاريعي": "voice-over for my projects", "رحلتي المهنية": "My journey", "أبريل ٢٠٢٦ – الآن": "Apr 2026 – Present", "أخصائية ذكاء اصطناعي وعلوم بيانات": "AI & Data Science Specialist", "أكاديمية الطاقة والمياه × بنده": "Energy & Water Academy × Panda", "أول دفعة ذكاء اصطناعي: برنامج ١٢ شهرًا منتهٍ بالتوظيف.": "First AI cohort: a 12-month program ending in employment.", "المركز الأول من بين ١٦ فريقًا في النمذجة (الفئة البلاتينية).": "1st place out of 16 teams in modeling (Platinum tier).", "المركز الثالث في أول ثلاث مراحل من CRISP-DM، وجائزة أكثر موقع ابتكاري.": "3rd place in the first three CRISP-DM phases, and Most Innovative Website award.", "يناير ٢٠٢٦ – مايو ٢٠٢٦": "Jan 2026 – May 2026", "متدربة ذكاء اصطناعي وبيانات": "AI & Data Intern", "بنيت نماذج تنبؤية وأتمتة لإعداد البيانات بـ Python و SQL.": "Built predictive models and automated data preparation with Python and SQL.", "حوّلت منطق الأعمال إلى تدفقات بيانات منظمة وقابلة للتوسع.": "Turned business logic into structured, scalable data pipelines.", "فبراير ٢٠٢٦ – أبريل ٢٠٢٦": "Feb 2026 – Apr 2026", "تدريب تعاوني — ذكاء اصطناعي وبيانات": "Co-op Training — AI & Data", "الهيئة العامة للطيران المدني": "General Authority of Civil Aviation", "لوحات مؤشرات تفاعلية في Power BI و Tableau لدعم القرار التنفيذي.": "Interactive Power BI and Tableau dashboards for executive decisions.", "معالجة بيانات طيران واسعة مع تطبيق حوكمة البيانات.": "Processed large-scale aviation data under data governance standards.", "يوليو ٢٠٢٢ – أكتوبر ٢٠٢٢": "Jul 2022 – Oct 2022", "متدربة تحليل بيانات": "Data Analysis Intern", "الهيئة السعودية للبيانات والذكاء الاصطناعي": "Saudi Data & AI Authority", "إدارة خطوط إعداد البيانات من البداية للنهاية.": "Managed data preparation pipelines end to end.", "التصاميم": "Designs", "مشاريع بنيتها": "Projects I've built", "تصاميم صممتها": "Designs I've made", "مشروع تخرج بحثي · رؤية حاسوبية": "Research graduation project · Computer Vision", "تصنيف الصور الطبية الجلدية على أكثر من ٢٤ ألف صورة، ومقارنة EfficientNet و DenseNet و ViT.": "Dermatology image classification on 24,000+ images, benchmarking EfficientNet, DenseNet and ViT.", "وكيل ذكاء اصطناعي · تعليم": "AI agent · Education", "نبراس": "Nibras", "وكيل دراسي ثنائي اللغة يحوّل المواد ومواعيد الاختبارات إلى خطة مذاكرة يومية.": "A bilingual study agent that turns subjects and exam dates into a daily study plan.", "موقع تفاعلي + مرشد ذكي": "Interactive site + smart guide", "من مكة إلى العالم": "From Makkah to the World", "قصة بصرية عن موسم الحج والعمرة ٢٠٢٦، مع «رشيد» الروبوت بالشماغ.": "A visual story of the 2026 Hajj & Umrah season, with «Rasheed», the robot in a shemagh.", "التعليم والجوائز والشهادات": "Education, awards & certificates", "التعليم": "Education", "بكالوريوس علوم الحاسب — علوم البيانات": "BSc Computer Science — Data Science", "جامعة جدة · ٢٠٢٦": "University of Jeddah · 2026", "مسار تخصص الذكاء الاصطناعي": "AI Specialization Track", "أكاديمية كاوست · ٢٠٢٦–٢٠٢٧": "KAUST Academy · 2026–2027", "هندسة برمجيات متقدمة": "Advanced Software Engineering", "Holberton × أكاديمية طويق · ٢٠٢٦": "Holberton × Tuwaiq Academy · 2026", "الإنجازات": "Achievements", "رقم قياسي في موسوعة غينيس": "Guinness World Record", "هاكاثون كنز لتدريب الذكاء الاصطناعي · ٢٠٢٦": "Kanz AI Training Hackathon · 2026", "المركز الأول من ١٦ فريقًا": "1st out of 16 teams", "EWA — النمذجة، الفئة البلاتينية": "EWA — Modeling, Platinum tier", "المركز الثاني": "2nd place", "تحدي Snap AR Lens · الأكاديمية السعودية الرقمية": "Snap AR Lens Challenge · Saudi Digital Academy", "الشهادات": "Certificates", "MCIT × AWS · ٢٠٢٦": "MCIT × AWS · 2026", "Huawei Cloud · ٢٠٢٦": "Huawei Cloud · 2026", "Red Hat · ٢٠٢٣": "Red Hat · 2023", "ما أجيده": "What I do best", "تصميم جرافيك": "Graphic Design", "تصميم عروض": "Presentation Design", "هوية بصرية": "Visual Identity", "تعليق صوتي": "Voice-over", "تصميم داخلي": "Interior Design", "لنبنِ شيئًا ذكيًا معًا": "Let's build something smart together", "البريد": "Email", "لينكدإن": "LinkedIn", "النسخة الأولى": "Version 1", "أفنان الجهني · السعودية · ٢٠٢٦": "Afnan Aljohani · Saudi Arabia · 2026"};
+const nodes=[];(function walk(n){n.childNodes.forEach(c=>{if(c.nodeType===3&&c.nodeValue.trim()&&EN[c.nodeValue.trim()])nodes.push([c,c.nodeValue]);else if(c.nodeType===1&&c.tagName!=='SCRIPT')walk(c)})})(document.body);
+const lb=document.querySelector('.lang');
+function setLang(l){const e=l==='en';document.documentElement.lang=l;document.documentElement.dir=e?'ltr':'rtl';
+ nodes.forEach(([n,v])=>n.nodeValue=e?v.replace(v.trim(),EN[v.trim()]):v);lb.textContent=e?'العربية':'English';
+ document.title=e?'Afnan Aljohani — Version 2':'أفنان الجهني — النسخة الثانية';
+ document.querySelectorAll('[data-voice]').forEach(a=>a.href='../?voice=1'+(e?'&lang=en':'&lang=ar'));
+ try{localStorage.setItem('v2lang',l)}catch(_){}}
+lb.onclick=()=>setLang(document.documentElement.lang==='en'?'ar':'en');
+let sl=new URLSearchParams(location.search).get('lang');try{sl=sl||localStorage.getItem('v2lang')}catch(_){}if(sl==='en')setLang('en');
+</script>
+</body>
+</html>
