@@ -1366,7 +1366,7 @@ function renderCampaign() {
 }
 function renderFootTrust() {
   const P = C.POLICIES || {}, L = { delivery: 'سياسة التوصيل', exchange: 'الاستبدال والاسترجاع', privacy: 'الخصوصية' };
-  $('#footTrust').innerHTML = [C.CR_NUMBER && `<li>السجل التجاري: <span dir="ltr">${esc(C.CR_NUMBER)}</span></li>`, C.VAT_NUMBER && `<li>الرقم الضريبي: <span dir="ltr">${esc(C.VAT_NUMBER)}</span></li>`,
+  $('#footTrust').innerHTML = [C.CR_NUMBER && `<li>مؤسسة حراير الورد، الرقم الوطني الموحد: <span dir="ltr">${esc(C.CR_NUMBER)}</span></li>`, C.VAT_NUMBER && `<li>الرقم الضريبي: <span dir="ltr">${esc(C.VAT_NUMBER)}</span></li>`,
     ...Object.keys(L).filter(k => P[k]).map(k => `<li><details><summary>${L[k]}</summary><p>${esc(P[k])}</p></details></li>`)].filter(Boolean).join('');
 }
 const RB = C.ROSES_BY_COUNT || {}, ROSES_ON = !!(RB.enabled && (RB.flowers || []).length);

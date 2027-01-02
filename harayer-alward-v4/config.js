@@ -155,7 +155,7 @@ window.STORE_CONFIG = {
   // بنر المواسم: [{ id: "ramadan", title: "رمضان كريم", line: "توزيعات رمضان", image: "", link: "#sections", from: "2027-02-08", to: "2027-03-09" }]
   CAMPAIGNS: [],
   // بيانات الثقة في الفوتر — تظهر لما تنكتب
-  CR_NUMBER: "",
+  CR_NUMBER: "7040330867",
   VAT_NUMBER: "",
   POLICIES: { delivery: "", exchange: "", privacy: "" },
 
